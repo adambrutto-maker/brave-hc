@@ -12,18 +12,18 @@ const schedule=JSON.parse(fs.readFileSync(path.join(root,'countdown.json')));
 const allowedPdfPath=p=>/^\.\/assets\/lineups\/[\w-]+\.pdf$/.test(p);
 const f=vm.runInNewContext('('+js.slice(js.indexOf('function publicWorkingEntry('),js.indexOf('let lineupLoadVersion=')).trim()+')',{allowedPdfPath});
 const e=manifest.publishedWorkingCard;
-const next=schedule.games.find(g=>g.gameDate==='2026-11-22');
+const next=schedule.games.find(g=>g.id===e.fixtureId&&g.gameDate===e.gameDate);
 
 test('real public Game Centre explicitly enables only the gated lineup card display',()=>{
  assert.match(page,/<main[^>]+id="game-centre"[^>]+data-public-working-lineup="1"/);
  assert.match(js,/root\.dataset\.publicWorkingLineup==="1"\?publicWorkingEntry/);
  assert.ok(next,'source countdown fixture absent');
- assert.equal(next.id,3375686);
+ assert.equal(next.opponent,e.opponent);
  assert.equal(e.fixtureId,next.id);
  assert.equal(e.puckDropUTC,next.puckDropUTC);
  assert.equal(e.expiresAt,next.rolloverAtUTC);
- assert.equal(f(manifest,next,Date.parse(e.publishedAt)+1000).fixtureId,3375686);
- assert.equal(f(manifest,{...next,id:3375685},Date.parse(e.publishedAt)+1000),null);
+ assert.equal(f(manifest,next,Date.parse(e.publishedAt)+1000).fixtureId,next.id);
+ assert.equal(f(manifest,{...next,id:next.id+1},Date.parse(e.publishedAt)+1000),null);
 });
 test('manager approval is not league authority and historical card remains retained',()=>{
  assert.equal(manifest.approved,null);

@@ -11,19 +11,20 @@ const fix={id:e.fixtureId,opponent:e.opponent,gameDate:e.gameDate,puckDropUTC:e.
 const now=Date.parse(e.publishedAt)+1000;
 const check=(item={},model={})=>sel({...pub,publishedWorkingCard:{...e,...item},...model},fix,now);
 
-test('manager-confirmed Stephen Logue is game-bound and manager final team lineup is published',()=>{
- assert.equal(e.fixtureId,3375686);
- assert.equal(e.gameDate,'2026-11-22');
- assert.equal(e.opponent,'Dateline Predators');
+test('the published starting goalie matches the captain-approved lineup contract',()=>{
+ const contract=JSON.parse(fs.readFileSync(path.join(root,e.url.replace(/\.pdf$/,'.lineup.json')),'utf8'));
+ assert.equal(String(e.fixtureId),contract.officialHTOGameId);
+ assert.equal(e.gameDate,contract.gameDate);
+ assert.equal(e.opponent,contract.opponent);
  assert.equal(e.goalieConfirmed,true);
- assert.equal(e.managerConfirmedGoalie.name,'Stephen Logue');
- assert.equal(e.managerConfirmedGoalie.number,'70');
+ assert.equal(e.managerConfirmedGoalie.name,contract.goalie.name.split(', ').reverse().join(' '));
+ assert.equal(e.managerConfirmedGoalie.number,contract.goalie.jerseyNumber);
  assert.equal(e.managerConfirmedGoalie.source,'MANAGER_DIRECT_CONFIRMATION');
  assert.equal(e.managerConfirmedGoalie.status,'CONFIRMED_FOR_FIXTURE');
- assert.equal(e.managerConfirmedGoalie.fixtureId,3375686);
+ assert.equal(e.managerConfirmedGoalie.fixtureId,e.fixtureId);
  assert.equal(e.rentalGoalie,null);
  assert.equal(e.managerLineupStatus,'FINAL_TEAM_LINEUP');
- assert.equal(e.revision,3);
+ assert.equal(e.revision,contract.revision);
  assert.equal(e.managerFinalReplacementAuthorized,true);
  assert.equal(e.unconfirmedNamesMarked,false);
  assert.equal(sel(pub,fix,now),e);

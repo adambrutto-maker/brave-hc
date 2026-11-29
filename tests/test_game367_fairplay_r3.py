@@ -12,7 +12,7 @@ class Game367FairPlayR3(unittest.TestCase):
   cls.old=v.load(ASSETS/"game-367-2026-11-22-working-r2.lineup.json")
   cls.current=v.load(ASSETS/"game-367-2026-11-22-working-r3.lineup.json")
   cls.last=v.load(ASSETS/"game-366-2026-11-15-working-r5.lineup.json")
-  cls.manifest=v.load(ROOT/"widgets/game-centre-lineup-public.json")
+  cls.manifest=v.load(ROOT/"tests/fixtures/game367-published-working-card.json")
  def setUp(self):self.c=copy.deepcopy(self.current)
  def check(self):return v.validate(self.c,self.rules,check_assets=True,check_public=True)
  def test_01_current_r3_original_format_and_source(self):
@@ -41,7 +41,7 @@ class Game367FairPlayR3(unittest.TestCase):
   self.assertIsNone(self.c["forwards"][2]["C"])
   self.assertEqual(self.c["line3CentreDisplay"],"-")
  def test_06_versioned_public_asset_pointer(self):
-  e=self.manifest["publishedWorkingCard"]
+  e=self.manifest
   self.assertEqual(e["fixtureId"],3375686)
   self.assertEqual(e["revision"],3)
   self.assertTrue(e["url"].endswith("game-367-2026-11-22-working-r3.pdf"))

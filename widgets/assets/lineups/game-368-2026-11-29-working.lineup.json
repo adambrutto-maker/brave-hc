@@ -1,0 +1,191 @@
+{
+  "schema": "brave-hc-published-captain-lineup/v1",
+  "season": "W2026/27",
+  "gameId": "368",
+  "officialHTOGameId": "3384272",
+  "gameDate": "2026-11-29",
+  "opponent": "Maplewolves",
+  "gameTime": "21:00",
+  "rink": "B Rink",
+  "status": "FINAL_TEAM_LINEUP",
+  "userManagerApproved": true,
+  "sourceOfManagerAuthorization": "Captain approved the November 29 lineup for the public widget",
+  "notLeagueOfficialScorekeeperRelease": true,
+  "currentRotationUsedVerifiedActualIceTime": false,
+  "rotationContext": "Three full wing pairs share two alternating centres; three complete defence pairs. Starting slots rotate by game and are not measured ice time.",
+  "forwards": [
+    {
+      "line": 1,
+      "LW": {
+        "name": "Provenzano, Mario",
+        "jerseyNumber": "8",
+        "playerFontPx": 58,
+        "displayText": "#8 - Provenzano, Mario"
+      },
+      "C": {
+        "name": "Carosi, Justin",
+        "jerseyNumber": "89",
+        "playerFontPx": 58,
+        "displayText": "#89 - Carosi, Justin"
+      },
+      "RW": {
+        "name": "Provenzano, Michael",
+        "jerseyNumber": "25",
+        "playerFontPx": 58,
+        "displayText": "#25 - Provenzano, Michael"
+      }
+    },
+    {
+      "line": 2,
+      "LW": {
+        "name": "Kong, Henry",
+        "jerseyNumber": "34",
+        "playerFontPx": 58,
+        "displayText": "#34 - Kong, Henry"
+      },
+      "C": {
+        "name": "Saindon, Stephane",
+        "jerseyNumber": "20",
+        "playerFontPx": 58,
+        "displayText": "#20 - Saindon, Stephane"
+      },
+      "RW": {
+        "name": "Povegliano, Adam",
+        "jerseyNumber": "22",
+        "playerFontPx": 58,
+        "displayText": "#22 - Povegliano, Adam"
+      }
+    },
+    {
+      "line": 3,
+      "LW": {
+        "name": "Pavaday, Damien",
+        "jerseyNumber": "0",
+        "playerFontPx": 58,
+        "displayText": "#0 - Pavaday, Damien",
+        "htoPlayerId": 849368
+      },
+      "C": null,
+      "RW": {
+        "name": "Rosenberg, Jamie",
+        "jerseyNumber": "18",
+        "playerFontPx": 58,
+        "displayText": "#18 - Rosenberg, Jamie"
+      }
+    }
+  ],
+  "defence": [
+    {
+      "pair": 1,
+      "LD": {
+        "name": "Kober, Adam",
+        "jerseyNumber": "12",
+        "playerFontPx": 58,
+        "displayText": "#12 - Kober, Adam"
+      },
+      "RD": {
+        "name": "Rajasooriar, Krishnan",
+        "jerseyNumber": "15",
+        "playerFontPx": 58,
+        "displayText": "#15 - Rajasooriar, Krishnan"
+      }
+    },
+    {
+      "pair": 2,
+      "LD": {
+        "name": "Rajkumar, Sanjay",
+        "jerseyNumber": "49",
+        "playerFontPx": 58,
+        "displayText": "#49 - Rajkumar, Sanjay"
+      },
+      "RD": {
+        "name": "Triumbari, Francesco",
+        "jerseyNumber": "67",
+        "playerFontPx": 58,
+        "displayText": "#67 - Triumbari, Francesco"
+      }
+    },
+    {
+      "pair": 3,
+      "LD": {
+        "name": "Brutto, Adam",
+        "jerseyNumber": "28",
+        "playerFontPx": 58,
+        "displayText": "#28 - Brutto, Adam"
+      },
+      "RD": {
+        "name": "Pagnotta, Alex",
+        "jerseyNumber": "44",
+        "playerFontPx": 58,
+        "displayText": "#44 - Pagnotta, Alex"
+      }
+    }
+  ],
+  "goalie": {
+    "name": "Galdenzi, Robbie",
+    "jerseyNumber": "0",
+    "playerFontPx": 58,
+    "displayText": "#0 - Galdenzi, Robbie",
+    "htoPlayerId": 831410
+  },
+  "centreRotation": [
+    "Carosi, Justin",
+    "Saindon, Stephane"
+  ],
+  "line3CentreDisplay": "-",
+  "hardBuddyPairs": [
+    [
+      "Provenzano, Mario",
+      "Provenzano, Michael"
+    ],
+    [
+      "Kong, Henry",
+      "Povegliano, Adam"
+    ],
+    [
+      "Pavaday, Damien",
+      "Rosenberg, Jamie"
+    ]
+  ],
+  "captainLineupPolicy": "scripts/brave_hc_captain_lineup_rules.json",
+  "printSpec": {
+    "source": "Exact original approved Brave H.C. workbook Lines!G5:J16",
+    "pixelWidth": 3300,
+    "pixelHeight": 2550,
+    "allPlayerCellsSameFontSizePx": 58,
+    "fontFamily": "Arial Bold",
+    "independentFontShrinkApplied": false,
+    "publicRoleLabelsIncluded": false
+  },
+  "namedPollVotesIncluded": false,
+  "privateWhatsAppGroupContentIncluded": false,
+  "venueDataCopiedFromVerifiedHTOandSVHL": true,
+  "sourceCorrection": {
+    "htoPlayerId": 849368,
+    "oldSpelling": "Pavaday, Damian",
+    "correctSpelling": "Pavaday, Damien",
+    "jerseyNumber": "0",
+    "identityStable": true,
+    "captainVerified": true,
+    "nativeHTOProfileEditState": "PENDING_AUTHENTICATED_HTO_ADMIN",
+    "sourceOfNumber": "HTO public roster and player profile show #0"
+  },
+  "revision": 1,
+  "pdf": {
+    "path": "assets/lineups/game-368-2026-11-29-working.pdf",
+    "sha256": "28693761783feb54240428670225aec604b7085a77f0e5277392dc5f4edd8aee"
+  },
+  "png": {
+    "path": "assets/lineups/game-368-2026-11-29-working.png",
+    "sha256": "7e8493b0fc5787a94ffd7591aff5277e3a97b78b0af2bdab4ee2509d466e5aa8"
+  },
+  "jpeg": {
+    "path": "assets/lineups/game-368-2026-11-29-working.jpg",
+    "sha256": "3a00377cdac4dbfab4e9953d3603f3df7ca4d67bc9040e748312224e0603fc3b",
+    "pixelSize": [
+      3300,
+      2550
+    ],
+    "dpi": 300
+  }
+}
