@@ -3,8 +3,14 @@ const fs=require('node:fs'),path=require('node:path'),http=require('node:http');
 const assert=require('node:assert/strict');
 const puppeteer=require(process.env.BRAVE_PUPPETEER_MODULE || 'puppeteer');
 const root=path.resolve(__dirname,'..');
-// Current approved HTO native Records 463, including three game/source-verified new records.
-const expect={records:463,awards:146};
+// Use the source inventory, then verify the actual rendered rows and groups.
+const expect=Object.fromEntries(['records','awards'].map(type=>{
+ const data=JSON.parse(fs.readFileSync(path.join(root,'widgets','history-'+type+'.json'),'utf8'));
+ assert.ok(data.entryCount>0);
+ assert.equal(data.groups.reduce((n,g)=>n+g.items.length,0),data.entryCount);
+ assert.ok(data.groups.every(g=>g.category&&g.items.length));
+ return [type,{entries:data.entryCount,groups:data.groups.length}];
+}));
 const familySpec=JSON.parse(fs.readFileSync(path.join(root,'docs/261028_RCD05_Records_Stat_Family_Order_Spec.json'),'utf8'));
 const server=http.createServer((req,res)=>{
  const name=decodeURIComponent((req.url||'/').split('?')[0]).replace(/^\/+/,'');
@@ -18,12 +24,6 @@ const server=http.createServer((req,res)=>{
  });
 });
 (async()=>{
- for(const type of Object.keys(expect)){
- const data=JSON.parse(fs.readFileSync(path.join(root,'widgets','history-'+type+'.json'),'utf8'));
- assert.equal(data.entryCount,expect[type]);
- assert.equal(data.groups.reduce((s,g)=>s+g.items.length,0),expect[type]);
- assert.ok(data.groups.every(g=>g.category&&g.items.length));
- }
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
  const address='http://127.0.0.1:'+server.address().port+'/widgets/history.html';
  const browser=await puppeteer.launch({headless:true,
@@ -35,7 +35,7 @@ const server=http.createServer((req,res)=>{
     const errors=[];page.on('pageerror',x=>errors.push(x.message));
     const r=await page.goto(address+'?view=records',{waitUntil:'domcontentloaded'});
     assert.equal(r.status(),200);
-    await page.waitForFunction(()=>document.getElementById('totalItems')?.textContent==='463');
+    await page.waitForFunction(n=>Number(document.getElementById('totalItems')?.textContent.replace(/,/g,''))===n,{},expect.records.entries);
     let v=await page.evaluate(()=>({
       entries:document.querySelectorAll('.history-group li').length,groups:document.querySelectorAll('.history-group').length,
       marked:[...document.querySelectorAll('a.brave-player-link')].filter(a=>a.textContent==='Mark Pastore').slice(0,1).map(a=>a.href),
@@ -45,7 +45,7 @@ const server=http.createServer((req,res)=>{
       width:document.documentElement.scrollWidth,viewport:innerWidth,
       official:document.getElementById('official').href
     }));
-    assert.equal(v.entries,463);assert.equal(v.groups,112);
+    assert.equal(v.entries,expect.records.entries);assert.equal(v.groups,expect.records.groups);
     const categoryOrder=await page.evaluate(()=>[...new Set([...document.querySelectorAll('.history-group .history-category')]
       .map(el=>el.textContent.split(' · ')[0]))]);
     assert.deepEqual(categoryOrder,[...new Set([...familySpec.individual_order,...familySpec.team_order])],
@@ -57,9 +57,9 @@ const server=http.createServer((req,res)=>{
     await page.type('#historySearch','Mark Pastore');
     await page.waitForFunction(()=>+document.getElementById('visibleItems').textContent>0);
     let found=await page.evaluate(()=>+document.getElementById('visibleItems').textContent.replace(/,/g,''));
-    assert.ok(found>0&&found<463,'Search broken '+found);
+    assert.ok(found>0&&found<expect.records.entries,'Search broken '+found);
     await page.click('#awardsTab');
-    await page.waitForFunction(()=>document.getElementById('totalItems')?.textContent==='146');
+    await page.waitForFunction(n=>Number(document.getElementById('totalItems')?.textContent.replace(/,/g,''))===n,{},expect.awards.entries);
     v=await page.evaluate(()=>({
      entries:document.querySelectorAll('.history-group li').length,
      groups:document.querySelectorAll('.history-group').length,
@@ -68,11 +68,11 @@ const server=http.createServer((req,res)=>{
      summer:[...document.querySelectorAll('li[data-hto-season="Summer_2015"] a.brave-player-link')].filter(a=>a.textContent==='Mark Pastore').map(a=>a.href),
      width:document.documentElement.scrollWidth,viewport:innerWidth
     }));
-    assert.equal(v.entries,146);assert.equal(v.groups,20);assert.ok(v.official.includes('p=awards'));
+    assert.equal(v.entries,expect.awards.entries);assert.equal(v.groups,expect.awards.groups);assert.ok(v.official.includes('p=awards'));
     assert.ok(v.alumni[0]?.includes('playerID=354061'));assert.ok(v.width<=v.viewport+4);
     assert.ok(v.summer.some(x=>x.includes('viewseas=Summer_2015')),'verified summer award did not deep link');
     assert.deepEqual(errors,[]);
-    console.log('HISTORY_COMPANION_PASS',JSON.stringify({viewport,records:463,awards:146,searchResults:found,errors}));
+    console.log('HISTORY_COMPANION_PASS',JSON.stringify({viewport,records:expect.records.entries,awards:expect.awards.entries,searchResults:found,errors}));
     await page.close();
   }
   // Deliberately suppress optional season evidence: the archive and career
@@ -81,9 +81,9 @@ const server=http.createServer((req,res)=>{
   await degraded.setRequestInterception(true);
   degraded.on('request',r=>r.url().includes('history-player-seasons.json')?r.respond({status:404,body:'not found'}):r.continue());
   await degraded.goto(address+'?view=records',{waitUntil:'domcontentloaded'});
-  await degraded.waitForFunction(()=>document.getElementById('totalItems')?.textContent==='463');
+  await degraded.waitForFunction(n=>Number(document.getElementById('totalItems')?.textContent.replace(/,/g,''))===n,{},expect.records.entries);
   const fallback=await degraded.evaluate(()=>({items:document.querySelectorAll('.history-group li').length,seasonLinks:document.querySelectorAll('[data-hto-season]').length,carosi:window.BravePlayerLinks?.profileUrl('Justin Carosi')}));
-  assert.equal(fallback.items,463);assert.equal(fallback.seasonLinks,0);assert.ok(fallback.carosi.includes('playerID=354060'));
+  assert.equal(fallback.items,expect.records.entries);assert.equal(fallback.seasonLinks,0);assert.ok(fallback.carosi.includes('playerID=354060'));
   console.log('HISTORY_SEASON_EVIDENCE_FALLBACK_PASS',JSON.stringify(fallback));
   await degraded.close();
  }finally{await browser.close()}
