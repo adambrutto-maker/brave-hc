@@ -9,8 +9,14 @@ const engine=require('../widgets/player-bio-projection-trend.js');
 const art=require('../widgets/player-bio-trend-visual-v36.js');
 const sigma=published.conditionalFormatting.sampleStandardDeviation;
 const thresholds=published.conditionalFormatting.arrowIconSet.thresholds;
-test('actual verified sample sigma and all 4 workbook 5Arrows thresholds are unchanged',()=>{
- assert.equal(sigma,0.12046170786292325);
+test('current workbook sample sigma and all 4 workbook 5Arrows thresholds agree with the exported cohort',()=>{
+ const values=published.players.map(p=>p.trend);
+ assert.equal(values.length,published.conditionalFormatting.samples);
+ assert.ok(values.length>=2&&values.every(Number.isFinite));
+ const mean=values.reduce((sum,x)=>sum+x,0)/values.length;
+ const measured=Math.sqrt(values.reduce((sum,x)=>sum+(x-mean)**2,0)/(values.length-1));
+ // Published row trends are rounded to six decimals; sigma is full precision.
+ assert.ok(Math.abs(sigma-measured)<=.5e-6*Math.sqrt(values.length/(values.length-1)));
  assert.ok(sigma>0);
  assert.equal(thresholds.AB100,-2*sigma);
  assert.equal(thresholds.AB99,-sigma);
