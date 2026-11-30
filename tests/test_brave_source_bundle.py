@@ -155,4 +155,29 @@ class HostedParity(unittest.TestCase):
                 self.assertEqual(drift,[])
                 self.assertEqual(len(unavailable),1)
 
+class ReleaseWorkflowContract(unittest.TestCase):
+    def test_rebuild_precedes_live_source_parity_tests_and_publication(self):
+        workflow=(ROOT/".github/workflows/brave-record-source-refresh.yml").read_text(encoding="utf8")
+        start=workflow.index("      - name: Reconcile coupled HTO sources in one staging checkout")
+        end=workflow.index("      - name: Recalculate complete-ledger record candidates",start)
+        block=workflow[start:end]
+        self.assertLess(block.index("test_hourly_hto_player_actuals.py"),
+                        block.index("python scripts/refresh_brave_source_bundle.py"))
+        self.assertLess(block.index("python scripts/refresh_brave_source_bundle.py"),
+                        block.index("test_brave_source_bundle.py"))
+        self.assertLess(end,workflow.index("git push origin HEAD:main"))
+
+    def test_deployment_privacy_tracked_bytes_and_live_readback(self):
+        workflow=(ROOT/".github/workflows/brave-record-source-refresh.yml").read_text(encoding="utf8")
+        deploy=workflow[workflow.index("  deploy:\n"):]
+        order=["refresh_brave_source_bundle.py --check",
+               "tests/test_lineup_availability_snapshot.cjs",
+               "git archive HEAD | tar -x",
+               "actions/upload-pages-artifact@v4","actions/deploy-pages@v4",
+               "check_brave_hosted_bundle.py --attempts 5"]
+        positions=[deploy.index(item) for item in order]
+        self.assertEqual(positions,sorted(positions))
+        self.assertNotIn("path: '.'",deploy)
+        self.assertIn("cancel-in-progress: false",deploy)
+
 if __name__=="__main__":unittest.main()

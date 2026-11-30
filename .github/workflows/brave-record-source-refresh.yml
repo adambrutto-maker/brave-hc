@@ -159,9 +159,10 @@ jobs:
         run: python -m unittest discover -s tests -p test_plan03_integrated_497_fullcalc.py
       - name: Reconcile coupled HTO sources in one staging checkout
         run: |
-          python -m unittest discover -s tests -p test_brave_source_bundle.py
           python -m unittest discover -s tests -p test_hourly_hto_player_actuals.py
           python scripts/refresh_brave_source_bundle.py
+          # Validate the rebuilt bundle, not the potentially stale incoming one.
+          python -m unittest discover -s tests -p test_brave_source_bundle.py
           python -m unittest tests.test_hto_verified_player_appearances_v366 tests.test_hto_cross_season_appearances_v367 -q
           node --test tests/test_bio_form_v364.cjs tests/test_bio_cross_season_v367.cjs tests/test_hockeyos_dispersion_v365.cjs tests/test_eng61_v368_band_confidence.cjs
       - name: Recalculate complete-ledger record candidates
@@ -245,10 +246,18 @@ jobs:
           node-version: '24'
       - name: Check the current main source bundle before hosting
         run: python scripts/refresh_brave_source_bundle.py --check --receipt "${RUNNER_TEMP}/brave-bundle-predeploy.json"
+      - name: Preserve the public lineup privacy gate
+        run: node --test tests/test_lineup_availability_snapshot.cjs
+      - name: Package only tracked release bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/brave-pages"
+          git archive HEAD | tar -x -C "$RUNNER_TEMP/brave-pages"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: '.'
+          path: ${{ runner.temp }}/brave-pages
       - uses: actions/deploy-pages@v4
         id: deployment
       - name: Verify actual hosted source parity after deployment
