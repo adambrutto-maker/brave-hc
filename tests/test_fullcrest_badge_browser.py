@@ -4,31 +4,31 @@ publishing fake awards. Also checks stock Game/Point/Win unchanged and All view.
 """
 from collections import Counter
 from pathlib import Path
+from composite_badge_expectations import ranked_native_rows
 import copy,functools,http.server,json,threading,os
 from selenium import webdriver
 from selenium.webdriver.edge.options import Options
 from selenium.webdriver.support.ui import WebDriverWait
 R=Path(__file__).resolve().parents[1]
-original=json.loads((R/"widgets/player-highlights-ledger.json").read_text(encoding="utf-8"))
-manifest=json.loads((R/"widgets/assets/full-crest-clubs/source-manifest.json").read_text(encoding="utf-8"))
-assets={a["value"]:a for a in manifest["assets"]}
-person=original["players"]["354060"]
-fixture=copy.deepcopy(original)
-base=next(x for x in fixture["players"]["354060"]["items"] if x.get("awardCategory")=="50 Goal Club" and x.get("provenance")=="OFFICIAL_DATED_HTO_AWARDS_PARITY")
-future=copy.deepcopy(base)
-future["id"]="LOCAL_QA_ONLY_NEVER_PUBLISHED_300_GOAL"
-future["awardCategory"]="300 Goal Club"
-future["sourceText"]="300 Goal Club - May 28, 2017"
-future["displayText"]=future["sourceText"]
-future["sourceRuns"]=[{"text":future["sourceText"],"strong":False,"italic":False}]
-fixture["players"]["354060"]["items"].append(future)
+native=json.loads((R/"widgets/player-native-milestones.json").read_text(encoding="utf8"))
+awards=json.loads((R/"widgets/history-awards.json").read_text(encoding="utf8"))
+advanced_native=copy.deepcopy(native)
+advanced_awards=copy.deepcopy(awards)
+candidate_pid="354060"
+candidate={"category":"300 Goal Club","tier":"Platinum","date":"2040-01-01","nativeDateLabel":"January 1, 2040"}
+advanced_native["players"][candidate_pid]["memberships"].append(candidate)
+advanced_native["membershipCount"]+=1
+name=advanced_native["players"][candidate_pid]["name"]
+advanced_awards["groups"].append({"category":candidate["category"],"items":[f"2040 - {name} - Earned January 1, 2040"]})
+fixture={"/widgets/player-native-milestones.json":advanced_native,"/widgets/history-awards.json":advanced_awards}
 mode={"future":False}
 class LocalOnly(http.server.SimpleHTTPRequestHandler):
  def __init__(self,*args,**kw):super().__init__(*args,directory=str(R),**kw)
  def log_message(self,*args):pass
  def do_GET(self):
-  if self.path.split("?")[0]=="/widgets/player-highlights-ledger.json" and mode["future"]:
-   content=json.dumps(fixture).encode("utf-8")
+  source=self.path.split("?")[0]
+  if source in fixture and mode["future"]:
+   content=json.dumps(fixture[source]).encode("utf-8")
    self.send_response(200);self.send_header("Content-Type","application/json")
    self.send_header("Content-Length",str(len(content)));self.end_headers();self.wfile.write(content);return
   super().do_GET()
@@ -53,10 +53,7 @@ try:
   WebDriverWait(browser,20).until(lambda d:d.execute_script(
    "return document.getElementById('lockerAllCount') && Number(document.getElementById('lockerAllCount').textContent)>0"))
   browser.execute_script("document.getElementById('lockerMilestones').click()")
-  expectedSupp=[
-   i for i in original["players"][pid]["items"] if i.get("category")=="milestone"
-  ]
-  names=Counter(i.get("awardCategory",i["sourceText"].split(" - ")[0]) for i in expectedSupp)
+  expectedSupp=ranked_native_rows(pid)
   actual=browser.execute_script("""const tiles=[...document.querySelectorAll('#milestoneGrid .ph-earned-tile')];
    return {cards:tiles.map(t=>{
     const img=t.querySelector('img');
@@ -68,10 +65,10 @@ try:
     }),overflow:document.documentElement.scrollWidth>innerWidth+4};""")
   assert not actual["overflow"],(pid,width)
   full=[c for c in actual["cards"] if "ph-fullcrest-family" in c["className"]]
-  self_ref=set(i.get("awardCategory",i["sourceText"].split(" - ")[0]) for i in expectedSupp)
+  assert Counter(c["name"] for c in full)==Counter(i["category"] for i in expectedSupp)
   assert len(full)==len(expectedSupp),(pid,width,len(full),len(expectedSupp))
   for b in full:
-   assert "/assets/full-crest-clubs/" in b["source"],(pid,width,b)
+   assert "/assets/full-crest-clubs/" in b["source"] or b["source"].startswith("data:image/png;base64,") or b["source"].endswith("/brave_hc_logo.png"),(pid,width,b)
    tier=b["label"].lower()
    assert b["metal"]==expected_colors[tier],(pid,width,b)
    assert "linear-gradient" in b["background"],(pid,width,b)
@@ -79,7 +76,7 @@ try:
    check[tier]+=1
   stock=[c for c in actual["cards"] if "ph-fullcrest-family" not in c["className"]]
   assert not stock,(pid,width,"All six verified milestone families should share full-crest design",stock)
-  browser.execute_script("document.querySelector('#milestoneGrid img').loading='eager'")
+  browser.execute_script("document.querySelectorAll('#milestoneGrid img').forEach(i=>i.loading='eager')")
   WebDriverWait(browser,20).until(lambda b:b.execute_script(
    "return [...document.querySelectorAll('#milestoneGrid img')].every(i=>i.complete && i.naturalWidth>0)"))
   browser.execute_script("document.getElementById('lockerAll').click()")
@@ -89,7 +86,7 @@ try:
     background:s.backgroundImage}})""")
   for c in allCards:
    if "fullcrest-family" in c["className"]:
-    assert "full-crest-clubs/" in c["src"],(pid,width,c)
+    assert "full-crest-clubs/" in c["src"] or c["src"].startswith("data:image/png;base64,") or c["src"].endswith("/brave_hc_logo.png"),(pid,width,c)
     assert any(c["border"]==val for val in expected_colors.values()),(pid,c)
   if pid=="354060" and width in (355,810):
    browser.execute_script("document.getElementById('lockerMilestones').click()")
@@ -106,7 +103,7 @@ try:
  browser.execute_cdp_cmd("Emulation.setDeviceMetricsOverride",{"width":355,"height":1000,"deviceScaleFactor":1,"mobile":False})
  browser.get(f"http://127.0.0.1:{server.server_port}/widgets/player-highlights.html?playerID=354060&localqa=future300")
  WebDriverWait(browser,25).until(lambda d:d.execute_script(
-  "return Number(document.getElementById('lockerMilestonesCount').textContent)===14"))
+  "return Number(document.getElementById('lockerMilestonesCount').textContent)===arguments[0]",len(ranked_native_rows(candidate_pid))+1))
  browser.execute_script("document.getElementById('lockerMilestones').click()")
  WebDriverWait(browser,20).until(lambda d:d.execute_script("""return [...document.querySelectorAll('#milestoneGrid .ph-earned-tile')].some(
   t=>t.textContent.includes('300 Goal Club') && t.querySelector('img')?.src.startsWith('data:image/png;base64,'))"""))

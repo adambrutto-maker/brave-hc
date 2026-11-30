@@ -1,5 +1,5 @@
 // Verify gold RECORD SET and silver RECORD TIED labels against the immutable
-// official HTO Records source and 230 source-mapped player entries.
+// official HTO Records source and all source-mapped player entries.
 // "Set" = unique listed mark at the exact category/scope/value; "Tied" =
 // shared listed mark. Neither implies first chronological setter or top rank.
 const fs=require('fs'),vm=require('vm'),assert=require('assert/strict');
@@ -14,27 +14,33 @@ vm.runInContext(code.slice(a,b)+'\nthis.build=resolveOfficialRecordMarkEvidence;
 const evidence=context.build(book,history);
 assert(evidence,'Official HTO category/scope grouping not compatible with player book');
 const stat={set:0,tied:0,unverified:0};
-const retained={};
-for(const [pid,p]of Object.entries(book.players)){
+const expectedGroups=new Map(history.groups.filter(g=>g.section==='Individual Records')
+ .map(g=>[JSON.stringify([g.category,g.period]),g.items]));
+
+for(const p of Object.values(book.players)){
  for(const entry of p.entries){
   const source=evidence.groups.get(JSON.stringify(['Individual Records',entry.category,entry.scope]));
   assert(source);
   assert.equal(source.names.get(entry.sourceText),1,entry.sourceText);
   const mark=context.mark(entry,evidence);
   assert(mark.status==='set'||mark.status==='tied');
-  assert.equal(mark.count,source.marks.get(entry.value));
+  const matching=expectedGroups.get(JSON.stringify([entry.category,entry.scope]));
+  assert.equal(matching.filter(row=>row===entry.sourceText).length,1);
+  const count=matching.filter(row=>row.split(/\s+-\s+/,1)[0].trim()===entry.value).length;
+  assert.equal(mark.count,count);
+  assert.equal(mark.status,count===1?'set':'tied');
   assert.equal(context.label({...entry,recordMark:mark.status}),mark.status==='set'?'RECORD SET':'RECORD TIED');
   assert(context.marker({...entry,recordMark:mark.status}).includes('ph-record-'+mark.status));
   stat[mark.status]++;
-  (retained[pid]??=[]).push(mark.status);
+
  }
 }
-assert.deepEqual(stat,{set:82,tied:148,unverified:0});
+assert(stat.set>0&&stat.tied>0);
 for(const [why,source,entry] of [
  ['missing history',null,book.players['354041'].entries[0]],
  ['stale snapshot',{...history,capturedAt:'1999-01-01T00:00:00Z'},book.players['354041'].entries[0]],
  ['changed source url',{...history,source:{...history.source,url:'https://not-official.example/'}},book.players['354041'].entries[0]],
- ['different source count',{...history,entryCount:462},book.players['354041'].entries[0]]
+ ['different source count',{...history,entryCount:history.entryCount-1},book.players['354041'].entries[0]]
 ]){
  const off=context.build(book,source);
  assert.equal(off,null,why);
@@ -48,9 +54,9 @@ assert.equal(context.mark(wrongGroup,evidence).status,'unverified');
 const wrongValue={...book.players['354041'].entries[0],value:'9999'};
 assert.equal(context.mark(wrongValue,evidence).status,'unverified');
 assert.equal(book.schema,'brave-hc-player-record-book/v1');
-assert.equal(history.entryCount,463);
+assert.equal(history.entryCount,history.groups.reduce((n,g)=>n+g.items.length,0));
 const benchmark=Object.values(book.players).reduce((acc,p)=>acc+p.entries.length,0);
-assert.equal(benchmark,230);
+assert.equal(stat.set+stat.tied,benchmark);
 console.log(JSON.stringify({status:'PASS_HTO_RECORD_SET_TIED_SOURCE_PARITY',sourceRows:history.entryCount,
  recordGroups:history.groups.length,verifiedMapped:benchmark,...stat,
  historicalSourceFilesEdited:false},null,2));

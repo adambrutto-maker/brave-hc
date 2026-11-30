@@ -4,7 +4,8 @@ class Element {
  set textContent(s){this.own=String(s??'');this.children=[];}
  get textContent(){return this.own+this.children.map(c=>typeof c==='string'?c:c.textContent).join('');}
  get childNodes(){return this.children;}
- append(...children){this.children.push(...children);}
+ append(...children){for(const c of children)if(c instanceof Element)c.parentElement=this;this.children.push(...children);}
+ remove(){if(this.parentElement)this.parentElement.children=this.parentElement.children.filter(c=>c!==this);}
  replaceChildren(...children){this.own='';this.children=[...children];}
  setAttribute(k,v){this.attributes[k]=v;}
  querySelector(selector){return new Element(selector);}
@@ -61,7 +62,12 @@ for(const entry of roundManifest.assets){
  assert.equal(b.toString('ascii',0,4),'RIFF');
 }
 const corrections=parse('widgets/player-highlights-display-corrections.json');
-const feeds={'player-highlights-ledger.json':ledger,'awards-participants.json':parse('widgets/awards-participants.json'),'player-career-insights.json':career,'player-record-book.json':book,'history-records.json':historyRecords,'player-highlights-display-corrections.json':corrections};
+const native=parse('widgets/player-native-milestones.json'),historyAwards=parse('widgets/history-awards.json');
+assert.equal(native.sourceURL,historyAwards.source.url);
+assert.equal(native.capturedAt,historyAwards.capturedAt);
+const memberships=Object.values(native.players).flatMap(p=>p.memberships);
+assert.equal(memberships.length,native.membershipCount);
+const feeds={'player-native-milestones.json':native,'history-awards.json':historyAwards,'player-highlights-ledger.json':ledger,'awards-participants.json':parse('widgets/awards-participants.json'),'player-career-insights.json':career,'player-record-book.json':book,'history-records.json':historyRecords,'player-highlights-display-corrections.json':corrections};
 const expectedCorrections={
  'hto-legacy-354046-06':{text:'100 Point Club - August 9, 2015',date:'2015-08-09'},
  'hto-legacy-354055-09':{text:'50 Game Club - July 27, 2014',date:'2014-07-27'},
@@ -74,7 +80,7 @@ async function render(id,overrides={}){
  const ids='playerName playerSub notice legacy careerSummary expand legacySection milestoneSection milestoneGrid milestoneFilters milestoneCount lockerSection lockerTabs lockerMilestones lockerHonors lockerAll lockerRecords lockerMilestonesCount lockerHonorsCount lockerAllCount lockerRecordsCount allSection allGrid allCount allMore honorsSection honorsCount honorsFilters honorsGrid disciplineGroup disciplineGrid honorsMore leadershipHistoryGroup leadershipHistoryGrid historyDetails highsSection highs careerDate recordsSection records recordsMore recordsCount recordsSource performanceDetails currentSection form statsDate profileSource footer'.split(' ');
  const nodes=Object.fromEntries(ids.map(id=>[id,new Element()]));
  for(const id of ['notice','legacySection','milestoneSection','honorsSection','lockerSection','historyDetails','disciplineGroup','leadershipHistoryGroup','highsSection','recordsSection','currentSection'])nodes[id].hidden=true;
- const context=vm.createContext({window:{},URL,URLSearchParams,Date,Number,String,Object,Array,Map,Promise,Error,console,location:{search:'?playerID='+id},document:{getElementById:id=>{assert(nodes[id],'missing element '+id);return nodes[id]},createElement:tag=>new Element(tag),createTextNode:s=>String(s)},fetch:async url=>({ok:true,json:async()=>freeze(structuredClone(Object.hasOwn(overrides,url.slice(2))?overrides[url.slice(2)]:feeds[url.slice(2)]))})});
+ const context=vm.createContext({window:{},URL,URLSearchParams,Date,Number,String,Object,Array,Map,Promise,Error,console,location:{search:'?playerID='+id},document:{getElementById:id=>{if(id==='nativeUnranked')return nodes.milestoneSection.children.find(el=>el.id===id)||null;assert(nodes[id],'missing element '+id);return nodes[id]},createElement:tag=>new Element(tag),createTextNode:s=>String(s)},fetch:async url=>({ok:true,json:async()=>freeze(structuredClone(Object.hasOwn(overrides,url.slice(2))?overrides[url.slice(2)]:feeds[url.slice(2)]))})});
  vm.runInContext(links,context);vm.runInContext(code,context);await new Promise(setImmediate);return nodes;
 }
 // Independent exact-source test oracle: three published HTO multiline
@@ -117,7 +123,13 @@ function sourceDisplayItems(pid,items){
  const items=ledger.players[id]?.items||[]; // immutable HTO history
  const displayItems=sourceDisplayItems(id,items); // card-only badge projections
  assert.equal(n.legacySection.hidden,items.length===0);
- const sourceMilestones=displayItems.filter(x=>x.category==='milestone');
+ const nativeRows=native.players[id]?.memberships||[];
+ const sourceMilestones=nativeRows.filter(x=>x.tier!=='unranked');
+ const unranked=nativeRows.filter(x=>x.tier==='unranked');
+ const allCardCount=displayItems.filter(x=>x.category!=='milestone').length+nativeRows.length;
+ const unrankedNote=n.milestoneSection.children.find(el=>el.id==='nativeUnranked');
+ assert.match(unrankedNote.textContent,/Official HTO Awards memberships/);
+ assert.deepEqual(unrankedNote.children.map(el=>el.textContent),unranked.map(x=>x.category+' - Earned '+x.nativeDateLabel+' (unranked historical membership)'));
  const otherItems=displayItems.filter(x=>x.category!=='milestone'&&x.category!=='discipline');
  assert.equal(n.lockerSection.hidden,false,'Every verified player profile has the selectable collection');
  assert.equal(n.historyDetails.hidden,items.length===0);
@@ -129,7 +141,7 @@ function sourceDisplayItems(pid,items){
  assert.equal(n.lockerMilestonesCount.textContent,String(sourceMilestones.length));
  assert.equal(n.lockerHonorsCount.textContent,String(otherItems.length));
  assert.equal(n.lockerRecordsCount.textContent,String(book.players[id].entries.length));
- assert.equal(n.lockerAllCount.textContent,String(displayItems.length+book.players[id].entries.length));
+ assert.equal(n.lockerAllCount.textContent,String(allCardCount+book.players[id].entries.length));
  if(sourceMilestones.length&&otherItems.length){
   assert.equal(n.milestoneSection.hidden,false);
   n.lockerHonors.onclick();
@@ -149,11 +161,25 @@ function sourceDisplayItems(pid,items){
   assert(tile.className.includes('ph-earned-tile')&&tile.textContent.includes('UNLOCKED'),'Earned tile missing');
   assert(tile.children[1].children.some(x=>x.tagName==='img'),'Earned emblem missing');
  }
+ assert.deepEqual(
+  n.milestoneGrid.children.filter(x=>x.className?.includes('ph-earned-tile'))
+   .map(x=>[x.children[2].textContent,x.children[3].textContent,x.children[4].textContent]).sort(),
+  sourceMilestones.map(x=>[x.category,'Earned '+x.nativeDateLabel,x.tier.toUpperCase()]).sort(),
+  id+' native categories, dates, and tiers');
  if(sourceMilestones.length){
   const games=n.milestoneFilters.children.find(b=>b.textContent.startsWith('Games ('));
-  if(games){games.onclick();assert.equal(n.milestoneGrid.children.length,sourceMilestones.filter(x=>x.sourceText.includes(' Game Club')).length);
+  if(games){games.onclick();assert.equal(n.milestoneGrid.children.length,sourceMilestones.filter(x=>x.category.endsWith(' Game Club')).length);
    const all=n.milestoneFilters.children.find(b=>b.textContent.startsWith('All ('));all.onclick();}
   assert.equal(n.milestoneGrid.children.length,sourceMilestones.length);
+ }
+ const potgCount=sourceMilestones.filter(x=>x.category.endsWith(' POTG Club')).length;
+ const potgFilter=n.milestoneFilters.children.find(b=>/^potg \(/i.test(b.textContent));
+ assert.equal(Boolean(potgFilter),potgCount>0);
+ if(potgFilter){
+  potgFilter.onclick();
+  assert.equal(n.milestoneGrid.children.length,potgCount);
+  assert(n.milestoneGrid.children.every(x=>x.children[2].textContent.endsWith(' POTG Club')));
+  n.milestoneFilters.children[0].onclick();
  }
  assert.equal(n.legacy.children.length,Math.min(3,items.length));
  if(items.length>3)n.expand.onclick();
@@ -162,12 +188,14 @@ function sourceDisplayItems(pid,items){
  milestoneLogoDisplays+=n.legacy.children.filter(row=>row.children[0].children.some(child=>child.tagName==='img'&&child.src.includes('assets/full-crest-clubs/'))).length;
  specialLogoDisplays+=n.legacy.children.filter(row=>row.children[0].children.some(child=>child.tagName==='img'&&child.src.includes('assets/special/'))).length;
  heritageLogoDisplays+=n.legacy.children.filter(row=>row.children[0].children.some(child=>child.tagName==='img'&&child.src.includes('assets/heritage/'))).length;
- for(const row of n.legacy.children)assert(row.children[0].children.some(x=>x.tagName==='img'),'Unbranded historical item: '+id+' '+row.textContent);
+
  for(let i=0;i<items.length;i++){
   const item=items[i],isHistoricDedication=item.category==='award'&&/^Bill Masterton Award for (?:Dedication|Decidation)\b/i.test(item.sourceText);
   const expectedText=(expectedCorrections[item.id]?.text||item.displayText).replace(isHistoricDedication?/^Bill Masterton Award for (?:Dedication|Decidation)\b/i:/^$/,'Andrew Cristillo Award for Dedication');
   if(isHistoricDedication)retitledDedications++;
   const row=n.legacy.children.find(row=>{const parts=expectedText.split(' - ');const title=item.sourceRuns||item.preserveLines?expectedText:parts.length>1?parts.slice(0,-1).join(' - '):expectedText;return row.children[1].children[0].textContent===title&&(item.sourceRuns||item.preserveLines||parts.length===1||row.children[1].children[1].textContent.endsWith(parts.at(-1)))});assert(row,'Source highlight lost after sorting: '+item.id);const info=row.children[1];
+  if(item.category==='milestone')assert(!row.className.includes('ph-tier-'),'Timeline entry is not a native badge: '+item.id);
+  else assert(row.children[0].children.some(x=>x.tagName==='img'),'Unbranded historical item: '+id+' '+row.textContent);
   if(expectedCorrections[item.id])corrected++;
   if(item.sourceRuns){const spans=info.children[0].children;assert.equal(spans.map(s=>s.textContent).join(''),expectedText);assert.equal(spans.length,item.sourceRuns.length);for(let j=0;j<spans.length;j++){assert.equal(spans[j].style.fontWeight,item.sourceRuns[j].strong?'800':'400');assert.equal(spans[j].style.fontStyle,item.sourceRuns[j].italic?'italic':'normal');}}
  }
@@ -187,9 +215,9 @@ function sourceDisplayItems(pid,items){
  n.lockerAll.onclick();
  assert.equal(n.allSection.hidden,false);
  assert.equal(n.recordsSection.hidden,true);
- assert.equal(n.allCount.textContent,String(displayItems.length+entries.length));
+ assert.equal(n.allCount.textContent,String(allCardCount+entries.length));
  assert.equal(n.allGrid.children.filter(x=>x.className?.includes('ph-inventory-card')).length,
-   Math.min(12,displayItems.length+entries.length));
+   Math.min(12,allCardCount+entries.length));
  const expectedHighs=p.segments.flatMap(s=>s.highs).length;assert.equal(n.highs.children.length,expectedHighs);assert.equal(n.highsSection.hidden,!expectedHighs);
  assert(!Object.values(n).some(el=>/NaN|Infinity/.test(el.textContent)),id+' non-finite value');
  profiles++;
@@ -241,12 +269,14 @@ function sourceDisplayItems(pid,items){
  const empty=await render('999999');assert.equal(empty.records.children.length,0);assert.equal(empty.highs.children.length,0);
  assert.equal(corrected,4);
  assert.equal(retitledDedications,10,'All ten historically named award wins must be retitled');
- assert.equal(milestoneLogoDisplays,134,'All 134 officially verified milestone items use the uniform full-crest artwork');
- assert.equal(earnedWallBadges,135,'All 134 original milestone-category entries plus Daniel Buzzelli source-qualified embedded 50 Game Club must appear');
+ assert.equal(milestoneLogoDisplays,0,'Do not infer an earned badge from an archived Highlights entry');
+ assert.equal(earnedWallBadges,memberships.filter(x=>x.tier!=='unranked').length);
+ assert.equal(memberships.length-earnedWallBadges,memberships.filter(x=>x.tier==='unranked').length,
+  'Unranked memberships must not earn a trophy');
  assert.equal(awardLogoDisplays,105,'James Norris composite winner must display existing artwork');
  assert.equal(specialLogoDisplays,58,'All 51 championship rows, 1 composite Cup and 6 All-Star rows must show specials');
  assert.equal(heritageLogoDisplays,46,'Every remaining historical badge has unique emblem');
- assert.equal(awardLogoDisplays+milestoneLogoDisplays+specialLogoDisplays+heritageLogoDisplays,343,'All 343 published highlight rows must have an authentic emblem');
+ assert.equal(highlights,343,'All published archival Highlights remain available');
  assert.equal(ledger.players['354054'].items[0].sourceText,'Bill Masterton Award for Dedication - Winter 2024/25',
    'Native original historical wording must be preserved for audit');
  const expanded=async(id,overrides={})=>{const n=await render(id,overrides);if(!n.expand.hidden)n.expand.onclick();return n;};
@@ -339,31 +369,40 @@ for(const [id,label,file] of [
   assert(row.children[0].className.includes('ph-cristillo-black-patch'),
    'Black patch framing should be retained');
  }
- // Artwork tiers grow in detail while every published club remains source-verified.
+ // Independently exercise the actual native Awards source pair and archive separation.
  const milestoneRows=await expanded('354054');
  for(const [label,tier] of [['50 Game Club','bronze'],['100 Game Club','silver'],
   ['200 Game Club','gold'],['300 Game Club','platinum']]){
-  const row=milestoneRows.legacy.children.find(x=>x.children[1].textContent.includes(label));
-  assert(row,'Missing verified club '+label);
-  assert(row.className.includes('ph-tier-'+tier),'Expected '+tier+' tier for '+label);
+  const row=milestoneRows.milestoneGrid.children.find(x=>x.textContent.includes(label));
+  assert(row?.className.includes('ph-earned-'+tier),'Expected native '+tier+' tier for '+label);
  }
  const future=structuredClone(ledger);
  const existing=future.players['354054'];
  const example=structuredClone(existing.items.find(x=>x.category==='milestone'));
  example.id='hto-legacy-354054-future-fixture';
- example.sourceText='1250 Game Club - January 1, 2040';
+ example.sourceText='1300 Game Club - January 1, 2040';
  example.displayText=example.sourceText;
  example.sortDate='2040-01-01';
  delete example.sourceRuns;delete example.displayRuns;
- existing.items=[...existing.items,example];
- existing.originalCount+=1; // Fixture extends only the old source rows without altering new HTO award receipts.
- const futureView=await expanded('354054',{'player-highlights-ledger.json':future});
- const futureRow=futureView.legacy.children.find(row=>row.textContent.includes('1250 Game Club'));
- assert(futureRow,'New verified 1250 club badge not rendered');
- assert(futureRow.className.includes('ph-tier-platinum'));
- assert(futureView.milestoneGrid.children.some(tile=>tile.textContent.includes('1250 Game Club')&&tile.className.includes('ph-earned-platinum')),
-   'Future verified 1250 Game Club must unlock in the earned collection without a new static badge');
- assert(futureRow.children[0].children[0]?.src==='./brave_hc_logo.png','New threshold falls back to official lion and runtime number');
+ existing.items.push(example);
+ existing.originalCount+=1;
+ const archivalOnly=await expanded('354054',{'player-highlights-ledger.json':future});
+ assert(archivalOnly.legacy.children.some(row=>row.textContent.includes('1300 Game Club')));
+ assert(!archivalOnly.milestoneGrid.children.some(tile=>tile.textContent.includes('1300 Game Club')),
+  'An archived row alone never confers native membership');
+ const newerNative=structuredClone(native),newerAwards=structuredClone(historyAwards);
+ const newRow={category:'1300 Game Club',tier:'Platinum',date:'2040-01-01',nativeDateLabel:'January 1, 2040'};
+ newerNative.players['354054'].memberships.push(newRow);
+ newerNative.membershipCount++;
+ const name=newerNative.players['354054'].name;
+ newerAwards.groups.push({category:newRow.category,items:['2040 - '+name+' - Earned January 1, 2040']});
+ const verifiedFuture=await expanded('354054',{'player-native-milestones.json':newerNative,'history-awards.json':newerAwards});
+ assert(verifiedFuture.milestoneGrid.children.some(tile=>tile.textContent.includes('1300 Game Club')&&tile.className.includes('ph-earned-platinum')),
+  'An exact future native Awards match earns a dynamically rendered Platinum badge');
+ const unmatched=await expanded('354054',{'player-native-milestones.json':newerNative});
+ assert.equal(unmatched.lockerMilestonesCount.textContent,'0');
+ assert.match(unmatched.milestoneSection.children.find(el=>el.id==='nativeUnranked').textContent,/source unavailable/);
+ assert(unmatched.legacy.children.length>0,'Native source failure leaves the archive intact');
  const norrisAlias=structuredClone(ledger);
  const alexAlias=norrisAlias.players['354058'].items.find(x=>x.sourceText.startsWith('James Norris Award'));
  alexAlias.sourceText=alexAlias.sourceText.replace('James Norris Award','James Norris Trophy');
@@ -406,5 +445,5 @@ for(const [id,label,file] of [
  reformatted.players['354046'].items.find(i=>i.id==='hto-legacy-354046-06').sourceRuns=[{...run,text:'100 Point Club - '},{...run,text:'August 9, 2014'}];
  const changedRuns=await render('354046',{'player-highlights-ledger.json':reformatted});assert.equal(changedRuns.legacy.children.length,0);assert(!changedRuns.notice.hidden);negativeChecks++;
  const repeated=await expanded('354285');assert.deepEqual(repeated.legacy.children.map(r=>r.textContent),benRows,'Repeated rendering must not accumulate changes');
- console.log(JSON.stringify({profiles,expandedHighlightItems:highlights,recordBookEntries:records,awardLogoDisplays,milestoneLogoDisplays,specialLogoDisplays,heritageLogoDisplays,retitledDedications,displayCorrections:corrected,negativeCorrectionChecks:negativeChecks,identityMismatchWithheld:true,unregisteredIdentityWithheld:true,formattingRunsPreserved:true,frozenSourceInputsPreserved:true,correctedChronology:true,unrelatedBenMilestonePreserved:true,unaffectedProfileSurvivesUnavailableCorrections:true}));
+ console.log(JSON.stringify({profiles,expandedHighlightItems:highlights,nativeEarnedBadges:earnedWallBadges,nativeUnrankedMemberships:memberships.length-earnedWallBadges,recordBookEntries:records,awardLogoDisplays,milestoneLogoDisplays,specialLogoDisplays,heritageLogoDisplays,retitledDedications,displayCorrections:corrected,negativeCorrectionChecks:negativeChecks,identityMismatchWithheld:true,unregisteredIdentityWithheld:true,formattingRunsPreserved:true,frozenSourceInputsPreserved:true,correctedChronology:true,unrelatedBenMilestonePreserved:true,unaffectedProfileSurvivesUnavailableCorrections:true}));
 })().catch(e=>{console.error(e);process.exitCode=1});

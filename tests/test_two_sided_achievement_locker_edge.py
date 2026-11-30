@@ -106,7 +106,7 @@ try:
    totals["sessions"]+=1
    if width==355:
     totals["profiles"]+=1;totals["milestones"]+=countMilestone;totals["honors"]+=countOther;totals["discipline"]+=countDiscipline;totals["records"]+=countRecords
- assert dict(totals)=={"sessions":86,"profiles":43,"milestones":135,"honors":209,"discipline":3,"records":sum(len(book[pid]["entries"]) for pid in people)},totals
+ assert dict(totals)=={"sessions":86,"profiles":43,"milestones":sum(projected_counts(pid,p["name"],p["items"])["milestones"] for pid,p in people.items()),"honors":209,"discipline":3,"records":sum(len(book[pid]["entries"]) for pid in people)},totals
  print(json.dumps({"status":"PASS","verified":dict(totals),"selected_panels":"Milestones/Awards/All/Records","native_source_modified":False},indent=2))
 finally:
  if driver:driver.quit()

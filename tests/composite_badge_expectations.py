@@ -1,6 +1,15 @@
 """Independent test oracle for published HTO multiline-record badge projections.
 These are DISPLAY copies only. Original 343 authoritative ledger rows remain.
 """
+import json
+from pathlib import Path
+
+NATIVE=json.loads((Path(__file__).resolve().parents[1]/"widgets/player-native-milestones.json").read_text(encoding="utf-8"))
+def native_rows(pid):
+ return NATIVE["players"].get(str(pid),{}).get("memberships",[])
+def ranked_native_rows(pid):
+ return [row for row in native_rows(pid) if row["tier"]!="unranked"]
+
 SPECS={
  "354058":{
   "name":"Alex Pagnotta","sourceID":"hto-legacy-354058-04",
@@ -54,8 +63,8 @@ def projected_items(pid,name,rows):
 def counts(pid,name,rows):
  items=projected_items(pid,name,rows)
  return {
-  "milestones":sum(x["category"]=="milestone" for x in items),
+  "milestones":len(ranked_native_rows(pid)),
   "honors":sum(x["category"] not in ("milestone","discipline") for x in items),
   "discipline":sum(x["category"]=="discipline" for x in items),
-  "all":len(items)
+  "all":sum(x["category"]!="milestone" for x in items)+len(native_rows(pid))
  }

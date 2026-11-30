@@ -14,6 +14,8 @@ on:
       - 'widgets/player-highlights.html'
       - 'widgets/player-highlights-v2-preview.html'
       - 'widgets/player-highlights-ledger.json'
+      - 'widgets/player-native-milestones.json'
+      - 'widgets/history-awards.json'
       - 'widgets/history-records.json'
       - 'widgets/player-record-book.json'
       - 'widgets/player-actuals-hourly.json'
@@ -93,11 +95,11 @@ jobs:
           python -m unittest discover -s tests -p test_hourly_hto_player_actuals.py
       - name: Verify all 109 player identities, historic records, images and labels
         run: node scripts/test-player-highlights-v2.cjs
-      - name: Verify 230 source-mapped HTO marks identify Record Set or Record Tied without rank inference
+      - name: Verify source-mapped HTO marks identify Record Set or Record Tied without rank inference
         run: node scripts/test_record_set_tied_source_parity.cjs
       - name: Verify three original multiline historical HTO records expand to exact independent display-only badges
         run: node scripts/test_source_guarded_composite_badges.cjs
-      - name: Verify all 37 newly dated historical Goal Assist Shutout badges with official game source receipts
+      - name: Verify archived club receipts and independently matched native Awards badges
         run: node scripts/test-aw19-published-historical-club-badges.cjs
       - name: Install image manifest validation dependency
         run: python -m pip install 'pillow==11.3.0'
