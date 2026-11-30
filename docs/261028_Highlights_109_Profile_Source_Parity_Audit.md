@@ -6,8 +6,8 @@
 
 - **109/109** HTO player identities crossmatch their official player profiles and career source names.
 - **43** players have captured native Highlights; **306** native source rows and **37** separately source-qualified supplemental club entries give **343** recorded Highlights items. **66** player profiles have no native Highlights captures; lack of a capture is not evidence that a trophy was earned or missed.
-- The public historical Awards & Honors source has **145 explicit award-winner rows** (excluding 2 no-rookie seasons). **143** crossmatch their native Highlight entries, **1** is absent, **1** has inconsistent season wording, and **3** crossmatched entries have discrepant reported point totals.
-- The captured historical Individual Records source matches **230/230** player record entries exactly.
+- The public historical Awards & Honors source has **5 explicit award-winner rows** (excluding 0 no-rookie seasons). **5** crossmatch their native Highlight entries, **0** is absent, **0** has inconsistent season wording, and **0** crossmatched entries have discrepant reported point totals.
+- The captured historical Individual Records source matches **233/233** player record entries exactly.
 - Leadership audit: **13** source-qualified service periods across **9** players, including Dylan Brennan Team Captain 2018–2019, displayed as service history rather than new awards.
 - The separate season-membership source covers 51 players and is explicitly incomplete relative to the 109-profile archive. It cannot be used to infer attendance, eligibility or missing milestones.
 - Independent live read-only HTO profile HTML readback completed October 29, 2026 at 02:51 UTC: **109/109** pages returned HTTP 200 and each contained the correct playerID in both the official Bio and Highlights embedded widget URLs. Bio embeds use embed=1; Highlights embeds do not. The detailed receipt is preserved locally on BRUTTECH 1 and is not an award-evidence source.
@@ -22,15 +22,12 @@
 
 | Player | Season | Public HTO historical Awards | Native Highlights source |
 |:--|:--|--:|--:|
-| Mark Pastore | Summer 2015 | 25 points | 34 points |
-| Ben Sherritt | Summer 2017 | 32 points | 37 points |
-| Ben Sherritt | Summer 2014 | 25 points | 27 points |
 
 These are verified discrepancies between two published source strings, not proof that a particular total is wrong. Regular-season versus playoffs scope, historical transcription and recording differences are plausible but not verified. Do not replace either count until source game evidence reconciles the distinction.
 
 ## Source provenance, definitions and repeatable validation
 
-- Official Awards: https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=awards; saved source snapshot 2026-10-20T13:56:05.697Z.
+- Official Awards: https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=awards; saved source snapshot 2026-11-26T14:51:57.179096+00:00.
 - Official Records: https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=records; captured source from October 28, 2026.
 - Original HTO Highlights ledger: captured 2026-10-20T15:17:15.374Z. Original source counts, awards, milestone dates and formatting remain untouched.
 - Standing leadership presentation from live PR #159 is separate from awarded trophies and native achievement counts.
@@ -45,41 +42,41 @@ The Award History field is “official winner rows matched to native Highlights 
 | Player | HTO ID | Native Highlights | Award History | Leadership periods | Player records | Open holds |
 |:--|--:|--:|:--|--:|--:|:--|
 | [Aaron Carosi](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=454292) | 454292 | 0 | 0/0 | 0 | 0 | — |
-| [Adam Brutto](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=354054) | 354054 | 18 | 4/4 | 4 | 19 | — |
+| [Adam Brutto](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=354054) | 354054 | 18 | 0/0 | 4 | 19 | — |
 | [Adam Carlyle](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=849369) | 849369 | 0 | 0/0 | 0 | 0 | — |
-| [Adam Kober](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=736317) | 736317 | 1 | 1/1 | 0 | 0 | — |
+| [Adam Kober](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=736317) | 736317 | 1 | 0/0 | 0 | 0 | — |
 | [Adam Povegliano](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=844036) | 844036 | 0 | 0/0 | 0 | 0 | — |
 | [Adrian Nunno](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=549662) | 549662 | 0 | 0/0 | 0 | 0 | — |
 | [Aj Ing](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=830942) | 830942 | 0 | 0/0 | 0 | 0 | — |
-| [Alex Pagnotta](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=354058) | 354058 | 17 | 7/7 | 1 | 5 | — |
+| [Alex Pagnotta](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=354058) | 354058 | 17 | 0/0 | 1 | 5 | — |
 | [Andre Cristillo](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=642168) | 642168 | 0 | 0/0 | 0 | 0 | — |
-| [Andrew Buchanan](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=453662) | 453662 | 4 | 3/3 | 0 | 1 | — |
-| [Andrew Cristillo](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=634098) | 634098 | 5 | 4/4 | 0 | 0 | — |
+| [Andrew Buchanan](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=453662) | 453662 | 4 | 0/0 | 0 | 1 | — |
+| [Andrew Cristillo](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=634098) | 634098 | 5 | 1/1 | 0 | 0 | — |
 | [Andrew Laramy](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=547671) | 547671 | 0 | 0/0 | 0 | 0 | — |
 | [Andrew Pozzebon](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=618956) | 618956 | 0 | 0/0 | 0 | 1 | — |
 | [Anthony Ardizzi](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=688131) | 688131 | 0 | 0/0 | 0 | 0 | — |
 | [Anthony DiPardo](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=618955) | 618955 | 0 | 0/0 | 0 | 0 | — |
-| [Anthony Guerra](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=453661) | 453661 | 4 | 1/1 | 0 | 0 | — |
-| [Anthony Paolucci](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=354057) | 354057 | 7 | 4/4 | 0 | 0 | — |
+| [Anthony Guerra](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=453661) | 453661 | 4 | 0/0 | 0 | 0 | — |
+| [Anthony Paolucci](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=354057) | 354057 | 7 | 0/0 | 0 | 0 | — |
 | [Anthony Partland](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=594972) | 594972 | 0 | 0/0 | 0 | 0 | — |
-| [Ben Sherritt](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=354285) | 354285 | 31 | 19/19 | 2 | 35 | — |
+| [Ben Sherritt](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=354285) | 354285 | 31 | 1/1 | 2 | 36 | — |
 | [Brad Brock](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=825217) | 825217 | 0 | 0/0 | 0 | 0 | — |
 | [Brandon Nunno](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=549660) | 549660 | 0 | 0/0 | 0 | 0 | — |
 | [Brandon Quintos](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=696518) | 696518 | 0 | 0/0 | 0 | 0 | — |
-| [Cameron Buchanan](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=354049) | 354049 | 21 | 8/8 | 1 | 7 | — |
-| [Carmine Cerrone](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=376086) | 376086 | 2 | 1/1 | 0 | 1 | — |
+| [Cameron Buchanan](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=354049) | 354049 | 21 | 1/1 | 1 | 7 | — |
+| [Carmine Cerrone](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=376086) | 376086 | 2 | 0/0 | 0 | 1 | — |
 | [Chris Nunno](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=549661) | 549661 | 0 | 0/0 | 0 | 0 | — |
 | [Chris Poleto](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=681441) | 681441 | 0 | 0/0 | 0 | 0 | — |
 | [Christopher Granicolo](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=354052) | 354052 | 1 | 0/0 | 0 | 0 | — |
 | [Dale Payne](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=354044) | 354044 | 0 | 0/0 | 0 | 0 | — |
-| [Damian Aidemirski](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=354051) | 354051 | 9 | 3/3 | 0 | 5 | — |
+| [Damian Aidemirski](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=354051) | 354051 | 9 | 0/0 | 0 | 5 | — |
 | [Damian Pavaday](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=849368) | 849368 | 0 | 0/0 | 0 | 0 | — |
-| [Daniel Buzzelli](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=354062) | 354062 | 3 | 1/1 | 0 | 6 | — |
+| [Daniel Buzzelli](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=354062) | 354062 | 3 | 0/0 | 0 | 6 | — |
 | [Dante Martella](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=642165) | 642165 | 0 | 0/0 | 0 | 0 | — |
-| [David Corasaniti](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=652571) | 652571 | 3 | 5/5 | 0 | 4 | — |
+| [David Corasaniti](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=652571) | 652571 | 3 | 0/0 | 0 | 4 | — |
 | [Dev Leong](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=776208) | 776208 | 0 | 0/0 | 0 | 0 | — |
 | [Dino Brancatella](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=780704) | 780704 | 0 | 0/0 | 0 | 0 | — |
-| [Dylan Brennan](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=525407) | 525407 | 8 | 3/3 | 1 | 2 | — |
+| [Dylan Brennan](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=525407) | 525407 | 8 | 0/0 | 1 | 2 | — |
 | [Emilio Paglia](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=645171) | 645171 | 0 | 0/0 | 0 | 0 | — |
 | [Enzo Del Zotto](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=549462) | 549462 | 0 | 0/0 | 0 | 0 | — |
 | [Eric Fregonas](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=686384) | 686384 | 0 | 0/0 | 0 | 0 | — |
@@ -94,24 +91,24 @@ The Award History field is “official winner rows matched to native Highlights 
 | [Jesse Coote](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=567150) | 567150 | 0 | 0/0 | 0 | 0 | — |
 | [Joe Carpino](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=401341) | 401341 | 0 | 0/0 | 0 | 0 | — |
 | [Julian Kercz](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=382708) | 382708 | 6 | 0/0 | 0 | 8 | — |
-| [Justin Carosi](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=354060) | 354060 | 30 | 13/13 | 1 | 17 | — |
+| [Justin Carosi](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=354060) | 354060 | 30 | 0/0 | 1 | 17 | — |
 | [Justin Sadler](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=833648) | 833648 | 0 | 0/0 | 0 | 0 | — |
 | [Justin Wright](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=696519) | 696519 | 0 | 0/0 | 0 | 0 | — |
-| [Keith Pearsoll](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=354056) | 354056 | 20 | 7/7 | 0 | 10 | — |
+| [Keith Pearsoll](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=354056) | 354056 | 20 | 0/0 | 0 | 10 | — |
 | [Kevin Wheeler](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=642442) | 642442 | 0 | 0/0 | 0 | 0 | — |
-| [Kourosh Adeli](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=733003) | 733003 | 1 | 1/1 | 0 | 0 | — |
-| [Krishnan Rajasooriar](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=700877) | 700877 | 2 | 1/1 | 0 | 0 | — |
-| [Lorcan Duffy](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=586425) | 586425 | 4 | 2/2 | 0 | 0 | — |
+| [Kourosh Adeli](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=733003) | 733003 | 1 | 0/0 | 0 | 0 | — |
+| [Krishnan Rajasooriar](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=700877) | 700877 | 2 | 0/0 | 0 | 0 | — |
+| [Lorcan Duffy](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=586425) | 586425 | 4 | 0/0 | 0 | 0 | — |
 | [Luc Spagnuolo](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=549663) | 549663 | 0 | 0/0 | 0 | 0 | — |
-| [Lucas Brutto](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=354042) | 354042 | 4 | 1/1 | 0 | 0 | — |
+| [Lucas Brutto](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=354042) | 354042 | 4 | 0/0 | 0 | 0 | — |
 | [Lucas Cristillo](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=642167) | 642167 | 0 | 0/0 | 0 | 0 | — |
-| [Luke Leddy](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=354063) | 354063 | 1 | 1/1 | 0 | 0 | — |
-| [Marco Congiusti](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=354041) | 354041 | 10 | 2/2 | 0 | 1 | — |
+| [Luke Leddy](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=354063) | 354063 | 1 | 0/0 | 0 | 0 | — |
+| [Marco Congiusti](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=354041) | 354041 | 10 | 0/0 | 0 | 1 | — |
 | [Marco Lamanna](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=401342) | 401342 | 0 | 0/0 | 0 | 0 | — |
 | [Marcus Helmer](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=481161) | 481161 | 0 | 0/0 | 0 | 0 | — |
-| [Mario Provenzano](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=354045) | 354045 | 10 | 2/2 | 0 | 3 | — |
-| [Mark Arruda](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=612364) | 612364 | 9 | 5/6 | 0 | 0 | CONFLICT lady_byng Winter 2024/25 |
-| [Mark Pastore](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=354061) | 354061 | 27 | 15/16 | 1 | 37 | MISSING art_ross Summer 2016 |
+| [Mario Provenzano](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=354045) | 354045 | 10 | 0/0 | 0 | 3 | — |
+| [Mark Arruda](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=612364) | 612364 | 9 | 0/0 | 0 | 0 | — |
+| [Mark Pastore](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=354061) | 354061 | 27 | 1/1 | 1 | 38 | — |
 | [Matt Babiak](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=458461) | 458461 | 0 | 0/0 | 0 | 0 | — |
 | [Matt Cesario](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=488205) | 488205 | 0 | 0/0 | 0 | 0 | — |
 | [Matt Svec](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=798413) | 798413 | 0 | 0/0 | 0 | 0 | — |
@@ -119,13 +116,13 @@ The Award History field is “official winner rows matched to native Highlights 
 | [Matthew Brutto](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=653011) | 653011 | 0 | 0/0 | 0 | 0 | — |
 | [Matthew Greenberg](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=829463) | 829463 | 0 | 0/0 | 0 | 0 | — |
 | [Mearon Naman](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=733002) | 733002 | 0 | 0/0 | 0 | 0 | — |
-| [Medi Brancatella](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=763309) | 763309 | 1 | 1/1 | 0 | 0 | — |
-| [Michael Congiusti](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=354059) | 354059 | 11 | 6/6 | 0 | 2 | — |
+| [Medi Brancatella](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=763309) | 763309 | 1 | 0/0 | 0 | 0 | — |
+| [Michael Congiusti](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=354059) | 354059 | 11 | 0/0 | 0 | 2 | — |
 | [Michael Grande](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=388357) | 388357 | 0 | 0/0 | 0 | 0 | — |
 | [Michael Logue](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=689718) | 689718 | 0 | 0/0 | 0 | 0 | — |
 | [Michael McGolrick](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=434639) | 434639 | 0 | 0/0 | 0 | 0 | — |
 | [Michael Nearing](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=354047) | 354047 | 1 | 0/0 | 0 | 0 | — |
-| [Michael Provenzano](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=686216) | 686216 | 3 | 2/2 | 0 | 1 | — |
+| [Michael Provenzano](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=686216) | 686216 | 3 | 0/0 | 0 | 1 | — |
 | [Mike Cianni](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=696569) | 696569 | 0 | 0/0 | 0 | 0 | — |
 | [Neil Baghel](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=355501) | 355501 | 2 | 0/0 | 0 | 0 | — |
 | [Nick Florio](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=549659) | 549659 | 0 | 0/0 | 0 | 0 | — |
@@ -136,22 +133,22 @@ The Award History field is “official winner rows matched to native Highlights 
 | [Ronan Duffy](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=686383) | 686383 | 0 | 0/0 | 0 | 0 | — |
 | [Ryan Campbell](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=465897) | 465897 | 0 | 0/0 | 0 | 0 | — |
 | [Ryan Finlay](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=399966) | 399966 | 2 | 0/0 | 0 | 0 | — |
-| [Ryan Logue](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=354046) | 354046 | 15 | 1/1 | 1 | 18 | — |
+| [Ryan Logue](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=354046) | 354046 | 15 | 0/0 | 1 | 18 | — |
 | [Sanjay Rajkumar](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=845365) | 845365 | 0 | 0/0 | 0 | 0 | — |
 | [Simon Scott](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=354050) | 354050 | 1 | 0/0 | 0 | 0 | — |
-| [Stefano Ardizzi](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=356089) | 356089 | 14 | 4/4 | 0 | 10 | — |
-| [Stefano Mazzei](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=595514) | 595514 | 3 | 1/1 | 0 | 0 | — |
-| [Stephane Saindon](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=738846) | 738846 | 14 | 9/9 | 1 | 9 | — |
+| [Stefano Ardizzi](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=356089) | 356089 | 14 | 0/0 | 0 | 10 | — |
+| [Stefano Mazzei](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=595514) | 595514 | 3 | 0/0 | 0 | 0 | — |
+| [Stephane Saindon](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=738846) | 738846 | 14 | 0/0 | 1 | 9 | — |
 | [Stephen DeMarco](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=686563) | 686563 | 0 | 0/0 | 0 | 0 | — |
-| [Stephen Keane](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=533806) | 533806 | 1 | 1/1 | 0 | 1 | — |
-| [Stephen Logue](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=354055) | 354055 | 13 | 3/3 | 0 | 18 | — |
+| [Stephen Keane](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=533806) | 533806 | 1 | 0/0 | 0 | 1 | — |
+| [Stephen Logue](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=354055) | 354055 | 13 | 1/1 | 0 | 19 | — |
 | [Steve Noyek](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=686564) | 686564 | 0 | 0/0 | 0 | 0 | — |
 | [Tom Cole](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=605063) | 605063 | 0 | 0/0 | 0 | 0 | — |
 | [Tristan Weatherhead](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=378152) | 378152 | 0 | 0/0 | 0 | 0 | — |
 | [Will Cawkell](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=378632) | 378632 | 0 | 0/0 | 0 | 1 | — |
 | [Will Dyer](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=843925) | 843925 | 0 | 0/0 | 0 | 0 | — |
 | [Will Salnek](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=776712) | 776712 | 0 | 0/0 | 0 | 0 | — |
-| [Xav O'Krafka](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=426873) | 426873 | 2 | 1/1 | 0 | 5 | — |
+| [Xav O'Krafka](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=426873) | 426873 | 2 | 0/0 | 0 | 5 | — |
 | [Zach Kercz](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=383322) | 383322 | 0 | 0/0 | 0 | 1 | — |
 
 ## Release decision and remaining requirements
