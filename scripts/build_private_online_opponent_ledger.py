@@ -10,6 +10,8 @@ from collections import defaultdict
 from datetime import datetime,timezone,timedelta
 from pathlib import Path
 import json,os,re,sys
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from collect_hto_completed_scores import matches_audited_score
 
 MASTER_HASH="0002fd9f06596af8d0a00fc1b53a618ef15479f941ad5c1e6265b27002a65154"
 AUDITED_FOUR={3356177:("2026-09-20","Dateline Predators",0,3),
@@ -18,6 +20,14 @@ AUDITED_FOUR={3356177:("2026-09-20","Dateline Predators",0,3),
               3375601:("2026-10-18","Zamboner Crew",1,7)}
 class Hold(ValueError):pass
 def load(p):return json.loads(Path(p).read_text(encoding="utf-8-sig"))
+
+def parse_team_totals(text):
+    # The compact legacy and current full table have the same first three
+    # columns; explicitly recognize the additional PP% and PIM headings.
+    pattern=r"TEAM STATS\s+GP\s+GF\s+GA\s+PPO\s+(?:PK%|PP%\s+PK%\s+PIM)\s+(\d+)\s+(\d+)\s+(\d+)\b"
+    matches=re.findall(pattern,text)
+    if len(matches)!=1:raise Hold("HTO_STATS_TEAM_TOTALS_UNAVAILABLE")
+    return tuple(map(int,matches[0]))
 
 def reconcile(master,hto,readback,verified,now=None):
     now=now or datetime.now(timezone.utc)
@@ -59,7 +69,7 @@ def reconcile(master,hto,readback,verified,now=None):
         raise Hold("HTO_OPERATIONAL_SCORE_TOTAL_CONFLICT")
     for gid,(day,name,gf,ga) in AUDITED_FOUR.items():
         x=next((g for g in completed if g["htoGameId"]==gid),None)
-        if not x or (x.get("date"),x.get("opponentExact"),x.get("gf"),x.get("ga"))!=(day,name,gf,ga):
+        if not x or not matches_audited_score(x,gid,(day,name,gf,ga)):
             raise Hold("HTO_SOURCE_AUDITED_FOUR_DRIFT_"+str(gid))
     candidate=next((g for g in completed if g["htoGameId"]==3375682),None)
     if candidate is None or (candidate["date"],candidate["opponentExact"],candidate["gf"],candidate["ga"])!=("2026-10-25","Big Bastones",6,4):
@@ -76,9 +86,7 @@ def reconcile(master,hto,readback,verified,now=None):
         raise Hold("HTO_STATS_SOURCE_MISSING")
     txt=pages[0].get("text","")
     if "STATS - WINTER 2026/2027" not in txt:raise Hold("HTO_STAT_SEASON_WRONG")
-    match=re.search(r"TEAM STATS\s+GP\s+GF\s+GA\s+PPO\s+PK%\s+(\d+)\s+(\d+)\s+(\d+)\b",txt)
-    if not match:raise Hold("HTO_STATS_TEAM_TOTALS_UNAVAILABLE")
-    expectedGP,expectedGF,expectedGA=map(int,match.groups())
+    expectedGP,expectedGF,expectedGA=parse_team_totals(txt)
     if (len(completed),sum(g["gf"] for g in completed),sum(g["ga"] for g in completed))!=(expectedGP,expectedGF,expectedGA):
         raise Hold("HTO_SCORE_VS_STATS_GAMES_GOALS_MISMATCH")
     if completed[0]["date"]>now.date().isoformat():raise Hold("FUTURE_COMPLETED_GAME")

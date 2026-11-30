@@ -22,6 +22,15 @@ EXPECTED_FOUR={3356177:("2026-09-20","Dateline Predators",0,3),
 TEAM="Brave H.C."
 class Hold(ValueError):pass
 
+def matches_audited_score(game,game_id,expected):
+    """Permit only the observed same-game scorecard name correction."""
+    day,name,gf,ga=expected
+    accepted={name}
+    if game_id==3369564:accepted.add("Sugo Sundays")
+    return (game.get("opponentExact") in accepted and
+            (game.get("date"),game.get("gf"),game.get("ga"))==(day,gf,ga))
+
+
 class HTOScoreCardParser(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
@@ -121,7 +130,7 @@ def parse_native_html(html):
     if dates!=sorted(dates,reverse=True):raise Hold("HTO_GAME_CHRONOLOGY_CHANGED")
     for gameid,(day,name,gf,ga) in EXPECTED_FOUR.items():
         g=next((v for v in result if v["htoGameId"]==gameid),None)
-        if not g or (g["date"],g["opponentExact"],g["gf"],g["ga"])!=(day,name,gf,ga):
+        if not g or not matches_audited_score(g,gameid,(day,name,gf,ga)):
             raise Hold("AUDITED_FOUR_GAME_PARITY_DRIFT_"+str(gameid))
     return result
 
