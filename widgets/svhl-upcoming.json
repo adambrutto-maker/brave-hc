@@ -1,20 +1,8 @@
 {
   "schema": "brave-hc-svhl-schedule/v1",
   "source": "https://leagues.sportsvillage.ca/Leagues.aspx?leagueid=570&page_type=Adult&sc=HOCKEY",
-  "checkedAt": "2026-11-29T23:17:50.654976-05:00",
+  "checkedAt": "2026-11-30T03:37:52.864021-05:00",
   "games": [
-    {
-      "date": "2026-11-29",
-      "time": "21:00",
-      "opponent": "Maplewolves",
-      "rink": "B Rink",
-      "side": "home",
-      "fixtureSignature": "2026-11-29|21:00|Maplewolves|B Rink|home",
-      "assignmentKey": "hto:3384272",
-      "htoGameId": "3384272",
-      "htoSyncStatus": "MATCH",
-      "requiresGoalieReconfirmation": false
-    },
     {
       "date": "2026-12-06",
       "time": "19:15",
