@@ -10,11 +10,11 @@
   "coverage": {
     "historicalGameRecords": 358,
     "currentSeasonGames": 5,
-    "sourceQualifiedOpponents": 7,
+    "sourceQualifiedOpponents": 8,
     "aliasesNeedingReview": 0,
     "noExactHistory": 1,
-    "currentDivisionOpponents": 7,
-    "seasonOpponentArchives": 1,
+    "currentDivisionOpponents": 9,
+    "seasonOpponentArchives": 0,
     "canonicalHistoricalLinks": 1,
     "verifiedCurrentGameAliases": 1,
     "historicalContinuityNotEstablished": 1
@@ -443,7 +443,39 @@
       "historicalWorkbookReport": null,
       "historicalRecordsAreLimited": true,
       "notice": "One source-verified current game only. No older Sugo/Michelob franchise history is asserted.",
-      "membershipStatus": "SEASON_OPPONENT_ARCHIVE"
+      "membershipStatus": "CURRENT_DIVISION"
+    },
+    {
+      "name": "Young Guns",
+      "verification": "VERIFIED_EXACT_NAME",
+      "identityScope": "EXACT_NAME_ONLY_NO_UNREVIEWED_ALIASES",
+      "sourceHTOGames": 0,
+      "regularSeason": {
+        "gp": 1,
+        "w": 1,
+        "l": 0,
+        "t": 0,
+        "gf": 11,
+        "ga": 1
+      },
+      "allTime": {
+        "gp": 1,
+        "w": 1,
+        "l": 0,
+        "t": 0,
+        "gf": 11,
+        "ga": 1
+      },
+      "playoffs": {
+        "gp": 0,
+        "w": 0,
+        "l": 0,
+        "t": 0,
+        "gf": 0,
+        "ga": 0
+      },
+      "membershipStatus": "CURRENT_DIVISION",
+      "notice": "Exact-name historical result from the source-qualified Brave matchup archive. No additional current-season HTO game admitted."
     }
   ],
   "sourceTeamCanonical": "Brave H.C.",

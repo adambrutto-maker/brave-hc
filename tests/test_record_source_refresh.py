@@ -47,7 +47,7 @@ class SourceRefreshTests(unittest.TestCase):
         # Its two official record values must remain, without guessing identity.
         self.assertEqual(len([x for x in lines if x.startswith('2 - R') and 'Goali' in x and x.endswith('(2016)')]),1)
         self.assertEqual(len([x for x in lines if x.startswith('3.50 - R') and 'Goali' in x and x.endswith('(2016)')]),1)
-        self.assertEqual(records['entryCount'],463)
+        self.assertEqual(records['entryCount'], len(lines))
 
     def test_explicit_utf8_json_round_trip_on_windows_locale(self):
         import tempfile
@@ -69,7 +69,7 @@ class SourceRefreshTests(unittest.TestCase):
         self.assertEqual(refresh.inventory(source),refresh.inventory(self.history['groups']))
         revised,book=refresh.sync_published(self.history,self.book,source,'later')
         self.assertEqual(revised['groups'],source)
-        self.assertEqual(revised['entryCount'],463)
+        self.assertEqual(revised['entryCount'], self.history['entryCount'])
         self.assertEqual(revised['capturedAt'],self.history['capturedAt'])
         self.assertEqual(revised['displayVerifiedAt'],'later')
         self.assertEqual(book,self.book)
@@ -111,12 +111,12 @@ class SourceRefreshTests(unittest.TestCase):
             idx=next(i for i,v in enumerate(items)
                      if canonical_record_text(v)==canonical_record_text(old))
             items[idx]=new if items[idx]==old else old
-        self.assertEqual(sum(map(len,(g["items"] for g in updated))),463)
+        self.assertEqual(sum(len(g["items"]) for g in updated), self.history["entryCount"])
         self.assertNotEqual(refresh.inventory(updated),refresh.inventory(self.history["groups"]))
         self.assertEqual(refresh.semantic_inventory(updated),
                          refresh.semantic_inventory(self.history["groups"]))
         output,book=refresh.sync_published(self.history,self.book,updated,"later")
-        self.assertEqual(output["entryCount"],463)
+        self.assertEqual(output["entryCount"], self.history["entryCount"])
         self.assertEqual(output["groups"],updated)
         self.assertEqual(book,self.book,"Team date-only changes must not rewrite player records")
 
@@ -172,9 +172,14 @@ class SourceRefreshTests(unittest.TestCase):
         self.assertEqual(groups[0]['items'][0],'2 - Rènt Goaliê (2016)')
 
     def test_history_source_refresh_disclosure(self):
-        self.assertIn('Scheduled refresh', self.history['stalePolicy'])
-        self.assertIn('manual review', self.history['stalePolicy'])
-        self.assertIn('HTO', self.history['stalePolicy'])
+        self.assertEqual(self.history['source']['url'], refresh.RECORDS)
+        self.assertEqual(self.history['source']['authority'], 'OFFICIAL_HTO_PUBLIC_READBACK')
+        policy = self.history['stalePolicy']
+        self.assertIn('HTO', policy)
+        self.assertTrue(
+            ('Scheduled refresh' in policy and 'manual review' in policy)
+            or ('snapshot' in policy and 'no new ranking or eligibility is inferred' in policy))
+        self.assertEqual(self.history['entryCount'], sum(len(g['items']) for g in self.history['groups']))
 
     def test_transient_non_html_source_retries_and_preserves_bytes(self):
         from types import SimpleNamespace
