@@ -54,6 +54,18 @@
       "status": "PUBLIC_VIDEO_VERIFIED_BY_FOUNDER",
       "format": "ORIGINAL_4K_PRIOR_TO_V20",
       "sourceAuthority": "Published on Brave H.C. channel; verified via current YouTube RSS and oEmbed on November 16, 2026"
+    },
+    {
+      "gameId": 3356178,
+      "date": "2026-09-27",
+      "videoId": "5V9l-kl1-Vo",
+      "videoUrl": "https://www.youtube.com/watch?v=5V9l-kl1-Vo",
+      "title": "Braves Highlights - September 27, 2026 - Mohawks H.C. vs. Brave H.C.",
+      "score": "Brave H.C. 3-6 Mohawks H.C.",
+      "status": "PUBLIC_VIDEO_VERIFIED_BY_FOUNDER",
+      "releaseLabel": "Golden V20.2 R5 4K - Mohawks H.C.",
+      "format": "GOLDEN_V20_2_4K",
+      "sourceAuthority": "Public Brave H.C. YouTube channel feed and oEmbed verified owner-authorized archive release on November 30, 2026"
     }
   ],
   "videoArchiveState": "VERIFIED_PUBLIC_LINKS_ONLY",
