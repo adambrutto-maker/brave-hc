@@ -50,7 +50,9 @@ test('official tied Rocket Richard season credits both verified player IDs witho
 });
 test('historical title existence is preserved without exposing conflicting source award point totals',()=>{
  const team=require('../widgets/history-awards.json'),native=require('../widgets/player-highlights-ledger.json');
- const team2015=team.groups.find(g=>g.category==='Art Ross Award - Summer')?.items.find(s=>s.startsWith('2015 - Mark Pastore'));
+ const team2015=team.groups.filter(g=>['Art Ross Award','Art Ross Award - Summer'].includes(g.category))
+  .flatMap(g=>g.items.filter(s=>s.startsWith('2015 - Mark Pastore')&&
+   (g.category.endsWith(' - Summer')||s.includes(' - Summer |'))))[0];
  const p2015=native.players['354061'].items.find(x=>String(x.sourceText).includes('Art Ross Award')&&String(x.sourceText).includes('Summer 2015'));
  assert.ok(team2015&&p2015);
  assert.ok(/25PTS/i.test(team2015));

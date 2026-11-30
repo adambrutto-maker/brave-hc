@@ -46,18 +46,34 @@ const row=player.items.find(x=>x.id===additional[0].id);
 row.sourceGameSHA256='bad';
 assert.throws(()=>context.validate(corrupted),/Unapproved highlight state/);
 const artStart=source.indexOf('const knownClubValues='),artEnd=source.indexOf('function paintVerifiedFutureClub(',artStart);
-const artctx={};vm.runInNewContext(source.slice(artStart,artEnd)+'\nthis.clubArt=clubArtFor;',artctx);
-for(const item of additional){
- const art=artctx.clubArt(item);
- assert(art,'Every source verified goal/assist/shutout badge must display');
- assert.equal(art.generated,false,'The 37 historical Goal/Assist/Shutout badges now have source-verified fixed authentic full-crest artwork');
- assert.equal(art.fullCrest,true,'Only existing dated verified supplemental club thresholds use the new full-crest asset');
- assert.equal(art.fullCrestFamily,true);
- assert(['bronze','silver','gold','platinum'].includes(art.tier));
+const native=JSON.parse(fs.readFileSync('widgets/player-native-milestones.json','utf8'));
+const awards=JSON.parse(fs.readFileSync('widgets/history-awards.json','utf8'));
+const artctx={};vm.runInNewContext(source.slice(artStart,artEnd)+
+ '\nthis.clubArt=clubArtFor;this.setRows=rows=>{nativeMilestoneRows=rows};',artctx);
+const groupByCategory=new Map(awards.groups.map(g=>[g.category,g.items]));
+assert.equal(native.sourceURL,awards.source.url);
+assert.equal(native.capturedAt,awards.capturedAt);
+const tiers={};let checked=0;
+for(const [pid,player] of Object.entries(native.players)){
+ artctx.setRows(player.memberships);
+ for(const row of player.memberships){
+  checked++;
+  const sourceLine=row.date.slice(0,4)+' - '+player.name+' - Earned '+row.nativeDateLabel;
+  assert.equal(groupByCategory.get(row.category).filter(t=>t===sourceLine).length,1);
+  const item={category:'milestone',sourceText:row.category+' - '+row.nativeDateLabel,nativeMembership:true};
+  const art=artctx.clubArt(item);
+  assert.equal(artctx.clubArt({...item,nativeMembership:false}),null);
+  if(row.tier==='unranked'){assert.equal(art,null);continue;}
+  assert.equal(art.tier,row.tier.toLowerCase());
+  assert(art.fullCrestFamily);
+  if(!art.generated)assert(fs.existsSync('widgets/assets/full-crest-clubs/'+art.file),pid+' '+row.category);
+  tiers[art.tier]=(tiers[art.tier]||0)+1;
+ }
 }
-const futureFixture={...additional.find(x=>x.awardCategory==='50 Goal Club'),sourceText:'300 Goal Club - May 28, 2017'};
-const futureArt=artctx.clubArt(futureFixture);
-assert.equal(futureArt.generated,true,'Future verified Goal threshold must stay dynamically generated');
-assert.equal(futureArt.fullCrestFamily,true);
-assert.equal(futureArt.tier,'platinum');
-console.log('PASS all 134 verified milestones use the same authentic full-crest style (22 preserved originals + 7 new art thresholds); 37 dated HTO awards remain exact; future platinum generated; date/identity guards');
+assert.equal(checked,native.membershipCount);
+assert.equal(Object.keys(tiers).length,4);
+for(const item of additional){
+ artctx.setRows(native.players[item.pid]?.memberships||[]);
+ assert.equal(artctx.clubArt(item),null,'Archival observations cannot mint a native badge');
+}
+console.log(JSON.stringify({archivedDatedClubEntries:additional.length,nativeSourceMatches:checked,nativeEarnedTiers:tiers}));

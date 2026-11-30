@@ -2,6 +2,7 @@
 Uses frozen public-source snapshots in this Git branch; no network-site mutations.
 """
 from pathlib import Path
+from composite_badge_expectations import counts as projected_counts
 import collections,functools,http.server,json,threading,time,traceback,os
 from selenium import webdriver
 from selenium.webdriver.edge.options import Options
@@ -33,13 +34,15 @@ try:
   WebDriverWait(browser,22).until(lambda b:b.execute_script("return document.getElementById('lockerSection') && !document.getElementById('lockerSection').hidden"))
   entries=LEDGER.get(pid,{}).get("items",[])
   expectedHighlights=len(entries)
-  expectedMilestones=sum(i["category"]=="milestone" for i in entries)
-  expectedAwards=sum(i["category"] not in ("milestone","discipline") for i in entries)
+  collections_expected=projected_counts(pid,LEDGER.get(pid,{}).get("name"),entries)
+  expectedMilestones=collections_expected["milestones"]
+  expectedAwards=collections_expected["honors"]
+  allCount=collections_expected["all"]
   expectedRecords=len(BOOK[pid]["entries"])
   try:
    WebDriverWait(browser,8).until(lambda b:b.execute_script(
     "return Number(document.getElementById('lockerAllCount').textContent)==arguments[0]",
-    expectedHighlights+expectedRecords))
+    allCount+expectedRecords))
   except Exception:
    print("LOAD_DIAGNOSTIC",pid,browser.execute_script("return {notice:document.getElementById('notice').textContent, counts:['lockerMilestonesCount','lockerHonorsCount','lockerAllCount','lockerRecordsCount'].map(x=>document.getElementById(x).textContent),legacy:document.querySelectorAll('#legacy .ph-event').length,all:document.querySelectorAll('#allGrid .ph-inventory-card').length}"),flush=True)
    print("BROWSER_LOGS",browser.get_log("browser"),flush=True)
@@ -57,7 +60,7 @@ try:
       tabRole:document.querySelector('#lockerTabs').getAttribute('role')};""")
   assert status["inDOM"] and status["allInside"] and status["currentInside"] and status["legacyInside"],(pid,width,status)
   assert status["tabRole"]=="tablist" and len(status["buttons"])==4,(pid,width,status)
-  assert status["counts"]==[expectedMilestones,expectedAwards,expectedHighlights+expectedRecords,expectedRecords],(pid,width,status)
+  assert status["counts"]==[expectedMilestones,expectedAwards,allCount+expectedRecords,expectedRecords],(pid,width,status)
   assert status["width"]<=width+4,(pid,width,status)
   for key,btn,panel in tabs:
    browser.execute_script("document.getElementById(arguments[0]).click()",btn)
@@ -74,18 +77,18 @@ try:
    assert result["selected"]==[btn] and result["visible"]==[panel] and result["displayed"],(pid,width,key,result)
    assert result["overflow"]<=4 and result["directRecords"] and not result["legacyOutside"],(pid,width,key,result)
    if key=="records":assert result["cards"]==min(12,expectedRecords),(pid,width,key,result)
-   if key=="all":assert result["combined"]==min(12,expectedHighlights+expectedRecords),(pid,width,key,result)
+   if key=="all":assert result["combined"]==min(12,allCount+expectedRecords),(pid,width,key,result)
    totals["tabSwitches"]+=1
   if expectedRecords>12:
    browser.execute_script("document.getElementById('recordsMore').click()")
    observed=browser.execute_script("return document.querySelectorAll('#records .ph-record-card').length")
    assert observed==min(24,expectedRecords),(pid,width,observed)
    totals["recordsLoadMore"]+=1
-  if expectedHighlights+expectedRecords>12:
+  if allCount+expectedRecords>12:
    browser.execute_script("document.getElementById('lockerAll').click()")
    browser.execute_script("document.getElementById('allMore').click()")
    observed=browser.execute_script("return document.querySelectorAll('#allGrid .ph-inventory-card').length")
-   assert observed==min(24,expectedHighlights+expectedRecords),(pid,width,observed)
+   assert observed==min(24,allCount+expectedRecords),(pid,width,observed)
    totals["allLoadMore"]+=1
   # Arrow keyboard should move focus and active tab without relocating documents.
   browser.execute_script("document.getElementById('lockerRecords').click();document.getElementById('lockerRecords').focus()")

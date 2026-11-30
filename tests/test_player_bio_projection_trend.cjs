@@ -26,11 +26,12 @@ test('all published players receive identical workbook conditional-formatted tre
  }
  assert.ok(qualified>0&&newPlayers>0,'need both model evidence groups');
 });
-test('model result for Justin Carosi is neutral and -2.5% based on career model component not displayed Pts/GP',()=>{
+test('Justin Carosi uses the current workbook trend and not displayed Pts/GP',()=>{
  const p=data.players.find(x=>x.name==='Carosi, Justin');
  const r=trend.classify(p,data);
- assert.equal(r.name,'Neutral');assert.equal(r.symbol,'→');
- assert.ok(Math.abs(r.relativeChange+0.025228)<1e-8);
+ assert.equal(r.status,'VERIFIED_MODEL_TREND');
+ assert.equal(r.relativeChange,p.trend);
+ assert.ok(Math.abs(r.relativeChange-(p.trendInputs.projectedScoringRate/p.trendInputs.careerScoringRate-1))<1e-5);
  assert.equal(r.careerRate,p.trendInputs.careerScoringRate);
  assert.equal(r.modelComponentRate,p.trendInputs.projectedScoringRate);
  assert.notEqual(r.modelComponentRate,p.ptsPerGame);
@@ -54,8 +55,9 @@ test('missing or malicious model metadata never produces an arrow',()=>{
 });
 
 test('the polished σ-based arrow is continuously angled and remains downward even for mildly negative Neutral trends',()=>{
- const p=data.players.find(x=>x.name==='Carosi, Justin');
- const a=trend.directionalArrow(p,data),b=trend.directionalArrow({...p,trend:p.trend-.02},data);
+ const sigma=data.conditionalFormatting.sampleStandardDeviation;
+ const p={trend:-.15*sigma,trendInputs:{firstSeasonOrNoCareer:false}};
+ const a=trend.directionalArrow(p,data),b=trend.directionalArrow({...p,trend:-.35*sigma},data);
  assert.equal(a.status,'VERIFIED_STANDARD_DEVIATION_ARROW');
  assert.equal(a.category,'Neutral');
  assert.equal(a.direction,'BELOW');

@@ -9,6 +9,10 @@ on:
       - 'docs/hto-highlights-rollout/261020_Game_Level_Readbacks.json'
       - 'docs/hto-highlights-rollout/261020_Historical_Boxscore_Index.json'
       - 'docs/hto-highlights-rollout/game-audit-evidence/**'
+      - 'scripts/refresh_brave_source_bundle.py'
+      - 'scripts/check_brave_hosted_bundle.py'
+      - 'tests/test_brave_source_bundle.py'
+      - '.github/workflows/brave-record-source-refresh.yml'
       - '.github/workflows/brave-record-candidates.yml'
   pull_request:
     paths:
@@ -17,6 +21,10 @@ on:
       - 'docs/hto-highlights-rollout/261020_Game_Level_Readbacks.json'
       - 'docs/hto-highlights-rollout/261020_Historical_Boxscore_Index.json'
       - 'docs/hto-highlights-rollout/game-audit-evidence/**'
+      - 'scripts/refresh_brave_source_bundle.py'
+      - 'scripts/check_brave_hosted_bundle.py'
+      - 'tests/test_brave_source_bundle.py'
+      - '.github/workflows/brave-record-source-refresh.yml'
       - '.github/workflows/brave-record-candidates.yml'
 permissions:
   contents: read
@@ -32,6 +40,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Test coordinated source refresh and no-publication gates
+        run: |
+          python -m unittest discover -s tests -p test_brave_source_bundle.py
+          python scripts/refresh_brave_source_bundle.py --check
       - name: Recalculate from the complete captured game ledger
         run: python scripts/build_automatic_record_candidates.py
       - name: Save candidates for review

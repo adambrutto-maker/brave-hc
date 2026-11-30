@@ -6,16 +6,20 @@ from selenium import webdriver
 from selenium.webdriver.edge.options import Options
 from selenium.webdriver.support.ui import WebDriverWait
 ROOT=Path(__file__).resolve().parents[1]
-old=json.loads((ROOT/"widgets/player-actuals-hourly.json").read_text(encoding="utf-8"))
+hourly=json.loads((ROOT/"widgets/player-actuals-hourly.json").read_text(encoding="utf-8"))
 participant=json.loads((ROOT/"widgets/awards-participants.json").read_text(encoding="utf-8"))
 actual=json.loads((ROOT/"widgets/player-actuals.json").read_text(encoding="utf-8"))
 assert participant["status"]=="UNRANKED_VERIFIED_SEASON_APPEARANCES_NOT_AWARD_SCORES"
-assert participant["officialTeamGames"]==old["teamGP"]==7
-future=copy.deepcopy(old)
+assert hourly["status"]==actual["status"]=="VERIFIED_HTO_CURRENT"
+# Test stale and newer sources without rewriting the accepted snapshots.
+old=copy.deepcopy(actual)
+old["asOf"]=(datetime.fromisoformat(participant["sourceReference"]["htoReadback"].replace("Z","+00:00"))-timedelta(seconds=1)).isoformat()
+assert old["season"]==hourly["season"]==participant["season"]
+future=copy.deepcopy(hourly)
 # The synthetic newer hourly source must be newer than the current verified
 # participant/actual feeds; old fixed October dates would already be stale.
 source_times=[datetime.fromisoformat(t.replace("Z","+00:00")) for t in
- [old["asOf"],actual["asOf"],participant["sourceReference"]["htoReadback"]]]
+ [old["asOf"],actual["asOf"],hourly["asOf"],participant["sourceReference"]["htoReadback"]]]
 future["asOf"]=(max(source_times)+timedelta(days=1)).isoformat()
 future["teamGP"]+=1
 p=next(x for x in future["players"] if x["name"]=="Brutto, Adam")

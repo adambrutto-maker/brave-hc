@@ -35,13 +35,16 @@ def require_public_scope(feed,standings):
  coverage=feed.get("coverage",{})
  current=[e for e in rows if e.get("membershipStatus")=="CURRENT_DIVISION"]
  past=[e for e in rows if e.get("membershipStatus")=="SEASON_OPPONENT_ARCHIVE"]
- expected={t.get("name") for t in standings.get("teams",[]) if t.get("name")!="Braves HC"}
- if (len(standings.get("teams",[]))!=8 or
+ division=standings.get("teams",[])
+ names=[t.get("name") for t in division]
+ expected=set(names)-{"Braves HC"}
+ if (len(names)<2 or len(set(names))!=len(names) or names.count("Braves HC")!=1 or
+     any(not isinstance(n,str) or not n.strip() for n in names) or
      len(rows)!=len({e.get("name") for e in rows}) or
      len(rows)!=len(current)+len(past) or
-     len(expected)!=7 or len(current)!=7 or
+     len(current)!=len(expected) or
      {x.get("name") for x in current}!=expected or
-     coverage.get("currentDivisionOpponents")!=7 or
+     coverage.get("currentDivisionOpponents")!=len(expected) or
      coverage.get("seasonOpponentArchives")!=len(past) or
      any(x.get("sourceHTOGames",0)<1 or
          x.get("verification")=="NO_EXACT_HISTORY" for x in past)):

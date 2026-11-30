@@ -5,7 +5,7 @@ const {chromium}=require(process.env.BRAVE_PLAYWRIGHT_MODULE||'playwright');
 const root=path.resolve(__dirname,'..');
 const career=JSON.parse(fs.readFileSync(path.join(root,'widgets/player-career-insights.json')));
 const leadership=JSON.parse(fs.readFileSync(path.join(root,'widgets/player-bio-leadership.json')));
-const actuals=JSON.parse(fs.readFileSync(path.join(root,'widgets/player-actuals.json')));
+const actuals=JSON.parse(fs.readFileSync(path.join(root,'widgets/player-actuals-hourly.json')));
 const server=http.createServer((req,res)=>{
  const f=path.resolve(root,'.'+new URL(req.url,'http://localhost').pathname);
  if(!f.startsWith(root+path.sep))return res.writeHead(403).end();
@@ -63,7 +63,7 @@ const server=http.createServer((req,res)=>{
   for(const query of ['?playerID=999999999&embed=1','?embed=1','?playerID=0354054&embed=1','?playerID=3.54054e5&embed=1']){
    const invalid=await pageFor(query);assert.match(await invalid.textContent('#loadState'),/does not identify/);assert.equal(await invalid.$eval('#profileContent',e=>e.hidden),true);await invalid.close();
   }
-  for(const key of ['player-career-insights.json','player-actuals.json','player-bio-leadership.json']){
+  for(const key of ['player-career-insights.json','player-actuals-hourly.json','player-bio-leadership.json']){
    const missing=await pageFor('?playerID=354054&embed=1',{[key]:null});
    if(key.includes('career')){assert.equal(await missing.$eval('#profileContent',e=>e.hidden),true);assert.equal(await missing.$eval('#retryLoad',e=>e.hidden),false);}
    else {assert.equal(await missing.$eval('#profileContent',e=>e.hidden),false);if(key.includes('actuals')){assert.equal(await missing.locator('#leadership .entry').count(),4);assert.match(await missing.textContent('#loadState'),/temporarily unavailable/);}else assert.match(await missing.textContent('#leadership'),/temporarily unavailable/);}
@@ -77,23 +77,23 @@ const server=http.createServer((req,res)=>{
    assert.equal(await invalid.$eval('#profileContent',e=>e.hidden),true,malformed);
    assert.match(await invalid.textContent('#loadState'),/could not load/);await invalid.close();
   }
-  const recovery=await pageFor('?playerID=354060&embed=1',{'player-actuals.json':null});
+  const recovery=await pageFor('?playerID=354060&embed=1',{'player-actuals-hourly.json':null});
   assert.equal(await recovery.$eval('#retryLoad',e=>e.hidden),false);
-  await recovery.route('**/player-actuals.json',route=>route.fulfill({contentType:'application/json',body:JSON.stringify(actuals)}));
+  await recovery.route('**/player-actuals-hourly.json',route=>route.fulfill({contentType:'application/json',body:JSON.stringify(actuals)}));
   await recovery.click('#retryLoad');await recovery.waitForSelector('#profileContent:not([hidden])');
   assert.equal(await recovery.$eval('#retryLoad',e=>e.hidden),true);
   assert.equal(await recovery.locator('#currentCards .stat').count(),4);
   assert.equal(await recovery.textContent('#playerName'),'Justin Carosi');await recovery.close();
-  const later=structuredClone(actuals);later.teamGP=6;later.asOf='2026-11-02T12:00:00Z';
-  later.players.find(p=>p.name==='Carosi, Justin').gp=6;
-  const nextWeek=await pageFor('?playerID=354060&embed=1',{'player-actuals.json':later});
-  assert.match(await nextWeek.textContent('#currentDate'),/6 team games/);
-  assert.equal(await nextWeek.locator('#currentCards .num').first().textContent(),'6');
+  const later=structuredClone(actuals);later.teamGP=actuals.teamGP+1;later.asOf=new Date(Date.parse(actuals.asOf)+86400000).toISOString();
+  const laterCarosi=later.players.find(p=>p.name==='Carosi, Justin');laterCarosi.gp+=1;
+  const nextWeek=await pageFor('?playerID=354060&embed=1',{'player-actuals-hourly.json':later});
+  assert.ok((await nextWeek.textContent('#currentDate')).includes(later.teamGP+' team games'));
+  assert.equal(await nextWeek.locator('#currentCards .num').first().textContent(),String(laterCarosi.gp));
   assert.equal(await nextWeek.locator('#careerCards .num').first().textContent(),String(career.players['354060'].segments[0].total.GP));
   assert.equal(await nextWeek.$eval('#retryLoad',e=>e.hidden),true);await nextWeek.close();
   // The published source contains Unknown, Johnny. It must never create a guessed profile.
   const unresolved=structuredClone(actuals);unresolved.players.push({name:'Another Unverified Player',gp:1,g:0,a:0,pts:0});unresolved.playerCount++;
-  const safe=await pageFor('?playerID=354060&embed=1',{'player-actuals.json':unresolved});
+  const safe=await pageFor('?playerID=354060&embed=1',{'player-actuals-hourly.json':unresolved});
   assert.equal(await safe.locator('#currentCards .stat').count(),4);
   assert.ok(!(await safe.locator('#playerChoice').textContent()).includes('Another Unverified Player'));await safe.close();
   for(const defect of ['duplicate','point mismatch','fractional scoring','team mismatch','invalid date','wrong season','count mismatch']){
@@ -105,20 +105,20 @@ const server=http.createServer((req,res)=>{
    if(defect==='invalid date')feed.asOf='not a date';
    if(defect==='wrong season')feed.season='W2027/28';
    if(defect==='count mismatch')feed.playerCount++;
-   const held=await pageFor('?playerID=354054&embed=1',{'player-actuals.json':feed});
+   const held=await pageFor('?playerID=354054&embed=1',{'player-actuals-hourly.json':feed});
    assert.match(await held.textContent('#loadState'),/temporarily unavailable/,defect);
    assert.equal(await held.locator('#currentCards .stat').count(),0,defect);
    assert.equal(await held.locator('#leadership .entry').count(),4,defect);
    assert.equal(await held.$eval('#profileContent',e=>e.hidden),false,defect);await held.close();
   }
   const badLeadership=structuredClone(leadership);badLeadership.items.push(null);const bl=await pageFor('?playerID=354054&embed=1',{'player-bio-leadership.json':badLeadership});assert.match(await bl.textContent('#leadership'),/temporarily unavailable/);await bl.close();
-  const zero=structuredClone(actuals);zero.players.find(p=>/Carosi/.test(p.name)).gp=0;const zp=await pageFor('?playerID=354060&embed=1',{'player-actuals.json':zero});assert.ok(!/NaN|Infinity/.test(await zp.textContent('#analysis')));await zp.close();
+  const zero=structuredClone(actuals);zero.players.find(p=>/Carosi/.test(p.name)).gp=0;const zp=await pageFor('?playerID=354060&embed=1',{'player-actuals-hourly.json':zero});assert.ok(!/NaN|Infinity/.test(await zp.textContent('#analysis')));await zp.close();
   const charts=await pageFor('?playerID=354054');
   const gaps=await charts.evaluate(()=>{
    const box=document.querySelector('#careerCharts');window.BraveBioCharts.draw(box,{kind:'skater',seasons:[{Season:'Summer 2020',Pts:2,GP:1,G:1,A:1},{Season:'Winter 2020/2021',GP:1},{Season:'Summer 2021',Pts:3,GP:1,G:2,A:1}]});
    return [...box.querySelectorAll('.bio-chart-card')].at(-1).querySelectorAll('[data-row-index]').length;
   });assert.equal(gaps,1,'Cumulative series cannot resume after missing data');await charts.close();
   assert.deepEqual(errors,[]);
-  console.log(JSON.stringify({status:'PASS',identities:results.length,responsiveWidths:[320,390,625,1280],leadershipEntries:leadership.items.length,cases:['all identities','all tenure rows','no overflow','chart navigation and filters','mixed roles and chooser reset','invalid/missing/noncanonical IDs','career failure','current failure','leadership failure','identity spoof','unknown career status','malformed career segments','retry recovery','six-game refresh without career merge','unresolved source identity','current-source reconciliation failures','malformed leadership','zero GP','cumulative gap'],pageErrors:errors},null,2));
+  console.log(JSON.stringify({status:'PASS',identities:results.length,responsiveWidths:[320,390,625,1280],leadershipEntries:leadership.items.length,cases:['all identities','all tenure rows','no overflow','chart navigation and filters','mixed roles and chooser reset','invalid/missing/noncanonical IDs','career failure','current failure','leadership failure','identity spoof','unknown career status','malformed career segments','retry recovery','next-game refresh without career merge','unresolved source identity','current-source reconciliation failures','malformed leadership','zero GP','cumulative gap'],pageErrors:errors},null,2));
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;}).finally(()=>server.close());

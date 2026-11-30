@@ -47,6 +47,7 @@ on:
       - 'widgets/player-form-cross-season-v367.json'
       - 'scripts/build_hto_cross_season_appearances_v367.py'
       - 'tests/test_hto_cross_season_appearances_v367.py'
+      - 'tests/fixtures/bio-cross-season-five-game-baseline.json'
       - 'tests/test_bio_cross_season_v367.cjs'
       - 'tests/test_bio_cross_season_v367_browser.cjs'
       - 'docs/hto-highlights-rollout/261020_Game_Level_Readbacks.json'
@@ -231,6 +232,7 @@ jobs:
               docs/hto-highlights-rollout/261020_Game_Level_Readbacks.json \
               docs/hto-highlights-rollout/game-audit-evidence/ \
               scripts/build_hto_cross_season_appearances_v367.py \
+              tests/fixtures/bio-cross-season-five-game-baseline.json \
               tests/test_hto_cross_season_appearances_v367.py; then
               echo 'UI-only change: published cross-season appearance feed unchanged.'
               echo 'Native source recertification remains mandatory on source-changing PRs.'

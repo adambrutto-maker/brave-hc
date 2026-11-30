@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-11-25T23:40:23.366217+00:00",
+  "capturedAt": "2026-11-30T14:34:47.631015+00:00",
   "sourceAuthority": "PUBLIC_HTO_HTTP_READBACK",
   "games": [
     {
@@ -364,33 +364,11 @@
             {
               "cells": [
                 "2",
-                "2:01",
-                "ES",
-                "Mohawks H.C.",
-                "-",
-                "2-0 Mohawks H.C."
-              ],
-              "players": []
-            },
-            {
-              "cells": [
-                "2",
-                "2:01",
-                "ES",
-                "Mohawks H.C.",
-                "-",
-                "3-0 Mohawks H.C."
-              ],
-              "players": []
-            },
-            {
-              "cells": [
-                "2",
                 "9:26",
                 "ES",
                 "Brave H.C.",
                 "89 Justin Carosi ( 25 Michael Provenzano , 44 Alex Pagnotta )",
-                "3-1 Mohawks H.C."
+                "1-1 Tie"
               ],
               "players": [
                 {
@@ -409,12 +387,87 @@
             },
             {
               "cells": [
+                "2",
+                "2:01",
+                "ES",
+                "Mohawks H.C.",
+                "-",
+                "2-1 Mohawks H.C."
+              ],
+              "players": []
+            },
+            {
+              "cells": [
+                "2",
+                "2:01",
+                "ES",
+                "Mohawks H.C.",
+                "-",
+                "3-1 Mohawks H.C."
+              ],
+              "players": []
+            },
+            {
+              "cells": [
+                "3",
+                "9:40",
+                "ES",
+                "Mohawks H.C.",
+                "-",
+                "4-1 Mohawks H.C."
+              ],
+              "players": []
+            },
+            {
+              "cells": [
+                "3",
+                "7:32",
+                "ES",
+                "Mohawks H.C.",
+                "-",
+                "5-1 Mohawks H.C."
+              ],
+              "players": []
+            },
+            {
+              "cells": [
+                "3",
+                "7:03",
+                "ES",
+                "Mohawks H.C.",
+                "-",
+                "6-1 Mohawks H.C."
+              ],
+              "players": []
+            },
+            {
+              "cells": [
+                "3",
+                "5:30",
+                "ES",
+                "Brave H.C.",
+                "89 Justin Carosi ( 25 Michael Provenzano )",
+                "6-2 Mohawks H.C."
+              ],
+              "players": [
+                {
+                  "href": "https://www.htosports.com/teams/default.asp?s=hockey&u=BRAVESHOCKEY&p=profile&sportsHQ=BRAVESHOCKEY&playerID=354060",
+                  "name": "89 Justin Carosi"
+                },
+                {
+                  "href": "https://www.htosports.com/teams/default.asp?s=hockey&u=BRAVESHOCKEY&p=profile&sportsHQ=BRAVESHOCKEY&playerID=686216",
+                  "name": "25 Michael Provenzano"
+                }
+              ]
+            },
+            {
+              "cells": [
                 "3",
                 "1:20",
                 "ES",
                 "Brave H.C.",
                 "12 Adam Kober ( 34 Henry Kong , 44 Alex Pagnotta )",
-                "3-2 Mohawks H.C."
+                "6-3 Mohawks H.C."
               ],
               "players": [
                 {
@@ -430,59 +483,6 @@
                   "name": "44 Alex Pagnotta"
                 }
               ]
-            },
-            {
-              "cells": [
-                "3",
-                "5:30",
-                "ES",
-                "Brave H.C.",
-                "89 Justin Carosi ( 25 Michael Provenzano )",
-                "3-3 Tie"
-              ],
-              "players": [
-                {
-                  "href": "https://www.htosports.com/teams/default.asp?s=hockey&u=BRAVESHOCKEY&p=profile&sportsHQ=BRAVESHOCKEY&playerID=354060",
-                  "name": "89 Justin Carosi"
-                },
-                {
-                  "href": "https://www.htosports.com/teams/default.asp?s=hockey&u=BRAVESHOCKEY&p=profile&sportsHQ=BRAVESHOCKEY&playerID=686216",
-                  "name": "25 Michael Provenzano"
-                }
-              ]
-            },
-            {
-              "cells": [
-                "3",
-                "7:03",
-                "ES",
-                "Mohawks H.C.",
-                "-",
-                "4-3 Mohawks H.C."
-              ],
-              "players": []
-            },
-            {
-              "cells": [
-                "3",
-                "7:32",
-                "ES",
-                "Mohawks H.C.",
-                "-",
-                "5-3 Mohawks H.C."
-              ],
-              "players": []
-            },
-            {
-              "cells": [
-                "3",
-                "9:40",
-                "ES",
-                "Mohawks H.C.",
-                "-",
-                "6-3 Mohawks H.C."
-              ],
-              "players": []
             }
           ]
         },
@@ -915,31 +915,11 @@
             {
               "cells": [
                 "1",
-                "3:29",
-                "ES",
-                "Brave H.C.",
-                "89 Justin Carosi ( 25 Michael Provenzano )",
-                "0-1 Brave H.C."
-              ],
-              "players": [
-                {
-                  "href": "https://www.htosports.com/teams/default.asp?s=hockey&u=BRAVESHOCKEY&p=profile&sportsHQ=BRAVESHOCKEY&playerID=354060",
-                  "name": "89 Justin Carosi"
-                },
-                {
-                  "href": "https://www.htosports.com/teams/default.asp?s=hockey&u=BRAVESHOCKEY&p=profile&sportsHQ=BRAVESHOCKEY&playerID=686216",
-                  "name": "25 Michael Provenzano"
-                }
-              ]
-            },
-            {
-              "cells": [
-                "1",
-                "3:36",
+                "9:12",
                 "ES",
                 "Brave H.C.",
                 "-",
-                "0-1 Brave H.C."
+                "0-0 Tie"
               ],
               "players": []
             },
@@ -950,7 +930,7 @@
                 "ES",
                 "Brave H.C.",
                 "34 Henry Kong ( 12 Adam Kober , Damien Pavaday )",
-                "0-2 Brave H.C."
+                "0-1 Brave H.C."
               ],
               "players": [
                 {
@@ -970,13 +950,33 @@
             {
               "cells": [
                 "1",
-                "9:12",
+                "3:36",
                 "ES",
                 "Brave H.C.",
                 "-",
-                "0-2 Brave H.C."
+                "0-1 Brave H.C."
               ],
               "players": []
+            },
+            {
+              "cells": [
+                "1",
+                "3:29",
+                "ES",
+                "Brave H.C.",
+                "89 Justin Carosi ( 25 Michael Provenzano )",
+                "0-2 Brave H.C."
+              ],
+              "players": [
+                {
+                  "href": "https://www.htosports.com/teams/default.asp?s=hockey&u=BRAVESHOCKEY&p=profile&sportsHQ=BRAVESHOCKEY&playerID=354060",
+                  "name": "89 Justin Carosi"
+                },
+                {
+                  "href": "https://www.htosports.com/teams/default.asp?s=hockey&u=BRAVESHOCKEY&p=profile&sportsHQ=BRAVESHOCKEY&playerID=686216",
+                  "name": "25 Michael Provenzano"
+                }
+              ]
             },
             {
               "cells": [
@@ -1378,33 +1378,11 @@
             {
               "cells": [
                 "1",
-                "5:10",
-                "ES",
-                "Zamboner Crew",
-                "-",
-                "1-0 Zamboner Crew"
-              ],
-              "players": []
-            },
-            {
-              "cells": [
-                "1",
-                "7:06",
-                "ES",
-                "Zamboner Crew",
-                "-",
-                "2-0 Zamboner Crew"
-              ],
-              "players": []
-            },
-            {
-              "cells": [
-                "1",
                 "9:17",
                 "ES",
                 "Brave H.C.",
                 "39 Keith Pearsoll ( 20 Stephane Saindon , 44 Alex Pagnotta )",
-                "2-1 Zamboner Crew"
+                "0-1 Brave H.C."
               ],
               "players": [
                 {
@@ -1423,8 +1401,30 @@
             },
             {
               "cells": [
+                "1",
+                "7:06",
+                "ES",
+                "Zamboner Crew",
+                "-",
+                "1-1 Tie"
+              ],
+              "players": []
+            },
+            {
+              "cells": [
+                "1",
+                "5:10",
+                "ES",
+                "Zamboner Crew",
+                "-",
+                "2-1 Zamboner Crew"
+              ],
+              "players": []
+            },
+            {
+              "cells": [
                 "2",
-                "2:57",
+                "6:39",
                 "ES",
                 "Zamboner Crew",
                 "-",
@@ -1446,7 +1446,7 @@
             {
               "cells": [
                 "2",
-                "6:39",
+                "2:57",
                 "ES",
                 "Zamboner Crew",
                 "-",
@@ -1457,8 +1457,8 @@
             {
               "cells": [
                 "3",
-                "3:10",
-                "ES",
+                "7:45",
+                "PP",
                 "Zamboner Crew",
                 "-",
                 "6-1 Zamboner Crew"
@@ -1468,8 +1468,8 @@
             {
               "cells": [
                 "3",
-                "7:45",
-                "PP",
+                "3:10",
+                "ES",
                 "Zamboner Crew",
                 "-",
                 "7-1 Zamboner Crew"
@@ -1890,24 +1890,20 @@
             {
               "cells": [
                 "1",
-                "2:25",
+                "8:44",
                 "ES",
                 "Brave H.C.",
-                "20 Stephane Saindon ( 28 Adam Brutto , 49 Sanjay Rajkumar )",
+                "89 Justin Carosi ( 39 Keith Pearsoll )",
                 "0-1 Brave H.C."
               ],
               "players": [
                 {
-                  "href": "https://www.htosports.com/teams/default.asp?s=hockey&u=BRAVESHOCKEY&p=profile&sportsHQ=BRAVESHOCKEY&playerID=738846",
-                  "name": "20 Stephane Saindon"
+                  "href": "https://www.htosports.com/teams/default.asp?s=hockey&u=BRAVESHOCKEY&p=profile&sportsHQ=BRAVESHOCKEY&playerID=354060",
+                  "name": "89 Justin Carosi"
                 },
                 {
-                  "href": "https://www.htosports.com/teams/default.asp?s=hockey&u=BRAVESHOCKEY&p=profile&sportsHQ=BRAVESHOCKEY&playerID=354054",
-                  "name": "28 Adam Brutto"
-                },
-                {
-                  "href": "https://www.htosports.com/teams/default.asp?s=hockey&u=BRAVESHOCKEY&p=profile&sportsHQ=BRAVESHOCKEY&playerID=845365",
-                  "name": "49 Sanjay Rajkumar"
+                  "href": "https://www.htosports.com/teams/default.asp?s=hockey&u=BRAVESHOCKEY&p=profile&sportsHQ=BRAVESHOCKEY&playerID=354056",
+                  "name": "39 Keith Pearsoll"
                 }
               ]
             },
@@ -1938,27 +1934,31 @@
             {
               "cells": [
                 "1",
-                "8:44",
+                "2:25",
                 "ES",
                 "Brave H.C.",
-                "89 Justin Carosi ( 39 Keith Pearsoll )",
+                "20 Stephane Saindon ( 28 Adam Brutto , 49 Sanjay Rajkumar )",
                 "0-3 Brave H.C."
               ],
               "players": [
                 {
-                  "href": "https://www.htosports.com/teams/default.asp?s=hockey&u=BRAVESHOCKEY&p=profile&sportsHQ=BRAVESHOCKEY&playerID=354060",
-                  "name": "89 Justin Carosi"
+                  "href": "https://www.htosports.com/teams/default.asp?s=hockey&u=BRAVESHOCKEY&p=profile&sportsHQ=BRAVESHOCKEY&playerID=738846",
+                  "name": "20 Stephane Saindon"
                 },
                 {
-                  "href": "https://www.htosports.com/teams/default.asp?s=hockey&u=BRAVESHOCKEY&p=profile&sportsHQ=BRAVESHOCKEY&playerID=354056",
-                  "name": "39 Keith Pearsoll"
+                  "href": "https://www.htosports.com/teams/default.asp?s=hockey&u=BRAVESHOCKEY&p=profile&sportsHQ=BRAVESHOCKEY&playerID=354054",
+                  "name": "28 Adam Brutto"
+                },
+                {
+                  "href": "https://www.htosports.com/teams/default.asp?s=hockey&u=BRAVESHOCKEY&p=profile&sportsHQ=BRAVESHOCKEY&playerID=845365",
+                  "name": "49 Sanjay Rajkumar"
                 }
               ]
             },
             {
               "cells": [
                 "2",
-                "0:02",
+                "7:03",
                 "ES",
                 "Big Bastones",
                 "-",
@@ -1969,7 +1969,7 @@
             {
               "cells": [
                 "2",
-                "7:03",
+                "0:02",
                 "ES",
                 "Big Bastones",
                 "-",
@@ -1980,44 +1980,26 @@
             {
               "cells": [
                 "3",
-                "0:10",
+                "9:20",
                 "ES",
                 "Brave H.C.",
-                "18 Jamie Rosenberg ( 67 Francesco Triumbari )",
+                "25 Michael Provenzano ( 18 Jamie Rosenberg , 20 Stephane Saindon )",
                 "2-4 Brave H.C."
               ],
               "players": [
+                {
+                  "href": "https://www.htosports.com/teams/default.asp?s=hockey&u=BRAVESHOCKEY&p=profile&sportsHQ=BRAVESHOCKEY&playerID=686216",
+                  "name": "25 Michael Provenzano"
+                },
                 {
                   "href": "https://www.htosports.com/teams/default.asp?s=hockey&u=BRAVESHOCKEY&p=profile&sportsHQ=BRAVESHOCKEY&playerID=843644",
                   "name": "18 Jamie Rosenberg"
                 },
                 {
-                  "href": "https://www.htosports.com/teams/default.asp?s=hockey&u=BRAVESHOCKEY&p=profile&sportsHQ=BRAVESHOCKEY&playerID=845364",
-                  "name": "67 Francesco Triumbari"
+                  "href": "https://www.htosports.com/teams/default.asp?s=hockey&u=BRAVESHOCKEY&p=profile&sportsHQ=BRAVESHOCKEY&playerID=738846",
+                  "name": "20 Stephane Saindon"
                 }
               ]
-            },
-            {
-              "cells": [
-                "3",
-                "3:22",
-                "ES",
-                "Big Bastones",
-                "-",
-                "3-4 Brave H.C."
-              ],
-              "players": []
-            },
-            {
-              "cells": [
-                "3",
-                "5:39",
-                "ES",
-                "Big Bastones",
-                "-",
-                "4-4 Tie"
-              ],
-              "players": []
             },
             {
               "cells": [
@@ -2026,7 +2008,7 @@
                 "ES",
                 "Brave H.C.",
                 "25 Michael Provenzano ( 44 Alex Pagnotta , 12 Adam Kober )",
-                "4-5 Brave H.C."
+                "2-5 Brave H.C."
               ],
               "players": [
                 {
@@ -2046,24 +2028,42 @@
             {
               "cells": [
                 "3",
-                "9:20",
+                "5:39",
+                "ES",
+                "Big Bastones",
+                "-",
+                "3-5 Brave H.C."
+              ],
+              "players": []
+            },
+            {
+              "cells": [
+                "3",
+                "3:22",
+                "ES",
+                "Big Bastones",
+                "-",
+                "4-5 Brave H.C."
+              ],
+              "players": []
+            },
+            {
+              "cells": [
+                "3",
+                "0:10",
                 "ES",
                 "Brave H.C.",
-                "25 Michael Provenzano ( 18 Jamie Rosenberg , 20 Stephane Saindon )",
+                "18 Jamie Rosenberg ( 67 Francesco Triumbari )",
                 "4-6 Brave H.C."
               ],
               "players": [
-                {
-                  "href": "https://www.htosports.com/teams/default.asp?s=hockey&u=BRAVESHOCKEY&p=profile&sportsHQ=BRAVESHOCKEY&playerID=686216",
-                  "name": "25 Michael Provenzano"
-                },
                 {
                   "href": "https://www.htosports.com/teams/default.asp?s=hockey&u=BRAVESHOCKEY&p=profile&sportsHQ=BRAVESHOCKEY&playerID=843644",
                   "name": "18 Jamie Rosenberg"
                 },
                 {
-                  "href": "https://www.htosports.com/teams/default.asp?s=hockey&u=BRAVESHOCKEY&p=profile&sportsHQ=BRAVESHOCKEY&playerID=738846",
-                  "name": "20 Stephane Saindon"
+                  "href": "https://www.htosports.com/teams/default.asp?s=hockey&u=BRAVESHOCKEY&p=profile&sportsHQ=BRAVESHOCKEY&playerID=845364",
+                  "name": "67 Francesco Triumbari"
                 }
               ]
             }
@@ -2574,7 +2574,7 @@
             {
               "cells": [
                 "2",
-                "0:35",
+                "9:22",
                 "ES",
                 "Mid Ice Crisis",
                 "-",
@@ -2596,7 +2596,7 @@
             {
               "cells": [
                 "2",
-                "9:22",
+                "0:35",
                 "ES",
                 "Mid Ice Crisis",
                 "-",
@@ -2607,11 +2607,42 @@
             {
               "cells": [
                 "3",
-                "0:54",
+                "8:53",
+                "ES",
+                "Brave H.C.",
+                "88 Stefano Mazzei ( 44 Alex Pagnotta )",
+                "1-4 Mid Ice Crisis"
+              ],
+              "players": [
+                {
+                  "href": "https://www.htosports.com/teams/default.asp?s=hockey&u=BRAVESHOCKEY&p=profile&sportsHQ=BRAVESHOCKEY&playerID=595514",
+                  "name": "88 Stefano Mazzei"
+                },
+                {
+                  "href": "https://www.htosports.com/teams/default.asp?s=hockey&u=BRAVESHOCKEY&p=profile&sportsHQ=BRAVESHOCKEY&playerID=354058",
+                  "name": "44 Alex Pagnotta"
+                }
+              ]
+            },
+            {
+              "cells": [
+                "3",
+                "4:22",
                 "ES",
                 "Mid Ice Crisis",
                 "-",
-                "0-5 Mid Ice Crisis"
+                "1-5 Mid Ice Crisis"
+              ],
+              "players": []
+            },
+            {
+              "cells": [
+                "3",
+                "2:40",
+                "ES",
+                "Mid Ice Crisis",
+                "-",
+                "1-6 Mid Ice Crisis"
               ],
               "players": []
             },
@@ -2622,7 +2653,7 @@
                 "ES",
                 "Brave H.C.",
                 "22 Adam Povegliano ( 44 Alex Pagnotta , 89 Justin Carosi )",
-                "1-5 Mid Ice Crisis"
+                "2-6 Mid Ice Crisis"
               ],
               "players": [
                 {
@@ -2642,44 +2673,13 @@
             {
               "cells": [
                 "3",
-                "2:40",
+                "0:54",
                 "ES",
                 "Mid Ice Crisis",
                 "-",
-                "1-6 Mid Ice Crisis"
-              ],
-              "players": []
-            },
-            {
-              "cells": [
-                "3",
-                "4:22",
-                "ES",
-                "Mid Ice Crisis",
-                "-",
-                "1-7 Mid Ice Crisis"
-              ],
-              "players": []
-            },
-            {
-              "cells": [
-                "3",
-                "8:53",
-                "ES",
-                "Brave H.C.",
-                "88 Stefano Mazzei ( 44 Alex Pagnotta )",
                 "2-7 Mid Ice Crisis"
               ],
-              "players": [
-                {
-                  "href": "https://www.htosports.com/teams/default.asp?s=hockey&u=BRAVESHOCKEY&p=profile&sportsHQ=BRAVESHOCKEY&playerID=595514",
-                  "name": "88 Stefano Mazzei"
-                },
-                {
-                  "href": "https://www.htosports.com/teams/default.asp?s=hockey&u=BRAVESHOCKEY&p=profile&sportsHQ=BRAVESHOCKEY&playerID=354058",
-                  "name": "44 Alex Pagnotta"
-                }
-              ]
+              "players": []
             }
           ]
         },
@@ -4213,6 +4213,389 @@
       ],
       "url": "https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=boxscore&sportsHQ=BRAVESHOCKEY&gameID=3375686",
       "heading": "SCORE BOARD\nREGULAR SEASON\n\t1\t2\t3\tF\n\nDateline Predators\n0\t1\t1\t2\n\nBrave H.C.\n0\t1\t1\t2\n"
+    },
+    {
+      "schedule": {
+        "href": "https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=boxscore&sportsHQ=BRAVESHOCKEY&gameID=3384272",
+        "text": "Box Score\n\t\nSun, 11/29/26\n\t\n9:00 pm\n\t\nMaplewolves\n\t\nL 4 - 1\n\t\nVaughan Sports Village - B Rink",
+        "season": "Winter 2026/2027"
+      },
+      "tables": [
+        {
+          "rows": [
+            {
+              "cells": [
+                "No",
+                "Name",
+                "POS",
+                "",
+                "GP",
+                "G",
+                "A",
+                "Pts",
+                "Pts/G",
+                "PIM",
+                "+/-",
+                "POTG"
+              ],
+              "players": []
+            },
+            {
+              "cells": [
+                "28",
+                "Brutto, Adam",
+                "LD",
+                "",
+                "1",
+                "0",
+                "0",
+                "0",
+                ".00",
+                "0",
+                "-3",
+                "0"
+              ],
+              "players": [
+                {
+                  "href": "https://www.htosports.com/teams/default.asp?t=&s=hockey&u=BRAVESHOCKEY&p=profile&sportsHQ=BRAVESHOCKEY&playerID=354054",
+                  "name": "Brutto, Adam"
+                }
+              ]
+            },
+            {
+              "cells": [
+                "89",
+                "Carosi, Justin",
+                "C",
+                "",
+                "1",
+                "0",
+                "0",
+                "0",
+                ".00",
+                "0",
+                "-3",
+                "0"
+              ],
+              "players": [
+                {
+                  "href": "https://www.htosports.com/teams/default.asp?t=&s=hockey&u=BRAVESHOCKEY&p=profile&sportsHQ=BRAVESHOCKEY&playerID=354060",
+                  "name": "Carosi, Justin"
+                }
+              ]
+            },
+            {
+              "cells": [
+                "12",
+                "Kober, Adam",
+                "LW/LD",
+                "",
+                "1",
+                "0",
+                "0",
+                "0",
+                ".00",
+                "2",
+                "-3",
+                "0"
+              ],
+              "players": [
+                {
+                  "href": "https://www.htosports.com/teams/default.asp?t=&s=hockey&u=BRAVESHOCKEY&p=profile&sportsHQ=BRAVESHOCKEY&playerID=736317",
+                  "name": "Kober, Adam"
+                }
+              ]
+            },
+            {
+              "cells": [
+                "34",
+                "Kong, Henry",
+                "F/D",
+                "",
+                "1",
+                "0",
+                "0",
+                "0",
+                ".00",
+                "0",
+                "-3",
+                "0"
+              ],
+              "players": [
+                {
+                  "href": "https://www.htosports.com/teams/default.asp?t=&s=hockey&u=BRAVESHOCKEY&p=profile&sportsHQ=BRAVESHOCKEY&playerID=846200",
+                  "name": "Kong, Henry"
+                }
+              ]
+            },
+            {
+              "cells": [
+                "44",
+                "Pagnotta, Alex",
+                "RD",
+                "",
+                "1",
+                "0",
+                "1",
+                "1",
+                "1.00",
+                "0",
+                "-3",
+                "0"
+              ],
+              "players": [
+                {
+                  "href": "https://www.htosports.com/teams/default.asp?t=&s=hockey&u=BRAVESHOCKEY&p=profile&sportsHQ=BRAVESHOCKEY&playerID=354058",
+                  "name": "Pagnotta, Alex"
+                }
+              ]
+            },
+            {
+              "cells": [
+                "0",
+                "Pavaday, Damien",
+                "F",
+                "",
+                "1",
+                "0",
+                "0",
+                "0",
+                ".00",
+                "0",
+                "-3",
+                "0"
+              ],
+              "players": [
+                {
+                  "href": "https://www.htosports.com/teams/default.asp?t=&s=hockey&u=BRAVESHOCKEY&p=profile&sportsHQ=BRAVESHOCKEY&playerID=849368",
+                  "name": "Pavaday, Damien"
+                }
+              ]
+            },
+            {
+              "cells": [
+                "22",
+                "Povegliano, Adam",
+                "F",
+                "",
+                "1",
+                "1",
+                "0",
+                "1",
+                "1.00",
+                "0",
+                "-3",
+                "1"
+              ],
+              "players": [
+                {
+                  "href": "https://www.htosports.com/teams/default.asp?t=&s=hockey&u=BRAVESHOCKEY&p=profile&sportsHQ=BRAVESHOCKEY&playerID=844036",
+                  "name": "Povegliano, Adam"
+                }
+              ]
+            },
+            {
+              "cells": [
+                "8",
+                "Provenzano, Mario",
+                "C",
+                "",
+                "1",
+                "0",
+                "0",
+                "0",
+                ".00",
+                "0",
+                "-3",
+                "0"
+              ],
+              "players": [
+                {
+                  "href": "https://www.htosports.com/teams/default.asp?t=&s=hockey&u=BRAVESHOCKEY&p=profile&sportsHQ=BRAVESHOCKEY&playerID=354045",
+                  "name": "Provenzano, Mario"
+                }
+              ]
+            },
+            {
+              "cells": [
+                "15",
+                "Rajasooriar, Krishnan",
+                "RW/RD",
+                "",
+                "1",
+                "0",
+                "0",
+                "0",
+                ".00",
+                "0",
+                "-3",
+                "0"
+              ],
+              "players": [
+                {
+                  "href": "https://www.htosports.com/teams/default.asp?t=&s=hockey&u=BRAVESHOCKEY&p=profile&sportsHQ=BRAVESHOCKEY&playerID=700877",
+                  "name": "Rajasooriar, Krishnan"
+                }
+              ]
+            },
+            {
+              "cells": [
+                "49",
+                "Rajkumar, Sanjay",
+                "D/LD",
+                "",
+                "1",
+                "0",
+                "0",
+                "0",
+                ".00",
+                "0",
+                "-3",
+                "0"
+              ],
+              "players": [
+                {
+                  "href": "https://www.htosports.com/teams/default.asp?t=&s=hockey&u=BRAVESHOCKEY&p=profile&sportsHQ=BRAVESHOCKEY&playerID=845365",
+                  "name": "Rajkumar, Sanjay"
+                }
+              ]
+            },
+            {
+              "cells": [
+                "18",
+                "Rosenberg, Jamie",
+                "C/LW",
+                "",
+                "1",
+                "0",
+                "0",
+                "0",
+                ".00",
+                "0",
+                "-3",
+                "0"
+              ],
+              "players": [
+                {
+                  "href": "https://www.htosports.com/teams/default.asp?t=&s=hockey&u=BRAVESHOCKEY&p=profile&sportsHQ=BRAVESHOCKEY&playerID=843644",
+                  "name": "Rosenberg, Jamie"
+                }
+              ]
+            },
+            {
+              "cells": [
+                "20",
+                "Saindon, Stephane",
+                "C",
+                "",
+                "1",
+                "0",
+                "1",
+                "1",
+                "1.00",
+                "0",
+                "-3",
+                "1"
+              ],
+              "players": [
+                {
+                  "href": "https://www.htosports.com/teams/default.asp?t=&s=hockey&u=BRAVESHOCKEY&p=profile&sportsHQ=BRAVESHOCKEY&playerID=738846",
+                  "name": "Saindon, Stephane"
+                }
+              ]
+            },
+            {
+              "cells": [
+                "67",
+                "Triumbari, Francesco",
+                "LD",
+                "",
+                "1",
+                "0",
+                "0",
+                "0",
+                ".00",
+                "0",
+                "-3",
+                "0"
+              ],
+              "players": [
+                {
+                  "href": "https://www.htosports.com/teams/default.asp?t=&s=hockey&u=BRAVESHOCKEY&p=profile&sportsHQ=BRAVESHOCKEY&playerID=845364",
+                  "name": "Triumbari, Francesco"
+                }
+              ]
+            },
+            {
+              "cells": [
+                "",
+                "Team Stats",
+                "",
+                "",
+                "13",
+                "1",
+                "2",
+                "3",
+                ".23",
+                "2",
+                "-39",
+                "2"
+              ],
+              "players": []
+            }
+          ]
+        },
+        {
+          "rows": [
+            {
+              "cells": [
+                "No",
+                "Name",
+                "",
+                "GP",
+                "L",
+                "GA",
+                "GAA",
+                "POTG"
+              ],
+              "players": []
+            },
+            {
+              "cells": [
+                "0",
+                "Galdenzi, Robbie",
+                "",
+                "1",
+                "1",
+                "4",
+                "4.00",
+                "1"
+              ],
+              "players": [
+                {
+                  "href": "https://www.htosports.com/teams/default.asp?t=&s=hockey&u=BRAVESHOCKEY&p=profile&sportsHQ=BRAVESHOCKEY&playerID=831410",
+                  "name": "Galdenzi, Robbie"
+                }
+              ]
+            },
+            {
+              "cells": [
+                "",
+                "Team Stats",
+                "",
+                "1",
+                "1",
+                "4",
+                "4.00",
+                "1"
+              ],
+              "players": []
+            }
+          ]
+        }
+      ],
+      "url": "https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=boxscore&sportsHQ=BRAVESHOCKEY&gameID=3384272",
+      "heading": "SCORE BOARD\nREGULAR SEASON\n\t1\t2\t3\tOT\t2OT\tF\n\nMaplewolves\n0\t4\t0\t0\t0\t4\n\nBrave H.C.\n1\t0\t0\t0\t0\t1\n"
     }
   ]
 }

@@ -69,6 +69,16 @@ on:
       - 'tests/test_watch_historical_evidence.js'
       - 'tests/watch_historical_browser_qa.cjs'
       - 'tests/fixtures/record-refresh-*.html'
+      - 'scripts/refresh_brave_source_bundle.py'
+      - 'scripts/check_brave_hosted_bundle.py'
+      - 'scripts/refresh_verified_hto_player_actuals_hourly.py'
+      - 'scripts/build_hto_verified_player_appearances_v366.py'
+      - 'scripts/build_hto_cross_season_appearances_v367.py'
+      - 'scripts/hockeyos-dispersion-v365.cjs'
+      - 'tests/test_brave_source_bundle.py'
+      - 'widgets/projection.json'
+      - 'widgets/player-career-insights.json'
+      - 'widgets/league-game-formats.json'
       - '.github/workflows/brave-record-source-refresh.yml'
 permissions:
   contents: write
@@ -79,19 +89,24 @@ concurrency:
   cancel-in-progress: false
 jobs:
   refresh:
-    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository)
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository))
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     outputs:
-      changed: ${{ steps.commit.outputs.changed }}
+      deploy_needed: ${{ steps.commit.outputs.deploy_needed }}
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
+      - name: Confirm latest main before source and test work
+        run: git pull --ff-only origin main
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install 'requests>=2.31,<3' 'beautifulsoup4>=4.12,<5'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: pip install 'requests==2.32.5' 'beautifulsoup4==4.14.2'
       - name: Validate source parsing and preservation rules
         run: python -m unittest discover -s tests -p test_record_source_refresh.py
       - name: Validate private milestone-to-record review contract (no publication)
@@ -142,8 +157,14 @@ jobs:
         run: python -m unittest discover -s tests -p test_plan03_composite_497_cell_readback.py
       - name: Validate integrated 497-cell fullcalculation source and no-publication contract (offline)
         run: python -m unittest discover -s tests -p test_plan03_integrated_497_fullcalc.py
-      - name: Read public HTO results and published records
-        run: python scripts/refresh_record_sources.py
+      - name: Reconcile coupled HTO sources in one staging checkout
+        run: |
+          python -m unittest discover -s tests -p test_hourly_hto_player_actuals.py
+          python scripts/refresh_brave_source_bundle.py
+          # Validate the rebuilt bundle, not the potentially stale incoming one.
+          python -m unittest discover -s tests -p test_brave_source_bundle.py
+          python -m unittest tests.test_hto_verified_player_appearances_v366 tests.test_hto_cross_season_appearances_v367 -q
+          node --test tests/test_bio_form_v364.cjs tests/test_bio_cross_season_v367.cjs tests/test_hockeyos_dispersion_v365.cjs tests/test_eng61_v368_band_confidence.cjs
       - name: Recalculate complete-ledger record candidates
         run: python scripts/build_automatic_record_candidates.py
       - name: Reconcile Highlights source hashes and record-set/tied proof against accepted HTO source
@@ -155,6 +176,18 @@ jobs:
           node scripts/test_record_set_tied_source_parity.cjs
       - name: Verify all player profile displays
         run: node scripts/test-player-highlights-v2.cjs
+      - name: Summarize verified source and independent release holds
+        if: always()
+        shell: bash
+        run: |
+          if [ -f build/record-refresh/bundle-receipt.json ]; then
+            echo '### Brave H.C. source bundle' >> "$GITHUB_STEP_SUMMARY"
+            echo '~~~json' >> "$GITHUB_STEP_SUMMARY"
+            cat build/record-refresh/bundle-receipt.json >> "$GITHUB_STEP_SUMMARY"
+            echo '~~~' >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo 'Source bundle not reached; inspect the failed preflight step.' >> "$GITHUB_STEP_SUMMARY"
+          fi
       - name: Store refresh evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -165,21 +198,35 @@ jobs:
             docs/hto-highlights-rollout/261020_Automatic_Record_Candidates.json
             docs/hto-highlights-rollout/261020_Automatic_Record_Candidates.md
           retention-days: 30
-      - name: Commit verified sources and published record feeds
+      - name: Commit the verified coupled source bundle
         id: commit
         shell: bash
         run: |
-          git add docs/hto-highlights-rollout/261020_Historical_Boxscore_Index.json docs/hto-highlights-rollout/game-audit-evidence/live_boxscores.json docs/hto-highlights-rollout/261020_Automatic_Record_Candidates.json docs/hto-highlights-rollout/261020_Automatic_Record_Candidates.md widgets/history-records.json widgets/player-record-book.json docs/261028_Highlights_109_Profile_Parity_Register.json docs/261028_Highlights_109_Profile_Source_Parity_Audit.md
+          set -euo pipefail
+          git add docs/hto-highlights-rollout/261020_Historical_Boxscore_Index.json docs/hto-highlights-rollout/game-audit-evidence/live_boxscores.json docs/hto-highlights-rollout/261020_Automatic_Record_Candidates.json docs/hto-highlights-rollout/261020_Automatic_Record_Candidates.md widgets/history-records.json widgets/player-record-book.json widgets/player-actuals-hourly.json widgets/player-form-appearances-v364.json widgets/player-form-cross-season-v367.json widgets/hockeyos-team-dispersion-v365.json docs/261028_Highlights_109_Profile_Parity_Register.json docs/261028_Highlights_109_Profile_Source_Parity_Audit.md
+          git diff --cached --check
           if ! git diff --cached --quiet; then
             git config user.name 'BruTTech Record Refresh'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
             git commit -m 'Refresh verified HTO record sources and profile feeds'
             git push origin HEAD:main
-            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "deploy_needed=true" >> "$GITHUB_OUTPUT"
+          elif python scripts/check_brave_hosted_bundle.py; then
+            echo "deploy_needed=false" >> "$GITHUB_OUTPUT"
+          else
+            readback_status=$?
+            # A previous commit may have succeeded but deployment failed.
+            # Repair confirmed hosted drift, not an inaccessible network.
+            if [ "$readback_status" -eq 2 ]; then
+              echo "deploy_needed=true" >> "$GITHUB_OUTPUT"
+            else
+              echo "Hosted verification unavailable; retain current site and retry on next scheduled run." >&2
+              exit "$readback_status"
+            fi
           fi
   deploy:
     needs: refresh
-    if: needs.refresh.outputs.changed == 'true'
+    if: needs.refresh.outputs.deploy_needed == 'true'
     runs-on: ubuntu-latest
     concurrency:
       group: pages
@@ -191,9 +238,27 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Check the current main source bundle before hosting
+        run: python scripts/refresh_brave_source_bundle.py --check --receipt "${RUNNER_TEMP}/brave-bundle-predeploy.json"
+      - name: Preserve the public lineup privacy gate
+        run: node --test tests/test_lineup_availability_snapshot.cjs
+      - name: Package only tracked release bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/brave-pages"
+          git archive HEAD | tar -x -C "$RUNNER_TEMP/brave-pages"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: '.'
+          path: ${{ runner.temp }}/brave-pages
       - uses: actions/deploy-pages@v4
         id: deployment
+      - name: Verify actual hosted source parity after deployment
+        run: python scripts/check_brave_hosted_bundle.py --attempts 5

@@ -5,6 +5,10 @@ const fs=require('node:fs'),path=require('node:path'),http=require('node:http');
 const {chromium}=require(process.env.BRAVE_PLAYWRIGHT_MODULE||'playwright');
 const root=path.resolve(__dirname,'..');
 const archive=JSON.parse(fs.readFileSync(path.join(root,'widgets/player-career-insights.json'),'utf8'));
+const currentSource=require('../widgets/player-actuals-hourly.json');
+const projectionSource=require('../widgets/projection.json');
+const actualCarosi=currentSource.players.find(p=>p.name==='Carosi, Justin');
+const projectedCarosi=projectionSource.players.find(p=>p.name==='Carosi, Justin');
 const server=http.createServer((req,res)=>{
  const f=path.resolve(root,'.'+new URL(req.url,'http://localhost').pathname);
  if(!f.startsWith(root+path.sep)){res.writeHead(403);return res.end()}
@@ -42,10 +46,12 @@ const server=http.createServer((req,res)=>{
     if(kind==='skater'){
      assert.equal(current,5);
      const vals=await page.locator('#bioCurrentActuals .bio-outlook-value').allInnerTexts();
-     assert.deepEqual(vals,['5','4','1','5','1.00']);
+     assert.deepEqual(vals,[actualCarosi.gp,actualCarosi.g,actualCarosi.a,actualCarosi.pts].map(String)
+       .concat((actualCarosi.pts/actualCarosi.gp).toFixed(2)));
      const model=await page.locator('#bioProjectionCards .value').allInnerTexts();
-     assert.deepEqual(model,['23','13','11','24','1.06']);
-     assert.equal(await page.locator('#bioCareerModelRate').innerText(),'1.14');
+     assert.deepEqual(model,[projectedCarosi.gp,projectedCarosi.g,projectedCarosi.a,projectedCarosi.pts].map(x=>x.toFixed(0))
+       .concat(projectedCarosi.ptsPerGame.toFixed(2)));
+     assert.equal(await page.locator('#bioCareerModelRate').innerText(),projectedCarosi.trendInputs.careerScoringRate.toFixed(2));
      assert.match(await page.locator('#bioCareerModelBasis').innerText(),/Summer \+ Winter history.*Winter-equivalent/);
      const order=await page.evaluate(()=>['bioSeasonCurrent','bioProjectionCards','bioCareerModelStrip','bioProjectionSummarySlot'].map(id=>{
       const r=document.getElementById(id).getBoundingClientRect();return {id,y:Math.round(r.top),bottom:Math.round(r.bottom)};

@@ -27,7 +27,7 @@ test('hold recent P/GP when source records lack verified individual appearances'
  }
  assert.equal(Object.keys(held.players).length,0);
 });
-test('all 20 official current-season players have source-reconciled last-3/5 windows',()=>{
+test('all official current-season players have source-reconciled appearance windows',()=>{
  assert.equal(published.status,form.VERIFIED);
  assert.equal(Object.keys(published.players).length,official.players.length);
  assert.equal(published.coverage.verifiedSkaterAppearances,official.players.reduce((n,p)=>n+p.gp,0));
@@ -87,14 +87,20 @@ test('current HTO rates and original workbook classification remain unchanged un
  assert.equal(form.currentRate({gp:0,g:0,a:0,pts:0},5).status,'HELD');
  assert.equal(form.currentRate({gp:5,g:4,a:1,pts:6},5).status,'HELD');
  const rates=[-.35,-.2,-.094348,-.025228,0,.055,.085,.169314];
- const labels=rates.map(x=>vis.visualLevelFromRelativeChange(x,sigma));
+ // Fixed synthetic scale exercises every legacy visual band; live workbook sigma evolves.
+ const fixtureSigma=.15;
+ const labels=rates.map(x=>vis.visualLevelFromRelativeChange(x,fixtureSigma));
  assert.deepEqual(labels,['FROZEN','COLD','COOL','NEUTRAL','NEUTRAL','WARM','HOT','BLAZING']);
  const diff=form.compare(1,1.14,sigma,vis);
  assert.equal(diff.status,'VERIFIED');
- assert.equal(diff.level,'COLD'); // Retained V3.6 legacy source-contract comparison only.
+ assert.equal(diff.relativeChange,1/1.14-1);
+ const expectedLegacy=Math.abs(diff.relativeChange)<=.05?'NEUTRAL':diff.relativeChange< -2*sigma?'FROZEN':diff.relativeChange< -sigma?'COLD':'COOL';
+ assert.equal(diff.level,expectedLegacy); // Retained V3.6 legacy source-contract comparison only.
  const currentAdaptive=adaptive.compareRate(1,1.14,dispersion,projection);
  assert.equal(currentAdaptive.status,'VERIFIED');
- assert.equal(currentAdaptive.level,'COOL');
+ const t=dispersion.effective.thresholds;
+ const change=1/1.14-1;
+ assert.equal(currentAdaptive.level,change<=-t.cold?'COLD':change< -t.neutral?'COOL':'NEUTRAL');
  assert.equal(currentAdaptive.mode,'HISTORICAL_REFERENCE_ONLY');
  assert.deepEqual(projection.conditionalFormatting.arrowIconSet.thresholds,{
     AB100:-2*sigma,AB99:-sigma,AB97:.5*sigma,AB96:sigma

@@ -12,16 +12,17 @@ const server=http.createServer((req,res)=>{
 });
 const proposal=require('../widgets/projection.json'),disp=require('../widgets/hockeyos-team-dispersion-v365.json');
 const adapt=require('../widgets/hockeyos-adaptive-trend-v365.js');
+const workbook=require('../widgets/player-bio-projection-trend.js');
 const appearances=require('../widgets/player-form-appearances-v364.json');
 const crossSeason=require('../widgets/player-form-cross-season-v367.json');
 const official=require('../widgets/player-actuals-hourly.json');
 const recent=require('../widgets/player-bio-form-model-v364.js');
 const cases=[
- {id:'354060',name:'Carosi, Justin',display:'NEUTRAL',source:'Neutral',gp:5,shared:false},
- {id:'738846',name:'Saindon, Stephane',display:'COOL',source:'Neutral',gp:4,shared:false},
- {id:'354045',name:'Provenzano, Mario',display:'COLD',source:'Cool',gp:5,shared:true},
- {id:'354058',name:'Pagnotta, Alex',display:'HOT',source:'Hot',gp:5,shared:false},
- {id:'586425',name:'Duffy, Lorcan',display:'COLD',source:'Cool',gp:1,shared:true}
+ {id:'354060',name:'Carosi, Justin'},
+ {id:'738846',name:'Saindon, Stephane'},
+ {id:'354045',name:'Provenzano, Mario'},
+ {id:'354058',name:'Pagnotta, Alex'},
+ {id:'586425',name:'Duffy, Lorcan'}
 ];
 (async()=>{
  await new Promise(ok=>server.listen(0,'127.0.0.1',ok));
@@ -58,25 +59,32 @@ const cases=[
        order:[...document.querySelector('#bioProjectionSection').children].map(n=>n.id||n.className),
        overflow:document.documentElement.scrollWidth>innerWidth+1};
      });
-     const expected=adapt.classify(proposal.players.find(p=>p.name===x.name),proposal,disp);
-     assert.equal(b.source,x.source);assert.equal(b.label,x.display);
-     assert.ok(b.word.startsWith(x.display+' · '));
+     const row=proposal.players.find(p=>p.name===x.name);
+     const expected=adapt.classify(row,proposal,disp),original=workbook.classify(row,proposal);
+     const display=expected.level,evidence=expected.evidence;
+     assert.equal(expected.status,'VERIFIED');
+     assert.equal(b.source,original.name);assert.equal(b.label,display);
+     assert.ok(b.word.startsWith(display+' · '));
      assert.ok(Math.abs(b.angle-expected.angle)<1e-6);
      assert.ok(Math.abs(b.angle-b.rotAngle)<1e-8);
      assert.equal(b.modelMode,'HISTORICAL_REFERENCE_ONLY');
-     assert.equal(b.panel,x.display.toLowerCase());
-     assert.equal(b.evidenceGP,String(x.gp));
-     assert.equal(b.evidenceShared,String(x.shared));
-     if(['COLD','HOT'].includes(x.display))assert.ok(b.bandIntensity>=.78,'extreme artwork must have pronounced colour');
-     if(x.display==='NEUTRAL')assert.equal(b.bandIntensity,0);
-     if(['COOL','WARM'].includes(x.display))assert.ok(b.bandIntensity>=.1&&b.bandIntensity<=.7);
-     assert.ok(b.evidenceText?.includes(String(x.gp)+' verified GP'));
-     assert.ok(b.evidenceText?.includes(x.shared?'shared zero-scoring model output':'Evidence:'));
+     assert.equal(b.panel,display.toLowerCase());
+     assert.equal(b.evidenceTier,evidence.tier);
+     assert.equal(b.evidenceGP,evidence.verifiedGP===null?'':String(evidence.verifiedGP));
+     assert.equal(b.evidenceShared,String(evidence.sharedZeroScoringOutput));
+     if(['COLD','HOT'].includes(display))assert.ok(b.bandIntensity>=.78,'extreme artwork must have pronounced colour');
+     if(display==='NEUTRAL')assert.equal(b.bandIntensity,0);
+     if(['COOL','WARM'].includes(display))assert.ok(b.bandIntensity>=.1&&b.bandIntensity<=.7);
+     if(evidence.status==='VERIFIED'){
+      assert.ok(b.evidenceText?.includes(String(evidence.verifiedGP)+' verified GP'));
+      assert.equal(b.evidenceText.includes('shared zero-scoring model output'),evidence.sharedZeroScoringOutput);
+     }else assert.match(b.evidenceText,/GP evidence unavailable/);
      assert.deepEqual(b.order.slice(0,2),['bio-projection-hero','bioProjectionSummarySlot']);
      assert.equal(await page.locator('.bio-projection-hero > #bioCareerModelStrip').count(),1,
        'The career reference stays inside the projected-season card');
-     if(b.pct<0)assert.ok(b.tipDeltaY>0.15,'negative arrowhead must be below center, including compact centered icons');
-     if(b.pct>0)assert.ok(b.tipDeltaY< -0.15,'positive arrowhead must be above center, including compact centered icons');
+     if(display==='NEUTRAL')assert.ok(Math.abs(b.angle-90)<=5.00001,'near-horizontal geometry has no artificial pixel minimum');
+     else if(b.pct<0)assert.ok(b.tipDeltaY>0.15,'negative arrowhead must be below center');
+     else if(b.pct>0)assert.ok(b.tipDeltaY< -0.15,'positive arrowhead must be above center');
      assert.equal(b.overflow,false);
      assert.deepEqual(errors,[]);
      if(width===390&&x.id==='738846'&&process.env.BRAVE_ENG61_SHOTS)
@@ -124,33 +132,33 @@ const cases=[
    const errors=[];page.on('pageerror',e=>errors.push(e.message));
    await page.route('**/*',r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
    try{
+    // Homepage is actuals-only while the workbook projection is held.
+    // Freeze browser time to the accepted source rather than relaxing freshness.
+    await page.clock.setFixedTime(new Date(Date.parse(official.asOf)+60_000));
     await page.goto(base+'/widgets/home-panels.html?panel=projection',{waitUntil:'domcontentloaded'});
-    await page.locator('#trend-legend .home-trend-key').first().waitFor({timeout:15000});
+    await page.waitForFunction(()=>document.querySelector('#projection-state').textContent.includes('HTO ACTUALS CURRENT'));
     const h=await page.evaluate(()=>{
-     const rows=[...document.querySelectorAll('#projection-rows tr:not(.details)')];
-     const player=name=>{const r=rows.find(x=>x.textContent.includes(name));
-      const b=r?.querySelector('.v365-adaptive');return {
-       word:r?.querySelector('.home-level-word')?.textContent,
-       level:b?.dataset.visualLevel,
-       angle:b?.dataset.deg,
-       source:r?.querySelector('.trend-button')?.dataset.workbookCategory};};
-     const shell=document.querySelector('.shell');
-     const table=document.querySelector('.projection-table');
-     return{total:rows.length,legend:[...document.querySelectorAll('#trend-legend .home-trend-key')].map(x=>x.textContent),
-      stephane:player('Stephane Saindon'),alex:player('Alex Pagnotta'),
-      dsStatus:document.querySelector('#homeTeamDispersion').dataset.status,
+     const rows=[...document.querySelectorAll('#projection-rows tr')];
+     const shell=document.querySelector('.shell'),table=document.querySelector('.projection-table');
+     return {rows:rows.map(r=>[...r.cells].slice(1,5).map(c=>Number(c.textContent))),
+      trends:rows.map(r=>r.cells[6].textContent),
+      badges:document.querySelectorAll('#projection-rows .v365-adaptive').length,
+      legendHidden:document.querySelector('.projection-legend-disclosure').hidden,
+      note:document.querySelector('#projection-note').textContent,
+      games:Number(document.querySelector('#proj-games').textContent),
       overflow:shell.scrollWidth>shell.clientWidth+1,
       tableOverflow:table.scrollWidth>table.clientWidth+1};
     });
-    assert.equal(h.total,22);assert.deepEqual(h.legend,['COLD','COOL','NEUTRAL','WARM','HOT']);
-    assert.equal(h.stephane.word,'COOL');assert.equal(h.stephane.source,'Neutral');
-    assert.equal(h.alex.word,'HOT');assert.equal(h.alex.source,'Hot');
-    assert.equal(h.dsStatus,'HISTORICAL_REFERENCE_ONLY');
+    const source=official.players.slice().sort((a,b)=>a.name.localeCompare(b.name));
+    assert.deepEqual(h.rows,source.map(p=>[p.gp,p.g,p.a,p.pts]));
+    assert.equal(h.games,official.teamGP);
+    assert.ok(h.trends.every(t=>t==='Held'));
+    assert.equal(h.badges,0);
+    assert.equal(h.legendHidden,true);
+    assert.match(h.note,/Forecasts, projected ranking and trend labels are withheld/);
     assert.equal(h.overflow,false);assert.equal(h.tableOverflow,false);
     assert.deepEqual(errors,[]);
-    if(width===390&&process.env.BRAVE_ENG61_SHOTS)
-     await page.screenshot({path:path.join(process.env.BRAVE_ENG61_SHOTS,'ENG61-home-390.png'),fullPage:true});
-    results.push({width,surface:'home',stephane:h.stephane,alex:h.alex});
+    results.push({width,surface:'home',skaters:h.rows.length,forecast:'HELD'});
    }catch(e){failures.push({width,surface:'home',reason:e.message});}
    finally{await page.close();}
   }

@@ -34,6 +34,31 @@ def fixture():
     return stat,score
 
 class PublisherContract(unittest.TestCase):
+    def test_expanded_native_team_summary(self):
+        stats,scores=fixture()
+        expanded=stats.replace("<td>PPO</td><td>PK%</td>",
+            "<td>PPO</td><td>PP%</td><td>PK%</td><td>PIM</td>").replace(
+            "<td>1</td><td>75%</td>","<td>1</td><td>20%</td><td>75%</td><td>4</td>")
+        self.assertEqual(mod.signature(mod.parse(expanded,scores)),mod.signature(mod.parse(stats,scores)))
+        with self.assertRaisesRegex(mod.SourceHold,"HTO_TEAM_BOARD_ROW_WIDTH"):
+            mod.parse(expanded.replace("<td>75%</td><td>4</td>","<td>75%</td>"),scores)
+        with self.assertRaisesRegex(mod.SourceHold,"HTO_TEAM_BOARD_MISSING"):
+            mod.parse(expanded.replace("<td>GF</td>","<td>Goals</td>"),scores)
+    def test_spelling_correction_needs_exact_profile_id_and_per_player_parity(self):
+        stats,scores=fixture()
+        stats=stats.replace("Player00, Test",'<a href="default.asp?u=BRAVESHOCKEY&p=profile&playerID=849368">Pavaday, Damien</a>')
+        d=mod.parse(stats,scores)
+        previous=copy.deepcopy(d)
+        previous["players"][0]["name"]="Pavaday, Damian"
+        self.assertTrue(mod.confirmed_native_name_correction(stats,d))
+        self.assertFalse(mod.confirmed_native_name_correction(stats.replace("849368","849369"),d))
+        self.assertFalse(mod.confirmed_native_name_correction(stats.replace("default.asp?","https://example.com/teams/default.asp?"),d))
+        with self.assertRaisesRegex(mod.SourceHold,"HTO_ROSTER_REMOVED"):
+            mod.decide(d,previous)
+        self.assertEqual(mod.decide(d,previous,confirmed_name_correction=True),"UPDATED_VERIFIED")
+        previous["players"][0]["gp"]+=1
+        with self.assertRaisesRegex(mod.SourceHold,"HTO_PLAYER_GP_CORRECTION"):
+            mod.decide(d,previous,confirmed_name_correction=True)
     def test_valid_parity(self):
         stats,scores=fixture()
         d=mod.parse(stats,scores,dt.datetime(2026,10,27,tzinfo=dt.timezone.utc))

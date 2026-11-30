@@ -59,7 +59,10 @@ const tests=[
    assert.ok(review.rationale.includes("four weekly observations"));
  }],
  ["Weekly base has no invented change from an unavailable prior week",()=>{
-   const braves=model.plain(league,archive,"Braves HC",links);
+   const seeded=structuredClone(league);
+   seeded.weeklyLedger.weeks=seeded.weeklyLedger.weeks.slice(-1);
+   seeded.weeklyLedger.weeksRecorded=1;
+   const braves=model.plain(seeded,archive,"Braves HC",links);
    assert.equal(braves.weekly.count,1);
    assert.equal(braves.weekly.delta,null);
    assert.equal(braves.weekly.latest.team.contextIndex,

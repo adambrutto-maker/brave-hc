@@ -175,8 +175,7 @@ def build(master,scores,official_stats,prior_four,league,proof,book):
     archives.extend(byname[k] for k in baseline_archives if k not in AUDITED)
     entries.extend(archives)
     require(len({x["name"] for x in entries})==len(entries) and
-            len(entries)==len(division_names)+len(archives) and
-            len(division_names)==7,
+            len(entries)==len(division_names)+len(archives),
             "QUALIFIED_DIVISION_AND_SEASON_ARCHIVE_DUPLICATE")
     for x in entries:
         x.setdefault("membershipStatus","CURRENT_DIVISION")

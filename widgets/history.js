@@ -63,7 +63,12 @@ function updateTab() {
 // public season statistics. Year-only Winter awards have ambiguous start/end
 // years and intentionally remain career-profile links.
 function confirmedSummerSeason(group, item) {
- if(!/\bsummer\b/i.test(group.category||''))return null;
+ const awardSeason=state.view==='awards'
+  ? /^\s*\d{4}\s+-\s+.+?\s+-\s+(Summer|Winter)\s*\|/i.exec(String(item))?.[1]?.toLowerCase()
+  : null;
+ const categorySeason=/\bsummer\b/i.test(group.category||'')?'summer':
+  /\bwinter\b/i.test(group.category||'')?'winter':null;
+ if(awardSeason ? awardSeason!=='summer'||categorySeason==='winter' : categorySeason!=='summer')return null;
  const years=[...String(item).matchAll(/\b(?:19|20)\d{2}\b/g)].map(m=>m[0]);
  const unique=[...new Set(years)];
  if(unique.length!==1)return null;

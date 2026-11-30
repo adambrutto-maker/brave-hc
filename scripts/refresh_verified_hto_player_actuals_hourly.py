@@ -14,7 +14,7 @@ from pathlib import Path
 import re
 import sys
 import tempfile
-from urllib.parse import urlencode
+from urllib.parse import parse_qs, urljoin, urlparse
 
 import requests
 from bs4 import BeautifulSoup
@@ -26,9 +26,12 @@ STAT_URL="https://www.htosports.com/teams/default.asp?p=stats&s=hockey&u=BRAVESH
 SCORES_URL="https://www.htosports.com/teams/default.asp?p=scores&s=hockey&u=BRAVESHOCKEY"
 HEADER=["No","Name","POS","","GP","G","A","Pts"]
 SCORE_HEADS=(["REGULAR SEASON","1","2","3","F"],["REGULAR SEASON","1","2","3","OT","2OT","F"])
-TEAM_HEAD=["GP","GF","GA","PPO","PK%"]
+TEAM_HEADS=(["GP","GF","GA","PPO","PK%"],["GP","GF","GA","PPO","PP%","PK%","PIM"])
 OUTPUT=ROOT/"widgets/player-actuals-hourly.json"
 BASELINE=ROOT/"widgets/player-actuals.json"
+CORRECTED_PLAYER_ID="849368"
+LEGACY_PLAYER_NAME="Pavaday, Damian"
+CURRENT_PLAYER_NAME="Pavaday, Damien"
 
 class SourceHold(ValueError):
     pass
@@ -91,10 +94,11 @@ def parse(stats_html,scores_html,read_at=None):
     require(all(sum(p[key] for p in players)==team[key] for key in ("g","a","pts")),
             "HTO_SKATER_TO_TEAM_TOTALS_DRIFT")
 
-    board=[table for table in tables if table and table[0]==TEAM_HEAD]
+    board=[table for table in tables if table and table[0] in TEAM_HEADS]
     require(len(board)==1,"HTO_TEAM_BOARD_MISSING")
     require(len(board[0])==2,"HTO_TEAM_BOARD_ROW_COUNT")
     totals=board[0][1]
+    require(len(totals)==len(board[0][0]),"HTO_TEAM_BOARD_ROW_WIDTH")
     require(all(re.fullmatch(r"\d+",v) for v in totals[:3]),"HTO_TEAM_GP_GF_GA_NONINTEGER")
     gp,gf,ga=map(int,totals[:3])
     require(gp==team["gp"] and gf==team["g"],"HTO_STATS_TEAM_TOTAL_MISMATCH")
@@ -134,7 +138,27 @@ def signature(x):
           "teamGA","teamGoals","teamAssists","teamPlayerPoints","playerCount","players")
     return json.dumps({k:x.get(k) for k in cols},sort_keys=True,separators=(",",":"))
 
-def decide(proposed,previous,correction_evidence=None):
+def confirmed_native_name_correction(stats_html,proposed):
+    # Check the documented correction against the exact native skater row and
+    # stable profile ID. A similar name, rival profile, or duplicate is not proof.
+    names={p["name"] for p in proposed["players"]}
+    if CURRENT_PLAYER_NAME not in names or LEGACY_PLAYER_NAME in names:return False
+    soup=BeautifulSoup(stats_html,"html.parser")
+    tables=[t for t in soup.find_all("table") if (r:=rows(t)) and r[0][:len(HEADER)]==HEADER]
+    if len(tables)!=1:return False
+    matches=[]
+    for row in tables[0].find_all("tr"):
+        columns=row.find_all(["td","th"],recursive=False)
+        if len(columns)<2 or text(columns[1])!=CURRENT_PLAYER_NAME:continue
+        matches.extend(columns[1].find_all("a",href=True))
+    if len(matches)!=1 or text(matches[0])!=CURRENT_PLAYER_NAME:return False
+    u=urlparse(urljoin(BASE,matches[0]["href"]))
+    q=parse_qs(u.query)
+    return (u.scheme=="https" and u.netloc in ("www.htosports.com","htosports.com")
+            and u.path=="/teams/default.asp" and q.get("u")==["BRAVESHOCKEY"]
+            and q.get("p")==["profile"] and q.get("playerID")==[CORRECTED_PLAYER_ID])
+
+def decide(proposed,previous,correction_evidence=None,confirmed_name_correction=False):
     if previous is None:return "NEW_VERIFIED"
     require(previous.get("schema")==proposed["schema"] and
             previous.get("status")=="VERIFIED_HTO_CURRENT" and
@@ -145,10 +169,15 @@ def decide(proposed,previous,correction_evidence=None):
                 proposed["teamGA"]>=previous["teamGA"],
                 "CURRENT_SEASON_TEAM_TOTAL_REGRESSION_REVIEW")
         by_name={x["name"]:x for x in proposed["players"]}
+        former_names={x["name"] for x in previous["players"]}
         for old in previous["players"]:
             if old["gp"]>0:
-                require(old["name"] in by_name,"HTO_ROSTER_REMOVED_PUBLISHED_PLAYER_REVIEW")
-                new=by_name[old["name"]]
+                name=old["name"]
+                if (confirmed_name_correction and name==LEGACY_PLAYER_NAME and
+                    name not in by_name and CURRENT_PLAYER_NAME not in former_names):
+                    name=CURRENT_PLAYER_NAME
+                require(name in by_name,"HTO_ROSTER_REMOVED_PUBLISHED_PLAYER_REVIEW")
+                new=by_name[name]
                 require(new["gp"]>=old["gp"],"HTO_PLAYER_GP_CORRECTION_REQUIRES_REVIEW")
                 newer_baseline=(correction_evidence is not None and
                     correction_evidence.get("status")=="VERIFIED_HTO_CURRENT" and
@@ -157,7 +186,7 @@ def decide(proposed,previous,correction_evidence=None):
                     correction_evidence.get("asOf","")>previous.get("asOf","") and
                     correction_evidence.get("asOf","")<=proposed["asOf"])
                 verified_rows={p["name"]:p for p in correction_evidence.get("players",[])} if newer_baseline else {}
-                confirmed=verified_rows.get(old["name"],{})
+                confirmed=verified_rows.get(name,{})
                 for stat in ("g","a","pts"):
                     if new[stat]<old[stat]:
                         require(newer_baseline and confirmed and
@@ -182,9 +211,10 @@ def run(output,receipt,check_only=False):
     if output.resolve()==BASELINE.resolve():
         raise SourceHold("REFUSE_TO_OVERWRITE_SOURCE_QUALIFIED_PLAYER_ACTUALS")
     baseline=json.loads(BASELINE.read_text(encoding="utf-8")) if BASELINE.exists() else None
-    if baseline is not None:decide(proposal,baseline)
+    name_correction=confirmed_native_name_correction(stats,proposal)
+    if baseline is not None:decide(proposal,baseline,confirmed_name_correction=name_correction)
     old=json.loads(output.read_text(encoding="utf-8")) if output.exists() else None
-    status=decide(proposal,old,correction_evidence=baseline)
+    status=decide(proposal,old,correction_evidence=baseline,confirmed_name_correction=name_correction)
     summary={"status":status,"checkedAtUTC":proposal["asOf"],
              "source":"HTO_PUBLIC_STATS_AND_FINAL_SCORES",
              "teamGP":proposal["teamGP"],"teamGF":proposal["teamGF"],

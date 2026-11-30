@@ -13,9 +13,9 @@ assert.ok(![...idx.values()].some(x=>/VAHL|YOT|oldtimers|NYO/i.test(x.division))
 const all=model.allTeams(league,roster,archive);
 assert.equal(all.length,22);
 assert.equal(new Set(all.map(t=>t.teamId)).size,22);
-assert.equal(all.reduce((n,x)=>n+x.rosterCount,0),348);
+assert.equal(all.reduce((n,x)=>n+x.rosterCount,0),roster.currentPlayerObservations);
 const braves=all.find(x=>x.name==="Braves HC");
-assert.equal(braves.rosterCount,21);
+assert.equal(braves.rosterCount,roster.teams.find(t=>t.sourceTeamId===braves.teamId).players.length);
 assert.ok(braves.historicalLinkedGP>0&&braves.rosteredHistoricalIDs>0);
 assert.ok(braves.historicalComparisonSupported);
 assert.equal(braves.unverifiedAttendance,true);
@@ -74,6 +74,6 @@ for(const html of ["league-intelligence.html","division-fit-lab.html"]){
  assert.match(h,/roster-era-view\.js\?v=/);
  assert.match(h,/roster-era-view\.css\?v=/);
 }
-console.log("ROSTER_ERA_MODEL_PASS",{currentTeams:all.length,currentPlayers:348,
+console.log("ROSTER_ERA_MODEL_PASS",{currentTeams:all.length,currentPlayers:roster.currentPlayerObservations,
  historicalQualifiedTeamEntries:idx.size,returningHistoricalTeamSources:braves.historicalSourceTeams,
  zeroHistoryTeams:noHistory.map(x=>x.name),season2017Weight:older.recencyWeight});

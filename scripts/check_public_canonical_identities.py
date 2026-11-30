@@ -54,8 +54,8 @@ def validate(standings,opponents,proof,html,js,now=None,check_fresh=False):
             standings.get("division")=="Cristillo" and standings.get("team")==LEAGUE,
             "SVHL_SOURCE_IDENTIFIER_MUST_REMAIN_UNCHANGED")
     teams=standings.get("teams")
-    require(isinstance(teams,list) and len(teams)==8 and
-            len({t.get("name") for t in teams})==8 and
+    require(isinstance(teams,list) and len(teams)>=2 and
+            len({t.get("name") for t in teams})==len(teams) and
             all(isinstance(t.get("name"),str) and t["name"].strip() for t in teams) and
             sum(t["name"]==LEAGUE for t in teams)==1,
             "DIVISION_TEAM_SOURCE_IDENTITIES_CHANGED")
@@ -75,8 +75,8 @@ def validate(standings,opponents,proof,html,js,now=None,check_fresh=False):
     require(type(coverage) is dict and isinstance(entries,list) and
             type(coverage.get("seasonOpponentArchives")) is int and
             0<=coverage["seasonOpponentArchives"]<=min(24,coverage.get("currentSeasonGames",0)) and
-            coverage.get("currentDivisionOpponents")==7 and
-            len(entries)==7+coverage["seasonOpponentArchives"] and
+            coverage.get("currentDivisionOpponents")==len(teams)-1 and
+            len(entries)==len(teams)-1+coverage["seasonOpponentArchives"] and
             len({x.get("name") for x in entries})==len(entries),
             "OPPONENT_VS_DIVISION_MEMBERSHIP_MISMATCH")
     current_keys={x["name"] for x in teams if x["name"]!=LEAGUE}
@@ -195,7 +195,7 @@ def validate(standings,opponents,proof,html,js,now=None,check_fresh=False):
                  else (3369564,"2026-10-04",2,3)) and
                 g.get("result")=="L",
                 "HTO_SVHL_ONE_GAME_PROOF_DRIFT")
-    require("home-premium.js?v=3.6.8" in html and
+    require(re.search(r'src=["\'][^"\']*home-premium\.js\?v=[0-9][\w.-]+["\']',html) and
             'home-premium.css?v=20261026-readability' in html,
             "HTML_JS_CSS_RELEASE_VERSION_NOT_PINNED")
     require('t.name===d.team?"Brave H.C.":(alias?.canonicalName||t.name)' in js and

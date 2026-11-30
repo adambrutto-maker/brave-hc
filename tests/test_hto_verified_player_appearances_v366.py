@@ -34,6 +34,23 @@ class VerifiedAppearancesTests(unittest.TestCase):
         return core.build(values["evidence"],values["index"],
                           values["actual"],values["career"])
 
+    def test_exact_compact_and_full_scoreboards(self):
+        compact="SCORE BOARD\nREGULAR SEASON\n\t1\t2\t3\tF\n\nBrave H.C.\n"
+        full=compact.replace("\t3\tF","\t3\tOT\t2OT\tF")
+        self.assertEqual(core.goal_total(compact+"1\t0\t2\t3\n"),3)
+        self.assertEqual(core.goal_total(full+"1\t0\t2\t0\t1\t4\n"),4)
+        with self.assertRaisesRegex(ValueError,"GAME_FINAL_SCORE_INVALID"):
+            core.goal_total(compact+"1\t0\t2\t0\t1\t4\n")
+        with self.assertRaisesRegex(ValueError,"GAME_PERIOD_SUM_INVALID"):
+            core.goal_total(compact+"1\t0\t2\t4\n")
+        with self.assertRaisesRegex(ValueError,"GAME_SCOREBOARD_COLUMNS_UNVERIFIED"):
+            core.goal_total(compact.replace("\tF","\tX")+"1\t0\t2\t3\n")
+
+    def test_exact_documented_identity_correction(self):
+        self.assertTrue(core.career_name_matches("849368","Pavaday, Damien","Damian Pavaday"))
+        self.assertFalse(core.career_name_matches("849369","Pavaday, Damien","Damian Pavaday"))
+        self.assertFalse(core.career_name_matches("849368","Pavaday, Daniel","Damian Pavaday"))
+
     def test_complete_five_game_source_exact_season_parity(self):
         d=self.make()
         self.assertEqual(d["status"],core.STATUS)
@@ -65,7 +82,14 @@ class VerifiedAppearancesTests(unittest.TestCase):
         self.assertTrue(all(g["appeared"] is True and g["verification"]==core.PROOF
                             and g["sourceUrl"].startswith("https://www.htosports.com")
                             for g in carosi["games"]))
-        self.assertEqual(d["coverage"]["zeroGoalGamesWithoutScoringColumns"],1)
+        expected_scoreless=0
+        for game in self.evidence["games"]:
+            header=next(t["rows"][0]["cells"] for t in game["tables"]
+                        if t.get("rows") and all(k in t["rows"][0]["cells"] for k in ("Name","POS","GP")))
+            if not any(k in header for k in ("G","A","Pts")):
+                self.assertEqual(core.goal_total(game["heading"]),0)
+                expected_scoreless+=1
+        self.assertEqual(d["coverage"]["zeroGoalGamesWithoutScoringColumns"],expected_scoreless)
         saindon=next(x for x in self.actual["players"] if x["name"]=="Saindon, Stephane")
         self.assertEqual(len(d["players"]["738846"]["games"]),saindon["gp"])
 

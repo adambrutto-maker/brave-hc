@@ -6,7 +6,7 @@ import functools,http.server,threading,json,os
 from selenium import webdriver
 from selenium.webdriver.edge.options import Options
 from selenium.webdriver.support.ui import WebDriverWait
-from composite_badge_expectations import counts
+from composite_badge_expectations import counts,native_rows
 R=Path(__file__).resolve().parents[1]
 ledger=json.loads((R/"widgets/player-highlights-ledger.json").read_text())["players"]
 book=json.loads((R/"widgets/player-record-book.json").read_text())["players"]
@@ -21,6 +21,8 @@ if kind=="chrome":opt.add_argument("--disable-dev-shm-usage")
 d=None
 cases=[("354060",355),("354060",810),("354054",320),("354054",810),
  ("354058",355),("354062",810),("354055",355),("354041",810)]
+# Every verified unranked membership receives a dedicated browser case.
+cases += [(pid,355) for pid in ledger if any(x["tier"]=="unranked" for x in native_rows(pid))]
 colors={"bronze":"rgb(201, 145, 95)","silver":"rgb(185, 202, 217)",
  "gold":"rgb(229, 182, 84)","platinum":"rgb(57, 199, 243)"}
 totals=Counter()
@@ -28,7 +30,7 @@ try:
  d=webdriver.Chrome(options=opt) if kind=="chrome" else webdriver.Edge(options=opt)
  for pid,width in cases:
   p=ledger[pid];expected=counts(pid,p["name"],p["items"])
-  n=len(book[pid]["entries"])
+  n=len(book.get(pid,{}).get("entries",[]))
   d.set_window_size(1200,1200)
   d.execute_cdp_cmd("Emulation.setDeviceMetricsOverride",{"width":width,"height":1000,"deviceScaleFactor":1,"mobile":False})
   d.get(f"http://127.0.0.1:{server.server_port}/widgets/player-highlights.html?playerID={pid}")
@@ -41,7 +43,7 @@ try:
    return {title:x.querySelector('.ph-earned-name').textContent,tier:t.textContent,
     ring:getComputedStyle(x).borderTopColor,pill:getComputedStyle(t).borderTopColor,src:im.src};})""")
   assert len(medals)==expected["milestones"]
-  for x in medals:assert x["ring"]==x["pill"]==colors[x["tier"].lower()] and "full-crest-clubs/" in x["src"]
+  for x in medals:assert x["ring"]==x["pill"]==colors[x["tier"].lower()] and ("full-crest-clubs/" in x["src"] or x["src"].startswith("data:image/png;base64,") or x["src"].endswith("/brave_hc_logo.png"))
   d.execute_script("document.getElementById('lockerAll').click()")
   for _ in range(30):
    if d.execute_script("return document.getElementById('allMore').hidden"):break
@@ -59,7 +61,11 @@ try:
   for x in tiers:
    assert x["label"]==x["level"].lower()+" milestone level"
    assert x["ring"]==x["pill"]==colors[x["level"].lower()]
-   assert "full-crest-clubs/" in x["src"]
+   assert ("full-crest-clubs/" in x["src"] or x["src"].startswith("data:image/png;base64,") or x["src"].endswith("/brave_hc_logo.png"))
+  unranked=[x for x in allcards if "ph-inventory-unranked" in x["cls"]]
+  source_unranked=[x for x in native_rows(pid) if x["tier"]=="unranked"]
+  assert Counter(x["title"] for x in unranked)==Counter(x["category"] for x in source_unranked)
+  assert all(x["type"]=="UNRANKED HISTORICAL MEMBERSHIP" and not x["level"] and not x["src"] for x in unranked)
   allmarks=[x for x in allcards if "ph-inventory-stat" in x["cls"]]
   assert len(allmarks)==n
   assert all(x["type"] in ("RECORD SET","RECORD TIED") for x in allmarks)

@@ -104,9 +104,10 @@ async function loadStandings(){
     if(candidate.schema==="brave-hc-opponent-intelligence/v1" &&
        ["PUBLIC_VERIFIED_EXACT_ONLY","PUBLIC_VERIFIED_SOURCE_IDENTITY"].includes(candidate.status) && candidate.publishable===true &&
        candidate.coverage?.currentSeasonGames>=5 && Array.isArray(candidate.teams) &&
-       candidate.coverage?.currentDivisionOpponents===7 &&
-       candidate.teams.length===7+(candidate.coverage?.seasonOpponentArchives||0) &&
-       candidate.teams.length<=7+Math.min(24,candidate.coverage.currentSeasonGames) &&
+       candidate.coverage?.currentDivisionOpponents===d.teams.length-1 &&
+       candidate.teams.length===d.teams.length-1+(candidate.coverage?.seasonOpponentArchives||0) &&
+       candidate.teams.length<=d.teams.length-1+Math.min(24,candidate.coverage.currentSeasonGames) &&
+       candidate.teams.filter(x=>x.membershipStatus==="CURRENT_DIVISION").length===d.teams.length-1 &&
        d.teams.filter(t=>t.name!==d.team).every(t=>candidate.teams.some(x=>x.name===t.name && x.membershipStatus==="CURRENT_DIVISION")) &&
        candidate.teams.filter(x=>x.membershipStatus==="SEASON_OPPONENT_ARCHIVE").length===(candidate.coverage?.seasonOpponentArchives||0) &&
        Number.isFinite(age) && age>=0 &&

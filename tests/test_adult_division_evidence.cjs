@@ -45,7 +45,10 @@ const tests=[
   const evidence=x.scenarios.find(s=>s.code==="CURRENT").evidence;
   assert.ok(evidence.observedSameGroupGames>=27);
   assert.ok(evidence.observedAcrossGroupGames>=16);
-  assert.equal(evidence.allPossibleSameGroupPairings,71);
+  const divisionSizes=scope.divisions(league).map(division=>
+    scope.teams(league).filter(team=>team.divisionNow===division.name).length);
+  const possiblePairings=divisionSizes.reduce((total,size)=>total+size*(size-1)/2,0);
+  assert.equal(evidence.allPossibleSameGroupPairings,possiblePairings);
   assert.ok(evidence.observedUniqueSameGroupPairings<=evidence.observedSameGroupGames);
   assert.ok(evidence.twoGoalOrCloserGames<=evidence.observedSameGroupGames);
  }],

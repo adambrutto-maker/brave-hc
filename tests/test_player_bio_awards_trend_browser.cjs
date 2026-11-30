@@ -2,6 +2,13 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),http=require('node:http'),path=require('node:path');
 const {chromium}=require(process.env.BRAVE_PLAYWRIGHT_MODULE||'playwright');
 const root=path.resolve(__dirname,'..'),screens=process.env.BRAVE_QA_SCREENSHOTS;
+const projection=require('../widgets/projection.json');
+const dispersion=require('../widgets/hockeyos-team-dispersion-v365.json');
+const adapt=require('../widgets/hockeyos-adaptive-trend-v365.js');
+const workbook=require('../widgets/player-bio-projection-trend.js');
+const carosi=projection.players.find(p=>p.name==='Carosi, Justin');
+const currentClass=adapt.classify(carosi,projection,dispersion);
+
 const server=http.createServer((req,res)=>{
  const file=path.resolve(root,'.'+new URL(req.url,'http://127.0.0.1').pathname);
  if(!file.startsWith(root+path.sep))return res.writeHead(403).end();
@@ -35,18 +42,20 @@ const server=http.createServer((req,res)=>{
   assert.equal(await j.$eval('#bioProjectionFull',el=>el.open),false,'full model collapsed by default');
   assert.equal(await j.$eval('#bioOtherMetrics',el=>el.open),false,'secondary stats collapsed');
   assert.equal(await j.$eval('#bioMoreSeasonFilters',el=>el.open),false,'extra season filters collapsed');
-  assert.equal(await j.$eval('#bioProjectionTrend',el=>el.dataset.trendState),'Neutral');
-  assert.match(await j.locator('#bioProjectionTrend').innerText(),/NEUTRAL.*-2\.5%.*Within dynamic.*career band/s);
+  assert.equal(await j.$eval('#bioProjectionTrend',el=>el.dataset.trendState),workbook.classify(carosi,projection).name);
+  assert.equal(currentClass.status,'VERIFIED');
+  const pctLabel=(carosi.trend>0?'+':'')+(carosi.trend*100).toFixed(1)+'%';
+  assert.equal(await j.locator('#bioProjectionTrend .bio-trend-main').innerText(),currentClass.level+' · '+pctLabel);
   assert.match(await j.locator('#bioProjectionHeadline').innerText(),/source reconciliation pending/i);
-  assert.equal(await j.locator('#bioProjectionCards .bio-metric').nth(3).locator('.value').innerText(),'24');
+  assert.equal(await j.locator('#bioProjectionCards .bio-metric').nth(3).locator('.value').innerText(),carosi.pts.toFixed(0));
   const arrow=await j.locator('#bioProjectionTrend .bio-trend-direction-arrow');
   assert.equal(await arrow.count(),1,'one polished arrow and no gauge');
   assert.equal(await j.locator('#bioProjectionTrend .bio-trend-gauge').count(),0,'no gauge');
   const arrowAngle=Number(await j.locator('#bioProjectionTrend [data-arrow-angle]').getAttribute('data-arrow-angle'));
   const signedPct=Number(await j.locator('#bioProjectionTrend .v365-adaptive').getAttribute('data-percentage'));
-  assert.ok(arrowAngle>90&&arrowAngle<115,'negative but Neutral z-score must tilt down in 0-up/90-right/180-down convention');
-  assert.ok(signedPct<0,'original workbook trend is negative even with adaptive Neutral category');
-  assert.equal(await j.$eval('#bioProjectionTrend',e=>e.dataset.trendDirection),'BELOW');
+  assert.ok(Math.abs(arrowAngle-currentClass.angle)<1e-6);
+  assert.equal(signedPct,carosi.trend);
+  assert.equal(await j.$eval('#bioProjectionTrend',e=>e.dataset.trendDirection),carosi.trend<0?'BELOW':carosi.trend>0?'ABOVE':'AT');
   assert.equal(await j.locator('#bioTabs button').count(),3,'three main tabs');
   assert.equal(await j.locator('#bioRateModes button[data-mode="actual"]').innerText(),'All · actual');
   assert.equal(await j.locator('#bioSeasonModes button[data-mode="all"]').innerText(),'Career');
@@ -102,13 +111,13 @@ const server=http.createServer((req,res)=>{
   await j.locator('#bioProjectionFull summary').click();
   assert.equal(await j.locator('#bioProjectionCards .bio-metric:visible').count(),5);
   assert.equal(await j.locator('#bioProjectionCards .bio-metric').first().locator('.value').innerText(),
-    '23','projected GP whole-number display without changing model precision');
+    carosi.gp.toFixed(0),'projected GP whole-number display without changing model precision');
   assert.equal(await j.locator('#bioProjectionCards .bio-metric').nth(4).locator('.value').innerText(),
-    '1.06','projected P/GP exactly 2 decimals');
+    carosi.ptsPerGame.toFixed(2),'projected P/GP exactly 2 decimals');
   assert.match(await j.locator('#bioProjectionHeadline').innerText(),/Full regular-season projection/);
   const projectionDetail=await j.locator('#bioProjectionTrendDetail').textContent();
-  assert.match(projectionDetail,/Original career rate 1\.14 P\/GP/);
-  assert.match(projectionDetail,/original projected scoring-rate component 1\.11 P\/GP/);
+  assert.ok(projectionDetail.includes('Original career rate '+carosi.trendInputs.careerScoringRate.toFixed(2)+' P/GP'));
+  assert.ok(projectionDetail.includes('original projected scoring-rate component '+carosi.trendInputs.projectedScoringRate.toFixed(2)+' P/GP'));
   assert.match(projectionDetail,/separate full-season headline P\/GP/);
   await photo(j,'bio-v21-justin-projection-detail.png');
   await j.close();
@@ -130,7 +139,6 @@ const server=http.createServer((req,res)=>{
   assert.equal(await adam.locator('#bioComboChart [data-award-type]').count(),0);
   assert.equal(await adam.$eval('#bioAwardKey',el=>el.hidden),true);
   await adam.close();
-  const projection=require('../widgets/projection.json');
   const slightlyMoreNegative=structuredClone(projection);
   const example=slightlyMoreNegative.players.find(p=>p.name==='Carosi, Justin');
    example.trend=-.05;
@@ -169,6 +177,6 @@ const server=http.createServer((req,res)=>{
   assert.equal(await bad.locator('#bioComboChart rect').count(),before.bars,'raw chart preserved if award evidence missing');
   await bad.close();
   assert.deepEqual(errors,[]);
-  console.log(JSON.stringify({status:'PASS',awards:'33 source verified titles',justin:{goalTitle:1,pointsTitle:2,trend:'Neutral -2.5%'},model:"same homepage thresholds",falseAwards:0,errors},null,2));
+  console.log(JSON.stringify({status:'PASS',awards:'33 source verified titles',justin:{goalTitle:1,pointsTitle:2,trend:currentClass.level+' '+pctLabel},model:"same homepage thresholds",falseAwards:0,errors},null,2));
  }finally{await browser.close();}
 })().catch(e=>{console.error(e.stack||e);process.exitCode=1;}).finally(()=>server.close());

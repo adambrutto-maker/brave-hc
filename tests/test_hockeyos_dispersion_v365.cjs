@@ -8,6 +8,20 @@ const formats=require('../widgets/league-game-formats.json'),feed=require('../wi
 const disp=require('../widgets/hockeyos-team-dispersion-v365.json');
 const sourceFile=require.resolve('../widgets/projection.json');
 const sourceHash=crypto.createHash('sha256').update(fs.readFileSync(sourceFile)).digest('hex');
+const fixtureClock=new Date('2026-10-29T20:00:00Z');
+function qualifiedFixture(){
+ const model=structuredClone(p);
+ model.modelCurrent=true;model.projectionComplete=true;
+ model.sourceInputs.htoRecordedTeamGP=10;
+ model.players=[-.16,-.12,-.08,-.04,.04,.08,.12,.16].map((trend,i)=>({
+  name:'Fictional skater '+i,currentGP:8,currentG:3,currentA:2,trend,
+  trendInputs:{careerScoringRate:1,projectedScoringRate:1+trend,seasonScoringRate:5/8}
+ }));
+ const actual={schema:feed.schema,status:feed.status,season:model.season,teamGP:10,
+  asOf:fixtureClock.toISOString(),
+  players:model.players.map(({name})=>({name,gp:8,g:3,a:2,pts:5}))};
+ return {model,actual};
+}
 test('historical reference is qualified and derived from past-only team player seasons',()=>{
  const h=b.historical(archive,formats,p.season);
  assert.equal(h.reference.status,'HISTORICAL_REFERENCE_VERIFIED');
@@ -80,9 +94,8 @@ test('published percentages and individual angle remain source-parity exact',()=
  assert.equal(a.validate(wrong,p).status,'HELD');
 });
 test('verified current snapshot can progressively update scale without rewriting historic evidence',()=>{
- const canonical=structuredClone(p);
- canonical.modelCurrent=true;canonical.projectionComplete=true;
- const full=b.build({projection:canonical,now:new Date('2026-10-29T20:00:00Z')});
+ const {model:canonical,actual}=qualifiedFixture();
+ const full=b.build({projection:canonical,actual,now:fixtureClock});
  assert.equal(full.status,'LIVE_DYNAMIC_VERIFIED');
  assert.equal(full.current.status,'CURRENT_VERIFIED');
  assert.ok(full.current.qualifiedPlayers>=6);
@@ -90,15 +103,15 @@ test('verified current snapshot can progressively update scale without rewriting
  assert.ok(full.effective.dispersion<full.historical.dispersion);
  assert.equal(a.validate(full,canonical).status,'VERIFIED');
  assert.equal(a.validate(full,p).status,'HELD','current flags do not silently leak into provisional source');
- const stale=structuredClone(feed);stale.asOf='2020-01-01T00:00:00Z';
- assert.equal(b.current(canonical,stale,full.historical,new Date('2026-10-29T20:00:00Z')).status,'HELD');
- const wrongGP=structuredClone(feed);wrongGP.teamGP++;
- assert.equal(b.current(canonical,wrongGP,full.historical,new Date('2026-10-29T20:00:00Z')).status,'HELD');
+ const stale=structuredClone(actual);stale.asOf='2020-01-01T00:00:00Z';
+ assert.equal(b.current(canonical,stale,full.historical,fixtureClock).status,'HELD');
+ const wrongGP=structuredClone(actual);wrongGP.teamGP++;
+ assert.equal(b.current(canonical,wrongGP,full.historical,fixtureClock).status,'HELD');
 });
 test('reconciled forecast with incomplete current source retains historical-only calibration',()=>{
- const model=structuredClone(p);model.modelCurrent=true;model.projectionComplete=true;
- const stale=structuredClone(feed);stale.asOf='2020-01-01T00:00:00Z';
- const fallback=b.build({projection:model,actual:stale,now:new Date('2026-10-29T20:00:00Z')});
+ const {model,actual}=qualifiedFixture();
+ const stale=structuredClone(actual);stale.asOf='2020-01-01T00:00:00Z';
+ const fallback=b.build({projection:model,actual:stale,now:fixtureClock});
  assert.equal(fallback.status,'HISTORICAL_REFERENCE_ONLY');
  assert.equal(fallback.current.status,'HELD');
  assert.equal(fallback.current.reason,'CURRENT_SOURCE_STALE_OR_FUTURE');
@@ -107,27 +120,27 @@ test('reconciled forecast with incomplete current source retains historical-only
  assert.equal(a.validate(fallback,p).status,'HELD','historical fallback cannot be bound to wrong forecast snapshot');
 });
 test('collective slump is never normalized away or described as neutral',()=>{
- const model=structuredClone(p);model.modelCurrent=true;model.projectionComplete=true;
+ const {model,actual}=qualifiedFixture();
  for(const row of model.players){
   if(row.trendInputs?.firstSeasonOrNoCareer===true)continue;
   const c=row.trendInputs?.careerScoringRate;
   if(c>0){row.trend=-.4;row.trendInputs.projectedScoringRate=c*.6;}
  }
- const full=b.build({projection:model,now:new Date('2026-10-29T20:00:00Z')});
+ const full=b.build({projection:model,actual,now:fixtureClock});
  assert.equal(full.status,'LIVE_DYNAMIC_VERIFIED');
  assert.ok(full.current.teamMedianDirection<-.3);
- const r=model.players.find(x=>x.name==='Saindon, Stephane');
+ const r=model.players[0];
  const qualified=a.classify(r,model,full);
  assert.equal(qualified.status,'VERIFIED');
  assert.notEqual(qualified.level,'NEUTRAL');
  assert.ok(qualified.angle>90);
 });
 test('one large outlier cannot control the team median dispersion',()=>{
- const model=structuredClone(p);model.modelCurrent=true;model.projectionComplete=true;
- const normal=b.build({projection:model,now:new Date('2026-10-29T20:00:00Z')});
- const outlier=model.players.find(x=>x.name==='Pagnotta, Alex');
+ const {model,actual}=qualifiedFixture();
+ const normal=b.build({projection:model,actual,now:fixtureClock});
+ const outlier=model.players[0];
  outlier.trend=4;outlier.trendInputs.projectedScoringRate=outlier.trendInputs.careerScoringRate*5;
- const mutated=b.build({projection:model,now:new Date('2026-10-29T20:00:00Z')});
+ const mutated=b.build({projection:model,actual,now:fixtureClock});
  assert.ok(mutated.status==='LIVE_DYNAMIC_VERIFIED');
  assert.ok(Math.abs(normal.current.dispersion-mutated.current.dispersion)<.04);
  assert.ok(Math.abs(normal.effective.dispersion-mutated.effective.dispersion)<.02);

@@ -4,6 +4,8 @@ const chrono=require('../widgets/player-bio-form-model-v364.js');
 const timeline=require('../widgets/player-form-cross-season-v367.json');
 const current=require('../widgets/player-form-appearances-v364.json');
 const actual=require('../widgets/player-actuals-hourly.json');
+const fixture=require('./fixtures/bio-cross-season-five-game-baseline.json');
+const fixtureForm=(id,n,source=fixture.timeline,seed=fixture.current)=>chrono.getCrossSeasonWindow(source,seed,id,n);
 const byName=new Map(actual.players.map(p=>[p.name,p]));
 const form=(id,n,source=timeline,seed=current)=>chrono.getCrossSeasonWindow(source,seed,id,n);
 test('user-requested last-ten crosses previous season, including actual playoffs',()=>{
@@ -13,7 +15,7 @@ test('user-requested last-ten crosses previous season, including actual playoffs
   ['356089',.9,['W2026/27','W2025/26','W2024/25']]
  ];
  for(const [id,rate,seasons] of cases){
-  const r=form(id,10);
+  const r=fixtureForm(id,10);
   assert.equal(r.status,'VERIFIED','Last 10 source qualified '+id);
   assert.equal(r.gp,10);
   assert.ok(Math.abs(r.rate-rate)<1e-12);
@@ -24,7 +26,7 @@ test('user-requested last-ten crosses previous season, including actual playoffs
   assert.equal(r.includesPriorSeason,true);
   assert.equal(r.basis,'LAST_N_VERIFIED_BRAVE_HTO_PLAYER_APPEARANCES_ACROSS_SEASONS');
  }
- assert.equal(form('354060',10).includesPlayoffs,true);
+ assert.equal(fixtureForm('354060',10).includesPlayoffs,true);
 });
 test('Last 3/5 retain exact same rate when current verified GP already covers the window',()=>{
  let tested=0;
@@ -46,14 +48,14 @@ test('Last 3/5 retain exact same rate when current verified GP already covers th
 });
 test('short-window players without historical evidence are held, never filled with guesses',()=>{
  for(const id of ['769343','846200','849368','845365','843644','845364','847926']){
-  assert.equal(form(id,10).status,'HELD');
-  assert.equal(form(id,10).reason,'INSUFFICIENT_VERIFIED_BRAVE_APPEARANCES');
+  assert.equal(fixtureForm(id,10).status,'HELD');
+  assert.equal(fixtureForm(id,10).reason,'INSUFFICIENT_VERIFIED_BRAVE_APPEARANCES');
  }
- assert.equal(form('769343',3).status,'HELD');
- assert.equal(form('846200',5).status,'VERIFIED');
+ assert.equal(fixtureForm('769343',3).status,'HELD');
+ assert.equal(fixtureForm('846200',5).status,'VERIFIED');
 });
 test('individual chronology uses official 2026 March 22 doubleheader times',()=>{
- const p=timeline.players['354060'];
+ const p=fixture.timeline.players['354060'];
  const both=p.games.filter(g=>g.date==='2026-03-22');
  assert.deepEqual(both.map(x=>x.time),['20:45','19:15']);
  assert.deepEqual(both.map(x=>x.gameId),[2215014,2215015]);
@@ -70,7 +72,7 @@ test('stale current feeds cannot unlock archived Last 10',()=>{
 });
 test('archive tamper rejects unknown HTO game IDs, wrong seasons, dates and point totals',()=>{
  for(const variant of ['id','date','season','points','url','order','format','duplicate']){
-  const s=structuredClone(timeline);
+  const s=structuredClone(fixture.timeline);
   const p=s.players['354060'];
   if(variant==='id')p.games[6].gameId=99999999;
   if(variant==='date')p.games[6].date='2026-03-23';
@@ -80,14 +82,14 @@ test('archive tamper rejects unknown HTO game IDs, wrong seasons, dates and poin
   if(variant==='order')[p.games[5],p.games[6]]=[p.games[6],p.games[5]];
   if(variant==='format')p.games[6].minutes=48;
   if(variant==='duplicate')p.games[6].gameId=p.games[5].gameId;
-  const r=form('354060',10,s);
+  const r=fixtureForm('354060',10,s);
   assert.equal(r.status,'HELD','tamper '+variant);
  }
 });
 test('cross-season Summer 48-minute source is normalized for comparison badges only',()=>{
  // Synthetic fixture exercises approved 32/48 duration conversion, not real
  // HTO player participation. No source facts are published from this fixture.
- const mock=structuredClone(timeline);
+ const mock=structuredClone(fixture.timeline);
  const person=mock.players['354060'];
  const prior=person.games[9];const copy=structuredClone(prior);
  const oldSeason=mock.sourceSeasons['Summer 2016'];
@@ -98,7 +100,7 @@ test('cross-season Summer 48-minute source is normalized for comparison badges o
  copy.sourceUrl='https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&p=boxscore&gameID='+chosen.id;
  person.games[9]=copy;
  person.games.sort((a,b)=>(b.date+'T'+b.time).localeCompare(a.date+'T'+a.time));
- const r=form('354060',10,mock);
+ const r=fixtureForm('354060',10,mock);
  assert.equal(r.status,'VERIFIED','synthetic duration arithmetic should remain deterministic');
  assert.ok(r.rate>r.winterEquivalentRate);
  const basePts=person.games.reduce((sum,g)=>sum+g.pts,0);

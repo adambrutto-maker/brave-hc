@@ -71,7 +71,7 @@ for(const c of cases){
  assert.equal(wrongIdProject.items.length,origin.items.length);
 }
 assert.equal(JSON.stringify(ledger),originalJSON);
-assert(source.includes("const cardRecord=projectVerifiedCompositeBadges(record);"));
+assert(source.includes("const cardRecord=nativeCards(projectVerifiedCompositeBadges(record));"));
 assert(source.includes("const container=$('legacy'),items=newestAchievements(record?.items||[])"),
  "Complete Achievement Timeline must still receive original 343 source records");
 console.log(JSON.stringify({status:'PASS_EXACT_HTO_COMPOSITE_PRESENTATION_ONLY',

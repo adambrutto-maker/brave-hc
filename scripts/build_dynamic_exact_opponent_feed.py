@@ -45,8 +45,8 @@ def build(master,scores,official_stats,prior_four,league):
  if league.get("schema")!="brave-hc-svhl-standings/v1" or league.get("division")!="Cristillo" or league.get("team")!="Braves HC":
   raise Hold("SVHL_DIVISION_SOURCE_NOT_QUALIFIED")
  teams=league.get("teams",[])
- require(isinstance(teams,list) and len(teams)==8 and
-         len({t.get("name") for t in teams})==8 and
+ require(isinstance(teams,list) and len(teams)>=2 and
+         len({t.get("name") for t in teams})==len(teams) and
          all(isinstance(t.get("name"),str) and t["name"].strip() for t in teams) and
          sum(t["name"]=="Braves HC" for t in teams)==1,
          "DIVISION_TEAM_NAME_SCOPE_CHANGED")
@@ -91,7 +91,7 @@ def build(master,scores,official_stats,prior_four,league):
                  "identityScope":"EXACT_NAME_ONLY_NO_UNREVIEWED_ALIASES",
                  "sourceHTOGames":sum(g["source"]=="HTO" for g in games),
                  "regularSeason":rs,"allTime":alltime,"playoffs":playoffs,"lastFive":last})
- require(len(output)==7,"EXPECTED_SEVEN_DIVISION_OPPONENTS")
+ require(len(output)==len(division),"EXPECTED_ALL_DIVISION_OPPONENTS")
  for row in output:row["membershipStatus"]="CURRENT_DIVISION"
  # A verified current HTO opponent may leave SVHL's division at any time.
  # Preserve EVERY exact-HTO source name as an archived matchup, not only the

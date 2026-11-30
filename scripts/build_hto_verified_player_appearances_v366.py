@@ -25,13 +25,25 @@ def game_date(text):
 def goal_total(heading):
     check(heading.startswith("SCORE BOARD\nREGULAR SEASON\n"),"GAME_PHASE_UNVERIFIED")
     lines=heading.splitlines()
+    # Native HTO uses both regulation-only and OT/2OT scoreboard layouts.
+    columns=lines[2].removeprefix("\t").split("\t") if len(lines)>2 and lines[2].startswith("\t") else []
+    check(columns in (["1","2","3","F"],["1","2","3","OT","2OT","F"]),
+          "GAME_SCOREBOARD_COLUMNS_UNVERIFIED")
     matches=[i for i,v in enumerate(lines) if v.strip()=="Brave H.C."]
     check(len(matches)==1 and matches[0]+1<len(lines),"GAME_SCORE_ROW_AMBIGUOUS")
     values=lines[matches[0]+1].split("\t")
-    check(len(values)==6 and all(x.isdigit() for x in values),"GAME_FINAL_SCORE_INVALID")
+    check(len(values)==len(columns) and all(re.fullmatch(r"[0-9]+",x) for x in values),
+          "GAME_FINAL_SCORE_INVALID")
     ints=list(map(int,values))
-    check(sum(ints[:5])==ints[5],"GAME_PERIOD_SUM_INVALID")
-    return ints[5]
+    check(sum(ints[:-1])==ints[-1],"GAME_PERIOD_SUM_INVALID")
+    return ints[-1]
+def career_name_matches(pid,game_name,career_name):
+    display=" ".join(reversed([part.strip() for part in game_name.split(", ",1)]))
+    # Documented native spelling correction. See playerIdentityCorrections in
+    # brave_hc_captain_lineup_rules.json. Do not generalize to other IDs.
+    return career_name==display or (
+        pid=="849368" and game_name=="Pavaday, Damien" and career_name=="Damian Pavaday"
+    )
 def build(evidence,index,actual,career):
     check(evidence.get("sourceAuthority")=="PUBLIC_HTO_HTTP_READBACK"
           and isinstance(evidence.get("games"),list),"BOX_SCORE_EVIDENCE_UNVERIFIED")
@@ -107,7 +119,7 @@ def build(evidence,index,actual,career):
             # season totals still prove this appearance; never invent career data.
             if profile is not None:
                 check(profile.get("status")=="VERIFIED_PROFILE_CAREER_SUM_PARITY"
-                      and profile.get("name")==" ".join(reversed([part.strip() for part in cells["Name"].split(", ",1)])),
+                      and career_name_matches(pid,cells["Name"],profile.get("name")),
                       "KNOWN_HTO_CAREER_IDENTITY_MISMATCH_"+pid)
             check(cells["POS"].strip() and cells["GP"]=="1","EXPLICIT_GAME_APPEARANCE_MISSING")
             if scoring:

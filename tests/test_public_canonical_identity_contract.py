@@ -69,9 +69,9 @@ class IdentityContractQA(unittest.TestCase):
             m.validate(*args,check_fresh=True)
     def test_current_source_freshness_is_allowed(self):
         args=list(data());args[1]["asOf"]=datetime.now(timezone.utc).isoformat()
-        self.assertEqual(m.validate(*args,check_fresh=True)["divisionTeams"],8)
+        self.assertEqual(m.validate(*args,check_fresh=True)["divisionTeams"],len(args[0]["teams"]))
     def test_missing_canonical_js_cache_version_fails(self):
-        args=list(data());args[3]=args[3].replace("3.6.8","old-cached")
+        args=list(data());args[3]=args[3].replace("home-premium.js?v=","home-premium.js?invalid=")
         with self.assertRaisesRegex(m.IdentityHold,"HTML_JS_CSS_RELEASE_VERSION"):m.validate(*args)
     def test_decimal_win_percentage_format_cannot_revert(self):
         args=list(data());args[4]=args[4].replace(".toFixed(3)",".toFixed(0)")
@@ -86,18 +86,17 @@ class IdentityContractQA(unittest.TestCase):
         self.assertEqual(opponents["Maplewolves"]["allTime"],{"gp":10,"w":3,"l":6,"t":1,"gf":39,"ga":56})
         self.assertEqual(opponents["Maplewolves"]["playoffs"],{"gp":2,"w":1,"l":1,"t":0,"gf":11,"ga":12})
         self.assertEqual(opponents["Maplewolves"]["membershipStatus"],"CURRENT_DIVISION")
-        self.assertNotIn("Sugo Sundays",{x["name"] for x in a["teams"]})
-    def test_departed_opponent_remains_archived_with_proven_one_game(self):
+        self.assertIn("Sugo Sundays",{x["name"] for x in a["teams"]})
+    def test_returning_opponent_remains_limited_to_proven_game(self):
         a,b,c,d,e=data()
-        archived=[x for x in b["teams"] if x["membershipStatus"]=="SEASON_OPPONENT_ARCHIVE"]
-        self.assertEqual(len(archived),1)
-        self.assertEqual(archived[0]["name"],"Sugo Sundays")
-        self.assertEqual(archived[0]["canonicalName"],"Michelob Morts")
-        self.assertEqual(archived[0]["identityScope"],"HTO_CURRENT_GAME_ONLY")
-        self.assertEqual(archived[0]["allTime"],{"gp":1,"w":0,"l":1,"t":0,"gf":2,"ga":3})
-    def test_archived_opponent_cannot_be_presented_as_current(self):
+        sugo=next(x for x in b["teams"] if x["name"]=="Sugo Sundays")
+        self.assertEqual(sugo["membershipStatus"],"CURRENT_DIVISION")
+        self.assertEqual(sugo["canonicalName"],"Michelob Morts")
+        self.assertEqual(sugo["identityScope"],"HTO_CURRENT_GAME_ONLY")
+        self.assertEqual(sugo["allTime"],{"gp":1,"w":0,"l":1,"t":0,"gf":2,"ga":3})
+    def test_current_opponent_cannot_be_presented_as_archived(self):
         args=list(data());x=next(e for e in args[1]["teams"] if e["name"]=="Sugo Sundays")
-        x["membershipStatus"]="CURRENT_DIVISION"
+        x["membershipStatus"]="SEASON_OPPONENT_ARCHIVE"
         with self.assertRaisesRegex(m.IdentityHold,"OPPONENT_VS_DIVISION_MEMBERSHIP"):
             m.validate(*args)
     def test_qualifying_maplewolves_not_removed_from_current_opponents(self):
@@ -106,8 +105,7 @@ class IdentityContractQA(unittest.TestCase):
             m.validate(*args)
     def test_canonical_franchise_archive_cannot_be_deleted_silently(self):
         args=list(data());args[1]["teams"]=[e for e in args[1]["teams"] if e["name"]!="Sugo Sundays"]
-        args[1]["coverage"]["seasonOpponentArchives"]=0
-        with self.assertRaisesRegex(m.IdentityHold,"APPROVED_CANONICAL_IDENTITY"):
+        with self.assertRaisesRegex(m.IdentityHold,"OPPONENT_VS_DIVISION_MEMBERSHIP"):
             m.validate(*args)
     def test_maplewolves_histories_cannot_be_fabricated(self):
         args=list(data());x=next(e for e in args[1]["teams"] if e["name"]=="Maplewolves")
@@ -126,7 +124,7 @@ class IdentityContractQA(unittest.TestCase):
                 "verification":"NO_EXACT_HISTORY","message":"No HTO or original workbook source match"})
             args[1]["coverage"]["seasonOpponentArchives"]+=1
             args[1]["coverage"]["noExactHistory"]+=1
-        self.assertEqual(m.validate(*args)["seasonOpponentArchives"],3)
+        self.assertEqual(m.validate(*args)["seasonOpponentArchives"],2)
         import sys
         sys.path.insert(0,str(ROOT/'scripts'))
         from publish_dynamic_exact_opponent_feed import require_retained_hto_opponents,require_public_scope
