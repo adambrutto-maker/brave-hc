@@ -82,7 +82,14 @@ class VerifiedAppearancesTests(unittest.TestCase):
         self.assertTrue(all(g["appeared"] is True and g["verification"]==core.PROOF
                             and g["sourceUrl"].startswith("https://www.htosports.com")
                             for g in carosi["games"]))
-        self.assertEqual(d["coverage"]["zeroGoalGamesWithoutScoringColumns"],1)
+        expected_scoreless=0
+        for game in self.evidence["games"]:
+            header=next(t["rows"][0]["cells"] for t in game["tables"]
+                        if t.get("rows") and all(k in t["rows"][0]["cells"] for k in ("Name","POS","GP")))
+            if not any(k in header for k in ("G","A","Pts")):
+                self.assertEqual(core.goal_total(game["heading"]),0)
+                expected_scoreless+=1
+        self.assertEqual(d["coverage"]["zeroGoalGamesWithoutScoringColumns"],expected_scoreless)
         saindon=next(x for x in self.actual["players"] if x["name"]=="Saindon, Stephane")
         self.assertEqual(len(d["players"]["738846"]["games"]),saindon["gp"])
 
