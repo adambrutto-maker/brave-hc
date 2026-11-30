@@ -4,6 +4,8 @@
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict');
 const {chromium}=require(process.env.BRAVE_PLAYWRIGHT_MODULE||'playwright');
 const root=path.resolve(__dirname,'..');
+const model=require('../widgets/projection.json');
+const saindon=model.players.find(p=>p.name==='Saindon, Stephane');
 const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.png':'image/png'};
 const server=http.createServer((req,res)=>{
  const file=path.resolve(root,'.'+new URL(req.url,'http://localhost').pathname);
@@ -78,8 +80,8 @@ const server=http.createServer((req,res)=>{
       assert.equal(values.aboutClosed,true);
       assert.equal(values.technicalSummary,'Where this forecast comes from');
       assert.equal(values.isVisible,true);
-      assert.equal(values.value,'1.37','Stéphane career average unchanged');
-      assert.equal(values.ptsProj,'1.17','Stéphane projected PTS/GP unchanged');
+      assert.equal(values.value,saindon.trendInputs.careerScoringRate.toFixed(2),'Stéphane career average from the shared workbook model');
+      assert.equal(values.ptsProj,saindon.ptsPerGame.toFixed(2),'Stéphane projected PTS/GP from the shared workbook model');
       assert.equal(values.sourceLabelsPresent,true);
       assert.equal(values.oldStrip,false);
       assert.equal(values.noOverflow,true,'No document horizontal overflow');
