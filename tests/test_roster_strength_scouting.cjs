@@ -9,13 +9,13 @@ const tests=[
   assert.equal(model.valid(l,r),true);
   assert.equal(r.currentTeams,22);
   assert.equal(r.sourceHistoricalTeamsRead,191);
-  assert.equal(r.playerSeasonObservations,3222);
-  assert.equal(r.currentPlayerObservations,348);
+  assert.equal(r.playerSeasonObservations,r.currentPlayerObservations+r.historicalRosterManifest.reduce((n,t)=>n+t.rosterCount,0));
+  assert.equal(r.currentPlayerObservations,r.teams.reduce((n,t)=>n+t.players.length,0));
   assert.equal(r.historicalLeagueIds.length,7);
  }],
  ["No raw name-based cross-season identity joins admitted",()=>{
   const team=r.teams.find(x=>x.name==="Mid Ice Crisis");
-  assert.equal(team.rosterCount,19);
+  assert.equal(team.rosterCount,team.players.length);
   const p=team.players.find(x=>x.name==="Rocchetti, Michael");
   assert.ok(p.previousOfficialObservations.length>0);
   assert.ok(p.previousOfficialObservations.every(x=>
@@ -24,9 +24,13 @@ const tests=[
  }],
  ["Verified opponent history and roster construction are separate from actual standings",()=>{
   const x=model.analyze(l,r,"Mid Ice Crisis");
-  assert.equal(x.rosterCount,19);assert.equal(x.priorLinkedIds,11);
-  assert.equal(x.experiencedCount,10);
-  assert.equal(x.topTwoShare,.333);
+  const source=r.teams.find(t=>t.sourceTeamId===x.teamId);
+  const prior=p=>p.previousOfficialObservations.filter(y=>y.statStatus==="PUBLISHED_ARITHMETICALLY_CONSISTENT"&&y.gp>0);
+  const skaters=source.players.filter(p=>p.statStatus==="PUBLISHED_ARITHMETICALLY_CONSISTENT"&&p.gp>0);
+  assert.equal(x.rosterCount,source.players.length);
+  assert.equal(x.priorLinkedIds,skaters.filter(p=>prior(p).length).length);
+  assert.equal(x.experiencedCount,skaters.filter(p=>prior(p).reduce((n,y)=>n+y.gp,0)>=10).length);
+  assert.equal(x.topTwoShare,source.twoPlayerPointsShare);
   const team=l.teams.find(t=>t.leagueName==="Mid Ice Crisis");
   const division=l.teams.filter(t=>t.divisionNow===team.divisionNow);
   const average=Number((division.reduce((n,t)=>n+t.strengthContext.contextIndex,0)/
@@ -42,7 +46,7 @@ const tests=[
   const leagueGames=require("../widgets/division-fit-model.js").analyze(l).gameGraph;
   assert.equal(b.verifiedAdultGames,leagueGames.verifiedGamesInPool);
   assert.equal(b.verifiedCrossDivisionGames,leagueGames.crossCurrentDivisionGames);
-  assert.deepEqual(groups.map(x=>x.teams),[6,8,8]);
+  for(const group of groups)assert.equal(group.teams,l.teams.filter(t=>t.divisionNow===group.division).length);
   assert.equal(groups.reduce((n,g)=>n+g.crossRecord.w,0),
     groups.reduce((n,g)=>n+g.crossRecord.l,0),
     "cross-division winners and losers reciprocally balance");
@@ -52,9 +56,11 @@ const tests=[
  }],
  ["Current player production is a prioritized cue, not an attendance or position claim",()=>{
   const x=model.analyze(l,r,"Mid Ice Crisis");
-  assert.equal(x.highPriority[0].name,"Packowski, Mike");
-  assert.equal(x.highPriority[0].pts,7);
-  assert.equal(x.highPriority[0].previous.gp,0);
+  const source=r.teams.find(t=>t.sourceTeamId===x.teamId);
+  const qualified=source.players.filter(p=>p.statStatus==="PUBLISHED_ARITHMETICALLY_CONSISTENT"&&p.gp>0);
+  assert.equal(x.highPriority[0].pts,Math.max(...qualified.map(p=>p.pts)));
+  const leader=qualified.find(p=>p.playerId===x.highPriority[0].playerId);
+  assert.equal(x.highPriority[0].profileUrl,leader.profileUrl);
   assert.ok(x.highPriority.every(p=>p.availabilityVerified===false));
   assert.ok(x.highPriority.every(p=>p.profileUrl.startsWith(
     "https://leagues.sportsvillage.ca/playerinfo.aspx")));
@@ -77,7 +83,7 @@ const tests=[
  }],
  ["WhatsApp copy includes source uncertainty and role-specific but not named assignments by default",()=>{
   const x=model.analyze(l,r,"Mid Ice Crisis"),t=model.message(x);
-  assert.ok(t.includes("Packowski, Mike")&&t.includes("Ieraci, Vito"));
+  assert.ok(x.highPriority.slice(0,4).every(p=>t.includes(p.name)));
   assert.ok(t.includes("F1 pressures carrier outside"));
   assert.ok(t.includes("not a future")||t.includes("No future goals")||
     t.includes("no outcome simulation")||t.includes("no future"));

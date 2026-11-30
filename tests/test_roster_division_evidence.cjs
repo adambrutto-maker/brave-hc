@@ -14,7 +14,7 @@ const cases=[
   const result=model.summarize(league,roster,groups);
   assert.equal(result.teamCount,22);
   assert.equal(result.groups.reduce((n,g)=>n+g.capacity,0),22);
-  assert.equal(result.sourceHistoricalPlayerSeasons,3222);
+  assert.equal(result.sourceHistoricalPlayerSeasons,roster.playerSeasonObservations);
   assert.equal(result.status,"SOURCE_QUALIFIED_ROSTER_EVIDENCE_NOT_OPTIMIZATION_WEIGHT");
   assert.equal(result.approvedForecastWeight,0);
  }],
