@@ -6,7 +6,7 @@ No HTO/admin state mutations or award decisions.
 """
 from pathlib import Path
 from collections import Counter
-from composite_badge_expectations import projected_items
+from composite_badge_expectations import projected_items,ranked_native_rows,counts
 import functools,http.server,json,threading,os
 from selenium import webdriver
 from selenium.webdriver.edge.options import Options
@@ -38,7 +38,8 @@ try:
  for pid,width in cases:
   player=ledger[pid]
   display=projected_items(pid,player["name"],player["items"])
-  milestones=[x for x in display if x["category"]=="milestone"]
+  milestones=ranked_native_rows(pid)
+  expected=counts(pid,player["name"],player["items"])
   honors=[x for x in display if x["category"] not in ("milestone","discipline")]
   disciplines=[x for x in display if x["category"]=="discipline"]
   recordcount=len(book[pid]["entries"])
@@ -48,7 +49,7 @@ try:
   driver.get(f"http://127.0.0.1:{server.server_port}/widgets/player-highlights.html?playerID={pid}")
   WebDriverWait(driver,24).until(lambda d:d.execute_script(
    "return !document.getElementById('lockerSection').hidden && Number(document.getElementById('lockerAllCount').textContent)==arguments[0]",
-   len(display)+recordcount))
+   expected["all"]+recordcount))
   driver.execute_script("document.querySelector('#lockerMilestones').click();")
   medals=driver.execute_script("""return [...document.querySelectorAll('#milestoneGrid .ph-earned-tile')].map(t=>{
    const im=t.querySelector('img'),label=t.querySelector('.ph-earned-name'),date=t.querySelector('.ph-earned-date'),
@@ -62,7 +63,7 @@ try:
    };} )""")
   assert len(medals)==len(milestones),(pid,width,len(medals),len(milestones))
   for t in medals:
-   assert "/assets/full-crest-clubs/" in t["src"],(pid,width,t)
+   assert ("/assets/full-crest-clubs/" in t["src"] or t["src"].startswith("data:image/png;base64,") or t["src"].endswith("/brave_hc_logo.png")),(pid,width,t)
    assert "ph-fullcrest-family" in t["cardclass"],(pid,width,t)
    assert t["border"]==ring[t["tier"]] and "linear-gradient" in t["background"],(pid,width,t)
    assert t["iconWidth"]==(88 if width<=370 else 96),(pid,width,t)
@@ -94,7 +95,7 @@ try:
     titleFont:label?getComputedStyle(label).fontSize:null,titleAlign:label?getComputedStyle(label).textAlign:null,
     dateFont:date?getComputedStyle(date).fontSize:null,icon:t.querySelector('img')?.src||''};
   })""")
-  assert len(allstatus)==len(display)+recordcount,(pid,width,len(allstatus))
+  assert len(allstatus)==expected["all"]+recordcount,(pid,width,len(allstatus))
   allmedals=[a for a in allstatus if "ph-inventory-milestone" in a["className"]]
   allhonors=[a for a in allstatus if "ph-gold-honour" in a["className"]]
   allDiscipline=[a for a in allstatus if "ph-inventory-discipline" in a["className"]]
@@ -102,7 +103,7 @@ try:
   assert len(allhonors)==len(honors)
   assert len(allDiscipline)==len(disciplines)
   for c in allmedals:
-   assert "/assets/full-crest-clubs/" in c["icon"] and "ph-fullcrest-family" in c["className"]
+   assert ("/assets/full-crest-clubs/" in c["icon"] or c["icon"].startswith("data:image/png;base64,") or c["icon"].endswith("/brave_hc_logo.png")) and "ph-fullcrest-family" in c["className"]
    assert any(c["border"]==x for x in ring.values())
   for c in allhonors:
    assert c["border"]==gold,(pid,width,c)

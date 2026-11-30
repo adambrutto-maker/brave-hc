@@ -679,14 +679,16 @@ function inventoryCard(item){
  const isDiscipline=!isStat&&item.item.category==='discipline';
  const isMilestone=!isStat&&item.item.category==='milestone';
  const badge=isMilestone?clubArtFor(item.item):null;
- const card=text('article','','ph-inventory-card '+(isStat?'ph-inventory-stat'+recordMarkClass(item.item):isDiscipline?'ph-inventory-discipline':isMilestone?'ph-inventory-milestone':'ph-inventory-honor ph-gold-honour')+
+ const unranked=isMilestone&&!badge;
+ const card=text('article','','ph-inventory-card '+(isStat?'ph-inventory-stat'+recordMarkClass(item.item):isDiscipline?'ph-inventory-discipline':isMilestone?(unranked?'ph-inventory-unranked':'ph-inventory-milestone'):'ph-inventory-honor ph-gold-honour')+
   (badge?.fullCrestFamily?' ph-fullcrest-family ph-fullcrest-'+badge.tier:''));
  let kind=isStat?recordMarkLabel(item.item):isDiscipline?'DISCIPLINARY RECORD — NOT AN AWARD':
-  isMilestone?'EARNED MILESTONE':item.item.category==='award'?'AWARD':
+  isMilestone?(unranked?'UNRANKED HISTORICAL MEMBERSHIP':'EARNED MILESTONE'):item.item.category==='award'?'AWARD':
   item.item.category==='championship'?'CHAMPIONSHIP':item.item.category==='leadership'?'LEADERSHIP':'HISTORICAL RECOGNITION';
  card.append(text('span',kind,'ph-inventory-kind'));
  const icon=text('div','','ph-inventory-image');
  if(isStat)icon.append(text('strong',String(item.item.value??'—'),'ph-inventory-fallback'));
+ else if(unranked)icon.append(text('strong','HTO','ph-inventory-fallback'));
  else mountArtwork(icon,item.item,isMilestone?'CLUB':isDiscipline?'NOTE':'AWD');
  card.append(icon);
  if(isStat){

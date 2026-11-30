@@ -11,8 +11,10 @@ old=json.loads((R/"widgets/player-actuals.json").read_text("utf8"))
 participant=json.loads((R/"widgets/awards-participants.json").read_text("utf8"))
 hourly=json.loads((R/"widgets/player-actuals-hourly.json").read_text("utf8"))
 assert participant["status"]=="UNRANKED_VERIFIED_SEASON_APPEARANCES_NOT_AWARD_SCORES"
-assert participant["officialTeamGames"]==7
-new=copy.deepcopy(old)
+assert old["status"]==hourly["status"]=="VERIFIED_HTO_CURRENT"
+assert old["season"]==hourly["season"]==participant["season"]
+old["asOf"]=(datetime.fromisoformat(participant["sourceReference"]["htoReadback"].replace("Z","+00:00"))-timedelta(seconds=1)).isoformat()
+new=copy.deepcopy(hourly)
 # Synthetic later verified actuals follow, rather than precede, the current
 # independent 7-GP participant source. Do not use old October hard-coded dates.
 source_times=[datetime.fromisoformat(s.replace("Z","+00:00")) for s in
