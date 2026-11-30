@@ -21,7 +21,7 @@ def current(previous,hours=1):
  new["asOf"]=(date+timedelta(hours=hours)).isoformat()
  return new
 class MovementHistoryQA(unittest.TestCase):
- def test_original_two_membership_changes_are_grounded(self):
+ def test_latest_baseline_and_original_transfer_history_are_grounded(self):
   snapshot=base()
   originalLedger=deepcopy(snapshot["movementLedger"])
   # The published feed may already be seeded; recompute from a plain source.
@@ -29,10 +29,14 @@ class MovementHistoryQA(unittest.TestCase):
   doc=m.enrich(snapshot,snapshot,historical())
   ledger=doc["movementLedger"]
   self.assertEqual(ledger["eventsRecorded"],2)
-  self.assertEqual(ledger["incomingCristilloEventsRecorded"],1)
+  self.assertEqual(ledger["incomingCristilloEventsRecorded"],2)
   events={x["leagueName"]:x for x in ledger["events"]}
-  self.assertEqual(events["Sugo Sundays"]["fromDivision"],m.CRISTILLO)
-  self.assertEqual(events["Sugo Sundays"]["toDivision"],"Remax Division")
+  self.assertEqual(events["Young Guns"]["toDivision"],m.CRISTILLO)
+  self.assertIsNone(events["Young Guns"]["fromDivision"])
+  # The latest source alone cannot rediscover an exit and return.
+  sugo=[(x["fromDivision"],x["toDivision"]) for x in originalLedger["events"]
+        if x["leagueName"]=="Sugo Sundays"]
+  self.assertEqual(sugo,[(m.CRISTILLO,"Remax Division"),("Remax Division",m.CRISTILLO)])
   self.assertIsNone(events["Maplewolves"]["fromDivision"])
   self.assertEqual(events["Maplewolves"]["toDivision"],m.CRISTILLO)
   self.assertTrue(all(x["effectiveDateNotVerified"] for x in ledger["events"]))
@@ -56,7 +60,8 @@ class MovementHistoryQA(unittest.TestCase):
   accepted=m.enrich(base_doc,base_doc,historical())
   later=m.enrich(accepted,current(accepted),historical())
   self.assertEqual(later["movementLedger"]["eventsRecorded"],2)
-  self.assertEqual(later["movementLedger"]["incomingCristilloEventsRecorded"],1)
+  self.assertEqual(later["movementLedger"]["incomingCristilloEventsRecorded"],2)
+  self.assertEqual(later["movementLedger"]["events"],accepted["movementLedger"]["events"])
  def test_move_any_team_between_full_divisions(self):
   base_doc=base();base_doc.pop("movementLedger",None)
   old=m.enrich(base_doc,base_doc,historical())
