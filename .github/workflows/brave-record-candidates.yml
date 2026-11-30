@@ -16,6 +16,9 @@ on:
       - '.github/workflows/brave-record-candidates.yml'
   pull_request:
     paths:
+      - '.github/workflows/pages.yml'
+      - 'scripts/wait_pages_artifact.py'
+      - 'tests/test_wait_pages_artifact.py'
       - 'scripts/build_automatic_record_candidates.py'
       - 'scripts/reconcile_record_book.py'
       - 'docs/hto-highlights-rollout/261020_Game_Level_Readbacks.json'
@@ -57,3 +60,30 @@ jobs:
             docs/hto-highlights-rollout/261020_Automatic_Record_Candidates.json
             docs/hto-highlights-rollout/261020_Automatic_Record_Candidates.md
           retention-days: 30
+  pages-artifact-review:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test artifact visibility behavior
+        run: python -m unittest discover -s tests -p test_wait_pages_artifact.py
+      - name: Prepare harmless artifact fixture
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/pages-visibility-fixture"
+          printf '%s\n' '<!doctype html><title>PR-only artifact fixture</title>' > "$RUNNER_TEMP/pages-visibility-fixture/index.html"
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ runner.temp }}/pages-visibility-fixture
+      - name: Verify actual same-run artifact visibility without deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/wait_pages_artifact.py
