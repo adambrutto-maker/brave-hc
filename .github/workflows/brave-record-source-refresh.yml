@@ -82,6 +82,7 @@ on:
       - '.github/workflows/brave-record-source-refresh.yml'
 permissions:
   contents: write
+  actions: read
   pages: write
   id-token: write
 concurrency:
@@ -258,6 +259,10 @@ jobs:
       - uses: actions/upload-pages-artifact@v4
         with:
           path: ${{ runner.temp }}/brave-pages
+      - name: Confirm this run's Pages artifact is visible
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/wait_pages_artifact.py
       - uses: actions/deploy-pages@v4
         id: deployment
       - name: Verify actual hosted source parity after deployment
