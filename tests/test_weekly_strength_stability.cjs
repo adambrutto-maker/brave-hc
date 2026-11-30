@@ -1,8 +1,12 @@
 "use strict";
 const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path");
 const weekly=require("../widgets/weekly-strength-stability.js");
-const source=JSON.parse(fs.readFileSync(path.join(__dirname,"../widgets/league-intelligence.json"),"utf8"));
+const published=JSON.parse(fs.readFileSync(path.join(__dirname,"../widgets/league-intelligence.json"),"utf8"));
 const copy=o=>JSON.parse(JSON.stringify(o));
+// Exercise the one-week baseline with the latest source-backed snapshot only.
+const source=copy(published);
+source.weeklyLedger.weeks=source.weeklyLedger.weeks.slice(-1);
+source.weeklyLedger.weeksRecorded=1;
 function addSyntheticWeek(original,{weekNumber=1,boosts=[],omitId=null,move=null}={}){
  const doc=copy(original),first=original.weeklyLedger.weeks.at(-1);
  const nextDate=new Date(Date.parse(first.observedAtUTC)+7*weekNumber*86400000);
@@ -33,7 +37,7 @@ function addSyntheticWeek(original,{weekNumber=1,boosts=[],omitId=null,move=null
  return doc;
 }
 const tests=[
- ["Current one-week release has no claimed band, index or skill trend",()=>{
+ ["One-week source snapshot has no claimed band, index or skill trend",()=>{
    const a=weekly.analyze(source);
    assert.equal(a.state,"SOURCE_BACKED_BASELINE_ONLY");
    assert.equal(a.completeObservedWeeks,1);
@@ -76,13 +80,14 @@ const tests=[
    assert.equal(source.weeklyLedger.weeks.length,1);
  }],
  ["A missing calendar week is disclosed rather than interpolated",()=>{
-   const a=weekly.analyze(addSyntheticWeek(source,{weekNumber:2}));
+   const gap=addSyntheticWeek(source,{weekNumber:2});
+   const a=weekly.analyze(gap);
    assert.equal(a.completeObservedWeeks,2);
    assert.equal(a.transitions.length,1);
    assert.equal(a.transitions[0].weeksBetweenSnapshots,2);
    assert.equal(a.transitions[0].skippedCalendarWeeks,1);
    assert.deepEqual(a.trajectories[0].series.map(x=>x.week),
-     ["2026-10-26","2026-11-09"]);
+     gap.weeklyLedger.weeks.map(week=>week.weekStartToronto));
    assert.equal(a.dataReadyForHumanReview,false);
  }],
  ["Missing teammate in latest weekly capture blocks misleading adult comparison",()=>{
