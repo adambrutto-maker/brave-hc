@@ -6,6 +6,19 @@
 "use strict";
 const root=document.getElementById("media-root");
 if(!root)return;
+const embedded=new URLSearchParams(location.search).has("embed")||window.self!==window.top;
+if(embedded){
+ document.body.classList.add("embedded");
+ root.tabIndex=0;
+ root.setAttribute("aria-label","Media and Hot Stove scrollable content");
+ const hint=textHint();
+ root.querySelector(".media-header").after(hint);
+}
+function textHint(){
+ const hint=document.createElement("p");hint.className="scroll-hint";
+ hint.textContent="Scroll inside this panel to read the preview and explore more.";
+ return hint;
+}
 const panel=document.getElementById("story-panel");
 const controls=Array.from(root.querySelectorAll(".story-tabs button"));
 const videoContainer=document.getElementById("media-video-container");
@@ -58,11 +71,13 @@ function card(label,title,summary,excerpt,date,actionLabel,url){
  card.append(text("div","eyebrow",label));
  card.append(text("h2",null,title));
  if(summary)card.append(text("p","lede",summary));
- if(excerpt)card.append(text("p","excerpt",excerpt));
+
  const row=text("div","card-actions");
  row.append(text("span","story-meta",date));
  row.append(link(actionLabel,url));
- card.append(row);return card;
+ card.append(row);
+ if(excerpt)card.append(text("p","excerpt",excerpt));
+ return card;
 }
 function renderVideo(config){
  const video=config?.publishedVideo;
@@ -104,8 +119,8 @@ function renderVideoLibrary(config){
   .filter(verifiedSeasonVideo).sort((a,b)=>b.date.localeCompare(a.date));
  const seen=new Set(),valid=items.filter(v=>{if(seen.has(v.videoId)||seen.has(v.gameId))return false;seen.add(v.videoId);seen.add(v.gameId);return true;});
  if(!valid.length)return;
- const library=text("div",null);library.id="golden-video-library";
- const heading=text("div","video-caption");heading.append(text("div","eyebrow","2026–27 · Verified game videos"));library.append(heading);
+ const library=text("details","video-library");library.id="golden-video-library";
+ const heading=text("summary","video-library-toggle","Game video archive ("+valid.length+")");library.append(heading);
  for(const video of valid){
   const item=text("div","video-caption");
   const info=text("div");
@@ -187,6 +202,11 @@ function render(){
 function select(which){
  if(!["recap","next","archive"].includes(which))return;
  mode=which;render();
+ if(embedded){
+  const tabs=root.querySelector(".story-tabs");
+  const offset=tabs.getBoundingClientRect().top-root.getBoundingClientRect().top;
+  if(offset<0||offset>root.clientHeight*0.55)root.scrollTop+=offset;
+ }
 }
 for(const [i,button] of controls.entries()){
  button.addEventListener("click",()=>select(button.dataset.tab));
