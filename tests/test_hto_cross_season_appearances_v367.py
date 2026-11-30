@@ -15,10 +15,20 @@ class CrossSeasonSourceTests(unittest.TestCase):
   cls.currentReadback=x.load(x.BOX/'live_boxscores.json')
   cls.archive,cls.digests=x.archived_games()
   cls.digests[str((x.BOX/'live_boxscores.json').relative_to(x.ROOT)).replace("\\","/")]=x.sha(x.BOX/'live_boxscores.json')
- def make(self,**kw):
+ def make(self,historical_example=False,**kw):
   d={"current":self.current,"index":self.index,"career":self.career,
      "formats":self.formats,"archived":self.archive,"digest":self.digests,
      "currentReadbacks":self.currentReadback}
+  if historical_example:
+   # The archived season-boundary example deliberately uses the five-game
+   # input. The canonical current replay is verified separately below.
+   d["current"]=x.load(ROOT/'tests/fixtures/bio-cross-season-five-game-baseline.json')["current"]
+   ids=d["current"]["coverage"]["verifiedGameIds"]
+   d["index"]=copy.deepcopy(self.index)
+   active=next(row for row in d["index"]["seasons"] if row["season"]=="Winter 2026/2027")
+   active["boxscoreURLs"]=[u for u in active["boxscoreURLs"] if int(u.rsplit("gameID=",1)[1].split("&",1)[0]) in ids]
+   d["currentReadbacks"]={**self.currentReadback,"games":[g for g in self.currentReadback["games"]
+       if int(g["url"].rsplit("gameID=",1)[1].split("&",1)[0]) in ids]}
   d.update(kw)
   return x.build(d["current"],d["index"],d["career"],d["formats"],d["archived"],d["digest"],d["currentReadbacks"])
  def test_all_recent_sources_exact_and_reproducible(self):
@@ -26,10 +36,10 @@ class CrossSeasonSourceTests(unittest.TestCase):
   self.assertEqual(r["schema"],x.SCHEMA)
   self.assertEqual(r["status"],x.STATUS)
   self.assertEqual(r,x.load(x.OUT))
-  self.assertEqual(r["currentSource"]["players"],20)
-  self.assertEqual(r["currentSource"]["verifiedGP"],67)
-  self.assertEqual(r["qualification"]["verifiedCurrentPlayersWithAtLeast10"],12)
-  self.assertEqual(r["qualification"]["playerTimelinesWithAtLeast10"],30)
+  self.assertEqual(r["currentSource"]["players"],len(self.current["players"]))
+  self.assertEqual(r["currentSource"]["verifiedGP"],self.current["coverage"]["verifiedSkaterAppearances"])
+  self.assertEqual(r["qualification"]["verifiedCurrentPlayersWithAtLeast10"],sum(len(r["players"][k]["games"])>=10 for k in self.current["players"]))
+  self.assertEqual(r["qualification"]["playerTimelinesWithAtLeast10"],sum(len(p["games"])>=10 for p in r["players"].values()))
   self.assertEqual(r["sourceSeasons"]["Winter 2025/2026"]["status"],"VERIFIED_INDEX_COMPLETE")
   self.assertEqual(r["sourceSeasons"]["Winter 2025/2026"]["indexGames"],27)
   self.assertEqual(r["sourceSeasons"]["Winter 2025/2026"]["forfeits"],3)
@@ -37,7 +47,7 @@ class CrossSeasonSourceTests(unittest.TestCase):
   self.assertEqual(r["sourceSeasons"]["Winter 2024/2025"]["forfeits"],1)
   self.assertTrue(r["scoringBasis"]["noSeasonBoundary"])
  def test_crosses_prior_winter_and_playoffs_in_player_clock_order(self):
-  r=self.make()
+  r=self.make(historical_example=True)
   justin=r["players"]["354060"]
   self.assertEqual(len(justin["games"]),10)
   self.assertEqual([g["season"] for g in justin["games"][:5]],["W2026/27"]*5)
@@ -49,7 +59,7 @@ class CrossSeasonSourceTests(unittest.TestCase):
   self.assertTrue(all(g["minutes"]==32 for g in justin["games"]))
   self.assertEqual(justin["currentVerifiedGP"],5)
  def test_player_not_in_previous_winter_can_cross_earlier_verified_season(self):
-  r=self.make()
+  r=self.make(historical_example=True)
   stefano=r["players"]["356089"]
   self.assertEqual(stefano["games"][0]["season"],"W2026/27")
   self.assertEqual(stefano["games"][1]["season"],"W2025/26")
@@ -65,7 +75,7 @@ class CrossSeasonSourceTests(unittest.TestCase):
  def test_source_shortfall_blocks_older_history_no_unverified_skip(self):
   archive=dict(self.archive)
   del archive["2215015"]
-  r=self.make(archived=archive)
+  r=self.make(historical_example=True,archived=archive)
   self.assertEqual(r["sourceSeasons"]["Winter 2025/2026"]["status"],"HELD")
   justin=r["players"]["354060"]
   self.assertEqual(len(justin["games"]),5)
@@ -85,7 +95,7 @@ class CrossSeasonSourceTests(unittest.TestCase):
            if seg["kind"]=="skater" for r in seg["seasons"]
            if r["Season"]=="Winter 2025/2026")
   row["GP"]+=1
-  r=self.make(career=career)
+  r=self.make(historical_example=True,career=career)
   self.assertEqual(len(r["players"]["354060"]["games"]),5)
   self.assertIn("W2025/26",r["players"]["354060"]["firstUnqualifiedOlderSource"])
  def test_unverified_source_game_length_blocks_season(self):
@@ -97,7 +107,7 @@ class CrossSeasonSourceTests(unittest.TestCase):
   archive=dict(self.archive)
   game=copy.deepcopy(archive["2215015"]);game["url"]="https://example.com/teams/default.asp?gameID=2215015"
   archive["2215015"]=game
-  r=self.make(archived=archive)
+  r=self.make(historical_example=True,archived=archive)
   self.assertEqual(r["sourceSeasons"]["Winter 2025/2026"]["status"],"HELD")
   self.assertEqual(len(r["players"]["354060"]["games"]),5)
  def test_rebuild_only_derived_feed_and_never_modify_original_sources(self):

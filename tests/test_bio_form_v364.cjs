@@ -27,7 +27,7 @@ test('hold recent P/GP when source records lack verified individual appearances'
  }
  assert.equal(Object.keys(held.players).length,0);
 });
-test('all 20 official current-season players have source-reconciled last-3/5 windows',()=>{
+test('all official current-season players have source-reconciled appearance windows',()=>{
  assert.equal(published.status,form.VERIFIED);
  assert.equal(Object.keys(published.players).length,official.players.length);
  assert.equal(published.coverage.verifiedSkaterAppearances,official.players.reduce((n,p)=>n+p.gp,0));

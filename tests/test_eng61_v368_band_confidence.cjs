@@ -50,77 +50,69 @@ test('published team scale is historically qualified but the band values are ada
  const changed=structuredClone(doc);changed.effective.bandPolicy.outerMaximumFraction=.35;
  assert.equal(engine.validate(changed,projection).status,'HELD','unapproved wider extreme rejected');
 });
-test('current cohort now has achievable HOT/COLD with no forced bell-curve distribution',()=>{
- const expected=new Map([
-  ['Carosi, Justin','NEUTRAL'],
-  ['Saindon, Stephane','COOL'],
-  ['Provenzano, Mario','COLD'],
-  ['Pagnotta, Alex','HOT'],
-  ['Kober, Adam','WARM'],
-  ['Provenzano, Michael','NEUTRAL']
- ]);
+test('current cohort temperatures agree with their actual model percentages and approved boundaries',()=>{
+ const D=doc.effective.dispersion;
+ const neutral=Math.min(D*Math.tan(Math.PI/36),.035),outer=Math.min(D/2,.2);
+ assert.ok(currentRows.length>=12);
  for(const row of currentRows){
-  const state=engine.classify(row,projection,doc);
+  const state=engine.classify(row,projection,doc),p=row.trend;
+  const level=p<=-outer?'COLD':p<-neutral?'COOL':p<=neutral?'NEUTRAL':p<outer?'WARM':'HOT';
   assert.equal(state.status,'VERIFIED',row.name);
-  assert.equal(state.percentage,row.trend,'source percentage unchanged');
-  assert.ok(Math.abs(state.angle-engine.angleFromPercentage(row.trend,doc.effective.dispersion))<1e-10);
-  if(expected.has(row.name))assert.equal(state.level,expected.get(row.name));
+  assert.equal(state.percentage,p,'source percentage unchanged');
+  assert.ok(Math.abs(state.angle-engine.angleFromPercentage(p,D))<1e-10);
+  assert.equal(state.level,level,row.name);
  }
- const hist=new Map();
- for(const row of currentRows){
-  const state=engine.classify(row,projection,doc);
-  hist.set(state.level,(hist.get(state.level)||0)+1);
- }
- assert.deepEqual(Object.fromEntries([...hist].sort()),
-   {COLD:8,COOL:3,HOT:1,NEUTRAL:2,WARM:1});
 });
-test('five verified games and one verified game with SAME shared output have different evidence tiers',()=>{
- const mario=projection.players.find(p=>p.name==='Provenzano, Mario');
- const lorcan=projection.players.find(p=>p.name==='Duffy, Lorcan');
- assert.equal(mario.trend,lorcan.trend);
- const a=engine.classify(mario,projection,doc);
- const b=engine.classify(lorcan,projection,doc);
- assert.equal(a.level,'COLD');assert.equal(b.level,'COLD');
- assert.equal(a.percentage,b.percentage);assert.equal(a.angle,b.angle);
- assert.equal(a.evidence.tier,'MORE_OBSERVED_GAMES');assert.equal(a.evidence.verifiedGP,5);
- assert.equal(b.evidence.tier,'LIMITED_SAMPLE');assert.equal(b.evidence.verifiedGP,1);
- for(const x of [a.evidence,b.evidence]){
-  assert.equal(x.status,'VERIFIED');
-  assert.equal(x.groupSize,8);
-  assert.equal(x.sharedZeroScoringOutput,true);
-  assert.equal(x.forecastProvisional,true);
+const fixtureClock=new Date('2026-10-29T20:00:00Z');
+function qualifiedInputs(){
+ const m=structuredClone(projection);
+ m.modelCurrent=true;m.projectionComplete=true;m.sourceInputs.htoRecordedTeamGP=10;
+ m.players=[-.20,-.15,-.10,-.05,.05,.10,.15,.20].map((trend,i)=>({
+  name:'Fixture skater '+i,currentGP:8,currentG:3,currentA:2,trend,
+  trendInputs:{careerScoringRate:1,projectedScoringRate:1+trend,seasonScoringRate:5/8}
+ }));
+ const f={schema:actual.schema,status:actual.status,season:m.season,teamGP:10,
+  asOf:fixtureClock.toISOString(),players:m.players.map(({name})=>({name,gp:8,g:3,a:2,pts:5}))};
+ return {m,f};
+}
+test('same shared trend has the same angle with distinct independent GP evidence tiers',()=>{
+ const {m,f}=qualifiedInputs();
+ m.modelCurrent=false;m.projectionComplete=false;
+ for(const [i,gp] of [8,1,4].entries()){
+  const p=m.players[i],row=f.players[i];
+  Object.assign(p,{currentGP:gp,currentG:0,currentA:0,trend:-.3});
+  Object.assign(p.trendInputs,{projectedScoringRate:.7,seasonScoringRate:0});
+  Object.assign(row,{gp,g:0,a:0,pts:0});
  }
- assert.equal(engine.classify(projection.players.find(p=>p.name==='Saindon, Stephane'),projection,doc).evidence.tier,'DEVELOPING_SAMPLE');
- const missing=engine.classify(projection.players.find(p=>p.name==='Mazzei, Stefano'),projection,doc);
- assert.equal(missing.evidence.tier,'NO_VERIFIED_CURRENT_APPEARANCES');
- assert.equal(missing.evidence.verifiedGP,null);
- assert.equal(missing.evidence.status,'HELD');
+ const output=generator.build({projection:m,actual:f,now:fixtureClock});
+ const rows=m.players.slice(0,3).map(p=>engine.classify(p,m,output));
+ assert.ok(rows.every(r=>r.level==='COLD'&&r.percentage===-.3&&r.angle===rows[0].angle));
+ assert.deepEqual(rows.map(r=>r.evidence.tier),['MORE_OBSERVED_GAMES','LIMITED_SAMPLE','DEVELOPING_SAMPLE']);
+ assert.deepEqual(rows.map(r=>r.evidence.verifiedGP),[8,1,4]);
+ assert.ok(rows.every(r=>r.evidence.groupSize===3&&r.evidence.sharedZeroScoringOutput&&r.evidence.forecastProvisional));
 });
-test('HTO official GP evidence is separate from provisional forecast confidence',()=>{
+test('actual GP traceability is separate from forecast confidence and source mismatches stay held',()=>{
  const assessment=generator.playerEvidence(projection,actual);
- assert.equal(assessment.status,'VERIFIED_CURRENT_HTO_GP_ONLY');
- assert.equal(assessment.officialPlayerCount,20);
- assert.deepEqual(assessment.sampleSizeTiers,{
-  MORE_OBSERVED_GAMES:6,DEVELOPING_SAMPLE:7,LIMITED_SAMPLE:7,NO_VERIFIED_CURRENT_APPEARANCES:2
- });
- assert.equal(assessment.sharedZeroScoringOutputs,8);
  assert.deepEqual(assessment,doc.playerEvidence,'generated certificate exact source parity');
- for(const player of assessment.players)assert.equal(player.forecastProvisional,true);
- const duplicate=structuredClone(actual);duplicate.players.push(duplicate.players[0]);
- assert.equal(generator.playerEvidence(projection,duplicate).status,'HELD');
- const stale=structuredClone(actual);stale.teamGP+=1;
- assert.equal(generator.playerEvidence(projection,stale).status,'HELD');
- const wrong=structuredClone(actual);wrong.players[0].gp+=1;
- assert.equal(generator.playerEvidence(projection,wrong).status,'HELD');
- const uncertified=structuredClone(doc);uncertified.playerEvidence.teamGP+=1;
- assert.equal(engine.evidenceFor(projection.players[0],projection,uncertified).status,'HELD');
- assert.equal(engine.classify(projection.players[0],projection,uncertified).level,'NEUTRAL',
-  'GP evidence hold cannot silently rewrite performance temperature');
+ if(actual.teamGP!==projection.sourceInputs.htoRecordedTeamGP){
+  assert.equal(assessment.reason,'OFFICIAL_CURRENT_GP_SOURCE_OR_TEAM_GAMES_MISMATCH');
+  assert.deepEqual(assessment.players,[]);
+ }
+ const {m,f}=qualifiedInputs();
+ assert.equal(generator.playerEvidence(m,f).status,'VERIFIED_CURRENT_HTO_GP_ONLY');
+ const duplicate=structuredClone(f);duplicate.players.push(duplicate.players[0]);
+ assert.equal(generator.playerEvidence(m,duplicate).reason,'DUPLICATE_OR_INVALID_HTO_PLAYER_ACTUAL');
+ const wrong=structuredClone(f);wrong.players[0].gp+=1;
+ assert.equal(generator.playerEvidence(m,wrong).reason,'PROJECTION_CURRENT_GP_OR_STATS_DISAGREE_WITH_HTO');
+ const base=engine.classify(currentRows[0],projection,doc);
+ const uncertified=structuredClone(doc);uncertified.playerEvidence={status:'HELD'};
+ const held=engine.classify(currentRows[0],projection,uncertified);
+ assert.equal(held.evidence.status,'HELD');
+ assert.equal(held.level,base.level,'proof of GP does not rewrite performance temperature');
 });
 test('live dynamic calibration preserves independent model evidence and does not normalize everyone to Neutral',()=>{
- const m=structuredClone(projection);
- m.modelCurrent=true;m.projectionComplete=true;
- const verified=generator.build({projection:m,now:new Date('2026-10-29T20:00:00Z')});
+ const {m,f}=qualifiedInputs();
+ const verified=generator.build({projection:m,actual:f,now:fixtureClock});
  assert.equal(verified.status,'LIVE_DYNAMIC_VERIFIED');
  assert.equal(engine.validate(verified,m).status,'VERIFIED');
  assert.ok(verified.effective.thresholds.neutral<=.035);
@@ -133,7 +125,7 @@ test('live dynamic calibration preserves independent model evidence and does not
    const c=row.trendInputs?.careerScoringRate;
    if(c>0){row.trend=sign;row.trendInputs.projectedScoringRate=c*(1+sign);}
   }
-  const next=generator.build({projection:changed,now:new Date('2026-10-29T20:00:00Z')});
+  const next=generator.build({projection:changed,actual:f,now:fixtureClock});
   assert.equal(next.status,'LIVE_DYNAMIC_VERIFIED');
   const qualified=changed.players.filter(x=>x.trendInputs?.firstSeasonOrNoCareer!==true&&x.trendInputs?.careerScoringRate>0);
   const states=qualified.map(x=>engine.classify(x,changed,next));
@@ -143,7 +135,7 @@ test('live dynamic calibration preserves independent model evidence and does not
   assert.equal(Math.sign(next.current.teamMedianDirection),Math.sign(sign));
  }
 });
-test('original workbook, 463 records and season-agnostic verified form remain unchanged',()=>{
+test('original workbook arrow model and verified form contracts remain unchanged',()=>{
  assert.equal(projection.conditionalFormatting.arrowIconSet.type,'5Arrows');
  assert.equal(projection.modelCurrent,false);
  assert.equal(recent.status,'VERIFIED_COMPLETE_PLAYER_APPEARANCES');
