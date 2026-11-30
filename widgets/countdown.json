@@ -9,7 +9,7 @@
     "offsetMinutesAfterPuckDrop": 60,
     "condition": "clock threshold, not official final score"
   },
-  "generatedAt": "2026-11-29T18:31:26.332744Z",
+  "generatedAt": "2026-11-30T03:31:22.838984Z",
   "sourcePages": [
     "https://www.htosports.com/teams/default.asp?p=schedule&s=hockey&u=BRAVESHOCKEY&d=20261101",
     "https://www.htosports.com/teams/default.asp?p=schedule&s=hockey&u=BRAVESHOCKEY&d=20261201",
@@ -24,17 +24,6 @@
     "https://www.htosports.com/teams/default.asp?p=schedule&s=hockey&u=BRAVESHOCKEY&d=20270901"
   ],
   "games": [
-    {
-      "id": 3384272,
-      "opponent": "Maplewolves",
-      "homeAway": "Home",
-      "rink": "Vaughan Sports Village - B Rink",
-      "gameDate": "2026-11-29",
-      "puckDrop": "2026-11-29T21:00:00-05:00",
-      "puckDropUTC": "2026-11-30T02:00:00Z",
-      "rolloverAtUTC": "2026-11-30T03:00:00Z",
-      "eventURL": "https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=preview&sportsHQ=BRAVESHOCKEY&gameID=3384272"
-    },
     {
       "id": 3384268,
       "opponent": "Mid Ice Crisis",
