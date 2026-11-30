@@ -52,13 +52,17 @@ function build(ledger,history,career,raw){
  for(const group of history.groups||[]){
   if(group?.section!=='Brave H.C. Awards & Honors')continue;
   const category=normalize(group.category);
-  const kind=/^Maurice ['"]Rocket['"] Richard Trophy - (Summer|Winter)$/.exec(category)?'goalTitle':
-    /^Art Ross Award - (Summer|Winter)$/.test(category)?'pointsTitle':null;
-  if(!kind)continue;
-  const mode=category.endsWith('Summer')?'Summer':'Winter';
+  const title=/^(Maurice ['"]Rocket['"] Richard Trophy|Art Ross Award)(?: - (Summer|Winter))?$/.exec(category);
+  if(!title)continue;
+  const kind=title[1]==='Art Ross Award'?'pointsTitle':'goalTitle';
   for(const s of group.items||[]){
    const text=normalize(s),m=/^(\d{4}) - (.+?) - (.+)$/.exec(text);
    if(!m){held.push({reason:'HISTORY_ROW_INVALID',category,source:text});continue;}
+   const rowMode=/^(Summer|Winter)\s*\|/.exec(m[3])?.[1];
+   const mode=title[2]||rowMode;
+   if(!mode||(title[2]&&rowMode&&title[2]!==rowMode)){
+    held.push({reason:'HISTORY_SEASON_UNVERIFIED_OR_CONFLICTING',category,source:text});continue;
+   }
    const season=rosterSeason(mode,m[1]);
    for(const name of m[2].split(/\s+&\s+/)){
     const id=index.get(normName(name));

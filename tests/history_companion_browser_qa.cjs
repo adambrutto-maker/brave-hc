@@ -66,11 +66,13 @@ const server=http.createServer((req,res)=>{
      official:document.getElementById('official').href,
      alumni:[...document.querySelectorAll('a.brave-player-link')].filter(a=>a.textContent==='Mark Pastore').slice(0,1).map(a=>a.href),
      summer:[...document.querySelectorAll('li[data-hto-season="Summer_2015"] a.brave-player-link')].filter(a=>a.textContent==='Mark Pastore').map(a=>a.href),
+     winterSeasonLinks:document.querySelectorAll('li[data-hto-season^="Winter_"]').length,
      width:document.documentElement.scrollWidth,viewport:innerWidth
     }));
     assert.equal(v.entries,expect.awards.entries);assert.equal(v.groups,expect.awards.groups);assert.ok(v.official.includes('p=awards'));
     assert.ok(v.alumni[0]?.includes('playerID=354061'));assert.ok(v.width<=v.viewport+4);
     assert.ok(v.summer.some(x=>x.includes('viewseas=Summer_2015')),'verified summer award did not deep link');
+    assert.equal(v.winterSeasonLinks,0,'year-only winter awards must remain career links');
     assert.deepEqual(errors,[]);
     console.log('HISTORY_COMPANION_PASS',JSON.stringify({viewport,records:expect.records.entries,awards:expect.awards.entries,searchResults:found,errors}));
     await page.close();
