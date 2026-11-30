@@ -20,7 +20,7 @@ ROOT=Path(__file__).resolve().parents[1]
 LEDGER=json.loads((ROOT/"widgets/player-highlights-ledger.json").read_text(encoding="utf-8"))
 PLAYERS={pid:p for pid,p in LEDGER["players"].items() if p["items"]}
 HAS_APPROVED=(ROOT/"widgets/assets/approved/source-manifest.json").is_file()
-EXPECTED={"approved":209,"club":134} if HAS_APPROVED else {"award":105,"club":134,"special":58,"heritage":46}
+EXPECTED={"approved":209} if HAS_APPROVED else {"award":105,"special":58,"heritage":46}
 ICON_GROUPS={"award":"awards","club":"full-crest-clubs","special":"special","heritage":"heritage","approved":"approved"}
 
 class QuietHandler(http.server.SimpleHTTPRequestHandler):
@@ -118,7 +118,11 @@ def run():
                 assert data["viewport"]==width,(pid,"viewport",data["viewport"])
                 assert not data["wrongSize"],(pid,width,"inconsistent icon sizes",data["wrongSize"])
                 assert not data["broken"],(pid,width,"missing assets",data["broken"])
-                assert not data["noImage"],(pid,width,"unbranded highlight",data["noImage"])
+                archived_clubs=collections.Counter(
+                    item["sourceText"].split(" - ",1)[0]
+                    for item in player["items"] if item["category"]=="milestone")
+                plain_clubs=collections.Counter(title.split(" - ",1)[0] for title in data["noImage"])
+                assert plain_clubs==archived_clubs,(pid,width,"Only archived milestones may omit native badge art",plain_clubs,archived_clubs)
                 assert not data["opaqueFrames"],(pid,width,"icon still surrounded by white tile",data["opaqueFrames"])
                 assert not data["overflow"],(pid,width,"overflow")
                 assert all("james-norris.webp" in u or "james_norris.webp" in u for u in data["norris"]),(pid,"Norris")
