@@ -3,9 +3,20 @@
   "season": "W2026/27",
   "division": "Cristillo",
   "source": "https://leagues.sportsvillage.ca/Leagues.aspx?leagueid=570&page_type=Adult&sc=HOCKEY",
-  "capturedAt": "2026-12-01T00:31:21.078581+00:00",
+  "capturedAt": "2026-12-01T01:31:21.455377+00:00",
   "team": "Braves HC",
   "teams": [
+    {
+      "name": "Other Way",
+      "gp": 10,
+      "w": 6,
+      "l": 2,
+      "t": 2,
+      "pts": 14,
+      "gf": 53,
+      "ga": 43,
+      "winPct": 0.7
+    },
     {
       "name": "Mid Ice Crisis",
       "gp": 10,
@@ -27,17 +38,6 @@
       "gf": 40,
       "ga": 31,
       "winPct": 0.6
-    },
-    {
-      "name": "Other Way",
-      "gp": 9,
-      "w": 5,
-      "l": 2,
-      "t": 2,
-      "pts": 12,
-      "gf": 50,
-      "ga": 41,
-      "winPct": 0.667
     },
     {
       "name": "Zamboner Crew",
@@ -85,39 +85,39 @@
     },
     {
       "name": "Maplewolves",
-      "gp": 9,
-      "w": 2,
+      "gp": 10,
+      "w": 3,
       "l": 7,
       "t": 0,
-      "pts": 4,
-      "gf": 23,
-      "ga": 37,
-      "winPct": 0.222
+      "pts": 6,
+      "gf": 27,
+      "ga": 38,
+      "winPct": 0.3
     },
     {
       "name": "Dateline Predators",
-      "gp": 9,
+      "gp": 10,
       "w": 1,
-      "l": 6,
+      "l": 7,
       "t": 2,
       "pts": 4,
-      "gf": 16,
-      "ga": 30,
-      "winPct": 0.222
+      "gf": 18,
+      "ga": 33,
+      "winPct": 0.2
     },
     {
       "name": "Braves HC",
-      "gp": 9,
+      "gp": 10,
       "w": 1,
-      "l": 7,
+      "l": 8,
       "t": 1,
       "pts": 3,
-      "gf": 25,
-      "ga": 44,
-      "winPct": 0.167
+      "gf": 26,
+      "ga": 48,
+      "winPct": 0.15
     }
   ],
-  "braveGP": 9,
+  "braveGP": 10,
   "sourceType": "SVHL_PUBLIC_LEAGUE_READBACK",
   "sourceNote": "Official current league division table; independent of team-maintained HTO player scoring. Potential renamed teams are shown as SVHL currently reports them."
 }
