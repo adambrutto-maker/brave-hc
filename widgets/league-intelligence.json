@@ -1,19 +1,19 @@
 {
   "schema": "brave-hc-league-intelligence/public-v1",
   "status": "OFFICIAL_LEAGUE_RESULTS_SOURCE_QUALIFIED",
-  "asOf": "2026-11-30T14:15:06.327322+00:00",
+  "asOf": "2026-12-01T14:15:06.212903+00:00",
   "season": "Sunday Winter 2026/27",
   "leagueId": 570,
   "previousSeason": "Sunday Winter 2025/26",
   "previousLeagueId": 547,
   "source": "https://leagues.sportsvillage.ca/Leagues.aspx?leagueid=570&page_type=Adult&sc=HOCKEY",
-  "sourceSHA256": "ed705c369bac4965eb773d64f8571734761d93d6ffd5d2ea0d6f9b7ec63852d8",
+  "sourceSHA256": "8e339b0a2f946b2ab9b014187743c1fbac2dd0ff5fb07158cea60f68460f9685",
   "currentDivisionCount": 4,
   "allPublishedDivisions": 5,
   "currentLeagueTeamCount": 27,
-  "verifiedReciprocalCompletedGames": 120,
+  "verifiedReciprocalCompletedGames": 124,
   "currentSourceDataConcordant": true,
-  "unverifiedZeroZeroScheduleSlots": 52,
+  "unverifiedZeroZeroScheduleSlots": 48,
   "priorSeasonRosterContinuityQualifiedCount": 19,
   "previousSeasonGameDetailCoverage": {
     "teamsWithAllGameResultsReconciled": 27,
@@ -37,12 +37,12 @@
       "name": "The Cristillo Division",
       "competitive": true,
       "teams": [
-        "Mohawks HC",
         "Other Way",
         "Zamboner Crew",
         "Mid Ice Crisis",
-        "Young Guns",
+        "Mohawks HC",
         "Sugo Sundays",
+        "Young Guns",
         "Big Bastones",
         "Maplewolves",
         "Dateline Predators",
@@ -656,7 +656,7 @@
       "strengthContext": {
         "status": "SOURCE_SUPPORTED_DESCRIPTIVE_CONTEXT",
         "contextIndex": 52.5,
-        "rank": 13,
+        "rank": 12,
         "confidence": "LARGER_SAMPLE",
         "currentForm": 47.2,
         "scheduleDifficulty": 56.2,
@@ -842,190 +842,27 @@
       }
     },
     {
-      "leagueName": "Mohawks HC",
-      "displayName": "Mohawks H.C.",
-      "sourceTeamId": 13680,
-      "divisionNow": "The Cristillo Division",
-      "record": {
-        "gp": 9,
-        "w": 6,
-        "l": 3,
-        "t": 0,
-        "pts": 12,
-        "gf": 36,
-        "ga": 25
-      },
-      "winPct": 0.6667,
-      "goalDiffPerGame": 1.222,
-      "opponentCurrentWinPctAverage": 0.4054,
-      "source": "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=570&teamid=13680&page_type=Adult",
-      "gamesConfirmed": 9,
-      "gamesVsTeamsNowInOtherDivisions": 0,
-      "opponentsByCurrentDivision": {
-        "The Cristillo Division": 9
-      },
-      "completedGames": [
-        {
-          "date": "2026-09-20",
-          "opponent": "Sugo Sundays",
-          "opponentCurrentDivision": "The Cristillo Division",
-          "gf": 3,
-          "ga": 4,
-          "result": "L"
-        },
-        {
-          "date": "2026-09-27",
-          "opponent": "Braves HC",
-          "opponentCurrentDivision": "The Cristillo Division",
-          "gf": 6,
-          "ga": 3,
-          "result": "W"
-        },
-        {
-          "date": "2026-10-04",
-          "opponent": "Dateline Predators",
-          "opponentCurrentDivision": "The Cristillo Division",
-          "gf": 4,
-          "ga": 1,
-          "result": "W"
-        },
-        {
-          "date": "2026-10-18",
-          "opponent": "Big Bastones",
-          "opponentCurrentDivision": "The Cristillo Division",
-          "gf": 4,
-          "ga": 1,
-          "result": "W"
-        },
-        {
-          "date": "2026-10-25",
-          "opponent": "Mid Ice Crisis",
-          "opponentCurrentDivision": "The Cristillo Division",
-          "gf": 2,
-          "ga": 1,
-          "result": "W"
-        },
-        {
-          "date": "2026-11-01",
-          "opponent": "Other Way",
-          "opponentCurrentDivision": "The Cristillo Division",
-          "gf": 9,
-          "ga": 11,
-          "result": "L"
-        },
-        {
-          "date": "2026-11-08",
-          "opponent": "Zamboner Crew",
-          "opponentCurrentDivision": "The Cristillo Division",
-          "gf": 1,
-          "ga": 3,
-          "result": "L"
-        },
-        {
-          "date": "2026-11-15",
-          "opponent": "Dateline Predators",
-          "opponentCurrentDivision": "The Cristillo Division",
-          "gf": 4,
-          "ga": 0,
-          "result": "W"
-        },
-        {
-          "date": "2026-11-22",
-          "opponent": "Maplewolves",
-          "opponentCurrentDivision": "The Cristillo Division",
-          "gf": 3,
-          "ga": 1,
-          "result": "W"
-        }
-      ],
-      "bravesMatchHistory": {
-        "state": "SOURCE_VERIFIED_H2H",
-        "sourceScope": "WORKBOOK_HISTORY_AND_HTO_CURRENT_GAME",
-        "bravesAllTime": {
-          "gp": 50,
-          "w": 19,
-          "l": 20,
-          "t": 11,
-          "gf": 193,
-          "ga": 176
-        },
-        "bravesRegularSeason": {
-          "gp": 43,
-          "w": 16,
-          "l": 19,
-          "t": 8,
-          "gf": 164,
-          "ga": 161
-        },
-        "bravesPlayoffs": {
-          "gp": 7,
-          "w": 3,
-          "l": 1,
-          "t": 3,
-          "gf": 29,
-          "ga": 15
-        },
-        "originalLeagueName": "Mohawks HC"
-      },
-      "previousWinter": {
-        "division": "Prostar Division",
-        "record": {
-          "gp": 24,
-          "w": 5,
-          "l": 12,
-          "t": 7,
-          "pts": 17,
-          "gf": 67,
-          "ga": 82
-        },
-        "winPct": 0.3542,
-        "goalsDiffPerGame": -0.625,
-        "verifiedGameDetails": 24,
-        "completeGameDetails": true,
-        "officialRosterSharedIDs": 10,
-        "rosterContinuityShare": 0.588,
-        "association": "ROSTER_ID_CONTINUITY_CONFIRMED",
-        "originalPriorLeagueTeamId": 13116,
-        "sourceUrl": "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=547&teamid=13116&page_type=Adult"
-      },
-      "strengthContext": {
-        "status": "SOURCE_SUPPORTED_DESCRIPTIVE_CONTEXT",
-        "contextIndex": 52.8,
-        "rank": 12,
-        "confidence": "LIMITED_SAMPLE",
-        "currentForm": 61.3,
-        "scheduleDifficulty": 44.2,
-        "priorWinterForm": 39.2,
-        "weights": {
-          "currentForm": 0.55,
-          "scheduleDifficulty": 0.3,
-          "previousWinterForm": 0.15
-        },
-        "completedGames": 9
-      }
-    },
-    {
       "leagueName": "Other Way",
       "displayName": "Other Way",
       "sourceTeamId": 13704,
       "divisionNow": "The Cristillo Division",
       "record": {
-        "gp": 9,
-        "w": 5,
+        "gp": 10,
+        "w": 6,
         "l": 2,
         "t": 2,
-        "pts": 12,
-        "gf": 50,
-        "ga": 41
+        "pts": 14,
+        "gf": 53,
+        "ga": 43
       },
-      "winPct": 0.6667,
+      "winPct": 0.7,
       "goalDiffPerGame": 1.0,
-      "opponentCurrentWinPctAverage": 0.4486,
+      "opponentCurrentWinPctAverage": 0.4322,
       "source": "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=570&teamid=13704&page_type=Adult",
-      "gamesConfirmed": 9,
+      "gamesConfirmed": 10,
       "gamesVsTeamsNowInOtherDivisions": 0,
       "opponentsByCurrentDivision": {
-        "The Cristillo Division": 9
+        "The Cristillo Division": 10
       },
       "completedGames": [
         {
@@ -1099,6 +936,14 @@
           "gf": 5,
           "ga": 0,
           "result": "W"
+        },
+        {
+          "date": "2026-11-29",
+          "opponent": "Dateline Predators",
+          "opponentCurrentDivision": "The Cristillo Division",
+          "gf": 3,
+          "ga": 2,
+          "result": "W"
         }
       ],
       "bravesMatchHistory": {
@@ -1127,18 +972,18 @@
       },
       "strengthContext": {
         "status": "SOURCE_SUPPORTED_DESCRIPTIVE_CONTEXT",
-        "contextIndex": 52.9,
-        "rank": 11,
-        "confidence": "LIMITED_SAMPLE",
-        "currentForm": 60.7,
-        "scheduleDifficulty": 47.5,
+        "contextIndex": 53.7,
+        "rank": 10,
+        "confidence": "LARGER_SAMPLE",
+        "currentForm": 62.7,
+        "scheduleDifficulty": 46.3,
         "priorWinterForm": 35.4,
         "weights": {
           "currentForm": 0.55,
           "scheduleDifficulty": 0.3,
           "previousWinterForm": 0.15
         },
-        "completedGames": 9
+        "completedGames": 10
       }
     },
     {
@@ -1147,22 +992,22 @@
       "sourceTeamId": 13730,
       "divisionNow": "The Cristillo Division",
       "record": {
-        "gp": 8,
-        "w": 5,
+        "gp": 9,
+        "w": 6,
         "l": 2,
         "t": 1,
-        "pts": 11,
-        "gf": 33,
-        "ga": 19
+        "pts": 13,
+        "gf": 36,
+        "ga": 20
       },
-      "winPct": 0.6875,
-      "goalDiffPerGame": 1.75,
-      "opponentCurrentWinPctAverage": 0.4458,
+      "winPct": 0.7222,
+      "goalDiffPerGame": 1.778,
+      "opponentCurrentWinPctAverage": 0.4556,
       "source": "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=570&teamid=13730&page_type=Adult",
-      "gamesConfirmed": 8,
+      "gamesConfirmed": 9,
       "gamesVsTeamsNowInOtherDivisions": 0,
       "opponentsByCurrentDivision": {
-        "The Cristillo Division": 8
+        "The Cristillo Division": 9
       },
       "completedGames": [
         {
@@ -1228,6 +1073,14 @@
           "gf": 4,
           "ga": 1,
           "result": "W"
+        },
+        {
+          "date": "2026-11-29",
+          "opponent": "Young Guns",
+          "opponentCurrentDivision": "The Cristillo Division",
+          "gf": 3,
+          "ga": 1,
+          "result": "W"
         }
       ],
       "bravesMatchHistory": {
@@ -1262,18 +1115,18 @@
       "previousWinter": null,
       "strengthContext": {
         "status": "SOURCE_SUPPORTED_DESCRIPTIVE_CONTEXT",
-        "contextIndex": 58.4,
+        "contextIndex": 60.3,
         "rank": 3,
         "confidence": "LIMITED_SAMPLE",
-        "currentForm": 63.1,
-        "scheduleDifficulty": 47.4,
+        "currentForm": 65.4,
+        "scheduleDifficulty": 48.3,
         "priorWinterForm": null,
         "weights": {
           "currentForm": 0.7,
           "scheduleDifficulty": 0.3,
           "previousWinterForm": 0.0
         },
-        "completedGames": 8
+        "completedGames": 9
       }
     },
     {
@@ -1282,22 +1135,22 @@
       "sourceTeamId": 13708,
       "divisionNow": "The Cristillo Division",
       "record": {
-        "gp": 9,
-        "w": 5,
+        "gp": 10,
+        "w": 6,
         "l": 3,
         "t": 1,
-        "pts": 11,
-        "gf": 30,
-        "ga": 22
+        "pts": 13,
+        "gf": 36,
+        "ga": 26
       },
-      "winPct": 0.6111,
-      "goalDiffPerGame": 0.889,
-      "opponentCurrentWinPctAverage": 0.5127,
+      "winPct": 0.65,
+      "goalDiffPerGame": 1.0,
+      "opponentCurrentWinPctAverage": 0.5244,
       "source": "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=570&teamid=13708&page_type=Adult",
-      "gamesConfirmed": 9,
+      "gamesConfirmed": 10,
       "gamesVsTeamsNowInOtherDivisions": 0,
       "opponentsByCurrentDivision": {
-        "The Cristillo Division": 9
+        "The Cristillo Division": 10
       },
       "completedGames": [
         {
@@ -1371,6 +1224,14 @@
           "gf": 0,
           "ga": 5,
           "result": "L"
+        },
+        {
+          "date": "2026-11-29",
+          "opponent": "Mohawks HC",
+          "opponentCurrentDivision": "The Cristillo Division",
+          "gf": 6,
+          "ga": 4,
+          "result": "W"
         }
       ],
       "bravesMatchHistory": {
@@ -1425,182 +1286,189 @@
       },
       "strengthContext": {
         "status": "SOURCE_SUPPORTED_DESCRIPTIVE_CONTEXT",
-        "contextIndex": 53.6,
-        "rank": 9,
-        "confidence": "LIMITED_SAMPLE",
-        "currentForm": 57.7,
-        "scheduleDifficulty": 51.8,
+        "contextIndex": 55.3,
+        "rank": 8,
+        "confidence": "LARGER_SAMPLE",
+        "currentForm": 60.2,
+        "scheduleDifficulty": 53.0,
         "priorWinterForm": 42.1,
         "weights": {
           "currentForm": 0.55,
           "scheduleDifficulty": 0.3,
           "previousWinterForm": 0.15
         },
-        "completedGames": 9
+        "completedGames": 10
       }
     },
     {
-      "leagueName": "Young Guns",
-      "displayName": "Young Guns",
-      "sourceTeamId": 13716,
+      "leagueName": "Mohawks HC",
+      "displayName": "Mohawks H.C.",
+      "sourceTeamId": 13680,
       "divisionNow": "The Cristillo Division",
       "record": {
-        "gp": 9,
-        "w": 4,
+        "gp": 10,
+        "w": 6,
         "l": 4,
-        "t": 1,
-        "pts": 9,
-        "gf": 29,
-        "ga": 30
+        "t": 0,
+        "pts": 12,
+        "gf": 40,
+        "ga": 31
       },
-      "winPct": 0.5,
-      "goalDiffPerGame": -0.111,
-      "opponentCurrentWinPctAverage": 0.4914,
-      "source": "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=570&teamid=13716&page_type=Adult",
-      "gamesConfirmed": 9,
-      "gamesVsTeamsNowInOtherDivisions": 6,
+      "winPct": 0.6,
+      "goalDiffPerGame": 0.9,
+      "opponentCurrentWinPctAverage": 0.4422,
+      "source": "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=570&teamid=13680&page_type=Adult",
+      "gamesConfirmed": 10,
+      "gamesVsTeamsNowInOtherDivisions": 0,
       "opponentsByCurrentDivision": {
-        "Remax Division": 6,
-        "The Cristillo Division": 3
+        "The Cristillo Division": 10
       },
       "completedGames": [
         {
           "date": "2026-09-20",
-          "opponent": "Degenerates",
-          "opponentCurrentDivision": "Remax Division",
-          "gf": 2,
-          "ga": 2,
-          "result": "T"
-        },
-        {
-          "date": "2026-09-27",
-          "opponent": "VR Delta",
-          "opponentCurrentDivision": "Remax Division",
+          "opponent": "Sugo Sundays",
+          "opponentCurrentDivision": "The Cristillo Division",
           "gf": 3,
           "ga": 4,
           "result": "L"
         },
         {
-          "date": "2026-10-04",
-          "opponent": "Thrillers",
-          "opponentCurrentDivision": "Remax Division",
-          "gf": 1,
-          "ga": 4,
-          "result": "L"
-        },
-        {
-          "date": "2026-10-18",
-          "opponent": "Maplewolves",
-          "opponentCurrentDivision": "The Cristillo Division",
-          "gf": 4,
-          "ga": 3,
-          "result": "W"
-        },
-        {
-          "date": "2026-10-25",
-          "opponent": "Primary Auto",
-          "opponentCurrentDivision": "Remax Division",
-          "gf": 8,
-          "ga": 5,
-          "result": "W"
-        },
-        {
-          "date": "2026-11-01",
-          "opponent": "Mighty Drunks",
-          "opponentCurrentDivision": "Remax Division",
-          "gf": 2,
-          "ga": 4,
-          "result": "L"
-        },
-        {
-          "date": "2026-11-08",
-          "opponent": "Butcher Brothers",
-          "opponentCurrentDivision": "Remax Division",
-          "gf": 0,
-          "ga": 3,
-          "result": "L"
-        },
-        {
-          "date": "2026-11-15",
-          "opponent": "Big Bastones",
+          "date": "2026-09-27",
+          "opponent": "Braves HC",
           "opponentCurrentDivision": "The Cristillo Division",
           "gf": 6,
           "ga": 3,
           "result": "W"
         },
         {
+          "date": "2026-10-04",
+          "opponent": "Dateline Predators",
+          "opponentCurrentDivision": "The Cristillo Division",
+          "gf": 4,
+          "ga": 1,
+          "result": "W"
+        },
+        {
+          "date": "2026-10-18",
+          "opponent": "Big Bastones",
+          "opponentCurrentDivision": "The Cristillo Division",
+          "gf": 4,
+          "ga": 1,
+          "result": "W"
+        },
+        {
+          "date": "2026-10-25",
+          "opponent": "Mid Ice Crisis",
+          "opponentCurrentDivision": "The Cristillo Division",
+          "gf": 2,
+          "ga": 1,
+          "result": "W"
+        },
+        {
+          "date": "2026-11-01",
+          "opponent": "Other Way",
+          "opponentCurrentDivision": "The Cristillo Division",
+          "gf": 9,
+          "ga": 11,
+          "result": "L"
+        },
+        {
+          "date": "2026-11-08",
+          "opponent": "Zamboner Crew",
+          "opponentCurrentDivision": "The Cristillo Division",
+          "gf": 1,
+          "ga": 3,
+          "result": "L"
+        },
+        {
+          "date": "2026-11-15",
+          "opponent": "Dateline Predators",
+          "opponentCurrentDivision": "The Cristillo Division",
+          "gf": 4,
+          "ga": 0,
+          "result": "W"
+        },
+        {
           "date": "2026-11-22",
-          "opponent": "Sugo Sundays",
+          "opponent": "Maplewolves",
           "opponentCurrentDivision": "The Cristillo Division",
           "gf": 3,
-          "ga": 2,
+          "ga": 1,
           "result": "W"
+        },
+        {
+          "date": "2026-11-29",
+          "opponent": "Mid Ice Crisis",
+          "opponentCurrentDivision": "The Cristillo Division",
+          "gf": 4,
+          "ga": 6,
+          "result": "L"
         }
       ],
       "bravesMatchHistory": {
         "state": "SOURCE_VERIFIED_H2H",
-        "sourceScope": "EXACT_MATCH_ONLY_NO_UNREVIEWED_ALIASES",
+        "sourceScope": "WORKBOOK_HISTORY_AND_HTO_CURRENT_GAME",
         "bravesAllTime": {
-          "gp": 1,
-          "w": 1,
-          "l": 0,
-          "t": 0,
-          "gf": 11,
-          "ga": 1
+          "gp": 50,
+          "w": 19,
+          "l": 20,
+          "t": 11,
+          "gf": 193,
+          "ga": 176
         },
         "bravesRegularSeason": {
-          "gp": 1,
-          "w": 1,
-          "l": 0,
-          "t": 0,
-          "gf": 11,
-          "ga": 1
+          "gp": 43,
+          "w": 16,
+          "l": 19,
+          "t": 8,
+          "gf": 164,
+          "ga": 161
         },
         "bravesPlayoffs": {
-          "gp": 0,
-          "w": 0,
-          "l": 0,
-          "t": 0,
-          "gf": 0,
-          "ga": 0
+          "gp": 7,
+          "w": 3,
+          "l": 1,
+          "t": 3,
+          "gf": 29,
+          "ga": 15
         },
-        "originalLeagueName": "Young Guns"
+        "originalLeagueName": "Mohawks HC"
       },
       "previousWinter": {
-        "division": "Maple Hyundai",
+        "division": "Prostar Division",
         "record": {
           "gp": 24,
-          "w": 7,
-          "l": 13,
-          "t": 4,
-          "pts": 18,
-          "gf": 69,
-          "ga": 79
+          "w": 5,
+          "l": 12,
+          "t": 7,
+          "pts": 17,
+          "gf": 67,
+          "ga": 82
         },
-        "winPct": 0.375,
-        "goalsDiffPerGame": -0.417,
+        "winPct": 0.3542,
+        "goalsDiffPerGame": -0.625,
         "verifiedGameDetails": 24,
         "completeGameDetails": true,
-        "officialRosterSharedIDs": 9,
-        "rosterContinuityShare": 0.6,
+        "officialRosterSharedIDs": 10,
+        "rosterContinuityShare": 0.588,
         "association": "ROSTER_ID_CONTINUITY_CONFIRMED",
-        "originalPriorLeagueTeamId": 13163,
-        "sourceUrl": "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=547&teamid=13163&page_type=Adult"
+        "originalPriorLeagueTeamId": 13116,
+        "sourceUrl": "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=547&teamid=13116&page_type=Adult"
       },
       "strengthContext": {
         "status": "SOURCE_SUPPORTED_DESCRIPTIVE_CONTEXT",
-        "contextIndex": 48.3,
-        "rank": 17,
-        "confidence": "LIMITED_SAMPLE",
-        "currentForm": 49.7,
-        "scheduleDifficulty": 49.4,
-        "priorWinterForm": 41.2,
+        "contextIndex": 51.3,
+        "rank": 13,
+        "confidence": "LARGER_SAMPLE",
+        "currentForm": 57.4,
+        "scheduleDifficulty": 46.2,
+        "priorWinterForm": 39.2,
         "weights": {
           "currentForm": 0.55,
           "scheduleDifficulty": 0.3,
           "previousWinterForm": 0.15
         },
-        "completedGames": 9
+        "completedGames": 10
       }
     },
     {
@@ -1619,7 +1487,7 @@
       },
       "winPct": 0.45,
       "goalDiffPerGame": -0.8,
-      "opponentCurrentWinPctAverage": 0.445,
+      "opponentCurrentWinPctAverage": 0.435,
       "source": "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=570&teamid=13709&page_type=Adult",
       "gamesConfirmed": 10,
       "gamesVsTeamsNowInOtherDivisions": 2,
@@ -1741,16 +1609,188 @@
       "previousWinter": null,
       "strengthContext": {
         "status": "SOURCE_SUPPORTED_DESCRIPTIVE_CONTEXT",
-        "contextIndex": 45.4,
+        "contextIndex": 45.1,
         "rank": 20,
         "confidence": "LARGER_SAMPLE",
         "currentForm": 45.4,
-        "scheduleDifficulty": 45.5,
+        "scheduleDifficulty": 44.6,
         "priorWinterForm": null,
         "weights": {
           "currentForm": 0.7,
           "scheduleDifficulty": 0.3,
           "previousWinterForm": 0.0
+        },
+        "completedGames": 10
+      }
+    },
+    {
+      "leagueName": "Young Guns",
+      "displayName": "Young Guns",
+      "sourceTeamId": 13716,
+      "divisionNow": "The Cristillo Division",
+      "record": {
+        "gp": 10,
+        "w": 4,
+        "l": 5,
+        "t": 1,
+        "pts": 9,
+        "gf": 30,
+        "ga": 33
+      },
+      "winPct": 0.45,
+      "goalDiffPerGame": -0.3,
+      "opponentCurrentWinPctAverage": 0.5222,
+      "source": "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=570&teamid=13716&page_type=Adult",
+      "gamesConfirmed": 10,
+      "gamesVsTeamsNowInOtherDivisions": 6,
+      "opponentsByCurrentDivision": {
+        "Remax Division": 6,
+        "The Cristillo Division": 4
+      },
+      "completedGames": [
+        {
+          "date": "2026-09-20",
+          "opponent": "Degenerates",
+          "opponentCurrentDivision": "Remax Division",
+          "gf": 2,
+          "ga": 2,
+          "result": "T"
+        },
+        {
+          "date": "2026-09-27",
+          "opponent": "VR Delta",
+          "opponentCurrentDivision": "Remax Division",
+          "gf": 3,
+          "ga": 4,
+          "result": "L"
+        },
+        {
+          "date": "2026-10-04",
+          "opponent": "Thrillers",
+          "opponentCurrentDivision": "Remax Division",
+          "gf": 1,
+          "ga": 4,
+          "result": "L"
+        },
+        {
+          "date": "2026-10-18",
+          "opponent": "Maplewolves",
+          "opponentCurrentDivision": "The Cristillo Division",
+          "gf": 4,
+          "ga": 3,
+          "result": "W"
+        },
+        {
+          "date": "2026-10-25",
+          "opponent": "Primary Auto",
+          "opponentCurrentDivision": "Remax Division",
+          "gf": 8,
+          "ga": 5,
+          "result": "W"
+        },
+        {
+          "date": "2026-11-01",
+          "opponent": "Mighty Drunks",
+          "opponentCurrentDivision": "Remax Division",
+          "gf": 2,
+          "ga": 4,
+          "result": "L"
+        },
+        {
+          "date": "2026-11-08",
+          "opponent": "Butcher Brothers",
+          "opponentCurrentDivision": "Remax Division",
+          "gf": 0,
+          "ga": 3,
+          "result": "L"
+        },
+        {
+          "date": "2026-11-15",
+          "opponent": "Big Bastones",
+          "opponentCurrentDivision": "The Cristillo Division",
+          "gf": 6,
+          "ga": 3,
+          "result": "W"
+        },
+        {
+          "date": "2026-11-22",
+          "opponent": "Sugo Sundays",
+          "opponentCurrentDivision": "The Cristillo Division",
+          "gf": 3,
+          "ga": 2,
+          "result": "W"
+        },
+        {
+          "date": "2026-11-29",
+          "opponent": "Zamboner Crew",
+          "opponentCurrentDivision": "The Cristillo Division",
+          "gf": 1,
+          "ga": 3,
+          "result": "L"
+        }
+      ],
+      "bravesMatchHistory": {
+        "state": "SOURCE_VERIFIED_H2H",
+        "sourceScope": "EXACT_NAME_ONLY_NO_UNREVIEWED_ALIASES",
+        "bravesAllTime": {
+          "gp": 1,
+          "w": 1,
+          "l": 0,
+          "t": 0,
+          "gf": 11,
+          "ga": 1
+        },
+        "bravesRegularSeason": {
+          "gp": 1,
+          "w": 1,
+          "l": 0,
+          "t": 0,
+          "gf": 11,
+          "ga": 1
+        },
+        "bravesPlayoffs": {
+          "gp": 0,
+          "w": 0,
+          "l": 0,
+          "t": 0,
+          "gf": 0,
+          "ga": 0
+        },
+        "originalLeagueName": "Young Guns"
+      },
+      "previousWinter": {
+        "division": "Maple Hyundai",
+        "record": {
+          "gp": 24,
+          "w": 7,
+          "l": 13,
+          "t": 4,
+          "pts": 18,
+          "gf": 69,
+          "ga": 79
+        },
+        "winPct": 0.375,
+        "goalsDiffPerGame": -0.417,
+        "verifiedGameDetails": 24,
+        "completeGameDetails": true,
+        "officialRosterSharedIDs": 9,
+        "rosterContinuityShare": 0.6,
+        "association": "ROSTER_ID_CONTINUITY_CONFIRMED",
+        "originalPriorLeagueTeamId": 13163,
+        "sourceUrl": "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=547&teamid=13163&page_type=Adult"
+      },
+      "strengthContext": {
+        "status": "SOURCE_SUPPORTED_DESCRIPTIVE_CONTEXT",
+        "contextIndex": 47.2,
+        "rank": 18,
+        "confidence": "LARGER_SAMPLE",
+        "currentForm": 46.7,
+        "scheduleDifficulty": 51.2,
+        "priorWinterForm": 41.2,
+        "weights": {
+          "currentForm": 0.55,
+          "scheduleDifficulty": 0.3,
+          "previousWinterForm": 0.15
         },
         "completedGames": 10
       }
@@ -1771,7 +1811,7 @@
       },
       "winPct": 0.4,
       "goalDiffPerGame": -0.9,
-      "opponentCurrentWinPctAverage": 0.4193,
+      "opponentCurrentWinPctAverage": 0.4222,
       "source": "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=570&teamid=13649&page_type=Adult",
       "gamesConfirmed": 10,
       "gamesVsTeamsNowInOtherDivisions": 1,
@@ -1913,11 +1953,11 @@
       },
       "strengthContext": {
         "status": "SOURCE_SUPPORTED_DESCRIPTIVE_CONTEXT",
-        "contextIndex": 44.0,
-        "rank": 22,
+        "contextIndex": 44.1,
+        "rank": 21,
         "confidence": "LARGER_SAMPLE",
         "currentForm": 42.6,
-        "scheduleDifficulty": 46.3,
+        "scheduleDifficulty": 46.6,
         "priorWinterForm": 44.5,
         "weights": {
           "currentForm": 0.55,
@@ -1933,23 +1973,23 @@
       "sourceTeamId": 13712,
       "divisionNow": "The Cristillo Division",
       "record": {
-        "gp": 9,
-        "w": 2,
+        "gp": 10,
+        "w": 3,
         "l": 7,
         "t": 0,
-        "pts": 4,
-        "gf": 23,
-        "ga": 37
+        "pts": 6,
+        "gf": 27,
+        "ga": 38
       },
-      "winPct": 0.2222,
-      "goalDiffPerGame": -1.556,
-      "opponentCurrentWinPctAverage": 0.5801,
+      "winPct": 0.3,
+      "goalDiffPerGame": -1.1,
+      "opponentCurrentWinPctAverage": 0.5322,
       "source": "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=570&teamid=13712&page_type=Adult",
-      "gamesConfirmed": 9,
+      "gamesConfirmed": 10,
       "gamesVsTeamsNowInOtherDivisions": 4,
       "opponentsByCurrentDivision": {
         "Remax Division": 4,
-        "The Cristillo Division": 5
+        "The Cristillo Division": 6
       },
       "completedGames": [
         {
@@ -2023,6 +2063,14 @@
           "gf": 1,
           "ga": 3,
           "result": "L"
+        },
+        {
+          "date": "2026-11-29",
+          "opponent": "Braves HC",
+          "opponentCurrentDivision": "The Cristillo Division",
+          "gf": 4,
+          "ga": 1,
+          "result": "W"
         }
       ],
       "bravesMatchHistory": {
@@ -2077,18 +2125,18 @@
       },
       "strengthContext": {
         "status": "SOURCE_SUPPORTED_DESCRIPTIVE_CONTEXT",
-        "contextIndex": 42.0,
+        "contextIndex": 43.6,
         "rank": 23,
-        "confidence": "LIMITED_SAMPLE",
-        "currentForm": 32.5,
-        "scheduleDifficulty": 53.8,
+        "confidence": "LARGER_SAMPLE",
+        "currentForm": 37.1,
+        "scheduleDifficulty": 50.9,
         "priorWinterForm": 53.4,
         "weights": {
           "currentForm": 0.55,
           "scheduleDifficulty": 0.3,
           "previousWinterForm": 0.15
         },
-        "completedGames": 9
+        "completedGames": 10
       }
     },
     {
@@ -2097,22 +2145,22 @@
       "sourceTeamId": 13668,
       "divisionNow": "The Cristillo Division",
       "record": {
-        "gp": 9,
+        "gp": 10,
         "w": 1,
-        "l": 6,
+        "l": 7,
         "t": 2,
         "pts": 4,
-        "gf": 16,
-        "ga": 30
+        "gf": 18,
+        "ga": 33
       },
-      "winPct": 0.2222,
-      "goalDiffPerGame": -1.556,
-      "opponentCurrentWinPctAverage": 0.498,
+      "winPct": 0.2,
+      "goalDiffPerGame": -1.5,
+      "opponentCurrentWinPctAverage": 0.5122,
       "source": "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=570&teamid=13668&page_type=Adult",
-      "gamesConfirmed": 9,
+      "gamesConfirmed": 10,
       "gamesVsTeamsNowInOtherDivisions": 0,
       "opponentsByCurrentDivision": {
-        "The Cristillo Division": 9
+        "The Cristillo Division": 10
       },
       "completedGames": [
         {
@@ -2186,6 +2234,14 @@
           "gf": 2,
           "ga": 2,
           "result": "T"
+        },
+        {
+          "date": "2026-11-29",
+          "opponent": "Other Way",
+          "opponentCurrentDivision": "The Cristillo Division",
+          "gf": 2,
+          "ga": 3,
+          "result": "L"
         }
       ],
       "bravesMatchHistory": {
@@ -2240,18 +2296,18 @@
       },
       "strengthContext": {
         "status": "SOURCE_SUPPORTED_DESCRIPTIVE_CONTEXT",
-        "contextIndex": 37.1,
-        "rank": 26,
-        "confidence": "LIMITED_SAMPLE",
-        "currentForm": 32.5,
-        "scheduleDifficulty": 47.5,
+        "contextIndex": 36.6,
+        "rank": 25,
+        "confidence": "LARGER_SAMPLE",
+        "currentForm": 31.0,
+        "scheduleDifficulty": 48.6,
         "priorWinterForm": 33.3,
         "weights": {
           "currentForm": 0.55,
           "scheduleDifficulty": 0.3,
           "previousWinterForm": 0.15
         },
-        "completedGames": 9
+        "completedGames": 10
       }
     },
     {
@@ -2260,22 +2316,22 @@
       "sourceTeamId": 13679,
       "divisionNow": "The Cristillo Division",
       "record": {
-        "gp": 9,
+        "gp": 10,
         "w": 1,
-        "l": 7,
+        "l": 8,
         "t": 1,
         "pts": 3,
-        "gf": 25,
-        "ga": 44
+        "gf": 26,
+        "ga": 48
       },
-      "winPct": 0.1667,
-      "goalDiffPerGame": -2.111,
-      "opponentCurrentWinPctAverage": 0.4863,
+      "winPct": 0.15,
+      "goalDiffPerGame": -2.2,
+      "opponentCurrentWinPctAverage": 0.4672,
       "source": "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=570&teamid=13679&page_type=Adult",
-      "gamesConfirmed": 9,
+      "gamesConfirmed": 10,
       "gamesVsTeamsNowInOtherDivisions": 0,
       "opponentsByCurrentDivision": {
-        "The Cristillo Division": 9
+        "The Cristillo Division": 10
       },
       "completedGames": [
         {
@@ -2349,6 +2405,14 @@
           "gf": 2,
           "ga": 2,
           "result": "T"
+        },
+        {
+          "date": "2026-11-29",
+          "opponent": "Maplewolves",
+          "opponentCurrentDivision": "The Cristillo Division",
+          "gf": 1,
+          "ga": 4,
+          "result": "L"
         }
       ],
       "bravesMatchHistory": {
@@ -2377,18 +2441,18 @@
       },
       "strengthContext": {
         "status": "SOURCE_SUPPORTED_DESCRIPTIVE_CONTEXT",
-        "contextIndex": 37.5,
-        "rank": 25,
-        "confidence": "LIMITED_SAMPLE",
-        "currentForm": 28.4,
-        "scheduleDifficulty": 46.1,
+        "contextIndex": 36.2,
+        "rank": 26,
+        "confidence": "LARGER_SAMPLE",
+        "currentForm": 26.6,
+        "scheduleDifficulty": 44.7,
         "priorWinterForm": 54.0,
         "weights": {
           "currentForm": 0.55,
           "scheduleDifficulty": 0.3,
           "previousWinterForm": 0.15
         },
-        "completedGames": 9
+        "completedGames": 10
       }
     },
     {
@@ -2580,7 +2644,7 @@
       "strengthContext": {
         "status": "SOURCE_SUPPORTED_DESCRIPTIVE_CONTEXT",
         "contextIndex": 53.2,
-        "rank": 10,
+        "rank": 11,
         "confidence": "LIMITED_SAMPLE",
         "currentForm": 54.2,
         "scheduleDifficulty": 50.7,
@@ -2681,7 +2745,7 @@
       "strengthContext": {
         "status": "SOURCE_SUPPORTED_DESCRIPTIVE_CONTEXT",
         "contextIndex": 47.3,
-        "rank": 18,
+        "rank": 17,
         "confidence": "LIMITED_SAMPLE",
         "currentForm": 46.5,
         "scheduleDifficulty": 49.3,
@@ -2782,7 +2846,7 @@
       "strengthContext": {
         "status": "SOURCE_SUPPORTED_DESCRIPTIVE_CONTEXT",
         "contextIndex": 44.1,
-        "rank": 21,
+        "rank": 22,
         "confidence": "LIMITED_SAMPLE",
         "currentForm": 41.2,
         "scheduleDifficulty": 50.7,
@@ -2811,7 +2875,7 @@
       },
       "winPct": 0.7,
       "goalDiffPerGame": 1.2,
-      "opponentCurrentWinPctAverage": 0.4772,
+      "opponentCurrentWinPctAverage": 0.48,
       "source": "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=570&teamid=13717&page_type=Adult",
       "gamesConfirmed": 10,
       "gamesVsTeamsNowInOtherDivisions": 4,
@@ -2928,11 +2992,11 @@
       },
       "strengthContext": {
         "status": "SOURCE_SUPPORTED_DESCRIPTIVE_CONTEXT",
-        "contextIndex": 61.0,
+        "contextIndex": 61.1,
         "rank": 2,
         "confidence": "LARGER_SAMPLE",
         "currentForm": 63.2,
-        "scheduleDifficulty": 49.9,
+        "scheduleDifficulty": 50.0,
         "priorWinterForm": 75.4,
         "weights": {
           "currentForm": 0.55,
@@ -2958,7 +3022,7 @@
       },
       "winPct": 0.6,
       "goalDiffPerGame": 0.7,
-      "opponentCurrentWinPctAverage": 0.5022,
+      "opponentCurrentWinPctAverage": 0.505,
       "source": "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=570&teamid=13711&page_type=Adult",
       "gamesConfirmed": 10,
       "gamesVsTeamsNowInOtherDivisions": 2,
@@ -3075,10 +3139,10 @@
       "strengthContext": {
         "status": "SOURCE_SUPPORTED_DESCRIPTIVE_CONTEXT",
         "contextIndex": 53.9,
-        "rank": 8,
+        "rank": 9,
         "confidence": "LARGER_SAMPLE",
         "currentForm": 56.9,
-        "scheduleDifficulty": 51.1,
+        "scheduleDifficulty": 51.2,
         "priorWinterForm": 48.8,
         "weights": {
           "currentForm": 0.55,
@@ -3104,7 +3168,7 @@
       },
       "winPct": 0.6,
       "goalDiffPerGame": 1.1,
-      "opponentCurrentWinPctAverage": 0.545,
+      "opponentCurrentWinPctAverage": 0.54,
       "source": "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=570&teamid=13714&page_type=Adult",
       "gamesConfirmed": 10,
       "gamesVsTeamsNowInOtherDivisions": 3,
@@ -3221,11 +3285,11 @@
       },
       "strengthContext": {
         "status": "SOURCE_SUPPORTED_DESCRIPTIVE_CONTEXT",
-        "contextIndex": 57.0,
+        "contextIndex": 56.9,
         "rank": 5,
         "confidence": "LARGER_SAMPLE",
         "currentForm": 57.9,
-        "scheduleDifficulty": 54.3,
+        "scheduleDifficulty": 53.8,
         "priorWinterForm": 59.2,
         "weights": {
           "currentForm": 0.55,
@@ -3251,7 +3315,7 @@
       },
       "winPct": 0.55,
       "goalDiffPerGame": -0.6,
-      "opponentCurrentWinPctAverage": 0.4222,
+      "opponentCurrentWinPctAverage": 0.425,
       "source": "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=570&teamid=13713&page_type=Adult",
       "gamesConfirmed": 10,
       "gamesVsTeamsNowInOtherDivisions": 2,
@@ -3397,7 +3461,7 @@
         "rank": 16,
         "confidence": "LARGER_SAMPLE",
         "currentForm": 50.9,
-        "scheduleDifficulty": 44.5,
+        "scheduleDifficulty": 44.6,
         "priorWinterForm": 47.0,
         "weights": {
           "currentForm": 0.55,
@@ -3423,7 +3487,7 @@
       },
       "winPct": 0.45,
       "goalDiffPerGame": -0.3,
-      "opponentCurrentWinPctAverage": 0.5222,
+      "opponentCurrentWinPctAverage": 0.525,
       "source": "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=570&teamid=13710&page_type=Adult",
       "gamesConfirmed": 10,
       "gamesVsTeamsNowInOtherDivisions": 3,
@@ -3566,11 +3630,11 @@
       },
       "strengthContext": {
         "status": "SOURCE_SUPPORTED_DESCRIPTIVE_CONTEXT",
-        "contextIndex": 48.5,
+        "contextIndex": 48.6,
         "rank": 15,
         "confidence": "LARGER_SAMPLE",
         "currentForm": 46.7,
-        "scheduleDifficulty": 51.4,
+        "scheduleDifficulty": 51.5,
         "priorWinterForm": 49.5,
         "weights": {
           "currentForm": 0.55,
@@ -3596,7 +3660,7 @@
       },
       "winPct": 0.45,
       "goalDiffPerGame": -0.6,
-      "opponentCurrentWinPctAverage": 0.57,
+      "opponentCurrentWinPctAverage": 0.565,
       "source": "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=570&teamid=13715&page_type=Adult",
       "gamesConfirmed": 10,
       "gamesVsTeamsNowInOtherDivisions": 2,
@@ -3712,11 +3776,11 @@
       },
       "strengthContext": {
         "status": "SOURCE_SUPPORTED_DESCRIPTIVE_CONTEXT",
-        "contextIndex": 49.0,
+        "contextIndex": 48.9,
         "rank": 14,
         "confidence": "LARGER_SAMPLE",
         "currentForm": 45.9,
-        "scheduleDifficulty": 55.0,
+        "scheduleDifficulty": 54.6,
         "priorWinterForm": 48.4,
         "weights": {
           "currentForm": 0.55,
@@ -4355,7 +4419,7 @@
     ],
     "previouslyTrackedTeams": [],
     "changeState": "SOURCE_OBSERVATION_NOT_AN_OFFICIAL_RESCHEDULE_DATE",
-    "latestSnapshotUTC": "2026-11-30T14:15:06.327322+00:00",
+    "latestSnapshotUTC": "2026-12-01T14:15:06.212903+00:00",
     "eventsRecorded": 5,
     "incomingCristilloEventsRecorded": 3,
     "departedTeamProfilesRetained": 0
@@ -4392,7 +4456,7 @@
     "schema": "brave-hc-svhl-context-trend-ledger/v1",
     "sourceScope": "ACCEPTED_PUBLIC_SNAPSHOT_CHANGES_NOT_PREDICTED_FORM",
     "leagueId": 570,
-    "latestSnapshotUTC": "2026-11-30T14:15:06.327322+00:00",
+    "latestSnapshotUTC": "2026-12-01T14:15:06.212903+00:00",
     "teams": [
       {
         "sourceTeamId": 13717,
@@ -4639,6 +4703,31 @@
             "contextIndex": 61.0,
             "currentForm": 63.2,
             "scheduleDifficulty": 49.9,
+            "priorWinterForm": 75.4,
+            "rank": 2,
+            "confidence": "LARGER_SAMPLE",
+            "weights": {
+              "currentForm": 0.55,
+              "scheduleDifficulty": 0.3,
+              "previousWinterForm": 0.15
+            }
+          },
+          {
+            "observedAtUTC": "2026-12-01T14:15:06.212903+00:00",
+            "sourceSHA256": "8e339b0a2f946b2ab9b014187743c1fbac2dd0ff5fb07158cea60f68460f9685",
+            "divisionNow": "Remax Division",
+            "record": {
+              "gp": 10,
+              "w": 6,
+              "l": 2,
+              "t": 2,
+              "pts": 14,
+              "gf": 37,
+              "ga": 25
+            },
+            "contextIndex": 61.1,
+            "currentForm": 63.2,
+            "scheduleDifficulty": 50.0,
             "priorWinterForm": 75.4,
             "rank": 2,
             "confidence": "LARGER_SAMPLE",
@@ -5827,6 +5916,31 @@
               "scheduleDifficulty": 0.3,
               "previousWinterForm": 0.15
             }
+          },
+          {
+            "observedAtUTC": "2026-12-01T14:15:06.212903+00:00",
+            "sourceSHA256": "8e339b0a2f946b2ab9b014187743c1fbac2dd0ff5fb07158cea60f68460f9685",
+            "divisionNow": "Fazzari Partners",
+            "record": {
+              "gp": 10,
+              "w": 3,
+              "l": 4,
+              "t": 3,
+              "pts": 9,
+              "gf": 22,
+              "ga": 23
+            },
+            "contextIndex": 52.5,
+            "currentForm": 47.2,
+            "scheduleDifficulty": 56.2,
+            "priorWinterForm": 64.7,
+            "rank": 12,
+            "confidence": "LARGER_SAMPLE",
+            "weights": {
+              "currentForm": 0.55,
+              "scheduleDifficulty": 0.3,
+              "previousWinterForm": 0.15
+            }
           }
         ]
       },
@@ -6053,6 +6167,31 @@
             "priorWinterForm": 42.1,
             "rank": 9,
             "confidence": "LIMITED_SAMPLE",
+            "weights": {
+              "currentForm": 0.55,
+              "scheduleDifficulty": 0.3,
+              "previousWinterForm": 0.15
+            }
+          },
+          {
+            "observedAtUTC": "2026-12-01T14:15:06.212903+00:00",
+            "sourceSHA256": "8e339b0a2f946b2ab9b014187743c1fbac2dd0ff5fb07158cea60f68460f9685",
+            "divisionNow": "The Cristillo Division",
+            "record": {
+              "gp": 10,
+              "w": 6,
+              "l": 3,
+              "t": 1,
+              "pts": 13,
+              "gf": 36,
+              "ga": 26
+            },
+            "contextIndex": 55.3,
+            "currentForm": 60.2,
+            "scheduleDifficulty": 53.0,
+            "priorWinterForm": 42.1,
+            "rank": 8,
+            "confidence": "LARGER_SAMPLE",
             "weights": {
               "currentForm": 0.55,
               "scheduleDifficulty": 0.3,
@@ -6314,6 +6453,31 @@
               "scheduleDifficulty": 0.3,
               "previousWinterForm": 0.15
             }
+          },
+          {
+            "observedAtUTC": "2026-12-01T14:15:06.212903+00:00",
+            "sourceSHA256": "8e339b0a2f946b2ab9b014187743c1fbac2dd0ff5fb07158cea60f68460f9685",
+            "divisionNow": "The Cristillo Division",
+            "record": {
+              "gp": 10,
+              "w": 6,
+              "l": 4,
+              "t": 0,
+              "pts": 12,
+              "gf": 40,
+              "ga": 31
+            },
+            "contextIndex": 51.3,
+            "currentForm": 57.4,
+            "scheduleDifficulty": 46.2,
+            "priorWinterForm": 39.2,
+            "rank": 13,
+            "confidence": "LARGER_SAMPLE",
+            "weights": {
+              "currentForm": 0.55,
+              "scheduleDifficulty": 0.3,
+              "previousWinterForm": 0.15
+            }
           }
         ]
       },
@@ -6545,6 +6709,31 @@
               "scheduleDifficulty": 0.3,
               "previousWinterForm": 0.15
             }
+          },
+          {
+            "observedAtUTC": "2026-12-01T14:15:06.212903+00:00",
+            "sourceSHA256": "8e339b0a2f946b2ab9b014187743c1fbac2dd0ff5fb07158cea60f68460f9685",
+            "divisionNow": "The Cristillo Division",
+            "record": {
+              "gp": 10,
+              "w": 6,
+              "l": 2,
+              "t": 2,
+              "pts": 14,
+              "gf": 53,
+              "ga": 43
+            },
+            "contextIndex": 53.7,
+            "currentForm": 62.7,
+            "scheduleDifficulty": 46.3,
+            "priorWinterForm": 35.4,
+            "rank": 10,
+            "confidence": "LARGER_SAMPLE",
+            "weights": {
+              "currentForm": 0.55,
+              "scheduleDifficulty": 0.3,
+              "previousWinterForm": 0.15
+            }
           }
         ]
       },
@@ -6751,6 +6940,31 @@
               "scheduleDifficulty": 0.3,
               "previousWinterForm": 0.15
             }
+          },
+          {
+            "observedAtUTC": "2026-12-01T14:15:06.212903+00:00",
+            "sourceSHA256": "8e339b0a2f946b2ab9b014187743c1fbac2dd0ff5fb07158cea60f68460f9685",
+            "divisionNow": "The Cristillo Division",
+            "record": {
+              "gp": 10,
+              "w": 4,
+              "l": 6,
+              "t": 0,
+              "pts": 8,
+              "gf": 24,
+              "ga": 33
+            },
+            "contextIndex": 44.1,
+            "currentForm": 42.6,
+            "scheduleDifficulty": 46.6,
+            "priorWinterForm": 44.5,
+            "rank": 21,
+            "confidence": "LARGER_SAMPLE",
+            "weights": {
+              "currentForm": 0.55,
+              "scheduleDifficulty": 0.3,
+              "previousWinterForm": 0.15
+            }
           }
         ]
       },
@@ -6924,6 +7138,31 @@
             "contextIndex": 58.4,
             "currentForm": 63.1,
             "scheduleDifficulty": 47.4,
+            "priorWinterForm": null,
+            "rank": 3,
+            "confidence": "LIMITED_SAMPLE",
+            "weights": {
+              "currentForm": 0.7,
+              "scheduleDifficulty": 0.3,
+              "previousWinterForm": 0.0
+            }
+          },
+          {
+            "observedAtUTC": "2026-12-01T14:15:06.212903+00:00",
+            "sourceSHA256": "8e339b0a2f946b2ab9b014187743c1fbac2dd0ff5fb07158cea60f68460f9685",
+            "divisionNow": "The Cristillo Division",
+            "record": {
+              "gp": 9,
+              "w": 6,
+              "l": 2,
+              "t": 1,
+              "pts": 13,
+              "gf": 36,
+              "ga": 20
+            },
+            "contextIndex": 60.3,
+            "currentForm": 65.4,
+            "scheduleDifficulty": 48.3,
             "priorWinterForm": null,
             "rank": 3,
             "confidence": "LIMITED_SAMPLE",
@@ -7158,6 +7397,31 @@
             "priorWinterForm": 33.3,
             "rank": 26,
             "confidence": "LIMITED_SAMPLE",
+            "weights": {
+              "currentForm": 0.55,
+              "scheduleDifficulty": 0.3,
+              "previousWinterForm": 0.15
+            }
+          },
+          {
+            "observedAtUTC": "2026-12-01T14:15:06.212903+00:00",
+            "sourceSHA256": "8e339b0a2f946b2ab9b014187743c1fbac2dd0ff5fb07158cea60f68460f9685",
+            "divisionNow": "The Cristillo Division",
+            "record": {
+              "gp": 10,
+              "w": 1,
+              "l": 7,
+              "t": 2,
+              "pts": 4,
+              "gf": 18,
+              "ga": 33
+            },
+            "contextIndex": 36.6,
+            "currentForm": 31.0,
+            "scheduleDifficulty": 48.6,
+            "priorWinterForm": 33.3,
+            "rank": 25,
+            "confidence": "LARGER_SAMPLE",
             "weights": {
               "currentForm": 0.55,
               "scheduleDifficulty": 0.3,
@@ -7419,6 +7683,31 @@
               "scheduleDifficulty": 0.3,
               "previousWinterForm": 0.15
             }
+          },
+          {
+            "observedAtUTC": "2026-12-01T14:15:06.212903+00:00",
+            "sourceSHA256": "8e339b0a2f946b2ab9b014187743c1fbac2dd0ff5fb07158cea60f68460f9685",
+            "divisionNow": "The Cristillo Division",
+            "record": {
+              "gp": 10,
+              "w": 3,
+              "l": 7,
+              "t": 0,
+              "pts": 6,
+              "gf": 27,
+              "ga": 38
+            },
+            "contextIndex": 43.6,
+            "currentForm": 37.1,
+            "scheduleDifficulty": 50.9,
+            "priorWinterForm": 53.4,
+            "rank": 23,
+            "confidence": "LARGER_SAMPLE",
+            "weights": {
+              "currentForm": 0.55,
+              "scheduleDifficulty": 0.3,
+              "previousWinterForm": 0.15
+            }
           }
         ]
       },
@@ -7650,6 +7939,31 @@
               "scheduleDifficulty": 0.3,
               "previousWinterForm": 0.15
             }
+          },
+          {
+            "observedAtUTC": "2026-12-01T14:15:06.212903+00:00",
+            "sourceSHA256": "8e339b0a2f946b2ab9b014187743c1fbac2dd0ff5fb07158cea60f68460f9685",
+            "divisionNow": "The Cristillo Division",
+            "record": {
+              "gp": 10,
+              "w": 1,
+              "l": 8,
+              "t": 1,
+              "pts": 3,
+              "gf": 26,
+              "ga": 48
+            },
+            "contextIndex": 36.2,
+            "currentForm": 26.6,
+            "scheduleDifficulty": 44.7,
+            "priorWinterForm": 54.0,
+            "rank": 26,
+            "confidence": "LARGER_SAMPLE",
+            "weights": {
+              "currentForm": 0.55,
+              "scheduleDifficulty": 0.3,
+              "previousWinterForm": 0.15
+            }
           }
         ]
       },
@@ -7831,6 +8145,31 @@
               "scheduleDifficulty": 0.3,
               "previousWinterForm": 0.0
             }
+          },
+          {
+            "observedAtUTC": "2026-12-01T14:15:06.212903+00:00",
+            "sourceSHA256": "8e339b0a2f946b2ab9b014187743c1fbac2dd0ff5fb07158cea60f68460f9685",
+            "divisionNow": "VAHL Division",
+            "record": {
+              "gp": 7,
+              "w": 4,
+              "l": 3,
+              "t": 0,
+              "pts": 8,
+              "gf": 25,
+              "ga": 22
+            },
+            "contextIndex": 53.2,
+            "currentForm": 54.2,
+            "scheduleDifficulty": 50.7,
+            "priorWinterForm": null,
+            "rank": 11,
+            "confidence": "LIMITED_SAMPLE",
+            "weights": {
+              "currentForm": 0.7,
+              "scheduleDifficulty": 0.3,
+              "previousWinterForm": 0.0
+            }
           }
         ]
       },
@@ -8006,6 +8345,31 @@
             "scheduleDifficulty": 49.3,
             "priorWinterForm": null,
             "rank": 18,
+            "confidence": "LIMITED_SAMPLE",
+            "weights": {
+              "currentForm": 0.7,
+              "scheduleDifficulty": 0.3,
+              "previousWinterForm": 0.0
+            }
+          },
+          {
+            "observedAtUTC": "2026-12-01T14:15:06.212903+00:00",
+            "sourceSHA256": "8e339b0a2f946b2ab9b014187743c1fbac2dd0ff5fb07158cea60f68460f9685",
+            "divisionNow": "VAHL Division",
+            "record": {
+              "gp": 7,
+              "w": 2,
+              "l": 3,
+              "t": 2,
+              "pts": 6,
+              "gf": 19,
+              "ga": 20
+            },
+            "contextIndex": 47.3,
+            "currentForm": 46.5,
+            "scheduleDifficulty": 49.3,
+            "priorWinterForm": null,
+            "rank": 17,
             "confidence": "LIMITED_SAMPLE",
             "weights": {
               "currentForm": 0.7,
@@ -8474,6 +8838,31 @@
               "scheduleDifficulty": 0.3,
               "previousWinterForm": 0.0
             }
+          },
+          {
+            "observedAtUTC": "2026-12-01T14:15:06.212903+00:00",
+            "sourceSHA256": "8e339b0a2f946b2ab9b014187743c1fbac2dd0ff5fb07158cea60f68460f9685",
+            "divisionNow": "VAHL Division",
+            "record": {
+              "gp": 7,
+              "w": 2,
+              "l": 4,
+              "t": 1,
+              "pts": 5,
+              "gf": 14,
+              "ga": 21
+            },
+            "contextIndex": 44.1,
+            "currentForm": 41.2,
+            "scheduleDifficulty": 50.7,
+            "priorWinterForm": null,
+            "rank": 22,
+            "confidence": "LIMITED_SAMPLE",
+            "weights": {
+              "currentForm": 0.7,
+              "scheduleDifficulty": 0.3,
+              "previousWinterForm": 0.0
+            }
           }
         ]
       },
@@ -8724,6 +9113,31 @@
             "scheduleDifficulty": 51.1,
             "priorWinterForm": 48.8,
             "rank": 8,
+            "confidence": "LARGER_SAMPLE",
+            "weights": {
+              "currentForm": 0.55,
+              "scheduleDifficulty": 0.3,
+              "previousWinterForm": 0.15
+            }
+          },
+          {
+            "observedAtUTC": "2026-12-01T14:15:06.212903+00:00",
+            "sourceSHA256": "8e339b0a2f946b2ab9b014187743c1fbac2dd0ff5fb07158cea60f68460f9685",
+            "divisionNow": "Remax Division",
+            "record": {
+              "gp": 10,
+              "w": 6,
+              "l": 4,
+              "t": 0,
+              "pts": 12,
+              "gf": 31,
+              "ga": 24
+            },
+            "contextIndex": 53.9,
+            "currentForm": 56.9,
+            "scheduleDifficulty": 51.2,
+            "priorWinterForm": 48.8,
+            "rank": 9,
             "confidence": "LARGER_SAMPLE",
             "weights": {
               "currentForm": 0.55,
@@ -9011,6 +9425,31 @@
               "scheduleDifficulty": 0.3,
               "previousWinterForm": 0.0
             }
+          },
+          {
+            "observedAtUTC": "2026-12-01T14:15:06.212903+00:00",
+            "sourceSHA256": "8e339b0a2f946b2ab9b014187743c1fbac2dd0ff5fb07158cea60f68460f9685",
+            "divisionNow": "The Cristillo Division",
+            "record": {
+              "gp": 10,
+              "w": 4,
+              "l": 5,
+              "t": 1,
+              "pts": 9,
+              "gf": 37,
+              "ga": 45
+            },
+            "contextIndex": 45.1,
+            "currentForm": 45.4,
+            "scheduleDifficulty": 44.6,
+            "priorWinterForm": null,
+            "rank": 20,
+            "confidence": "LARGER_SAMPLE",
+            "weights": {
+              "currentForm": 0.7,
+              "scheduleDifficulty": 0.3,
+              "previousWinterForm": 0.0
+            }
           }
         ]
       },
@@ -9267,6 +9706,31 @@
               "scheduleDifficulty": 0.3,
               "previousWinterForm": 0.15
             }
+          },
+          {
+            "observedAtUTC": "2026-12-01T14:15:06.212903+00:00",
+            "sourceSHA256": "8e339b0a2f946b2ab9b014187743c1fbac2dd0ff5fb07158cea60f68460f9685",
+            "divisionNow": "Remax Division",
+            "record": {
+              "gp": 10,
+              "w": 4,
+              "l": 3,
+              "t": 3,
+              "pts": 11,
+              "gf": 32,
+              "ga": 38
+            },
+            "contextIndex": 48.4,
+            "currentForm": 50.9,
+            "scheduleDifficulty": 44.6,
+            "priorWinterForm": 47.0,
+            "rank": 16,
+            "confidence": "LARGER_SAMPLE",
+            "weights": {
+              "currentForm": 0.55,
+              "scheduleDifficulty": 0.3,
+              "previousWinterForm": 0.15
+            }
           }
         ]
       },
@@ -9515,6 +9979,31 @@
             "contextIndex": 57.0,
             "currentForm": 57.9,
             "scheduleDifficulty": 54.3,
+            "priorWinterForm": 59.2,
+            "rank": 5,
+            "confidence": "LARGER_SAMPLE",
+            "weights": {
+              "currentForm": 0.55,
+              "scheduleDifficulty": 0.3,
+              "previousWinterForm": 0.15
+            }
+          },
+          {
+            "observedAtUTC": "2026-12-01T14:15:06.212903+00:00",
+            "sourceSHA256": "8e339b0a2f946b2ab9b014187743c1fbac2dd0ff5fb07158cea60f68460f9685",
+            "divisionNow": "Remax Division",
+            "record": {
+              "gp": 10,
+              "w": 5,
+              "l": 3,
+              "t": 2,
+              "pts": 12,
+              "gf": 32,
+              "ga": 21
+            },
+            "contextIndex": 56.9,
+            "currentForm": 57.9,
+            "scheduleDifficulty": 53.8,
             "priorWinterForm": 59.2,
             "rank": 5,
             "confidence": "LARGER_SAMPLE",
@@ -9804,6 +10293,31 @@
               "scheduleDifficulty": 0.3,
               "previousWinterForm": 0.15
             }
+          },
+          {
+            "observedAtUTC": "2026-12-01T14:15:06.212903+00:00",
+            "sourceSHA256": "8e339b0a2f946b2ab9b014187743c1fbac2dd0ff5fb07158cea60f68460f9685",
+            "divisionNow": "The Cristillo Division",
+            "record": {
+              "gp": 10,
+              "w": 4,
+              "l": 5,
+              "t": 1,
+              "pts": 9,
+              "gf": 30,
+              "ga": 33
+            },
+            "contextIndex": 47.2,
+            "currentForm": 46.7,
+            "scheduleDifficulty": 51.2,
+            "priorWinterForm": 41.2,
+            "rank": 18,
+            "confidence": "LARGER_SAMPLE",
+            "weights": {
+              "currentForm": 0.55,
+              "scheduleDifficulty": 0.3,
+              "previousWinterForm": 0.15
+            }
           }
         ]
       },
@@ -10052,6 +10566,31 @@
             "contextIndex": 49.0,
             "currentForm": 45.9,
             "scheduleDifficulty": 55.0,
+            "priorWinterForm": 48.4,
+            "rank": 14,
+            "confidence": "LARGER_SAMPLE",
+            "weights": {
+              "currentForm": 0.55,
+              "scheduleDifficulty": 0.3,
+              "previousWinterForm": 0.15
+            }
+          },
+          {
+            "observedAtUTC": "2026-12-01T14:15:06.212903+00:00",
+            "sourceSHA256": "8e339b0a2f946b2ab9b014187743c1fbac2dd0ff5fb07158cea60f68460f9685",
+            "divisionNow": "Remax Division",
+            "record": {
+              "gp": 10,
+              "w": 3,
+              "l": 4,
+              "t": 3,
+              "pts": 9,
+              "gf": 35,
+              "ga": 41
+            },
+            "contextIndex": 48.9,
+            "currentForm": 45.9,
+            "scheduleDifficulty": 54.6,
             "priorWinterForm": 48.4,
             "rank": 14,
             "confidence": "LARGER_SAMPLE",
@@ -10572,6 +11111,31 @@
               "scheduleDifficulty": 0.3,
               "previousWinterForm": 0.15
             }
+          },
+          {
+            "observedAtUTC": "2026-12-01T14:15:06.212903+00:00",
+            "sourceSHA256": "8e339b0a2f946b2ab9b014187743c1fbac2dd0ff5fb07158cea60f68460f9685",
+            "divisionNow": "Remax Division",
+            "record": {
+              "gp": 10,
+              "w": 3,
+              "l": 4,
+              "t": 3,
+              "pts": 9,
+              "gf": 36,
+              "ga": 39
+            },
+            "contextIndex": 48.6,
+            "currentForm": 46.7,
+            "scheduleDifficulty": 51.5,
+            "priorWinterForm": 49.5,
+            "rank": 15,
+            "confidence": "LARGER_SAMPLE",
+            "weights": {
+              "currentForm": 0.55,
+              "scheduleDifficulty": 0.3,
+              "previousWinterForm": 0.15
+            }
           }
         ]
       },
@@ -10758,8 +11322,8 @@
       }
     ],
     "trackedTeams": 27,
-    "observationsRecorded": 248,
-    "materialChangesRecorded": 221,
+    "observationsRecorded": 268,
+    "materialChangesRecorded": 241,
     "baselineNote": "First point is the accepted public source at tracking adoption; no inferred earlier scores. Unchanged refreshes add no points."
   },
   "weeklyLedger": {
@@ -13102,8 +13666,8 @@
       },
       {
         "weekStartToronto": "2026-11-30",
-        "observedAtUTC": "2026-11-30T14:15:06.327322+00:00",
-        "sourceSHA256": "ed705c369bac4965eb773d64f8571734761d93d6ffd5d2ea0d6f9b7ec63852d8",
+        "observedAtUTC": "2026-12-01T14:15:06.212903+00:00",
+        "sourceSHA256": "8e339b0a2f946b2ab9b014187743c1fbac2dd0ff5fb07158cea60f68460f9685",
         "teams": [
           {
             "sourceTeamId": 13700,
@@ -13167,7 +13731,7 @@
             "gf": 22,
             "ga": 23,
             "contextIndex": 52.5,
-            "rank": 13,
+            "rank": 12,
             "confidence": "LARGER_SAMPLE",
             "currentForm": 47.2,
             "scheduleDifficulty": 56.2,
@@ -13191,88 +13755,71 @@
             "qualifiedPriorWinterUsed": true
           },
           {
-            "sourceTeamId": 13680,
-            "leagueName": "Mohawks HC",
-            "divisionNow": "The Cristillo Division",
-            "gp": 9,
-            "w": 6,
-            "l": 3,
-            "t": 0,
-            "gf": 36,
-            "ga": 25,
-            "contextIndex": 52.8,
-            "rank": 12,
-            "confidence": "LIMITED_SAMPLE",
-            "currentForm": 61.3,
-            "scheduleDifficulty": 44.2,
-            "qualifiedPriorWinterUsed": true
-          },
-          {
             "sourceTeamId": 13704,
             "leagueName": "Other Way",
             "divisionNow": "The Cristillo Division",
-            "gp": 9,
-            "w": 5,
+            "gp": 10,
+            "w": 6,
             "l": 2,
             "t": 2,
-            "gf": 50,
-            "ga": 41,
-            "contextIndex": 52.9,
-            "rank": 11,
-            "confidence": "LIMITED_SAMPLE",
-            "currentForm": 60.7,
-            "scheduleDifficulty": 47.5,
+            "gf": 53,
+            "ga": 43,
+            "contextIndex": 53.7,
+            "rank": 10,
+            "confidence": "LARGER_SAMPLE",
+            "currentForm": 62.7,
+            "scheduleDifficulty": 46.3,
             "qualifiedPriorWinterUsed": true
           },
           {
             "sourceTeamId": 13730,
             "leagueName": "Zamboner Crew",
             "divisionNow": "The Cristillo Division",
-            "gp": 8,
-            "w": 5,
+            "gp": 9,
+            "w": 6,
             "l": 2,
             "t": 1,
-            "gf": 33,
-            "ga": 19,
-            "contextIndex": 58.4,
+            "gf": 36,
+            "ga": 20,
+            "contextIndex": 60.3,
             "rank": 3,
             "confidence": "LIMITED_SAMPLE",
-            "currentForm": 63.1,
-            "scheduleDifficulty": 47.4,
+            "currentForm": 65.4,
+            "scheduleDifficulty": 48.3,
             "qualifiedPriorWinterUsed": false
           },
           {
             "sourceTeamId": 13708,
             "leagueName": "Mid Ice Crisis",
             "divisionNow": "The Cristillo Division",
-            "gp": 9,
-            "w": 5,
+            "gp": 10,
+            "w": 6,
             "l": 3,
             "t": 1,
-            "gf": 30,
-            "ga": 22,
-            "contextIndex": 53.6,
-            "rank": 9,
-            "confidence": "LIMITED_SAMPLE",
-            "currentForm": 57.7,
-            "scheduleDifficulty": 51.8,
+            "gf": 36,
+            "ga": 26,
+            "contextIndex": 55.3,
+            "rank": 8,
+            "confidence": "LARGER_SAMPLE",
+            "currentForm": 60.2,
+            "scheduleDifficulty": 53.0,
             "qualifiedPriorWinterUsed": true
           },
           {
-            "sourceTeamId": 13716,
-            "leagueName": "Young Guns",
+            "sourceTeamId": 13680,
+            "leagueName": "Mohawks HC",
             "divisionNow": "The Cristillo Division",
-            "gp": 9,
-            "w": 4,
+            "gp": 10,
+            "w": 6,
             "l": 4,
-            "t": 1,
-            "gf": 29,
-            "ga": 30,
-            "contextIndex": 48.3,
-            "rank": 17,
-            "confidence": "LIMITED_SAMPLE",
-            "currentForm": 49.7,
-            "scheduleDifficulty": 49.4,
+            "t": 0,
+            "gf": 40,
+            "ga": 31,
+            "contextIndex": 51.3,
+            "rank": 13,
+            "confidence": "LARGER_SAMPLE",
+            "currentForm": 57.4,
+            "scheduleDifficulty": 46.2,
             "qualifiedPriorWinterUsed": true
           },
           {
@@ -13285,12 +13832,29 @@
             "t": 1,
             "gf": 37,
             "ga": 45,
-            "contextIndex": 45.4,
+            "contextIndex": 45.1,
             "rank": 20,
             "confidence": "LARGER_SAMPLE",
             "currentForm": 45.4,
-            "scheduleDifficulty": 45.5,
+            "scheduleDifficulty": 44.6,
             "qualifiedPriorWinterUsed": false
+          },
+          {
+            "sourceTeamId": 13716,
+            "leagueName": "Young Guns",
+            "divisionNow": "The Cristillo Division",
+            "gp": 10,
+            "w": 4,
+            "l": 5,
+            "t": 1,
+            "gf": 30,
+            "ga": 33,
+            "contextIndex": 47.2,
+            "rank": 18,
+            "confidence": "LARGER_SAMPLE",
+            "currentForm": 46.7,
+            "scheduleDifficulty": 51.2,
+            "qualifiedPriorWinterUsed": true
           },
           {
             "sourceTeamId": 13649,
@@ -13302,62 +13866,62 @@
             "t": 0,
             "gf": 24,
             "ga": 33,
-            "contextIndex": 44.0,
-            "rank": 22,
+            "contextIndex": 44.1,
+            "rank": 21,
             "confidence": "LARGER_SAMPLE",
             "currentForm": 42.6,
-            "scheduleDifficulty": 46.3,
+            "scheduleDifficulty": 46.6,
             "qualifiedPriorWinterUsed": true
           },
           {
             "sourceTeamId": 13712,
             "leagueName": "Maplewolves",
             "divisionNow": "The Cristillo Division",
-            "gp": 9,
-            "w": 2,
+            "gp": 10,
+            "w": 3,
             "l": 7,
             "t": 0,
-            "gf": 23,
-            "ga": 37,
-            "contextIndex": 42.0,
+            "gf": 27,
+            "ga": 38,
+            "contextIndex": 43.6,
             "rank": 23,
-            "confidence": "LIMITED_SAMPLE",
-            "currentForm": 32.5,
-            "scheduleDifficulty": 53.8,
+            "confidence": "LARGER_SAMPLE",
+            "currentForm": 37.1,
+            "scheduleDifficulty": 50.9,
             "qualifiedPriorWinterUsed": true
           },
           {
             "sourceTeamId": 13668,
             "leagueName": "Dateline Predators",
             "divisionNow": "The Cristillo Division",
-            "gp": 9,
+            "gp": 10,
             "w": 1,
-            "l": 6,
+            "l": 7,
             "t": 2,
-            "gf": 16,
-            "ga": 30,
-            "contextIndex": 37.1,
-            "rank": 26,
-            "confidence": "LIMITED_SAMPLE",
-            "currentForm": 32.5,
-            "scheduleDifficulty": 47.5,
+            "gf": 18,
+            "ga": 33,
+            "contextIndex": 36.6,
+            "rank": 25,
+            "confidence": "LARGER_SAMPLE",
+            "currentForm": 31.0,
+            "scheduleDifficulty": 48.6,
             "qualifiedPriorWinterUsed": true
           },
           {
             "sourceTeamId": 13679,
             "leagueName": "Braves HC",
             "divisionNow": "The Cristillo Division",
-            "gp": 9,
+            "gp": 10,
             "w": 1,
-            "l": 7,
+            "l": 8,
             "t": 1,
-            "gf": 25,
-            "ga": 44,
-            "contextIndex": 37.5,
-            "rank": 25,
-            "confidence": "LIMITED_SAMPLE",
-            "currentForm": 28.4,
-            "scheduleDifficulty": 46.1,
+            "gf": 26,
+            "ga": 48,
+            "contextIndex": 36.2,
+            "rank": 26,
+            "confidence": "LARGER_SAMPLE",
+            "currentForm": 26.6,
+            "scheduleDifficulty": 44.7,
             "qualifiedPriorWinterUsed": true
           },
           {
@@ -13388,7 +13952,7 @@
             "gf": 25,
             "ga": 22,
             "contextIndex": 53.2,
-            "rank": 10,
+            "rank": 11,
             "confidence": "LIMITED_SAMPLE",
             "currentForm": 54.2,
             "scheduleDifficulty": 50.7,
@@ -13405,7 +13969,7 @@
             "gf": 19,
             "ga": 20,
             "contextIndex": 47.3,
-            "rank": 18,
+            "rank": 17,
             "confidence": "LIMITED_SAMPLE",
             "currentForm": 46.5,
             "scheduleDifficulty": 49.3,
@@ -13422,7 +13986,7 @@
             "gf": 14,
             "ga": 21,
             "contextIndex": 44.1,
-            "rank": 21,
+            "rank": 22,
             "confidence": "LIMITED_SAMPLE",
             "currentForm": 41.2,
             "scheduleDifficulty": 50.7,
@@ -13438,11 +14002,11 @@
             "t": 2,
             "gf": 37,
             "ga": 25,
-            "contextIndex": 61.0,
+            "contextIndex": 61.1,
             "rank": 2,
             "confidence": "LARGER_SAMPLE",
             "currentForm": 63.2,
-            "scheduleDifficulty": 49.9,
+            "scheduleDifficulty": 50.0,
             "qualifiedPriorWinterUsed": true
           },
           {
@@ -13456,10 +14020,10 @@
             "gf": 31,
             "ga": 24,
             "contextIndex": 53.9,
-            "rank": 8,
+            "rank": 9,
             "confidence": "LARGER_SAMPLE",
             "currentForm": 56.9,
-            "scheduleDifficulty": 51.1,
+            "scheduleDifficulty": 51.2,
             "qualifiedPriorWinterUsed": true
           },
           {
@@ -13472,11 +14036,11 @@
             "t": 2,
             "gf": 32,
             "ga": 21,
-            "contextIndex": 57.0,
+            "contextIndex": 56.9,
             "rank": 5,
             "confidence": "LARGER_SAMPLE",
             "currentForm": 57.9,
-            "scheduleDifficulty": 54.3,
+            "scheduleDifficulty": 53.8,
             "qualifiedPriorWinterUsed": true
           },
           {
@@ -13493,7 +14057,7 @@
             "rank": 16,
             "confidence": "LARGER_SAMPLE",
             "currentForm": 50.9,
-            "scheduleDifficulty": 44.5,
+            "scheduleDifficulty": 44.6,
             "qualifiedPriorWinterUsed": true
           },
           {
@@ -13506,11 +14070,11 @@
             "t": 3,
             "gf": 36,
             "ga": 39,
-            "contextIndex": 48.5,
+            "contextIndex": 48.6,
             "rank": 15,
             "confidence": "LARGER_SAMPLE",
             "currentForm": 46.7,
-            "scheduleDifficulty": 51.4,
+            "scheduleDifficulty": 51.5,
             "qualifiedPriorWinterUsed": true
           },
           {
@@ -13523,11 +14087,11 @@
             "t": 3,
             "gf": 35,
             "ga": 41,
-            "contextIndex": 49.0,
+            "contextIndex": 48.9,
             "rank": 14,
             "confidence": "LARGER_SAMPLE",
             "currentForm": 45.9,
-            "scheduleDifficulty": 55.0,
+            "scheduleDifficulty": 54.6,
             "qualifiedPriorWinterUsed": true
           },
           {
