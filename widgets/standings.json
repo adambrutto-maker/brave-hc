@@ -3,7 +3,7 @@
   "season": "W2026/27",
   "division": "Cristillo",
   "source": "https://leagues.sportsvillage.ca/Leagues.aspx?leagueid=570&page_type=Adult&sc=HOCKEY",
-  "capturedAt": "2026-12-01T01:31:21.455377+00:00",
+  "capturedAt": "2026-12-01T02:31:19.542091+00:00",
   "team": "Braves HC",
   "teams": [
     {
@@ -16,6 +16,17 @@
       "gf": 53,
       "ga": 43,
       "winPct": 0.7
+    },
+    {
+      "name": "Zamboner Crew",
+      "gp": 9,
+      "w": 6,
+      "l": 2,
+      "t": 1,
+      "pts": 13,
+      "gf": 36,
+      "ga": 20,
+      "winPct": 0.722
     },
     {
       "name": "Mid Ice Crisis",
@@ -40,28 +51,6 @@
       "winPct": 0.6
     },
     {
-      "name": "Zamboner Crew",
-      "gp": 8,
-      "w": 5,
-      "l": 2,
-      "t": 1,
-      "pts": 11,
-      "gf": 33,
-      "ga": 19,
-      "winPct": 0.688
-    },
-    {
-      "name": "Young Guns",
-      "gp": 9,
-      "w": 4,
-      "l": 4,
-      "t": 1,
-      "pts": 9,
-      "gf": 29,
-      "ga": 30,
-      "winPct": 0.5
-    },
-    {
       "name": "Sugo Sundays",
       "gp": 10,
       "w": 4,
@@ -70,6 +59,17 @@
       "pts": 9,
       "gf": 37,
       "ga": 45,
+      "winPct": 0.45
+    },
+    {
+      "name": "Young Guns",
+      "gp": 10,
+      "w": 4,
+      "l": 5,
+      "t": 1,
+      "pts": 9,
+      "gf": 30,
+      "ga": 33,
       "winPct": 0.45
     },
     {
