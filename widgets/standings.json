@@ -3,19 +3,30 @@
   "season": "W2026/27",
   "division": "Cristillo",
   "source": "https://leagues.sportsvillage.ca/Leagues.aspx?leagueid=570&page_type=Adult&sc=HOCKEY",
-  "capturedAt": "2026-11-30T15:31:21.988553+00:00",
+  "capturedAt": "2026-12-01T00:31:21.078581+00:00",
   "team": "Braves HC",
   "teams": [
     {
-      "name": "Mohawks HC",
-      "gp": 9,
+      "name": "Mid Ice Crisis",
+      "gp": 10,
       "w": 6,
       "l": 3,
+      "t": 1,
+      "pts": 13,
+      "gf": 36,
+      "ga": 26,
+      "winPct": 0.65
+    },
+    {
+      "name": "Mohawks HC",
+      "gp": 10,
+      "w": 6,
+      "l": 4,
       "t": 0,
       "pts": 12,
-      "gf": 36,
-      "ga": 25,
-      "winPct": 0.667
+      "gf": 40,
+      "ga": 31,
+      "winPct": 0.6
     },
     {
       "name": "Other Way",
@@ -38,17 +49,6 @@
       "gf": 33,
       "ga": 19,
       "winPct": 0.688
-    },
-    {
-      "name": "Mid Ice Crisis",
-      "gp": 9,
-      "w": 5,
-      "l": 3,
-      "t": 1,
-      "pts": 11,
-      "gf": 30,
-      "ga": 22,
-      "winPct": 0.611
     },
     {
       "name": "Young Guns",
