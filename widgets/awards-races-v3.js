@@ -412,9 +412,9 @@ function showLiveHTOStatistics(){
  const feed=state.liveActuals;
  if(!feed)return;
  const panel=el(DOM.region,"details","exact participation");
- el(panel,"summary",null,"Latest official HTO scoring · "+feed.players.length+" skaters · unranked");
+ el(panel,"summary",null,"Latest official HTO scoring · "+feed.players.length+" scoring entries · unranked");
  const body=el(panel,"div","participant-inner");
- el(body,"p",null,"Verified official HTO regular-season scoring through "+feed.teamGP+" team games. Listed alphabetically; these are not award ratings, award rankings, eligibility assessments or goalie statistics.");
+ el(body,"p",null,"Verified official HTO regular-season scoring through "+feed.teamGP+" team games. The list follows the official skater table and includes any unidentified entry. Entries appear in alphabetical order.");
  const items=el(body,"div","participant-grid");
  const ordered=[...feed.players].sort((a,b)=>a.name.localeCompare(b.name));
  for(const p of ordered){
@@ -429,21 +429,26 @@ function draw(){
  const d=state.source,award=d.awards.find(a=>a.id===state.award);
  labelData();DOM.region.replaceChildren();
  const isCurrent=state.mode==="current";
- const currentGP=state.liveActuals?.teamGP||d.currentTeamGP;
+ const currentGP=state.liveActuals?.teamGP??d.currentTeamGP;
  const modelStale=currentGP>d.currentTeamGP;
- put("source-label",isCurrent?"This season · "+currentGP+" official HTO games":"Saved workbook examples · historical");
+ const coverageLabel=state.liveActuals?("This season · "+currentGP+" official HTO games"):("Awards participation · "+d.currentTeamGP+" verified games");
+ put("source-label",isCurrent?coverageLabel:"Saved workbook examples · historical");
  if(isCurrent){
   const race=d.races[state.award];
   // Hard UI fail-closed check: player must actually play during this season,
   // even if a stale upstream file incorrectly flags him as eligible.
   const valid=isVerifiedWeeklyRace(d,race,state.participation);
-  if(d.currentTeamGP===0){
-   notice("The season has not started. Award races open only after the first verified game.",false);
-   DOM.region.append($("div","empty","No games played — award board empty."));
+  if(d.currentTeamGP===0&&!modelStale){
+   notice(state.liveActuals?"HTO reports no completed games.":"The Awards source has no verified games. The current HTO team total is unavailable.",false);
+   DOM.region.append($("div","empty","Award races open after the first verified game."));
   }else if(!valid){
-   notice(modelStale
-    ?"HTO confirms "+currentGP+" completed games. The award workbook and event-level participation evidence are only verified through "+d.currentTeamGP+" games ("+d.latestGameDate+"). Current award ratings, shortlists and eligibility are withheld until the original calculations are reconciled."
-    :"The team has played "+d.currentTeamGP+" verified games. Current award scores are being recalculated against those games; saved old-season ratings are kept separate.");
+   const teamCoverage=state.liveActuals
+    ?"HTO reports "+currentGP+" completed games."
+    :"The current HTO team total is unavailable.";
+   const awardsCoverage=d.currentTeamGP>0
+    ?"Awards participation covers "+d.currentTeamGP+" verified games through "+d.latestGameDate+"."
+    :"Awards participation has no verified games.";
+   notice(teamCoverage+" "+awardsCoverage+" Current award scores, rankings and eligibility await workbook verification.");
    const box=$("div","empty");el(box,"strong",null,"This week's model ratings aren't ready yet");
    el(box,"p",null,"Award rankings remain empty until the workbook scores, game dates and participants match the verified season. We don't substitute old ratings, other stats or players with zero appearances.");
    DOM.region.append(box);
@@ -474,7 +479,9 @@ async function boot(){
  state.source=source;state.reference=reference;state.explain=explain;state.participation=participation;
  const latest=await fetch("./player-actuals-hourly.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null);
  state.liveActuals=validateLiveActuals(latest,source);
- put("gp",state.liveActuals?.teamGP||source.currentTeamGP);
+ put("gp",state.liveActuals?.teamGP??source.currentTeamGP);
+ const gpLabel=find("gp-label")||find("gp").nextElementSibling;
+ gpLabel.textContent=state.liveActuals?"HTO team games":"Games covered by Awards";
  DOM.select.replaceChildren();for(const a of source.awards){const o=$("option",null,a.name);o.value=a.id;DOM.select.append(o);}
  DOM.select.value=state.award;DOM.select.addEventListener("change",()=>{state.award=DOM.select.value;draw()});
  document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>selectMode(b.dataset.mode)));
