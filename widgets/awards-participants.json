@@ -1,8 +1,8 @@
 {
   "schema": "brave-hc-awards-participants/v1",
   "season": "W2026/27",
-  "officialTeamGames": 7,
-  "latestCompletedGameDate": "2026-11-08",
+  "officialTeamGames": 10,
+  "latestCompletedGameDate": "2026-11-29",
   "evidenceGameIds": [
     3356177,
     3356178,
@@ -10,39 +10,40 @@
     3375601,
     3375682,
     3375683,
-    3375684
+    3375684,
+    3375685,
+    3375686,
+    3384272
   ],
-  "generatedFromFeedsAt": "2026-11-12T02:05:52.103021+00:00",
+  "generatedFromFeedsAt": "2026-11-30T16:51:06.325477+00:00",
   "sourceReference": {
-    "htoReadback": "2026-11-12T02:05:52.103021+00:00",
-    "officialAuditSHA256": "3c592d7d9526d69c1b97a5fbaab881d2da97a27e1b5ab69b8a40bf6f1e0e0dd1",
-    "operationalFeedSHA256": "ff3758c81433cff118f51e11b93f4ea47b2674d83503dd35b2182776c5f0dd93",
+    "htoReadback": "2026-11-30T16:51:06.325477+00:00",
     "officialPositionSourceURL": "https://www.htosports.com/teams/default.asp?p=stats&s=hockey&u=BRAVESHOCKEY",
-    "officialPositionSourceSHA256": "d176daa3814869461025df447533050486f02f31a7f20964f2e255ea6468b87c",
+    "officialPositionSourceSHA256": "d33e4386d0a338dd46e31c10b13b593563936e55cc1190f50efc676142072280",
     "originalWorkbookSHA256": "0002fd9f06596af8d0a00fc1b53a618ef15479f941ad5c1e6265b27002a65154",
     "currentAwardModelScoringCertified": false
   },
   "status": "UNRANKED_VERIFIED_SEASON_APPEARANCES_NOT_AWARD_SCORES",
-  "scope": "Official HTO seven-game named appearances, positions, raw season statistics and per-game evidence. Unranked only: not 2026/27 original AwardScoring, eligibility, or nominees.",
+  "scope": "Official HTO named appearances, raw statistics and observed game patterns; informational source data only, not eligibility or nominees.",
   "players": [
     {
       "name": "Ardizzi, Stefano",
       "role": "DI",
       "position": "Skater",
       "gp": 1,
+      "source": "Official HTO season and reconciled individual game observations; not AwardScoring",
+      "rosterClassificationSource": "SAVED_HOCKEYOS_ROSTER_SNAPSHOT_ROLE_NOT_AWARD_ELIGIBILITY",
       "goals": 0,
       "assists": 0,
       "points": 0,
-      "source": "HTO verified seven-game season and individual boxscores; not AwardScoring",
+      "htoListedPosition": "LW",
+      "htoPositionHasDefenceOption": false,
       "officialHTOStats": {
         "gp": 1,
         "goals": 0,
         "assists": 0,
         "points": 0
       },
-      "htoListedPosition": "LW",
-      "htoPositionHasDefenceOption": false,
-      "rosterClassificationSource": "SAVED_HOCKEYOS_ROSTER_SNAPSHOT_ROLE_NOT_AWARD_ELIGIBILITY",
       "currentHTORaw": {
         "name": "Ardizzi, Stefano",
         "listedPosition": "LW",
@@ -62,9 +63,10 @@
         "playedOfficialHTOGameIds": [
           3356177
         ],
-        "sourceKind": "HTO_SEVEN_GAME_GAME_SHEETS_AND_SEASON_STATS_RECONCILED_NOT_AWARD_SCORE",
+        "sourceKind": "HTO_GAME_SHEETS_AND_SEASON_STATS_RECONCILED_NOT_AWARD_SCORE",
         "publishedPIMGameValuesKnown": 0,
-        "unknownPIMGameValues": 1
+        "unknownPIMGameValues": 1,
+        "unknownPlusMinusGameValues": 0
       },
       "sourceHTOGamePattern": {
         "status": "HTO_PER_GAME_OBSERVATIONS_CROSSCHECKED_TO_CURRENT_SEASON",
@@ -89,11 +91,12 @@
           "positivePlusMinusGames": 0,
           "negativePlusMinusGames": 1,
           "evenPlusMinusGames": 0,
+          "unknownPlusMinusGames": 0,
           "playerOfTheGameCredits": 0
         },
         "modelAwardSubscore": null,
-        "provenance": "Seven named 2026/27 HTO game sheets and official HTO season statistics; no award formula parity",
-        "limitation": "Per-game raw input observations, not normalized workbook award components"
+        "provenance": "Cycle-bound verified HTO boxscores and official season tables",
+        "limitation": "Observed values only; missing per-game fields remain null; not an award score"
       }
     },
     {
@@ -101,19 +104,19 @@
       "role": "CU",
       "position": "Skater",
       "gp": 2,
+      "source": "Official HTO season and reconciled individual game observations; not AwardScoring",
+      "rosterClassificationSource": "SAVED_HOCKEYOS_ROSTER_SNAPSHOT_ROLE_NOT_AWARD_ELIGIBILITY",
       "goals": 0,
       "assists": 0,
       "points": 0,
-      "source": "HTO verified seven-game season and individual boxscores; not AwardScoring",
+      "htoListedPosition": "C/D",
+      "htoPositionHasDefenceOption": true,
       "officialHTOStats": {
         "gp": 2,
         "goals": 0,
         "assists": 0,
         "points": 0
       },
-      "htoListedPosition": "C/D",
-      "htoPositionHasDefenceOption": true,
-      "rosterClassificationSource": "SAVED_HOCKEYOS_ROSTER_SNAPSHOT_ROLE_NOT_AWARD_ELIGIBILITY",
       "currentHTORaw": {
         "name": "Atkins, Nolan",
         "listedPosition": "C/D",
@@ -134,9 +137,10 @@
           3356178,
           3369564
         ],
-        "sourceKind": "HTO_SEVEN_GAME_GAME_SHEETS_AND_SEASON_STATS_RECONCILED_NOT_AWARD_SCORE",
+        "sourceKind": "HTO_GAME_SHEETS_AND_SEASON_STATS_RECONCILED_NOT_AWARD_SCORE",
         "publishedPIMGameValuesKnown": 0,
-        "unknownPIMGameValues": 2
+        "unknownPIMGameValues": 2,
+        "unknownPlusMinusGameValues": 0
       },
       "sourceHTOGamePattern": {
         "status": "HTO_PER_GAME_OBSERVATIONS_CROSSCHECKED_TO_CURRENT_SEASON",
@@ -170,42 +174,43 @@
           "positivePlusMinusGames": 0,
           "negativePlusMinusGames": 2,
           "evenPlusMinusGames": 0,
+          "unknownPlusMinusGames": 0,
           "playerOfTheGameCredits": 0
         },
         "modelAwardSubscore": null,
-        "provenance": "Seven named 2026/27 HTO game sheets and official HTO season statistics; no award formula parity",
-        "limitation": "Per-game raw input observations, not normalized workbook award components"
+        "provenance": "Cycle-bound verified HTO boxscores and official season tables",
+        "limitation": "Observed values only; missing per-game fields remain null; not an award score"
       }
     },
     {
       "name": "Brutto, Adam",
       "role": "FT",
       "position": "Skater",
-      "gp": 6,
+      "gp": 9,
+      "source": "Official HTO season and reconciled individual game observations; not AwardScoring",
+      "rosterClassificationSource": "SAVED_HOCKEYOS_ROSTER_SNAPSHOT_ROLE_NOT_AWARD_ELIGIBILITY",
       "goals": 0,
-      "assists": 1,
-      "points": 1,
-      "source": "HTO verified seven-game season and individual boxscores; not AwardScoring",
-      "officialHTOStats": {
-        "gp": 6,
-        "goals": 0,
-        "assists": 1,
-        "points": 1
-      },
+      "assists": 3,
+      "points": 3,
       "htoListedPosition": "LD",
       "htoPositionHasDefenceOption": true,
-      "rosterClassificationSource": "SAVED_HOCKEYOS_ROSTER_SNAPSHOT_ROLE_NOT_AWARD_ELIGIBILITY",
+      "officialHTOStats": {
+        "gp": 9,
+        "goals": 0,
+        "assists": 3,
+        "points": 3
+      },
       "currentHTORaw": {
         "name": "Brutto, Adam",
         "listedPosition": "LD",
-        "gamesPlayed": 6,
+        "gamesPlayed": 9,
         "goals": 0,
-        "assists": 1,
-        "points": 1,
+        "assists": 3,
+        "points": 3,
         "gameTyingGoals": 0,
         "penaltyMinutes": 0,
-        "plusMinus": -12,
-        "pointsPerGame": 0.167,
+        "plusMinus": -17,
+        "pointsPerGame": 0.333,
         "playerOfTheGameCount": 0,
         "sourceKind": "OFFICIAL_HTO_PUBLISHED_SEASON_STATISTICS",
         "season": "W2026/27"
@@ -217,11 +222,15 @@
           3369564,
           3375601,
           3375682,
-          3375684
+          3375684,
+          3375685,
+          3375686,
+          3384272
         ],
-        "sourceKind": "HTO_SEVEN_GAME_GAME_SHEETS_AND_SEASON_STATS_RECONCILED_NOT_AWARD_SCORE",
-        "publishedPIMGameValuesKnown": 2,
-        "unknownPIMGameValues": 4
+        "sourceKind": "HTO_GAME_SHEETS_AND_SEASON_STATS_RECONCILED_NOT_AWARD_SCORE",
+        "publishedPIMGameValuesKnown": 5,
+        "unknownPIMGameValues": 4,
+        "unknownPlusMinusGameValues": 1
       },
       "sourceHTOGamePattern": {
         "status": "HTO_PER_GAME_OBSERVATIONS_CROSSCHECKED_TO_CURRENT_SEASON",
@@ -280,22 +289,50 @@
             "points": 0,
             "plusMinus": -1,
             "playerOfTheGame": 0
+          },
+          {
+            "gameId": 3375685,
+            "date": "2026-11-15",
+            "g": 0,
+            "a": 1,
+            "points": 1,
+            "plusMinus": -2,
+            "playerOfTheGame": 0
+          },
+          {
+            "gameId": 3375686,
+            "date": "2026-11-22",
+            "g": 0,
+            "a": 1,
+            "points": 1,
+            "plusMinus": null,
+            "playerOfTheGame": 0
+          },
+          {
+            "gameId": 3384272,
+            "date": "2026-11-29",
+            "g": 0,
+            "a": 0,
+            "points": 0,
+            "plusMinus": -3,
+            "playerOfTheGame": 0
           }
         ],
         "observedCounts": {
-          "gamesPlayed": 6,
-          "pointScoringGames": 1,
+          "gamesPlayed": 9,
+          "pointScoringGames": 3,
           "goalScoringGames": 0,
           "multiPointGames": 0,
           "threeOrMorePointGames": 0,
           "positivePlusMinusGames": 1,
-          "negativePlusMinusGames": 5,
+          "negativePlusMinusGames": 7,
           "evenPlusMinusGames": 0,
+          "unknownPlusMinusGames": 1,
           "playerOfTheGameCredits": 0
         },
         "modelAwardSubscore": null,
-        "provenance": "Seven named 2026/27 HTO game sheets and official HTO season statistics; no award formula parity",
-        "limitation": "Per-game raw input observations, not normalized workbook award components"
+        "provenance": "Cycle-bound verified HTO boxscores and official season tables",
+        "limitation": "Observed values only; missing per-game fields remain null; not an award score"
       }
     },
     {
@@ -303,19 +340,20 @@
       "role": "G",
       "position": "Goalie",
       "gp": 1,
+      "source": "Official HTO season and reconciled individual game observations; not AwardScoring",
+      "rosterClassificationSource": "SAVED_HOCKEYOS_ROSTER_SNAPSHOT_ROLE_NOT_AWARD_ELIGIBILITY",
       "goals": null,
       "assists": null,
       "points": null,
-      "source": "HTO verified seven-game goalie season and individual boxscores; not AwardScoring",
       "officialHTOStats": {
         "gp": 1,
         "wins": 0,
         "losses": 1,
+        "ties": 0,
         "goalsAgainst": 3,
         "goalsAgainstAverage": 3.0,
         "playerOfTheGameCount": 1
       },
-      "rosterClassificationSource": "SAVED_HOCKEYOS_ROSTER_SNAPSHOT_ROLE_NOT_AWARD_ELIGIBILITY",
       "currentHTORaw": {
         "name": "Carlyle, Adam",
         "gamesPlayed": 1,
@@ -330,7 +368,7 @@
         "playedOfficialHTOGameIds": [
           3369564
         ],
-        "sourceKind": "HTO_SEVEN_GAME_GOALIE_GAME_SHEETS_RECONCILED_NOT_AWARD_SCORE",
+        "sourceKind": "HTO_GOALIE_GAME_SHEETS_RECONCILED_NOT_AWARD_SCORE",
         "unknownPOTGGameValues": 0
       },
       "sourceHTOGamePattern": {
@@ -344,40 +382,119 @@
             "playerOfTheGame": 1
           }
         ],
+        "observedCounts": {
+          "gamesPlayed": 1,
+          "goalsAgainst": 3,
+          "playerOfTheGameCredits": 1,
+          "unknownPOTGGameValues": 0
+        },
         "modelAwardSubscore": null,
-        "provenance": "Seven official HTO game sheets and published goalie season totals",
-        "limitation": "Unknown per-game POTG values not zero-filled or treated as award scoring"
+        "provenance": "Cycle-bound verified HTO boxscores and official season tables",
+        "limitation": "Observed values only; missing per-game fields remain null; not an award score"
+      }
+    },
+    {
+      "name": "Carosi, Aaron",
+      "role": "DI",
+      "position": "Skater",
+      "gp": 1,
+      "source": "Official HTO season and reconciled individual game observations; not AwardScoring",
+      "rosterClassificationSource": "OWNER_CONFIRMED_CURRENT_ROSTER_NOT_AWARD_ELIGIBILITY",
+      "goals": 0,
+      "assists": 0,
+      "points": 0,
+      "htoListedPosition": "LD",
+      "htoPositionHasDefenceOption": true,
+      "officialHTOStats": {
+        "gp": 1,
+        "goals": 0,
+        "assists": 0,
+        "points": 0
+      },
+      "currentHTORaw": {
+        "name": "Carosi, Aaron",
+        "listedPosition": "LD",
+        "gamesPlayed": 1,
+        "goals": 0,
+        "assists": 0,
+        "points": 0,
+        "gameTyingGoals": 0,
+        "penaltyMinutes": 0,
+        "plusMinus": -2,
+        "pointsPerGame": 0.0,
+        "playerOfTheGameCount": 0,
+        "sourceKind": "OFFICIAL_HTO_PUBLISHED_SEASON_STATISTICS",
+        "season": "W2026/27"
+      },
+      "currentHTOEventEvidence": {
+        "playedOfficialHTOGameIds": [
+          3375685
+        ],
+        "sourceKind": "HTO_GAME_SHEETS_AND_SEASON_STATS_RECONCILED_NOT_AWARD_SCORE",
+        "publishedPIMGameValuesKnown": 1,
+        "unknownPIMGameValues": 0,
+        "unknownPlusMinusGameValues": 0
+      },
+      "sourceHTOGamePattern": {
+        "status": "HTO_PER_GAME_OBSERVATIONS_CROSSCHECKED_TO_CURRENT_SEASON",
+        "season": "W2026/27",
+        "games": [
+          {
+            "gameId": 3375685,
+            "date": "2026-11-15",
+            "g": 0,
+            "a": 0,
+            "points": 0,
+            "plusMinus": -2,
+            "playerOfTheGame": 0
+          }
+        ],
+        "observedCounts": {
+          "gamesPlayed": 1,
+          "pointScoringGames": 0,
+          "goalScoringGames": 0,
+          "multiPointGames": 0,
+          "threeOrMorePointGames": 0,
+          "positivePlusMinusGames": 0,
+          "negativePlusMinusGames": 1,
+          "evenPlusMinusGames": 0,
+          "unknownPlusMinusGames": 0,
+          "playerOfTheGameCredits": 0
+        },
+        "modelAwardSubscore": null,
+        "provenance": "Cycle-bound verified HTO boxscores and official season tables",
+        "limitation": "Observed values only; missing per-game fields remain null; not an award score"
       }
     },
     {
       "name": "Carosi, Justin",
       "role": "FT",
       "position": "Skater",
-      "gp": 7,
+      "gp": 10,
+      "source": "Official HTO season and reconciled individual game observations; not AwardScoring",
+      "rosterClassificationSource": "SAVED_HOCKEYOS_ROSTER_SNAPSHOT_ROLE_NOT_AWARD_ELIGIBILITY",
       "goals": 4,
-      "assists": 4,
-      "points": 8,
-      "source": "HTO verified seven-game season and individual boxscores; not AwardScoring",
-      "officialHTOStats": {
-        "gp": 7,
-        "goals": 4,
-        "assists": 4,
-        "points": 8
-      },
+      "assists": 6,
+      "points": 10,
       "htoListedPosition": "C",
       "htoPositionHasDefenceOption": false,
-      "rosterClassificationSource": "SAVED_HOCKEYOS_ROSTER_SNAPSHOT_ROLE_NOT_AWARD_ELIGIBILITY",
+      "officialHTOStats": {
+        "gp": 10,
+        "goals": 4,
+        "assists": 6,
+        "points": 10
+      },
       "currentHTORaw": {
         "name": "Carosi, Justin",
         "listedPosition": "C",
-        "gamesPlayed": 7,
+        "gamesPlayed": 10,
         "goals": 4,
-        "assists": 4,
-        "points": 8,
-        "gameTyingGoals": 2,
+        "assists": 6,
+        "points": 10,
+        "gameTyingGoals": 0,
         "penaltyMinutes": 2,
-        "plusMinus": -17,
-        "pointsPerGame": 1.143,
+        "plusMinus": -22,
+        "pointsPerGame": 1.0,
         "playerOfTheGameCount": 3,
         "sourceKind": "OFFICIAL_HTO_PUBLISHED_SEASON_STATISTICS",
         "season": "W2026/27"
@@ -390,11 +507,15 @@
           3375601,
           3375682,
           3375683,
-          3375684
+          3375684,
+          3375685,
+          3375686,
+          3384272
         ],
-        "sourceKind": "HTO_SEVEN_GAME_GAME_SHEETS_AND_SEASON_STATS_RECONCILED_NOT_AWARD_SCORE",
-        "publishedPIMGameValuesKnown": 2,
-        "unknownPIMGameValues": 5
+        "sourceKind": "HTO_GAME_SHEETS_AND_SEASON_STATS_RECONCILED_NOT_AWARD_SCORE",
+        "publishedPIMGameValuesKnown": 5,
+        "unknownPIMGameValues": 5,
+        "unknownPlusMinusGameValues": 1
       },
       "sourceHTOGamePattern": {
         "status": "HTO_PER_GAME_OBSERVATIONS_CROSSCHECKED_TO_CURRENT_SEASON",
@@ -462,53 +583,81 @@
             "points": 2,
             "plusMinus": -1,
             "playerOfTheGame": 0
+          },
+          {
+            "gameId": 3375685,
+            "date": "2026-11-15",
+            "g": 0,
+            "a": 2,
+            "points": 2,
+            "plusMinus": -2,
+            "playerOfTheGame": 0
+          },
+          {
+            "gameId": 3375686,
+            "date": "2026-11-22",
+            "g": 0,
+            "a": 0,
+            "points": 0,
+            "plusMinus": null,
+            "playerOfTheGame": 0
+          },
+          {
+            "gameId": 3384272,
+            "date": "2026-11-29",
+            "g": 0,
+            "a": 0,
+            "points": 0,
+            "plusMinus": -3,
+            "playerOfTheGame": 0
           }
         ],
         "observedCounts": {
-          "gamesPlayed": 7,
-          "pointScoringGames": 5,
+          "gamesPlayed": 10,
+          "pointScoringGames": 6,
           "goalScoringGames": 3,
-          "multiPointGames": 3,
+          "multiPointGames": 4,
           "threeOrMorePointGames": 0,
           "positivePlusMinusGames": 1,
-          "negativePlusMinusGames": 6,
+          "negativePlusMinusGames": 8,
           "evenPlusMinusGames": 0,
+          "unknownPlusMinusGames": 1,
           "playerOfTheGameCredits": 3
         },
         "modelAwardSubscore": null,
-        "provenance": "Seven named 2026/27 HTO game sheets and official HTO season statistics; no award formula parity",
-        "limitation": "Per-game raw input observations, not normalized workbook award components"
+        "provenance": "Cycle-bound verified HTO boxscores and official season tables",
+        "limitation": "Observed values only; missing per-game fields remain null; not an award score"
       }
     },
     {
       "name": "Congiusti, Marco",
       "role": "FT",
       "position": "Skater",
-      "gp": 2,
+      "gp": 3,
+      "source": "Official HTO season and reconciled individual game observations; not AwardScoring",
+      "rosterClassificationSource": "SAVED_HOCKEYOS_ROSTER_SNAPSHOT_ROLE_NOT_AWARD_ELIGIBILITY",
       "goals": 0,
       "assists": 2,
       "points": 2,
-      "source": "HTO verified seven-game season and individual boxscores; not AwardScoring",
+      "htoListedPosition": "RD",
+      "htoPositionHasDefenceOption": true,
       "officialHTOStats": {
-        "gp": 2,
+        "gp": 3,
         "goals": 0,
         "assists": 2,
         "points": 2
       },
-      "htoListedPosition": "RD",
-      "htoPositionHasDefenceOption": true,
-      "rosterClassificationSource": "SAVED_HOCKEYOS_ROSTER_SNAPSHOT_ROLE_NOT_AWARD_ELIGIBILITY",
       "currentHTORaw": {
         "name": "Congiusti, Marco",
         "listedPosition": "RD",
-        "gamesPlayed": 2,
+        "gamesPlayed": 3,
         "goals": 0,
         "assists": 2,
         "points": 2,
         "gameTyingGoals": 0,
         "penaltyMinutes": 0,
-        "plusMinus": -6,
-        "pointsPerGame": 1.0,
+        "plusMinus": -8,
+        "pointsPerGame": 0.667,
         "playerOfTheGameCount": 0,
         "sourceKind": "OFFICIAL_HTO_PUBLISHED_SEASON_STATISTICS",
         "season": "W2026/27"
@@ -516,11 +665,13 @@
       "currentHTOEventEvidence": {
         "playedOfficialHTOGameIds": [
           3375683,
-          3375684
+          3375684,
+          3375685
         ],
-        "sourceKind": "HTO_SEVEN_GAME_GAME_SHEETS_AND_SEASON_STATS_RECONCILED_NOT_AWARD_SCORE",
-        "publishedPIMGameValuesKnown": 0,
-        "unknownPIMGameValues": 2
+        "sourceKind": "HTO_GAME_SHEETS_AND_SEASON_STATS_RECONCILED_NOT_AWARD_SCORE",
+        "publishedPIMGameValuesKnown": 1,
+        "unknownPIMGameValues": 2,
+        "unknownPlusMinusGameValues": 0
       },
       "sourceHTOGamePattern": {
         "status": "HTO_PER_GAME_OBSERVATIONS_CROSSCHECKED_TO_CURRENT_SEASON",
@@ -543,22 +694,32 @@
             "points": 2,
             "plusMinus": -1,
             "playerOfTheGame": 0
+          },
+          {
+            "gameId": 3375685,
+            "date": "2026-11-15",
+            "g": 0,
+            "a": 0,
+            "points": 0,
+            "plusMinus": -2,
+            "playerOfTheGame": 0
           }
         ],
         "observedCounts": {
-          "gamesPlayed": 2,
+          "gamesPlayed": 3,
           "pointScoringGames": 1,
           "goalScoringGames": 0,
           "multiPointGames": 1,
           "threeOrMorePointGames": 0,
           "positivePlusMinusGames": 0,
-          "negativePlusMinusGames": 2,
+          "negativePlusMinusGames": 3,
           "evenPlusMinusGames": 0,
+          "unknownPlusMinusGames": 0,
           "playerOfTheGameCredits": 0
         },
         "modelAwardSubscore": null,
-        "provenance": "Seven named 2026/27 HTO game sheets and official HTO season statistics; no award formula parity",
-        "limitation": "Per-game raw input observations, not normalized workbook award components"
+        "provenance": "Cycle-bound verified HTO boxscores and official season tables",
+        "limitation": "Observed values only; missing per-game fields remain null; not an award score"
       }
     },
     {
@@ -566,19 +727,19 @@
       "role": "CU",
       "position": "Skater",
       "gp": 1,
+      "source": "Official HTO season and reconciled individual game observations; not AwardScoring",
+      "rosterClassificationSource": "SAVED_HOCKEYOS_ROSTER_SNAPSHOT_ROLE_NOT_AWARD_ELIGIBILITY",
       "goals": 0,
       "assists": 0,
       "points": 0,
-      "source": "HTO verified seven-game season and individual boxscores; not AwardScoring",
+      "htoListedPosition": "LD",
+      "htoPositionHasDefenceOption": true,
       "officialHTOStats": {
         "gp": 1,
         "goals": 0,
         "assists": 0,
         "points": 0
       },
-      "htoListedPosition": "LD",
-      "htoPositionHasDefenceOption": true,
-      "rosterClassificationSource": "SAVED_HOCKEYOS_ROSTER_SNAPSHOT_ROLE_NOT_AWARD_ELIGIBILITY",
       "currentHTORaw": {
         "name": "Duffy, Lorcan",
         "listedPosition": "LD",
@@ -598,9 +759,10 @@
         "playedOfficialHTOGameIds": [
           3356178
         ],
-        "sourceKind": "HTO_SEVEN_GAME_GAME_SHEETS_AND_SEASON_STATS_RECONCILED_NOT_AWARD_SCORE",
+        "sourceKind": "HTO_GAME_SHEETS_AND_SEASON_STATS_RECONCILED_NOT_AWARD_SCORE",
         "publishedPIMGameValuesKnown": 0,
-        "unknownPIMGameValues": 1
+        "unknownPIMGameValues": 1,
+        "unknownPlusMinusGameValues": 0
       },
       "sourceHTOGamePattern": {
         "status": "HTO_PER_GAME_OBSERVATIONS_CROSSCHECKED_TO_CURRENT_SEASON",
@@ -625,11 +787,70 @@
           "positivePlusMinusGames": 0,
           "negativePlusMinusGames": 1,
           "evenPlusMinusGames": 0,
+          "unknownPlusMinusGames": 0,
           "playerOfTheGameCredits": 0
         },
         "modelAwardSubscore": null,
-        "provenance": "Seven named 2026/27 HTO game sheets and official HTO season statistics; no award formula parity",
-        "limitation": "Per-game raw input observations, not normalized workbook award components"
+        "provenance": "Cycle-bound verified HTO boxscores and official season tables",
+        "limitation": "Observed values only; missing per-game fields remain null; not an award score"
+      }
+    },
+    {
+      "name": "Galdenzi, Robbie",
+      "role": "UNVERIFIED",
+      "position": "Goalie",
+      "gp": 1,
+      "source": "Official HTO season and reconciled individual game observations; not AwardScoring",
+      "rosterClassificationSource": "UNVERIFIED_ROLE_HELD",
+      "goals": null,
+      "assists": null,
+      "points": null,
+      "officialHTOStats": {
+        "gp": 1,
+        "wins": 0,
+        "losses": 1,
+        "ties": 0,
+        "goalsAgainst": 4,
+        "goalsAgainstAverage": 4.0,
+        "playerOfTheGameCount": 1
+      },
+      "currentHTORaw": {
+        "name": "Galdenzi, Robbie",
+        "gamesPlayed": 1,
+        "goalsAgainst": 4,
+        "goalsAgainstAverage": 4.0,
+        "losses": 1,
+        "playerOfTheGameCount": 1,
+        "season": "W2026/27",
+        "sourceKind": "OFFICIAL_HTO_PUBLISHED_SEASON_STATISTICS"
+      },
+      "currentHTOEventEvidence": {
+        "playedOfficialHTOGameIds": [
+          3384272
+        ],
+        "sourceKind": "HTO_GOALIE_GAME_SHEETS_RECONCILED_NOT_AWARD_SCORE",
+        "unknownPOTGGameValues": 0
+      },
+      "sourceHTOGamePattern": {
+        "status": "HTO_GOALIE_PER_GAME_OBSERVATIONS_CROSSCHECKED_TO_CURRENT_SEASON",
+        "season": "W2026/27",
+        "games": [
+          {
+            "gameId": 3384272,
+            "date": "2026-11-29",
+            "goalsAgainst": 4,
+            "playerOfTheGame": 1
+          }
+        ],
+        "observedCounts": {
+          "gamesPlayed": 1,
+          "goalsAgainst": 4,
+          "playerOfTheGameCredits": 1,
+          "unknownPOTGGameValues": 0
+        },
+        "modelAwardSubscore": null,
+        "provenance": "Cycle-bound verified HTO boxscores and official season tables",
+        "limitation": "Observed values only; missing per-game fields remain null; not an award score"
       }
     },
     {
@@ -637,19 +858,20 @@
       "role": "UNVERIFIED",
       "position": "Goalie",
       "gp": 1,
+      "source": "Official HTO season and reconciled individual game observations; not AwardScoring",
+      "rosterClassificationSource": "UNVERIFIED_ROLE_HELD",
       "goals": null,
       "assists": null,
       "points": null,
-      "source": "HTO verified seven-game goalie season and individual boxscores; not AwardScoring",
       "officialHTOStats": {
         "gp": 1,
         "wins": 0,
         "losses": 1,
+        "ties": 0,
         "goalsAgainst": 7,
         "goalsAgainstAverage": 7.0,
         "playerOfTheGameCount": 0
       },
-      "rosterClassificationSource": "SAVED_HOCKEYOS_ROSTER_SNAPSHOT_ROLE_NOT_AWARD_ELIGIBILITY",
       "currentHTORaw": {
         "name": "Haspel, Brian",
         "gamesPlayed": 1,
@@ -664,7 +886,7 @@
         "playedOfficialHTOGameIds": [
           3375683
         ],
-        "sourceKind": "HTO_SEVEN_GAME_GOALIE_GAME_SHEETS_RECONCILED_NOT_AWARD_SCORE",
+        "sourceKind": "HTO_GOALIE_GAME_SHEETS_RECONCILED_NOT_AWARD_SCORE",
         "unknownPOTGGameValues": 1
       },
       "sourceHTOGamePattern": {
@@ -678,40 +900,46 @@
             "playerOfTheGame": null
           }
         ],
+        "observedCounts": {
+          "gamesPlayed": 1,
+          "goalsAgainst": 7,
+          "playerOfTheGameCredits": 0,
+          "unknownPOTGGameValues": 1
+        },
         "modelAwardSubscore": null,
-        "provenance": "Seven official HTO game sheets and published goalie season totals",
-        "limitation": "Unknown per-game POTG values not zero-filled or treated as award scoring"
+        "provenance": "Cycle-bound verified HTO boxscores and official season tables",
+        "limitation": "Observed values only; missing per-game fields remain null; not an award score"
       }
     },
     {
       "name": "Kober, Adam",
       "role": "CU",
       "position": "Skater",
-      "gp": 6,
+      "gp": 8,
+      "source": "Official HTO season and reconciled individual game observations; not AwardScoring",
+      "rosterClassificationSource": "SAVED_HOCKEYOS_ROSTER_SNAPSHOT_ROLE_NOT_AWARD_ELIGIBILITY",
       "goals": 1,
       "assists": 2,
       "points": 3,
-      "source": "HTO verified seven-game season and individual boxscores; not AwardScoring",
+      "htoListedPosition": "LW/LD",
+      "htoPositionHasDefenceOption": true,
       "officialHTOStats": {
-        "gp": 6,
+        "gp": 8,
         "goals": 1,
         "assists": 2,
         "points": 3
       },
-      "htoListedPosition": "LW/LD",
-      "htoPositionHasDefenceOption": true,
-      "rosterClassificationSource": "SAVED_HOCKEYOS_ROSTER_SNAPSHOT_ROLE_NOT_AWARD_ELIGIBILITY",
       "currentHTORaw": {
         "name": "Kober, Adam",
         "listedPosition": "LW/LD",
-        "gamesPlayed": 6,
+        "gamesPlayed": 8,
         "goals": 1,
         "assists": 2,
         "points": 3,
         "gameTyingGoals": 0,
-        "penaltyMinutes": 0,
-        "plusMinus": -14,
-        "pointsPerGame": 0.5,
+        "penaltyMinutes": 2,
+        "plusMinus": -17,
+        "pointsPerGame": 0.375,
         "playerOfTheGameCount": 2,
         "sourceKind": "OFFICIAL_HTO_PUBLISHED_SEASON_STATISTICS",
         "season": "W2026/27"
@@ -723,11 +951,14 @@
           3375601,
           3375682,
           3375683,
-          3375684
+          3375684,
+          3375686,
+          3384272
         ],
-        "sourceKind": "HTO_SEVEN_GAME_GAME_SHEETS_AND_SEASON_STATS_RECONCILED_NOT_AWARD_SCORE",
-        "publishedPIMGameValuesKnown": 2,
-        "unknownPIMGameValues": 4
+        "sourceKind": "HTO_GAME_SHEETS_AND_SEASON_STATS_RECONCILED_NOT_AWARD_SCORE",
+        "publishedPIMGameValuesKnown": 4,
+        "unknownPIMGameValues": 4,
+        "unknownPlusMinusGameValues": 1
       },
       "sourceHTOGamePattern": {
         "status": "HTO_PER_GAME_OBSERVATIONS_CROSSCHECKED_TO_CURRENT_SEASON",
@@ -786,53 +1017,72 @@
             "points": 0,
             "plusMinus": -1,
             "playerOfTheGame": 0
+          },
+          {
+            "gameId": 3375686,
+            "date": "2026-11-22",
+            "g": 0,
+            "a": 0,
+            "points": 0,
+            "plusMinus": null,
+            "playerOfTheGame": 0
+          },
+          {
+            "gameId": 3384272,
+            "date": "2026-11-29",
+            "g": 0,
+            "a": 0,
+            "points": 0,
+            "plusMinus": -3,
+            "playerOfTheGame": 0
           }
         ],
         "observedCounts": {
-          "gamesPlayed": 6,
+          "gamesPlayed": 8,
           "pointScoringGames": 3,
           "goalScoringGames": 1,
           "multiPointGames": 0,
           "threeOrMorePointGames": 0,
           "positivePlusMinusGames": 1,
-          "negativePlusMinusGames": 5,
+          "negativePlusMinusGames": 6,
           "evenPlusMinusGames": 0,
+          "unknownPlusMinusGames": 1,
           "playerOfTheGameCredits": 2
         },
         "modelAwardSubscore": null,
-        "provenance": "Seven named 2026/27 HTO game sheets and official HTO season statistics; no award formula parity",
-        "limitation": "Per-game raw input observations, not normalized workbook award components"
+        "provenance": "Cycle-bound verified HTO boxscores and official season tables",
+        "limitation": "Observed values only; missing per-game fields remain null; not an award score"
       }
     },
     {
       "name": "Kong, Henry",
       "role": "FT",
       "position": "Skater",
-      "gp": 7,
+      "gp": 9,
+      "source": "Official HTO season and reconciled individual game observations; not AwardScoring",
+      "rosterClassificationSource": "SAVED_HOCKEYOS_ROSTER_SNAPSHOT_ROLE_NOT_AWARD_ELIGIBILITY",
       "goals": 1,
       "assists": 1,
       "points": 2,
-      "source": "HTO verified seven-game season and individual boxscores; not AwardScoring",
+      "htoListedPosition": "F/D",
+      "htoPositionHasDefenceOption": true,
       "officialHTOStats": {
-        "gp": 7,
+        "gp": 9,
         "goals": 1,
         "assists": 1,
         "points": 2
       },
-      "htoListedPosition": "F/D",
-      "htoPositionHasDefenceOption": true,
-      "rosterClassificationSource": "SAVED_HOCKEYOS_ROSTER_SNAPSHOT_ROLE_NOT_AWARD_ELIGIBILITY",
       "currentHTORaw": {
         "name": "Kong, Henry",
         "listedPosition": "F/D",
-        "gamesPlayed": 7,
+        "gamesPlayed": 9,
         "goals": 1,
         "assists": 1,
         "points": 2,
-        "gameTyingGoals": 1,
+        "gameTyingGoals": 0,
         "penaltyMinutes": 0,
-        "plusMinus": -17,
-        "pointsPerGame": 0.286,
+        "plusMinus": -22,
+        "pointsPerGame": 0.222,
         "playerOfTheGameCount": 1,
         "sourceKind": "OFFICIAL_HTO_PUBLISHED_SEASON_STATISTICS",
         "season": "W2026/27"
@@ -845,11 +1095,20 @@
           3375601,
           3375682,
           3375683,
-          3375684
+          3375684,
+          3375685,
+          3384272
         ],
-        "sourceKind": "HTO_SEVEN_GAME_GAME_SHEETS_AND_SEASON_STATS_RECONCILED_NOT_AWARD_SCORE",
-        "publishedPIMGameValuesKnown": 2,
-        "unknownPIMGameValues": 5
+        "sourceKind": "HTO_GAME_SHEETS_AND_SEASON_STATS_RECONCILED_NOT_AWARD_SCORE",
+        "publishedPIMGameValuesKnown": 4,
+        "unknownPIMGameValues": 5,
+        "unknownPlusMinusGameValues": 0
+      },
+      "rookieRosterWatch": {
+        "sourceFlag": "Rookie Status = 1",
+        "firstRecordedSeason": "W2026/27",
+        "sourceRosterRole": "FT",
+        "awardEligibility": "NOT_VERIFIED"
       },
       "sourceHTOGamePattern": {
         "status": "HTO_PER_GAME_OBSERVATIONS_CROSSCHECKED_TO_CURRENT_SEASON",
@@ -917,28 +1176,41 @@
             "points": 0,
             "plusMinus": -1,
             "playerOfTheGame": 0
+          },
+          {
+            "gameId": 3375685,
+            "date": "2026-11-15",
+            "g": 0,
+            "a": 0,
+            "points": 0,
+            "plusMinus": -2,
+            "playerOfTheGame": 0
+          },
+          {
+            "gameId": 3384272,
+            "date": "2026-11-29",
+            "g": 0,
+            "a": 0,
+            "points": 0,
+            "plusMinus": -3,
+            "playerOfTheGame": 0
           }
         ],
         "observedCounts": {
-          "gamesPlayed": 7,
+          "gamesPlayed": 9,
           "pointScoringGames": 2,
           "goalScoringGames": 1,
           "multiPointGames": 0,
           "threeOrMorePointGames": 0,
           "positivePlusMinusGames": 1,
-          "negativePlusMinusGames": 6,
+          "negativePlusMinusGames": 8,
           "evenPlusMinusGames": 0,
+          "unknownPlusMinusGames": 0,
           "playerOfTheGameCredits": 1
         },
         "modelAwardSubscore": null,
-        "provenance": "Seven named 2026/27 HTO game sheets and official HTO season statistics; no award formula parity",
-        "limitation": "Per-game raw input observations, not normalized workbook award components"
-      },
-      "rookieRosterWatch": {
-        "sourceFlag": "Rookie Status = 1",
-        "firstRecordedSeason": "W2026/27",
-        "sourceRosterRole": "FT",
-        "awardEligibility": "NOT_VERIFIED"
+        "provenance": "Cycle-bound verified HTO boxscores and official season tables",
+        "limitation": "Observed values only; missing per-game fields remain null; not an award score"
       }
     },
     {
@@ -946,19 +1218,20 @@
       "role": "G",
       "position": "Goalie",
       "gp": 2,
+      "source": "Official HTO season and reconciled individual game observations; not AwardScoring",
+      "rosterClassificationSource": "SAVED_HOCKEYOS_ROSTER_SNAPSHOT_ROLE_NOT_AWARD_ELIGIBILITY",
       "goals": null,
       "assists": null,
       "points": null,
-      "source": "HTO verified seven-game goalie season and individual boxscores; not AwardScoring",
       "officialHTOStats": {
         "gp": 2,
         "wins": 0,
         "losses": 2,
+        "ties": 0,
         "goalsAgainst": 10,
         "goalsAgainstAverage": 5.0,
         "playerOfTheGameCount": 1
       },
-      "rosterClassificationSource": "SAVED_HOCKEYOS_ROSTER_SNAPSHOT_ROLE_NOT_AWARD_ELIGIBILITY",
       "currentHTORaw": {
         "name": "Leong, Dev",
         "gamesPlayed": 2,
@@ -974,7 +1247,7 @@
           3356177,
           3375601
         ],
-        "sourceKind": "HTO_SEVEN_GAME_GOALIE_GAME_SHEETS_RECONCILED_NOT_AWARD_SCORE",
+        "sourceKind": "HTO_GOALIE_GAME_SHEETS_RECONCILED_NOT_AWARD_SCORE",
         "unknownPOTGGameValues": 1
       },
       "sourceHTOGamePattern": {
@@ -994,45 +1267,54 @@
             "playerOfTheGame": null
           }
         ],
+        "observedCounts": {
+          "gamesPlayed": 2,
+          "goalsAgainst": 10,
+          "playerOfTheGameCredits": 1,
+          "unknownPOTGGameValues": 1
+        },
         "modelAwardSubscore": null,
-        "provenance": "Seven official HTO game sheets and published goalie season totals",
-        "limitation": "Unknown per-game POTG values not zero-filled or treated as award scoring"
+        "provenance": "Cycle-bound verified HTO boxscores and official season tables",
+        "limitation": "Observed values only; missing per-game fields remain null; not an award score"
       }
     },
     {
       "name": "Logue, Stephen",
       "role": "G",
       "position": "Goalie",
-      "gp": 2,
+      "gp": 4,
+      "source": "Official HTO season and reconciled individual game observations; not AwardScoring",
+      "rosterClassificationSource": "SAVED_HOCKEYOS_ROSTER_SNAPSHOT_ROLE_NOT_AWARD_ELIGIBILITY",
       "goals": null,
       "assists": null,
       "points": null,
-      "source": "HTO verified seven-game goalie season and individual boxscores; not AwardScoring",
       "officialHTOStats": {
-        "gp": 2,
+        "gp": 4,
         "wins": 1,
-        "losses": 1,
-        "goalsAgainst": 10,
-        "goalsAgainstAverage": 5.0,
-        "playerOfTheGameCount": 2
+        "losses": 2,
+        "ties": 1,
+        "goalsAgainst": 17,
+        "goalsAgainstAverage": 4.25,
+        "playerOfTheGameCount": 4
       },
-      "rosterClassificationSource": "SAVED_HOCKEYOS_ROSTER_SNAPSHOT_ROLE_NOT_AWARD_ELIGIBILITY",
       "currentHTORaw": {
         "name": "Logue, Stephen",
-        "gamesPlayed": 2,
-        "goalsAgainst": 10,
-        "goalsAgainstAverage": 5.0,
-        "losses": 1,
-        "playerOfTheGameCount": 2,
+        "gamesPlayed": 4,
+        "goalsAgainst": 17,
+        "goalsAgainstAverage": 4.25,
+        "losses": 2,
+        "playerOfTheGameCount": 4,
         "season": "W2026/27",
         "sourceKind": "OFFICIAL_HTO_PUBLISHED_SEASON_STATISTICS"
       },
       "currentHTOEventEvidence": {
         "playedOfficialHTOGameIds": [
           3356178,
-          3375682
+          3375682,
+          3375685,
+          3375686
         ],
-        "sourceKind": "HTO_SEVEN_GAME_GOALIE_GAME_SHEETS_RECONCILED_NOT_AWARD_SCORE",
+        "sourceKind": "HTO_GOALIE_GAME_SHEETS_RECONCILED_NOT_AWARD_SCORE",
         "unknownPOTGGameValues": 0
       },
       "sourceHTOGamePattern": {
@@ -1050,11 +1332,29 @@
             "date": "2026-10-25",
             "goalsAgainst": 4,
             "playerOfTheGame": 1
+          },
+          {
+            "gameId": 3375685,
+            "date": "2026-11-15",
+            "goalsAgainst": 5,
+            "playerOfTheGame": 1
+          },
+          {
+            "gameId": 3375686,
+            "date": "2026-11-22",
+            "goalsAgainst": 2,
+            "playerOfTheGame": 1
           }
         ],
+        "observedCounts": {
+          "gamesPlayed": 4,
+          "goalsAgainst": 17,
+          "playerOfTheGameCredits": 4,
+          "unknownPOTGGameValues": 0
+        },
         "modelAwardSubscore": null,
-        "provenance": "Seven official HTO game sheets and published goalie season totals",
-        "limitation": "Unknown per-game POTG values not zero-filled or treated as award scoring"
+        "provenance": "Cycle-bound verified HTO boxscores and official season tables",
+        "limitation": "Observed values only; missing per-game fields remain null; not an award score"
       }
     },
     {
@@ -1062,19 +1362,19 @@
       "role": "UNVERIFIED",
       "position": "Skater",
       "gp": 1,
+      "source": "Official HTO season and reconciled individual game observations; not AwardScoring",
+      "rosterClassificationSource": "UNVERIFIED_ROLE_HELD",
       "goals": 1,
       "assists": 0,
       "points": 1,
-      "source": "HTO verified seven-game season and individual boxscores; not AwardScoring",
+      "htoListedPosition": "LW",
+      "htoPositionHasDefenceOption": false,
       "officialHTOStats": {
         "gp": 1,
         "goals": 1,
         "assists": 0,
         "points": 1
       },
-      "htoListedPosition": "LW",
-      "htoPositionHasDefenceOption": false,
-      "rosterClassificationSource": "SAVED_HOCKEYOS_ROSTER_SNAPSHOT_ROLE_NOT_AWARD_ELIGIBILITY",
       "currentHTORaw": {
         "name": "Mazzei, Stefano",
         "listedPosition": "LW",
@@ -1094,9 +1394,10 @@
         "playedOfficialHTOGameIds": [
           3375683
         ],
-        "sourceKind": "HTO_SEVEN_GAME_GAME_SHEETS_AND_SEASON_STATS_RECONCILED_NOT_AWARD_SCORE",
+        "sourceKind": "HTO_GAME_SHEETS_AND_SEASON_STATS_RECONCILED_NOT_AWARD_SCORE",
         "publishedPIMGameValuesKnown": 0,
-        "unknownPIMGameValues": 1
+        "unknownPIMGameValues": 1,
+        "unknownPlusMinusGameValues": 0
       },
       "sourceHTOGamePattern": {
         "status": "HTO_PER_GAME_OBSERVATIONS_CROSSCHECKED_TO_CURRENT_SEASON",
@@ -1121,41 +1422,42 @@
           "positivePlusMinusGames": 0,
           "negativePlusMinusGames": 1,
           "evenPlusMinusGames": 0,
+          "unknownPlusMinusGames": 0,
           "playerOfTheGameCredits": 0
         },
         "modelAwardSubscore": null,
-        "provenance": "Seven named 2026/27 HTO game sheets and official HTO season statistics; no award formula parity",
-        "limitation": "Per-game raw input observations, not normalized workbook award components"
+        "provenance": "Cycle-bound verified HTO boxscores and official season tables",
+        "limitation": "Observed values only; missing per-game fields remain null; not an award score"
       }
     },
     {
       "name": "Pagnotta, Alex",
       "role": "FT",
       "position": "Skater",
-      "gp": 6,
+      "gp": 8,
+      "source": "Official HTO season and reconciled individual game observations; not AwardScoring",
+      "rosterClassificationSource": "SAVED_HOCKEYOS_ROSTER_SNAPSHOT_ROLE_NOT_AWARD_ELIGIBILITY",
       "goals": 0,
-      "assists": 6,
-      "points": 6,
-      "source": "HTO verified seven-game season and individual boxscores; not AwardScoring",
-      "officialHTOStats": {
-        "gp": 6,
-        "goals": 0,
-        "assists": 6,
-        "points": 6
-      },
+      "assists": 8,
+      "points": 8,
       "htoListedPosition": "RD",
       "htoPositionHasDefenceOption": true,
-      "rosterClassificationSource": "SAVED_HOCKEYOS_ROSTER_SNAPSHOT_ROLE_NOT_AWARD_ELIGIBILITY",
+      "officialHTOStats": {
+        "gp": 8,
+        "goals": 0,
+        "assists": 8,
+        "points": 8
+      },
       "currentHTORaw": {
         "name": "Pagnotta, Alex",
         "listedPosition": "RD",
-        "gamesPlayed": 6,
+        "gamesPlayed": 8,
         "goals": 0,
-        "assists": 6,
-        "points": 6,
+        "assists": 8,
+        "points": 8,
         "gameTyingGoals": 0,
-        "penaltyMinutes": 0,
-        "plusMinus": -16,
+        "penaltyMinutes": 2,
+        "plusMinus": -19,
         "pointsPerGame": 1.0,
         "playerOfTheGameCount": 1,
         "sourceKind": "OFFICIAL_HTO_PUBLISHED_SEASON_STATISTICS",
@@ -1168,11 +1470,14 @@
           3369564,
           3375601,
           3375682,
-          3375683
+          3375683,
+          3375686,
+          3384272
         ],
-        "sourceKind": "HTO_SEVEN_GAME_GAME_SHEETS_AND_SEASON_STATS_RECONCILED_NOT_AWARD_SCORE",
-        "publishedPIMGameValuesKnown": 2,
-        "unknownPIMGameValues": 4
+        "sourceKind": "HTO_GAME_SHEETS_AND_SEASON_STATS_RECONCILED_NOT_AWARD_SCORE",
+        "publishedPIMGameValuesKnown": 4,
+        "unknownPIMGameValues": 4,
+        "unknownPlusMinusGameValues": 1
       },
       "sourceHTOGamePattern": {
         "status": "HTO_PER_GAME_OBSERVATIONS_CROSSCHECKED_TO_CURRENT_SEASON",
@@ -1231,22 +1536,41 @@
             "points": 2,
             "plusMinus": -5,
             "playerOfTheGame": 1
+          },
+          {
+            "gameId": 3375686,
+            "date": "2026-11-22",
+            "g": 0,
+            "a": 1,
+            "points": 1,
+            "plusMinus": null,
+            "playerOfTheGame": 0
+          },
+          {
+            "gameId": 3384272,
+            "date": "2026-11-29",
+            "g": 0,
+            "a": 1,
+            "points": 1,
+            "plusMinus": -3,
+            "playerOfTheGame": 0
           }
         ],
         "observedCounts": {
-          "gamesPlayed": 6,
-          "pointScoringGames": 4,
+          "gamesPlayed": 8,
+          "pointScoringGames": 6,
           "goalScoringGames": 0,
           "multiPointGames": 2,
           "threeOrMorePointGames": 0,
           "positivePlusMinusGames": 1,
-          "negativePlusMinusGames": 5,
+          "negativePlusMinusGames": 6,
           "evenPlusMinusGames": 0,
+          "unknownPlusMinusGames": 1,
           "playerOfTheGameCredits": 1
         },
         "modelAwardSubscore": null,
-        "provenance": "Seven named 2026/27 HTO game sheets and official HTO season statistics; no award formula parity",
-        "limitation": "Per-game raw input observations, not normalized workbook award components"
+        "provenance": "Cycle-bound verified HTO boxscores and official season tables",
+        "limitation": "Observed values only; missing per-game fields remain null; not an award score"
       }
     },
     {
@@ -1254,19 +1578,19 @@
       "role": "FT",
       "position": "Skater",
       "gp": 1,
+      "source": "Official HTO season and reconciled individual game observations; not AwardScoring",
+      "rosterClassificationSource": "SAVED_HOCKEYOS_ROSTER_SNAPSHOT_ROLE_NOT_AWARD_ELIGIBILITY",
       "goals": 0,
       "assists": 0,
       "points": 0,
-      "source": "HTO verified seven-game season and individual boxscores; not AwardScoring",
+      "htoListedPosition": "RW/G",
+      "htoPositionHasDefenceOption": false,
       "officialHTOStats": {
         "gp": 1,
         "goals": 0,
         "assists": 0,
         "points": 0
       },
-      "htoListedPosition": "RW/G",
-      "htoPositionHasDefenceOption": false,
-      "rosterClassificationSource": "SAVED_HOCKEYOS_ROSTER_SNAPSHOT_ROLE_NOT_AWARD_ELIGIBILITY",
       "currentHTORaw": {
         "name": "Paolucci, Anthony",
         "listedPosition": "RW/G",
@@ -1286,9 +1610,10 @@
         "playedOfficialHTOGameIds": [
           3356177
         ],
-        "sourceKind": "HTO_SEVEN_GAME_GAME_SHEETS_AND_SEASON_STATS_RECONCILED_NOT_AWARD_SCORE",
+        "sourceKind": "HTO_GAME_SHEETS_AND_SEASON_STATS_RECONCILED_NOT_AWARD_SCORE",
         "publishedPIMGameValuesKnown": 0,
-        "unknownPIMGameValues": 1
+        "unknownPIMGameValues": 1,
+        "unknownPlusMinusGameValues": 0
       },
       "sourceHTOGamePattern": {
         "status": "HTO_PER_GAME_OBSERVATIONS_CROSSCHECKED_TO_CURRENT_SEASON",
@@ -1313,53 +1638,58 @@
           "positivePlusMinusGames": 0,
           "negativePlusMinusGames": 1,
           "evenPlusMinusGames": 0,
+          "unknownPlusMinusGames": 0,
           "playerOfTheGameCredits": 0
         },
         "modelAwardSubscore": null,
-        "provenance": "Seven named 2026/27 HTO game sheets and official HTO season statistics; no award formula parity",
-        "limitation": "Per-game raw input observations, not normalized workbook award components"
+        "provenance": "Cycle-bound verified HTO boxscores and official season tables",
+        "limitation": "Observed values only; missing per-game fields remain null; not an award score"
       }
     },
     {
-      "name": "Pavaday, Damian",
+      "name": "Pavaday, Damien",
       "role": "DI",
       "position": "Skater",
-      "gp": 1,
+      "gp": 4,
+      "source": "Official HTO season and reconciled individual game observations; not AwardScoring",
+      "rosterClassificationSource": "OWNER_CONFIRMED_CURRENT_ROSTER_NOT_AWARD_ELIGIBILITY",
       "goals": 0,
       "assists": 1,
       "points": 1,
-      "source": "HTO verified seven-game season and individual boxscores; not AwardScoring",
+      "htoListedPosition": "F",
+      "htoPositionHasDefenceOption": false,
       "officialHTOStats": {
-        "gp": 1,
+        "gp": 4,
         "goals": 0,
         "assists": 1,
         "points": 1
       },
-      "htoListedPosition": "F",
-      "htoPositionHasDefenceOption": false,
-      "rosterClassificationSource": "SAVED_HOCKEYOS_ROSTER_SNAPSHOT_ROLE_NOT_AWARD_ELIGIBILITY",
       "currentHTORaw": {
-        "name": "Pavaday, Damian",
+        "name": "Pavaday, Damien",
         "listedPosition": "F",
-        "gamesPlayed": 1,
+        "gamesPlayed": 4,
         "goals": 0,
         "assists": 1,
         "points": 1,
         "gameTyingGoals": 0,
         "penaltyMinutes": 0,
-        "plusMinus": -1,
-        "pointsPerGame": 1.0,
+        "plusMinus": -6,
+        "pointsPerGame": 0.25,
         "playerOfTheGameCount": 0,
         "sourceKind": "OFFICIAL_HTO_PUBLISHED_SEASON_STATISTICS",
         "season": "W2026/27"
       },
       "currentHTOEventEvidence": {
         "playedOfficialHTOGameIds": [
-          3369564
+          3369564,
+          3375685,
+          3375686,
+          3384272
         ],
-        "sourceKind": "HTO_SEVEN_GAME_GAME_SHEETS_AND_SEASON_STATS_RECONCILED_NOT_AWARD_SCORE",
-        "publishedPIMGameValuesKnown": 0,
-        "unknownPIMGameValues": 1
+        "sourceKind": "HTO_GAME_SHEETS_AND_SEASON_STATS_RECONCILED_NOT_AWARD_SCORE",
+        "publishedPIMGameValuesKnown": 3,
+        "unknownPIMGameValues": 1,
+        "unknownPlusMinusGameValues": 1
       },
       "sourceHTOGamePattern": {
         "status": "HTO_PER_GAME_OBSERVATIONS_CROSSCHECKED_TO_CURRENT_SEASON",
@@ -1373,412 +1703,81 @@
             "points": 1,
             "plusMinus": -1,
             "playerOfTheGame": 0
+          },
+          {
+            "gameId": 3375685,
+            "date": "2026-11-15",
+            "g": 0,
+            "a": 0,
+            "points": 0,
+            "plusMinus": -2,
+            "playerOfTheGame": 0
+          },
+          {
+            "gameId": 3375686,
+            "date": "2026-11-22",
+            "g": 0,
+            "a": 0,
+            "points": 0,
+            "plusMinus": null,
+            "playerOfTheGame": 0
+          },
+          {
+            "gameId": 3384272,
+            "date": "2026-11-29",
+            "g": 0,
+            "a": 0,
+            "points": 0,
+            "plusMinus": -3,
+            "playerOfTheGame": 0
           }
         ],
         "observedCounts": {
-          "gamesPlayed": 1,
+          "gamesPlayed": 4,
           "pointScoringGames": 1,
           "goalScoringGames": 0,
           "multiPointGames": 0,
           "threeOrMorePointGames": 0,
           "positivePlusMinusGames": 0,
-          "negativePlusMinusGames": 1,
+          "negativePlusMinusGames": 3,
           "evenPlusMinusGames": 0,
+          "unknownPlusMinusGames": 1,
           "playerOfTheGameCredits": 0
         },
         "modelAwardSubscore": null,
-        "provenance": "Seven named 2026/27 HTO game sheets and official HTO season statistics; no award formula parity",
-        "limitation": "Per-game raw input observations, not normalized workbook award components"
+        "provenance": "Cycle-bound verified HTO boxscores and official season tables",
+        "limitation": "Observed values only; missing per-game fields remain null; not an award score"
       }
     },
     {
       "name": "Pearsoll, Keith",
       "role": "FT",
       "position": "Skater",
-      "gp": 4,
-      "goals": 1,
-      "assists": 1,
-      "points": 2,
-      "source": "HTO verified seven-game season and individual boxscores; not AwardScoring",
-      "officialHTOStats": {
-        "gp": 4,
-        "goals": 1,
-        "assists": 1,
-        "points": 2
-      },
+      "gp": 5,
+      "source": "Official HTO season and reconciled individual game observations; not AwardScoring",
+      "rosterClassificationSource": "SAVED_HOCKEYOS_ROSTER_SNAPSHOT_ROLE_NOT_AWARD_ELIGIBILITY",
+      "goals": 2,
+      "assists": 2,
+      "points": 4,
       "htoListedPosition": "RW",
       "htoPositionHasDefenceOption": false,
-      "rosterClassificationSource": "SAVED_HOCKEYOS_ROSTER_SNAPSHOT_ROLE_NOT_AWARD_ELIGIBILITY",
+      "officialHTOStats": {
+        "gp": 5,
+        "goals": 2,
+        "assists": 2,
+        "points": 4
+      },
       "currentHTORaw": {
         "name": "Pearsoll, Keith",
         "listedPosition": "RW",
-        "gamesPlayed": 4,
-        "goals": 1,
-        "assists": 1,
-        "points": 2,
+        "gamesPlayed": 5,
+        "goals": 2,
+        "assists": 2,
+        "points": 4,
         "gameTyingGoals": 0,
         "penaltyMinutes": 2,
         "plusMinus": -10,
-        "pointsPerGame": 0.5,
-        "playerOfTheGameCount": 1,
-        "sourceKind": "OFFICIAL_HTO_PUBLISHED_SEASON_STATISTICS",
-        "season": "W2026/27"
-      },
-      "currentHTOEventEvidence": {
-        "playedOfficialHTOGameIds": [
-          3356177,
-          3356178,
-          3375601,
-          3375682
-        ],
-        "sourceKind": "HTO_SEVEN_GAME_GAME_SHEETS_AND_SEASON_STATS_RECONCILED_NOT_AWARD_SCORE",
-        "publishedPIMGameValuesKnown": 2,
-        "unknownPIMGameValues": 2
-      },
-      "sourceHTOGamePattern": {
-        "status": "HTO_PER_GAME_OBSERVATIONS_CROSSCHECKED_TO_CURRENT_SEASON",
-        "season": "W2026/27",
-        "games": [
-          {
-            "gameId": 3356177,
-            "date": "2026-09-20",
-            "g": 0,
-            "a": 0,
-            "points": 0,
-            "plusMinus": -3,
-            "playerOfTheGame": 0
-          },
-          {
-            "gameId": 3356178,
-            "date": "2026-09-27",
-            "g": 0,
-            "a": 0,
-            "points": 0,
-            "plusMinus": -3,
-            "playerOfTheGame": 0
-          },
-          {
-            "gameId": 3375601,
-            "date": "2026-10-18",
-            "g": 1,
-            "a": 0,
-            "points": 1,
-            "plusMinus": -6,
-            "playerOfTheGame": 1
-          },
-          {
-            "gameId": 3375682,
-            "date": "2026-10-25",
-            "g": 0,
-            "a": 1,
-            "points": 1,
-            "plusMinus": 2,
-            "playerOfTheGame": 0
-          }
-        ],
-        "observedCounts": {
-          "gamesPlayed": 4,
-          "pointScoringGames": 2,
-          "goalScoringGames": 1,
-          "multiPointGames": 0,
-          "threeOrMorePointGames": 0,
-          "positivePlusMinusGames": 1,
-          "negativePlusMinusGames": 3,
-          "evenPlusMinusGames": 0,
-          "playerOfTheGameCredits": 1
-        },
-        "modelAwardSubscore": null,
-        "provenance": "Seven named 2026/27 HTO game sheets and official HTO season statistics; no award formula parity",
-        "limitation": "Per-game raw input observations, not normalized workbook award components"
-      }
-    },
-    {
-      "name": "Povegliano, Adam",
-      "role": "FT",
-      "position": "Skater",
-      "gp": 6,
-      "goals": 2,
-      "assists": 0,
-      "points": 2,
-      "source": "HTO verified seven-game season and individual boxscores; not AwardScoring",
-      "officialHTOStats": {
-        "gp": 6,
-        "goals": 2,
-        "assists": 0,
-        "points": 2
-      },
-      "htoListedPosition": "F",
-      "htoPositionHasDefenceOption": false,
-      "rosterClassificationSource": "SAVED_HOCKEYOS_ROSTER_SNAPSHOT_ROLE_NOT_AWARD_ELIGIBILITY",
-      "currentHTORaw": {
-        "name": "Povegliano, Adam",
-        "listedPosition": "F",
-        "gamesPlayed": 6,
-        "goals": 2,
-        "assists": 0,
-        "points": 2,
-        "gameTyingGoals": 0,
-        "penaltyMinutes": 0,
-        "plusMinus": -14,
-        "pointsPerGame": 0.333,
-        "playerOfTheGameCount": 1,
-        "sourceKind": "OFFICIAL_HTO_PUBLISHED_SEASON_STATISTICS",
-        "season": "W2026/27"
-      },
-      "currentHTOEventEvidence": {
-        "playedOfficialHTOGameIds": [
-          3356177,
-          3369564,
-          3375601,
-          3375682,
-          3375683,
-          3375684
-        ],
-        "sourceKind": "HTO_SEVEN_GAME_GAME_SHEETS_AND_SEASON_STATS_RECONCILED_NOT_AWARD_SCORE",
-        "publishedPIMGameValuesKnown": 2,
-        "unknownPIMGameValues": 4
-      },
-      "sourceHTOGamePattern": {
-        "status": "HTO_PER_GAME_OBSERVATIONS_CROSSCHECKED_TO_CURRENT_SEASON",
-        "season": "W2026/27",
-        "games": [
-          {
-            "gameId": 3356177,
-            "date": "2026-09-20",
-            "g": 0,
-            "a": 0,
-            "points": 0,
-            "plusMinus": -3,
-            "playerOfTheGame": 0
-          },
-          {
-            "gameId": 3369564,
-            "date": "2026-10-04",
-            "g": 0,
-            "a": 0,
-            "points": 0,
-            "plusMinus": -1,
-            "playerOfTheGame": 0
-          },
-          {
-            "gameId": 3375601,
-            "date": "2026-10-18",
-            "g": 0,
-            "a": 0,
-            "points": 0,
-            "plusMinus": -6,
-            "playerOfTheGame": 0
-          },
-          {
-            "gameId": 3375682,
-            "date": "2026-10-25",
-            "g": 1,
-            "a": 0,
-            "points": 1,
-            "plusMinus": 2,
-            "playerOfTheGame": 0
-          },
-          {
-            "gameId": 3375683,
-            "date": "2026-11-01",
-            "g": 1,
-            "a": 0,
-            "points": 1,
-            "plusMinus": -5,
-            "playerOfTheGame": 1
-          },
-          {
-            "gameId": 3375684,
-            "date": "2026-11-08",
-            "g": 0,
-            "a": 0,
-            "points": 0,
-            "plusMinus": -1,
-            "playerOfTheGame": 0
-          }
-        ],
-        "observedCounts": {
-          "gamesPlayed": 6,
-          "pointScoringGames": 2,
-          "goalScoringGames": 2,
-          "multiPointGames": 0,
-          "threeOrMorePointGames": 0,
-          "positivePlusMinusGames": 1,
-          "negativePlusMinusGames": 5,
-          "evenPlusMinusGames": 0,
-          "playerOfTheGameCredits": 1
-        },
-        "modelAwardSubscore": null,
-        "provenance": "Seven named 2026/27 HTO game sheets and official HTO season statistics; no award formula parity",
-        "limitation": "Per-game raw input observations, not normalized workbook award components"
-      },
-      "rookieRosterWatch": {
-        "sourceFlag": "Rookie Status = 1",
-        "firstRecordedSeason": "W2026/27",
-        "sourceRosterRole": "FT",
-        "awardEligibility": "NOT_VERIFIED"
-      }
-    },
-    {
-      "name": "Provenzano, Mario",
-      "role": "FT",
-      "position": "Skater",
-      "gp": 7,
-      "goals": 0,
-      "assists": 1,
-      "points": 1,
-      "source": "HTO verified seven-game season and individual boxscores; not AwardScoring",
-      "officialHTOStats": {
-        "gp": 7,
-        "goals": 0,
-        "assists": 1,
-        "points": 1
-      },
-      "htoListedPosition": "C",
-      "htoPositionHasDefenceOption": false,
-      "rosterClassificationSource": "SAVED_HOCKEYOS_ROSTER_SNAPSHOT_ROLE_NOT_AWARD_ELIGIBILITY",
-      "currentHTORaw": {
-        "name": "Provenzano, Mario",
-        "listedPosition": "C",
-        "gamesPlayed": 7,
-        "goals": 0,
-        "assists": 1,
-        "points": 1,
-        "gameTyingGoals": 0,
-        "penaltyMinutes": 2,
-        "plusMinus": -17,
-        "pointsPerGame": 0.143,
-        "playerOfTheGameCount": 0,
-        "sourceKind": "OFFICIAL_HTO_PUBLISHED_SEASON_STATISTICS",
-        "season": "W2026/27"
-      },
-      "currentHTOEventEvidence": {
-        "playedOfficialHTOGameIds": [
-          3356177,
-          3356178,
-          3369564,
-          3375601,
-          3375682,
-          3375683,
-          3375684
-        ],
-        "sourceKind": "HTO_SEVEN_GAME_GAME_SHEETS_AND_SEASON_STATS_RECONCILED_NOT_AWARD_SCORE",
-        "publishedPIMGameValuesKnown": 2,
-        "unknownPIMGameValues": 5
-      },
-      "sourceHTOGamePattern": {
-        "status": "HTO_PER_GAME_OBSERVATIONS_CROSSCHECKED_TO_CURRENT_SEASON",
-        "season": "W2026/27",
-        "games": [
-          {
-            "gameId": 3356177,
-            "date": "2026-09-20",
-            "g": 0,
-            "a": 0,
-            "points": 0,
-            "plusMinus": -3,
-            "playerOfTheGame": 0
-          },
-          {
-            "gameId": 3356178,
-            "date": "2026-09-27",
-            "g": 0,
-            "a": 0,
-            "points": 0,
-            "plusMinus": -3,
-            "playerOfTheGame": 0
-          },
-          {
-            "gameId": 3369564,
-            "date": "2026-10-04",
-            "g": 0,
-            "a": 0,
-            "points": 0,
-            "plusMinus": -1,
-            "playerOfTheGame": 0
-          },
-          {
-            "gameId": 3375601,
-            "date": "2026-10-18",
-            "g": 0,
-            "a": 0,
-            "points": 0,
-            "plusMinus": -6,
-            "playerOfTheGame": 0
-          },
-          {
-            "gameId": 3375682,
-            "date": "2026-10-25",
-            "g": 0,
-            "a": 0,
-            "points": 0,
-            "plusMinus": 2,
-            "playerOfTheGame": 0
-          },
-          {
-            "gameId": 3375683,
-            "date": "2026-11-01",
-            "g": 0,
-            "a": 0,
-            "points": 0,
-            "plusMinus": -5,
-            "playerOfTheGame": 0
-          },
-          {
-            "gameId": 3375684,
-            "date": "2026-11-08",
-            "g": 0,
-            "a": 1,
-            "points": 1,
-            "plusMinus": -1,
-            "playerOfTheGame": 0
-          }
-        ],
-        "observedCounts": {
-          "gamesPlayed": 7,
-          "pointScoringGames": 1,
-          "goalScoringGames": 0,
-          "multiPointGames": 0,
-          "threeOrMorePointGames": 0,
-          "positivePlusMinusGames": 1,
-          "negativePlusMinusGames": 6,
-          "evenPlusMinusGames": 0,
-          "playerOfTheGameCredits": 0
-        },
-        "modelAwardSubscore": null,
-        "provenance": "Seven named 2026/27 HTO game sheets and official HTO season statistics; no award formula parity",
-        "limitation": "Per-game raw input observations, not normalized workbook award components"
-      }
-    },
-    {
-      "name": "Provenzano, Michael",
-      "role": "FT",
-      "position": "Skater",
-      "gp": 6,
-      "goals": 2,
-      "assists": 4,
-      "points": 6,
-      "source": "HTO verified seven-game season and individual boxscores; not AwardScoring",
-      "officialHTOStats": {
-        "gp": 6,
-        "goals": 2,
-        "assists": 4,
-        "points": 6
-      },
-      "htoListedPosition": "C/LW",
-      "htoPositionHasDefenceOption": false,
-      "rosterClassificationSource": "SAVED_HOCKEYOS_ROSTER_SNAPSHOT_ROLE_NOT_AWARD_ELIGIBILITY",
-      "currentHTORaw": {
-        "name": "Provenzano, Michael",
-        "listedPosition": "C/LW",
-        "gamesPlayed": 6,
-        "goals": 2,
-        "assists": 4,
-        "points": 6,
-        "gameTyingGoals": 0,
-        "penaltyMinutes": 0,
-        "plusMinus": -11,
-        "pointsPerGame": 1.0,
+        "pointsPerGame": 0.8,
         "playerOfTheGameCount": 2,
         "sourceKind": "OFFICIAL_HTO_PUBLISHED_SEASON_STATISTICS",
         "season": "W2026/27"
@@ -1787,14 +1786,442 @@
         "playedOfficialHTOGameIds": [
           3356177,
           3356178,
+          3375601,
+          3375682,
+          3375686
+        ],
+        "sourceKind": "HTO_GAME_SHEETS_AND_SEASON_STATS_RECONCILED_NOT_AWARD_SCORE",
+        "publishedPIMGameValuesKnown": 3,
+        "unknownPIMGameValues": 2,
+        "unknownPlusMinusGameValues": 1
+      },
+      "sourceHTOGamePattern": {
+        "status": "HTO_PER_GAME_OBSERVATIONS_CROSSCHECKED_TO_CURRENT_SEASON",
+        "season": "W2026/27",
+        "games": [
+          {
+            "gameId": 3356177,
+            "date": "2026-09-20",
+            "g": 0,
+            "a": 0,
+            "points": 0,
+            "plusMinus": -3,
+            "playerOfTheGame": 0
+          },
+          {
+            "gameId": 3356178,
+            "date": "2026-09-27",
+            "g": 0,
+            "a": 0,
+            "points": 0,
+            "plusMinus": -3,
+            "playerOfTheGame": 0
+          },
+          {
+            "gameId": 3375601,
+            "date": "2026-10-18",
+            "g": 1,
+            "a": 0,
+            "points": 1,
+            "plusMinus": -6,
+            "playerOfTheGame": 1
+          },
+          {
+            "gameId": 3375682,
+            "date": "2026-10-25",
+            "g": 0,
+            "a": 1,
+            "points": 1,
+            "plusMinus": 2,
+            "playerOfTheGame": 0
+          },
+          {
+            "gameId": 3375686,
+            "date": "2026-11-22",
+            "g": 1,
+            "a": 1,
+            "points": 2,
+            "plusMinus": null,
+            "playerOfTheGame": 1
+          }
+        ],
+        "observedCounts": {
+          "gamesPlayed": 5,
+          "pointScoringGames": 3,
+          "goalScoringGames": 2,
+          "multiPointGames": 1,
+          "threeOrMorePointGames": 0,
+          "positivePlusMinusGames": 1,
+          "negativePlusMinusGames": 3,
+          "evenPlusMinusGames": 0,
+          "unknownPlusMinusGames": 1,
+          "playerOfTheGameCredits": 2
+        },
+        "modelAwardSubscore": null,
+        "provenance": "Cycle-bound verified HTO boxscores and official season tables",
+        "limitation": "Observed values only; missing per-game fields remain null; not an award score"
+      }
+    },
+    {
+      "name": "Povegliano, Adam",
+      "role": "FT",
+      "position": "Skater",
+      "gp": 9,
+      "source": "Official HTO season and reconciled individual game observations; not AwardScoring",
+      "rosterClassificationSource": "SAVED_HOCKEYOS_ROSTER_SNAPSHOT_ROLE_NOT_AWARD_ELIGIBILITY",
+      "goals": 3,
+      "assists": 1,
+      "points": 4,
+      "htoListedPosition": "F",
+      "htoPositionHasDefenceOption": false,
+      "officialHTOStats": {
+        "gp": 9,
+        "goals": 3,
+        "assists": 1,
+        "points": 4
+      },
+      "currentHTORaw": {
+        "name": "Povegliano, Adam",
+        "listedPosition": "F",
+        "gamesPlayed": 9,
+        "goals": 3,
+        "assists": 1,
+        "points": 4,
+        "gameTyingGoals": 0,
+        "penaltyMinutes": 2,
+        "plusMinus": -19,
+        "pointsPerGame": 0.444,
+        "playerOfTheGameCount": 2,
+        "sourceKind": "OFFICIAL_HTO_PUBLISHED_SEASON_STATISTICS",
+        "season": "W2026/27"
+      },
+      "currentHTOEventEvidence": {
+        "playedOfficialHTOGameIds": [
+          3356177,
+          3369564,
+          3375601,
+          3375682,
+          3375683,
+          3375684,
+          3375685,
+          3375686,
+          3384272
+        ],
+        "sourceKind": "HTO_GAME_SHEETS_AND_SEASON_STATS_RECONCILED_NOT_AWARD_SCORE",
+        "publishedPIMGameValuesKnown": 5,
+        "unknownPIMGameValues": 4,
+        "unknownPlusMinusGameValues": 1
+      },
+      "rookieRosterWatch": {
+        "sourceFlag": "Rookie Status = 1",
+        "firstRecordedSeason": "W2026/27",
+        "sourceRosterRole": "FT",
+        "awardEligibility": "NOT_VERIFIED"
+      },
+      "sourceHTOGamePattern": {
+        "status": "HTO_PER_GAME_OBSERVATIONS_CROSSCHECKED_TO_CURRENT_SEASON",
+        "season": "W2026/27",
+        "games": [
+          {
+            "gameId": 3356177,
+            "date": "2026-09-20",
+            "g": 0,
+            "a": 0,
+            "points": 0,
+            "plusMinus": -3,
+            "playerOfTheGame": 0
+          },
+          {
+            "gameId": 3369564,
+            "date": "2026-10-04",
+            "g": 0,
+            "a": 0,
+            "points": 0,
+            "plusMinus": -1,
+            "playerOfTheGame": 0
+          },
+          {
+            "gameId": 3375601,
+            "date": "2026-10-18",
+            "g": 0,
+            "a": 0,
+            "points": 0,
+            "plusMinus": -6,
+            "playerOfTheGame": 0
+          },
+          {
+            "gameId": 3375682,
+            "date": "2026-10-25",
+            "g": 1,
+            "a": 0,
+            "points": 1,
+            "plusMinus": 2,
+            "playerOfTheGame": 0
+          },
+          {
+            "gameId": 3375683,
+            "date": "2026-11-01",
+            "g": 1,
+            "a": 0,
+            "points": 1,
+            "plusMinus": -5,
+            "playerOfTheGame": 1
+          },
+          {
+            "gameId": 3375684,
+            "date": "2026-11-08",
+            "g": 0,
+            "a": 0,
+            "points": 0,
+            "plusMinus": -1,
+            "playerOfTheGame": 0
+          },
+          {
+            "gameId": 3375685,
+            "date": "2026-11-15",
+            "g": 0,
+            "a": 1,
+            "points": 1,
+            "plusMinus": -2,
+            "playerOfTheGame": 0
+          },
+          {
+            "gameId": 3375686,
+            "date": "2026-11-22",
+            "g": 0,
+            "a": 0,
+            "points": 0,
+            "plusMinus": null,
+            "playerOfTheGame": 0
+          },
+          {
+            "gameId": 3384272,
+            "date": "2026-11-29",
+            "g": 1,
+            "a": 0,
+            "points": 1,
+            "plusMinus": -3,
+            "playerOfTheGame": 1
+          }
+        ],
+        "observedCounts": {
+          "gamesPlayed": 9,
+          "pointScoringGames": 4,
+          "goalScoringGames": 3,
+          "multiPointGames": 0,
+          "threeOrMorePointGames": 0,
+          "positivePlusMinusGames": 1,
+          "negativePlusMinusGames": 7,
+          "evenPlusMinusGames": 0,
+          "unknownPlusMinusGames": 1,
+          "playerOfTheGameCredits": 2
+        },
+        "modelAwardSubscore": null,
+        "provenance": "Cycle-bound verified HTO boxscores and official season tables",
+        "limitation": "Observed values only; missing per-game fields remain null; not an award score"
+      }
+    },
+    {
+      "name": "Provenzano, Mario",
+      "role": "FT",
+      "position": "Skater",
+      "gp": 9,
+      "source": "Official HTO season and reconciled individual game observations; not AwardScoring",
+      "rosterClassificationSource": "SAVED_HOCKEYOS_ROSTER_SNAPSHOT_ROLE_NOT_AWARD_ELIGIBILITY",
+      "goals": 0,
+      "assists": 1,
+      "points": 1,
+      "htoListedPosition": "C",
+      "htoPositionHasDefenceOption": false,
+      "officialHTOStats": {
+        "gp": 9,
+        "goals": 0,
+        "assists": 1,
+        "points": 1
+      },
+      "currentHTORaw": {
+        "name": "Provenzano, Mario",
+        "listedPosition": "C",
+        "gamesPlayed": 9,
+        "goals": 0,
+        "assists": 1,
+        "points": 1,
+        "gameTyingGoals": 0,
+        "penaltyMinutes": 2,
+        "plusMinus": -20,
+        "pointsPerGame": 0.111,
+        "playerOfTheGameCount": 0,
+        "sourceKind": "OFFICIAL_HTO_PUBLISHED_SEASON_STATISTICS",
+        "season": "W2026/27"
+      },
+      "currentHTOEventEvidence": {
+        "playedOfficialHTOGameIds": [
+          3356177,
+          3356178,
+          3369564,
+          3375601,
+          3375682,
+          3375683,
+          3375684,
+          3375686,
+          3384272
+        ],
+        "sourceKind": "HTO_GAME_SHEETS_AND_SEASON_STATS_RECONCILED_NOT_AWARD_SCORE",
+        "publishedPIMGameValuesKnown": 4,
+        "unknownPIMGameValues": 5,
+        "unknownPlusMinusGameValues": 1
+      },
+      "sourceHTOGamePattern": {
+        "status": "HTO_PER_GAME_OBSERVATIONS_CROSSCHECKED_TO_CURRENT_SEASON",
+        "season": "W2026/27",
+        "games": [
+          {
+            "gameId": 3356177,
+            "date": "2026-09-20",
+            "g": 0,
+            "a": 0,
+            "points": 0,
+            "plusMinus": -3,
+            "playerOfTheGame": 0
+          },
+          {
+            "gameId": 3356178,
+            "date": "2026-09-27",
+            "g": 0,
+            "a": 0,
+            "points": 0,
+            "plusMinus": -3,
+            "playerOfTheGame": 0
+          },
+          {
+            "gameId": 3369564,
+            "date": "2026-10-04",
+            "g": 0,
+            "a": 0,
+            "points": 0,
+            "plusMinus": -1,
+            "playerOfTheGame": 0
+          },
+          {
+            "gameId": 3375601,
+            "date": "2026-10-18",
+            "g": 0,
+            "a": 0,
+            "points": 0,
+            "plusMinus": -6,
+            "playerOfTheGame": 0
+          },
+          {
+            "gameId": 3375682,
+            "date": "2026-10-25",
+            "g": 0,
+            "a": 0,
+            "points": 0,
+            "plusMinus": 2,
+            "playerOfTheGame": 0
+          },
+          {
+            "gameId": 3375683,
+            "date": "2026-11-01",
+            "g": 0,
+            "a": 0,
+            "points": 0,
+            "plusMinus": -5,
+            "playerOfTheGame": 0
+          },
+          {
+            "gameId": 3375684,
+            "date": "2026-11-08",
+            "g": 0,
+            "a": 1,
+            "points": 1,
+            "plusMinus": -1,
+            "playerOfTheGame": 0
+          },
+          {
+            "gameId": 3375686,
+            "date": "2026-11-22",
+            "g": 0,
+            "a": 0,
+            "points": 0,
+            "plusMinus": null,
+            "playerOfTheGame": 0
+          },
+          {
+            "gameId": 3384272,
+            "date": "2026-11-29",
+            "g": 0,
+            "a": 0,
+            "points": 0,
+            "plusMinus": -3,
+            "playerOfTheGame": 0
+          }
+        ],
+        "observedCounts": {
+          "gamesPlayed": 9,
+          "pointScoringGames": 1,
+          "goalScoringGames": 0,
+          "multiPointGames": 0,
+          "threeOrMorePointGames": 0,
+          "positivePlusMinusGames": 1,
+          "negativePlusMinusGames": 7,
+          "evenPlusMinusGames": 0,
+          "unknownPlusMinusGames": 1,
+          "playerOfTheGameCredits": 0
+        },
+        "modelAwardSubscore": null,
+        "provenance": "Cycle-bound verified HTO boxscores and official season tables",
+        "limitation": "Observed values only; missing per-game fields remain null; not an award score"
+      }
+    },
+    {
+      "name": "Provenzano, Michael",
+      "role": "FT",
+      "position": "Skater",
+      "gp": 8,
+      "source": "Official HTO season and reconciled individual game observations; not AwardScoring",
+      "rosterClassificationSource": "SAVED_HOCKEYOS_ROSTER_SNAPSHOT_ROLE_NOT_AWARD_ELIGIBILITY",
+      "goals": 6,
+      "assists": 5,
+      "points": 11,
+      "htoListedPosition": "C/LW",
+      "htoPositionHasDefenceOption": false,
+      "officialHTOStats": {
+        "gp": 8,
+        "goals": 6,
+        "assists": 5,
+        "points": 11
+      },
+      "currentHTORaw": {
+        "name": "Provenzano, Michael",
+        "listedPosition": "C/LW",
+        "gamesPlayed": 8,
+        "goals": 6,
+        "assists": 5,
+        "points": 11,
+        "gameTyingGoals": 1,
+        "penaltyMinutes": 0,
+        "plusMinus": -13,
+        "pointsPerGame": 1.375,
+        "playerOfTheGameCount": 4,
+        "sourceKind": "OFFICIAL_HTO_PUBLISHED_SEASON_STATISTICS",
+        "season": "W2026/27"
+      },
+      "currentHTOEventEvidence": {
+        "playedOfficialHTOGameIds": [
+          3356177,
+          3356178,
           3369564,
           3375682,
           3375683,
-          3375684
+          3375684,
+          3375685,
+          3375686
         ],
-        "sourceKind": "HTO_SEVEN_GAME_GAME_SHEETS_AND_SEASON_STATS_RECONCILED_NOT_AWARD_SCORE",
-        "publishedPIMGameValuesKnown": 1,
-        "unknownPIMGameValues": 5
+        "sourceKind": "HTO_GAME_SHEETS_AND_SEASON_STATS_RECONCILED_NOT_AWARD_SCORE",
+        "publishedPIMGameValuesKnown": 3,
+        "unknownPIMGameValues": 5,
+        "unknownPlusMinusGameValues": 1
       },
       "sourceHTOGamePattern": {
         "status": "HTO_PER_GAME_OBSERVATIONS_CROSSCHECKED_TO_CURRENT_SEASON",
@@ -1853,22 +2280,41 @@
             "points": 1,
             "plusMinus": -1,
             "playerOfTheGame": 0
+          },
+          {
+            "gameId": 3375685,
+            "date": "2026-11-15",
+            "g": 3,
+            "a": 1,
+            "points": 4,
+            "plusMinus": -2,
+            "playerOfTheGame": 1
+          },
+          {
+            "gameId": 3375686,
+            "date": "2026-11-22",
+            "g": 1,
+            "a": 0,
+            "points": 1,
+            "plusMinus": null,
+            "playerOfTheGame": 1
           }
         ],
         "observedCounts": {
-          "gamesPlayed": 6,
-          "pointScoringGames": 4,
-          "goalScoringGames": 1,
-          "multiPointGames": 2,
-          "threeOrMorePointGames": 0,
+          "gamesPlayed": 8,
+          "pointScoringGames": 6,
+          "goalScoringGames": 3,
+          "multiPointGames": 3,
+          "threeOrMorePointGames": 1,
           "positivePlusMinusGames": 1,
-          "negativePlusMinusGames": 5,
+          "negativePlusMinusGames": 6,
           "evenPlusMinusGames": 0,
-          "playerOfTheGameCredits": 2
+          "unknownPlusMinusGames": 1,
+          "playerOfTheGameCredits": 4
         },
         "modelAwardSubscore": null,
-        "provenance": "Seven named 2026/27 HTO game sheets and official HTO season statistics; no award formula parity",
-        "limitation": "Per-game raw input observations, not normalized workbook award components"
+        "provenance": "Cycle-bound verified HTO boxscores and official season tables",
+        "limitation": "Observed values only; missing per-game fields remain null; not an award score"
       }
     },
     {
@@ -1876,19 +2322,20 @@
       "role": "UNVERIFIED",
       "position": "Goalie",
       "gp": 1,
+      "source": "Official HTO season and reconciled individual game observations; not AwardScoring",
+      "rosterClassificationSource": "UNVERIFIED_ROLE_HELD",
       "goals": null,
       "assists": null,
       "points": null,
-      "source": "HTO verified seven-game goalie season and individual boxscores; not AwardScoring",
       "officialHTOStats": {
         "gp": 1,
         "wins": 0,
         "losses": 1,
+        "ties": 0,
         "goalsAgainst": 6,
         "goalsAgainstAverage": 6.0,
         "playerOfTheGameCount": 0
       },
-      "rosterClassificationSource": "SAVED_HOCKEYOS_ROSTER_SNAPSHOT_ROLE_NOT_AWARD_ELIGIBILITY",
       "currentHTORaw": {
         "name": "Rae, Jeff",
         "gamesPlayed": 1,
@@ -1903,7 +2350,7 @@
         "playedOfficialHTOGameIds": [
           3375684
         ],
-        "sourceKind": "HTO_SEVEN_GAME_GOALIE_GAME_SHEETS_RECONCILED_NOT_AWARD_SCORE",
+        "sourceKind": "HTO_GOALIE_GAME_SHEETS_RECONCILED_NOT_AWARD_SCORE",
         "unknownPOTGGameValues": 1
       },
       "sourceHTOGamePattern": {
@@ -1917,40 +2364,46 @@
             "playerOfTheGame": null
           }
         ],
+        "observedCounts": {
+          "gamesPlayed": 1,
+          "goalsAgainst": 6,
+          "playerOfTheGameCredits": 0,
+          "unknownPOTGGameValues": 1
+        },
         "modelAwardSubscore": null,
-        "provenance": "Seven official HTO game sheets and published goalie season totals",
-        "limitation": "Unknown per-game POTG values not zero-filled or treated as award scoring"
+        "provenance": "Cycle-bound verified HTO boxscores and official season tables",
+        "limitation": "Observed values only; missing per-game fields remain null; not an award score"
       }
     },
     {
       "name": "Rajasooriar, Krishnan",
       "role": "CU",
       "position": "Skater",
-      "gp": 3,
+      "gp": 5,
+      "source": "Official HTO season and reconciled individual game observations; not AwardScoring",
+      "rosterClassificationSource": "SAVED_HOCKEYOS_ROSTER_SNAPSHOT_ROLE_NOT_AWARD_ELIGIBILITY",
       "goals": 2,
       "assists": 0,
       "points": 2,
-      "source": "HTO verified seven-game season and individual boxscores; not AwardScoring",
+      "htoListedPosition": "RW/RD",
+      "htoPositionHasDefenceOption": true,
       "officialHTOStats": {
-        "gp": 3,
+        "gp": 5,
         "goals": 2,
         "assists": 0,
         "points": 2
       },
-      "htoListedPosition": "RW/RD",
-      "htoPositionHasDefenceOption": true,
-      "rosterClassificationSource": "SAVED_HOCKEYOS_ROSTER_SNAPSHOT_ROLE_NOT_AWARD_ELIGIBILITY",
       "currentHTORaw": {
         "name": "Rajasooriar, Krishnan",
         "listedPosition": "RW/RD",
-        "gamesPlayed": 3,
+        "gamesPlayed": 5,
         "goals": 2,
         "assists": 0,
         "points": 2,
         "gameTyingGoals": 0,
         "penaltyMinutes": 0,
-        "plusMinus": -10,
-        "pointsPerGame": 0.667,
+        "plusMinus": -15,
+        "pointsPerGame": 0.4,
         "playerOfTheGameCount": 1,
         "sourceKind": "OFFICIAL_HTO_PUBLISHED_SEASON_STATISTICS",
         "season": "W2026/27"
@@ -1959,11 +2412,14 @@
         "playedOfficialHTOGameIds": [
           3356178,
           3375601,
-          3375684
+          3375684,
+          3375685,
+          3384272
         ],
-        "sourceKind": "HTO_SEVEN_GAME_GAME_SHEETS_AND_SEASON_STATS_RECONCILED_NOT_AWARD_SCORE",
-        "publishedPIMGameValuesKnown": 1,
-        "unknownPIMGameValues": 2
+        "sourceKind": "HTO_GAME_SHEETS_AND_SEASON_STATS_RECONCILED_NOT_AWARD_SCORE",
+        "publishedPIMGameValuesKnown": 3,
+        "unknownPIMGameValues": 2,
+        "unknownPlusMinusGameValues": 0
       },
       "sourceHTOGamePattern": {
         "status": "HTO_PER_GAME_OBSERVATIONS_CROSSCHECKED_TO_CURRENT_SEASON",
@@ -1995,53 +2451,72 @@
             "points": 2,
             "plusMinus": -1,
             "playerOfTheGame": 1
+          },
+          {
+            "gameId": 3375685,
+            "date": "2026-11-15",
+            "g": 0,
+            "a": 0,
+            "points": 0,
+            "plusMinus": -2,
+            "playerOfTheGame": 0
+          },
+          {
+            "gameId": 3384272,
+            "date": "2026-11-29",
+            "g": 0,
+            "a": 0,
+            "points": 0,
+            "plusMinus": -3,
+            "playerOfTheGame": 0
           }
         ],
         "observedCounts": {
-          "gamesPlayed": 3,
+          "gamesPlayed": 5,
           "pointScoringGames": 1,
           "goalScoringGames": 1,
           "multiPointGames": 1,
           "threeOrMorePointGames": 0,
           "positivePlusMinusGames": 0,
-          "negativePlusMinusGames": 3,
+          "negativePlusMinusGames": 5,
           "evenPlusMinusGames": 0,
+          "unknownPlusMinusGames": 0,
           "playerOfTheGameCredits": 1
         },
         "modelAwardSubscore": null,
-        "provenance": "Seven named 2026/27 HTO game sheets and official HTO season statistics; no award formula parity",
-        "limitation": "Per-game raw input observations, not normalized workbook award components"
+        "provenance": "Cycle-bound verified HTO boxscores and official season tables",
+        "limitation": "Observed values only; missing per-game fields remain null; not an award score"
       }
     },
     {
       "name": "Rajkumar, Sanjay",
       "role": "FT",
       "position": "Skater",
-      "gp": 6,
+      "gp": 9,
+      "source": "Official HTO season and reconciled individual game observations; not AwardScoring",
+      "rosterClassificationSource": "SAVED_HOCKEYOS_ROSTER_SNAPSHOT_ROLE_NOT_AWARD_ELIGIBILITY",
       "goals": 0,
       "assists": 1,
       "points": 1,
-      "source": "HTO verified seven-game season and individual boxscores; not AwardScoring",
+      "htoListedPosition": "D/LD",
+      "htoPositionHasDefenceOption": true,
       "officialHTOStats": {
-        "gp": 6,
+        "gp": 9,
         "goals": 0,
         "assists": 1,
         "points": 1
       },
-      "htoListedPosition": "D/LD",
-      "htoPositionHasDefenceOption": true,
-      "rosterClassificationSource": "SAVED_HOCKEYOS_ROSTER_SNAPSHOT_ROLE_NOT_AWARD_ELIGIBILITY",
       "currentHTORaw": {
         "name": "Rajkumar, Sanjay",
         "listedPosition": "D/LD",
-        "gamesPlayed": 6,
+        "gamesPlayed": 9,
         "goals": 0,
         "assists": 1,
         "points": 1,
         "gameTyingGoals": 0,
         "penaltyMinutes": 0,
-        "plusMinus": -11,
-        "pointsPerGame": 0.167,
+        "plusMinus": -16,
+        "pointsPerGame": 0.111,
         "playerOfTheGameCount": 0,
         "sourceKind": "OFFICIAL_HTO_PUBLISHED_SEASON_STATISTICS",
         "season": "W2026/27"
@@ -2053,11 +2528,21 @@
           3369564,
           3375682,
           3375683,
-          3375684
+          3375684,
+          3375685,
+          3375686,
+          3384272
         ],
-        "sourceKind": "HTO_SEVEN_GAME_GAME_SHEETS_AND_SEASON_STATS_RECONCILED_NOT_AWARD_SCORE",
-        "publishedPIMGameValuesKnown": 1,
-        "unknownPIMGameValues": 5
+        "sourceKind": "HTO_GAME_SHEETS_AND_SEASON_STATS_RECONCILED_NOT_AWARD_SCORE",
+        "publishedPIMGameValuesKnown": 4,
+        "unknownPIMGameValues": 5,
+        "unknownPlusMinusGameValues": 1
+      },
+      "rookieRosterWatch": {
+        "sourceFlag": "Rookie Status = 1",
+        "firstRecordedSeason": "W2026/27",
+        "sourceRosterRole": "FT",
+        "awardEligibility": "NOT_VERIFIED"
       },
       "sourceHTOGamePattern": {
         "status": "HTO_PER_GAME_OBSERVATIONS_CROSSCHECKED_TO_CURRENT_SEASON",
@@ -2116,59 +2601,81 @@
             "points": 0,
             "plusMinus": -1,
             "playerOfTheGame": 0
+          },
+          {
+            "gameId": 3375685,
+            "date": "2026-11-15",
+            "g": 0,
+            "a": 0,
+            "points": 0,
+            "plusMinus": -2,
+            "playerOfTheGame": 0
+          },
+          {
+            "gameId": 3375686,
+            "date": "2026-11-22",
+            "g": 0,
+            "a": 0,
+            "points": 0,
+            "plusMinus": null,
+            "playerOfTheGame": 0
+          },
+          {
+            "gameId": 3384272,
+            "date": "2026-11-29",
+            "g": 0,
+            "a": 0,
+            "points": 0,
+            "plusMinus": -3,
+            "playerOfTheGame": 0
           }
         ],
         "observedCounts": {
-          "gamesPlayed": 6,
+          "gamesPlayed": 9,
           "pointScoringGames": 1,
           "goalScoringGames": 0,
           "multiPointGames": 0,
           "threeOrMorePointGames": 0,
           "positivePlusMinusGames": 1,
-          "negativePlusMinusGames": 5,
+          "negativePlusMinusGames": 7,
           "evenPlusMinusGames": 0,
+          "unknownPlusMinusGames": 1,
           "playerOfTheGameCredits": 0
         },
         "modelAwardSubscore": null,
-        "provenance": "Seven named 2026/27 HTO game sheets and official HTO season statistics; no award formula parity",
-        "limitation": "Per-game raw input observations, not normalized workbook award components"
-      },
-      "rookieRosterWatch": {
-        "sourceFlag": "Rookie Status = 1",
-        "firstRecordedSeason": "W2026/27",
-        "sourceRosterRole": "FT",
-        "awardEligibility": "NOT_VERIFIED"
+        "provenance": "Cycle-bound verified HTO boxscores and official season tables",
+        "limitation": "Observed values only; missing per-game fields remain null; not an award score"
       }
     },
     {
       "name": "Rosenberg, Jamie",
       "role": "FT",
       "position": "Skater",
-      "gp": 6,
+      "gp": 9,
+      "source": "Official HTO season and reconciled individual game observations; not AwardScoring",
+      "rosterClassificationSource": "SAVED_HOCKEYOS_ROSTER_SNAPSHOT_ROLE_NOT_AWARD_ELIGIBILITY",
       "goals": 2,
       "assists": 2,
       "points": 4,
-      "source": "HTO verified seven-game season and individual boxscores; not AwardScoring",
+      "htoListedPosition": "C/LW",
+      "htoPositionHasDefenceOption": false,
       "officialHTOStats": {
-        "gp": 6,
+        "gp": 9,
         "goals": 2,
         "assists": 2,
         "points": 4
       },
-      "htoListedPosition": "C/LW",
-      "htoPositionHasDefenceOption": false,
-      "rosterClassificationSource": "SAVED_HOCKEYOS_ROSTER_SNAPSHOT_ROLE_NOT_AWARD_ELIGIBILITY",
       "currentHTORaw": {
         "name": "Rosenberg, Jamie",
         "listedPosition": "C/LW",
-        "gamesPlayed": 6,
+        "gamesPlayed": 9,
         "goals": 2,
         "assists": 2,
         "points": 4,
         "gameTyingGoals": 0,
         "penaltyMinutes": 0,
-        "plusMinus": -14,
-        "pointsPerGame": 0.667,
+        "plusMinus": -19,
+        "pointsPerGame": 0.444,
         "playerOfTheGameCount": 2,
         "sourceKind": "OFFICIAL_HTO_PUBLISHED_SEASON_STATISTICS",
         "season": "W2026/27"
@@ -2180,11 +2687,15 @@
           3375601,
           3375682,
           3375683,
-          3375684
+          3375684,
+          3375685,
+          3375686,
+          3384272
         ],
-        "sourceKind": "HTO_SEVEN_GAME_GAME_SHEETS_AND_SEASON_STATS_RECONCILED_NOT_AWARD_SCORE",
-        "publishedPIMGameValuesKnown": 2,
-        "unknownPIMGameValues": 4
+        "sourceKind": "HTO_GAME_SHEETS_AND_SEASON_STATS_RECONCILED_NOT_AWARD_SCORE",
+        "publishedPIMGameValuesKnown": 5,
+        "unknownPIMGameValues": 4,
+        "unknownPlusMinusGameValues": 1
       },
       "sourceHTOGamePattern": {
         "status": "HTO_PER_GAME_OBSERVATIONS_CROSSCHECKED_TO_CURRENT_SEASON",
@@ -2243,54 +2754,82 @@
             "points": 2,
             "plusMinus": -1,
             "playerOfTheGame": 1
+          },
+          {
+            "gameId": 3375685,
+            "date": "2026-11-15",
+            "g": 0,
+            "a": 0,
+            "points": 0,
+            "plusMinus": -2,
+            "playerOfTheGame": 0
+          },
+          {
+            "gameId": 3375686,
+            "date": "2026-11-22",
+            "g": 0,
+            "a": 0,
+            "points": 0,
+            "plusMinus": null,
+            "playerOfTheGame": 0
+          },
+          {
+            "gameId": 3384272,
+            "date": "2026-11-29",
+            "g": 0,
+            "a": 0,
+            "points": 0,
+            "plusMinus": -3,
+            "playerOfTheGame": 0
           }
         ],
         "observedCounts": {
-          "gamesPlayed": 6,
+          "gamesPlayed": 9,
           "pointScoringGames": 2,
           "goalScoringGames": 2,
           "multiPointGames": 2,
           "threeOrMorePointGames": 0,
           "positivePlusMinusGames": 1,
-          "negativePlusMinusGames": 5,
+          "negativePlusMinusGames": 7,
           "evenPlusMinusGames": 0,
+          "unknownPlusMinusGames": 1,
           "playerOfTheGameCredits": 2
         },
         "modelAwardSubscore": null,
-        "provenance": "Seven named 2026/27 HTO game sheets and official HTO season statistics; no award formula parity",
-        "limitation": "Per-game raw input observations, not normalized workbook award components"
+        "provenance": "Cycle-bound verified HTO boxscores and official season tables",
+        "limitation": "Observed values only; missing per-game fields remain null; not an award score"
       }
     },
     {
       "name": "Saindon, Stephane",
       "role": "FT",
       "position": "Skater",
-      "gp": 6,
-      "goals": 3,
-      "assists": 3,
-      "points": 6,
-      "source": "HTO verified seven-game season and individual boxscores; not AwardScoring",
-      "officialHTOStats": {
-        "gp": 6,
-        "goals": 3,
-        "assists": 3,
-        "points": 6
-      },
+      "gp": 9,
+      "source": "Official HTO season and reconciled individual game observations; not AwardScoring",
+      "rosterClassificationSource": "SAVED_HOCKEYOS_ROSTER_SNAPSHOT_ROLE_NOT_AWARD_ELIGIBILITY",
+      "goals": 4,
+      "assists": 6,
+      "points": 10,
       "htoListedPosition": "C",
       "htoPositionHasDefenceOption": false,
-      "rosterClassificationSource": "SAVED_HOCKEYOS_ROSTER_SNAPSHOT_ROLE_NOT_AWARD_ELIGIBILITY",
+      "officialHTOStats": {
+        "gp": 9,
+        "goals": 4,
+        "assists": 6,
+        "points": 10
+      },
       "currentHTORaw": {
         "name": "Saindon, Stephane",
         "listedPosition": "C",
-        "gamesPlayed": 6,
-        "goals": 3,
-        "assists": 3,
-        "points": 6,
+        "gamesPlayed": 9,
+        "goals": 4,
+        "assists": 6,
+        "points": 10,
         "gameTyingGoals": 0,
         "penaltyMinutes": 0,
-        "plusMinus": -16,
-        "pointsPerGame": 1.0,
-        "playerOfTheGameCount": 3,
+        "plusMinus": -21,
+        "pointsPerGame": 1.111,
+        "playerOfTheGameCount": 5,
         "sourceKind": "OFFICIAL_HTO_PUBLISHED_SEASON_STATISTICS",
         "season": "W2026/27"
       },
@@ -2301,11 +2840,15 @@
           3375601,
           3375682,
           3375683,
-          3375684
+          3375684,
+          3375685,
+          3375686,
+          3384272
         ],
-        "sourceKind": "HTO_SEVEN_GAME_GAME_SHEETS_AND_SEASON_STATS_RECONCILED_NOT_AWARD_SCORE",
-        "publishedPIMGameValuesKnown": 2,
-        "unknownPIMGameValues": 4
+        "sourceKind": "HTO_GAME_SHEETS_AND_SEASON_STATS_RECONCILED_NOT_AWARD_SCORE",
+        "publishedPIMGameValuesKnown": 5,
+        "unknownPIMGameValues": 4,
+        "unknownPlusMinusGameValues": 1
       },
       "sourceHTOGamePattern": {
         "status": "HTO_PER_GAME_OBSERVATIONS_CROSSCHECKED_TO_CURRENT_SEASON",
@@ -2364,53 +2907,81 @@
             "points": 3,
             "plusMinus": -1,
             "playerOfTheGame": 1
+          },
+          {
+            "gameId": 3375685,
+            "date": "2026-11-15",
+            "g": 1,
+            "a": 1,
+            "points": 2,
+            "plusMinus": -2,
+            "playerOfTheGame": 1
+          },
+          {
+            "gameId": 3375686,
+            "date": "2026-11-22",
+            "g": 0,
+            "a": 1,
+            "points": 1,
+            "plusMinus": null,
+            "playerOfTheGame": 0
+          },
+          {
+            "gameId": 3384272,
+            "date": "2026-11-29",
+            "g": 0,
+            "a": 1,
+            "points": 1,
+            "plusMinus": -3,
+            "playerOfTheGame": 1
           }
         ],
         "observedCounts": {
-          "gamesPlayed": 6,
-          "pointScoringGames": 3,
-          "goalScoringGames": 2,
-          "multiPointGames": 2,
+          "gamesPlayed": 9,
+          "pointScoringGames": 6,
+          "goalScoringGames": 3,
+          "multiPointGames": 3,
           "threeOrMorePointGames": 1,
           "positivePlusMinusGames": 1,
-          "negativePlusMinusGames": 5,
+          "negativePlusMinusGames": 7,
           "evenPlusMinusGames": 0,
-          "playerOfTheGameCredits": 3
+          "unknownPlusMinusGames": 1,
+          "playerOfTheGameCredits": 5
         },
         "modelAwardSubscore": null,
-        "provenance": "Seven named 2026/27 HTO game sheets and official HTO season statistics; no award formula parity",
-        "limitation": "Per-game raw input observations, not normalized workbook award components"
+        "provenance": "Cycle-bound verified HTO boxscores and official season tables",
+        "limitation": "Observed values only; missing per-game fields remain null; not an award score"
       }
     },
     {
       "name": "Triumbari, Francesco",
       "role": "FT",
       "position": "Skater",
-      "gp": 7,
+      "gp": 10,
+      "source": "Official HTO season and reconciled individual game observations; not AwardScoring",
+      "rosterClassificationSource": "SAVED_HOCKEYOS_ROSTER_SNAPSHOT_ROLE_NOT_AWARD_ELIGIBILITY",
       "goals": 0,
-      "assists": 2,
-      "points": 2,
-      "source": "HTO verified seven-game season and individual boxscores; not AwardScoring",
-      "officialHTOStats": {
-        "gp": 7,
-        "goals": 0,
-        "assists": 2,
-        "points": 2
-      },
+      "assists": 3,
+      "points": 3,
       "htoListedPosition": "LD",
       "htoPositionHasDefenceOption": true,
-      "rosterClassificationSource": "SAVED_HOCKEYOS_ROSTER_SNAPSHOT_ROLE_NOT_AWARD_ELIGIBILITY",
+      "officialHTOStats": {
+        "gp": 10,
+        "goals": 0,
+        "assists": 3,
+        "points": 3
+      },
       "currentHTORaw": {
         "name": "Triumbari, Francesco",
         "listedPosition": "LD",
-        "gamesPlayed": 7,
+        "gamesPlayed": 10,
         "goals": 0,
-        "assists": 2,
-        "points": 2,
+        "assists": 3,
+        "points": 3,
         "gameTyingGoals": 0,
         "penaltyMinutes": 2,
-        "plusMinus": -17,
-        "pointsPerGame": 0.286,
+        "plusMinus": -22,
+        "pointsPerGame": 0.3,
         "playerOfTheGameCount": 0,
         "sourceKind": "OFFICIAL_HTO_PUBLISHED_SEASON_STATISTICS",
         "season": "W2026/27"
@@ -2423,11 +2994,21 @@
           3375601,
           3375682,
           3375683,
-          3375684
+          3375684,
+          3375685,
+          3375686,
+          3384272
         ],
-        "sourceKind": "HTO_SEVEN_GAME_GAME_SHEETS_AND_SEASON_STATS_RECONCILED_NOT_AWARD_SCORE",
-        "publishedPIMGameValuesKnown": 2,
-        "unknownPIMGameValues": 5
+        "sourceKind": "HTO_GAME_SHEETS_AND_SEASON_STATS_RECONCILED_NOT_AWARD_SCORE",
+        "publishedPIMGameValuesKnown": 5,
+        "unknownPIMGameValues": 5,
+        "unknownPlusMinusGameValues": 1
+      },
+      "rookieRosterWatch": {
+        "sourceFlag": "Rookie Status = 1",
+        "firstRecordedSeason": "W2026/27",
+        "sourceRosterRole": "FT",
+        "awardEligibility": "NOT_VERIFIED"
       },
       "sourceHTOGamePattern": {
         "status": "HTO_PER_GAME_OBSERVATIONS_CROSSCHECKED_TO_CURRENT_SEASON",
@@ -2495,28 +3076,50 @@
             "points": 0,
             "plusMinus": -1,
             "playerOfTheGame": 0
+          },
+          {
+            "gameId": 3375685,
+            "date": "2026-11-15",
+            "g": 0,
+            "a": 1,
+            "points": 1,
+            "plusMinus": -2,
+            "playerOfTheGame": 0
+          },
+          {
+            "gameId": 3375686,
+            "date": "2026-11-22",
+            "g": 0,
+            "a": 0,
+            "points": 0,
+            "plusMinus": null,
+            "playerOfTheGame": 0
+          },
+          {
+            "gameId": 3384272,
+            "date": "2026-11-29",
+            "g": 0,
+            "a": 0,
+            "points": 0,
+            "plusMinus": -3,
+            "playerOfTheGame": 0
           }
         ],
         "observedCounts": {
-          "gamesPlayed": 7,
-          "pointScoringGames": 1,
+          "gamesPlayed": 10,
+          "pointScoringGames": 2,
           "goalScoringGames": 0,
           "multiPointGames": 1,
           "threeOrMorePointGames": 0,
           "positivePlusMinusGames": 1,
-          "negativePlusMinusGames": 6,
+          "negativePlusMinusGames": 8,
           "evenPlusMinusGames": 0,
+          "unknownPlusMinusGames": 1,
           "playerOfTheGameCredits": 0
         },
         "modelAwardSubscore": null,
-        "provenance": "Seven named 2026/27 HTO game sheets and official HTO season statistics; no award formula parity",
-        "limitation": "Per-game raw input observations, not normalized workbook award components"
-      },
-      "rookieRosterWatch": {
-        "sourceFlag": "Rookie Status = 1",
-        "firstRecordedSeason": "W2026/27",
-        "sourceRosterRole": "FT",
-        "awardEligibility": "NOT_VERIFIED"
+        "provenance": "Cycle-bound verified HTO boxscores and official season tables",
+        "limitation": "Observed values only; missing per-game fields remain null; not an award score"
       }
     }
   ],
@@ -2524,41 +3127,41 @@
     "name": "Unknown, Johnny",
     "GP": 1,
     "plusMinus": -3,
-    "source": "Official HTO seven-game season table",
+    "source": "Official HTO season table",
     "explicitlyExcludedFromNamedParticipantWatch": true
   },
   "sourceCaveats": [
-    "Official HTO game sheets and season source have been checked for 7 games; player(s) of the game per-game goalie values may remain null.",
-    "The original workbook retains only one entered game. No current-year AwardScoring parity, normalized rating, or category-eligibility claim is made.",
-    "Player role tags from saved September workbook/previous HockeyOS snapshots are informational only, not verified current award classifications.",
-    "Anonymous game-sheet placeholder excluded from named player watch. Source runtime SHA integrity review is held separately."
+    "Per-game missing plus/minus and goalie POTG remain null; observed counts exclude unknown values.",
+    "Season totals are official HTO, not AwardScoring. Original workbook current scoring remains held.",
+    "Roster tags are saved informational classifications; unresolved roles remain UNVERIFIED.",
+    "One anonymous row is excluded from named watch."
   ],
   "verifiedSourceReadback": {
-    "source": "Independent HTO seven-game official Score and Stats reconciling all 26 named players",
+    "source": "Cycle-bound verified HTO Scores, Stats and all completed boxscores",
     "sourceUrl": "https://www.htosports.com/teams/default.asp?p=stats&s=hockey&u=BRAVESHOCKEY",
-    "verifiedOn": "2026-11-12",
+    "verifiedOn": "2026-11-30",
     "status": "HTO_NAMED_SKATER_AND_GOALIE_GP_PARITY_PASS",
     "team": {
-      "GP": 7,
-      "G": 19,
-      "A": 31,
-      "Pts": 50,
-      "GA": 36
+      "GP": 10,
+      "G": 26,
+      "A": 44,
+      "Pts": 70,
+      "GA": 48
     },
-    "namedParticipantRows": 26,
+    "namedParticipantRows": 28,
     "unidentifiedEntriesExcluded": 1,
     "scopeLimitation": "Current raw HTO evidence only; no weighted award scores",
     "htoPositionVerification": {
       "status": "HTO_POSITION_AND_GP_PARITY_PASS",
-      "source": "Official HTO season POS, seven-game boxscore identities and current GP",
-      "namedSkatersChecked": 21,
-      "goaliesChecked": 5,
+      "source": "Official HTO season POS and verified game appearances",
+      "namedSkatersChecked": 22,
+      "goaliesChecked": 6,
       "semantics": "HTO position listing is not Norris eligibility; dual positions are watch only."
     },
     "currentHTOGameEventAudit": {
-      "status": "SEVEN_OFFICIAL_GAME_SCORES_AND_NAMED_APPEARANCES_SOURCE_PARITY_PASS",
-      "officialGameCount": 7,
-      "sourceAuditSHA256": "3c592d7d9526d69c1b97a5fbaab881d2da97a27e1b5ab69b8a40bf6f1e0e0dd1",
+      "status": "OFFICIAL_GAME_SCORES_AND_NAMED_APPEARANCES_SOURCE_PARITY_PASS",
+      "officialGameCount": 10,
+      "sourceFeedSHA256": "4e1f44d2a18bd759811855489d5986707d3e513f783f930a544775d46e4f5aa9",
       "currentOfficialGameSources": [
         {
           "gameId": 3356177,
@@ -2594,14 +3197,41 @@
           "gameId": 3375684,
           "date": "2026-11-08",
           "url": "https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&sportsHQ=BRAVESHOCKEY&gameID=3375684&p=boxscore"
+        },
+        {
+          "gameId": 3375685,
+          "date": "2026-11-15",
+          "url": "https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&sportsHQ=BRAVESHOCKEY&gameID=3375685&p=boxscore"
+        },
+        {
+          "gameId": 3375686,
+          "date": "2026-11-22",
+          "url": "https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&sportsHQ=BRAVESHOCKEY&gameID=3375686&p=boxscore"
+        },
+        {
+          "gameId": 3384272,
+          "date": "2026-11-29",
+          "url": "https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&sportsHQ=BRAVESHOCKEY&gameID=3384272&p=boxscore"
         }
       ]
     },
     "officialHTOInputModelStatus": "UNRANKED_SOURCE_ONLY_NO_AWARDS",
     "goalieGameEventAudit": {
-      "source": "Official seven-game HTO goalie GA / GP / season parity",
+      "source": "Official goalie GA/GP/season parity with documented empty-net accounting",
       "sourceUnknownPOTGObservationsExplicitlyNull": true,
-      "unknownGoaliePOTGGameRows": 3
+      "unknownGoaliePOTGGameRows": 3,
+      "teamGA": 48,
+      "goalieGA": 47,
+      "documentedUnallocatedGA": 1
+    },
+    "currentHTOGamePatterns": {
+      "status": "OBSERVED_GAME_PATTERNS_RECONCILED_WITH_EXPLICIT_UNKNOWN_FIELDS",
+      "awardModelRatingsVerified": false,
+      "currentNamedPointScoringGameAppearances": 49,
+      "currentNamedMultiPointGameAppearances": 18,
+      "currentNamedPOTGCredits": 23,
+      "unknownSkaterPlusMinusRows": 13,
+      "unknownGoaliePOTGRows": 3
     }
   },
   "workbookRookieRosterWatch": {
@@ -2620,31 +3250,32 @@
     "caveat": "Roster-based first-season full-time watch only. Saved workbook not current for award scoring; this is not an award ranking, nominee declaration, or proof of all Rookie of the Year eligibility conditions."
   },
   "currentRawSourceReadiness": {
-    "status": "OFFICIAL_HTO_7GP_STATS_RECONCILED_NO_AWARD_RATING",
+    "status": "OFFICIAL_HTO_SOURCE_ONLY_AWARD_MODEL_HELD",
     "sourceUrl": "https://www.htosports.com/teams/default.asp?p=stats&s=hockey&u=BRAVESHOCKEY",
     "season": "W2026/27",
-    "verifiedAsOf": "2026-11-12",
+    "verifiedAsOf": "2026-11-30",
     "playerCounts": {
-      "skaters": 21,
-      "goalies": 5,
+      "skaters": 22,
+      "goalies": 6,
       "excludedAnonymousHTORows": 1
     },
     "teamHTOStats": {
-      "GP": 7,
-      "G": 19,
-      "A": 31,
-      "Pts": 50,
-      "POTG": 17,
-      "PIM": 8,
-      "+/-": -224
+      "GP": 10,
+      "G": 26,
+      "A": 44,
+      "Pts": 70,
+      "POTG": 23,
+      "PIM": 14,
+      "+/-": -289
     },
     "goalieTeamHTOStats": {
-      "GP": 7,
+      "GP": 10,
       "W": 1,
-      "L": 6,
-      "GA": 36,
-      "POTG": 4,
-      "+/-": -17
+      "L": 8,
+      "T": 1,
+      "GA": 47,
+      "POTG": 7,
+      "+/-": -19
     },
     "officialAwardScoringAuthorized": false
   }

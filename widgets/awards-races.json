@@ -2,16 +2,16 @@
   "schema": "brave-hc-awards-races-weekly/v1",
   "team": "Brave H.C.",
   "season": "W2026/27",
-  "publishedAsOf": "2026-11-12",
-  "latestGameDate": "2026-11-08",
-  "publishedState": "SEVEN_GAME_OFFICIAL_HTO_PARTICIPATION_ONLY_AWARD_MODEL_SCORES_HELD",
-  "currentTeamGP": 7,
-  "sourceHTOReadback": "2026-11-12T02:05:52.103021+00:00",
+  "publishedAsOf": "2026-11-30",
+  "latestGameDate": "2026-11-29",
+  "publishedState": "TEN_GAME_OFFICIAL_HTO_PARTICIPATION_ONLY_AWARD_MODEL_SCORES_HELD",
+  "currentTeamGP": 10,
+  "sourceHTOReadback": "2026-11-30T16:51:06.325477+00:00",
   "sourceWorkbookBaselineDate": "2026-09-20",
   "sourceWorkbookRecordedGP": 1,
   "sourceWorkbookHash": "0002fd9f06596af8d0a00fc1b53a618ef15479f941ad5c1e6265b27002a65154",
   "sourceModelParity": {
-    "status": "CURRENT_W2026_27_SEVEN_GAME_AWARD_SCORING_NOT_RECALCULATED",
+    "status": "CURRENT_AWARD_SCORING_NOT_RECALCULATED",
     "replayedRows": 0,
     "mismatches": null,
     "releaseAuthorized": false
@@ -23,10 +23,10 @@
     "eligibilityThresholdAppliedToOfficialOnly": false,
     "scorePolicy": "Only actual verified workbook score fields: eligible final score; ineligible computed award raw composite without eligibility gating when source formula and underlying inputs are verified; no normalization invented. Source currentAwardScoring must match completed HTO games before publishing.",
     "currentModelScoresVerified": false,
-    "reason": "HTO seven-game participation and raw statistics independently reconciled; original AwardScoring workbook remains at 1 game; source integrity and eligibility gates held",
+    "reason": "Verified HTO source inputs only; original AwardScoring and eligibility remain held.",
     "shortlistFillPolicy": "Eligible players always occupy leading places, ranked among themselves by workbook award-specific Rank Key; provisional noneligible players then fill any remaining places up to five, ranked by workbook raw composite (or measured points/goals for scoring titles). Once five eligible players exist, no provisional names appear.",
     "neverHideProvisionalWhenFewEligible": true,
-    "sourceFreshness": "Independent verified seven-game HTO boxscore and season audit; not source workbook AwardScoring",
+    "sourceFreshness": "Verified HTO game observations through November 29, 2026; award model scores held.",
     "minimumVerifiedCurrentSeasonGP": 1,
     "beforeFirstTeamGame": "EMPTY_BOARD",
     "earlySeasonParticipation": "SHOW_ONLY_PARTICIPANTS_WITH_AT_LEAST_ONE_VERIFIED_CURRENT_SEASON_GAME",
@@ -226,101 +226,100 @@
   },
   "htoPerformanceSnapshot": [
     {
-      "name": "Carosi, Justin",
-      "gp": 7,
-      "g": 4,
-      "a": 4,
-      "points": 8,
-      "rosterStatus": "FT",
-      "source": "Official HTO seven-game season statistics only; not a rated award nomination"
-    },
-    {
-      "name": "Pagnotta, Alex",
-      "gp": 6,
-      "g": 0,
-      "a": 6,
-      "points": 6,
-      "rosterStatus": "FT",
-      "source": "Official HTO seven-game season statistics only; not a rated award nomination"
-    },
-    {
       "name": "Provenzano, Michael",
-      "gp": 6,
-      "g": 2,
-      "a": 4,
-      "points": 6,
+      "gp": 8,
+      "g": 6,
+      "a": 5,
+      "points": 11,
       "rosterStatus": "FT",
-      "source": "Official HTO seven-game season statistics only; not a rated award nomination"
+      "source": "Official HTO scoring snapshot only; not an award nomination"
+    },
+    {
+      "name": "Carosi, Justin",
+      "gp": 10,
+      "g": 4,
+      "a": 6,
+      "points": 10,
+      "rosterStatus": "FT",
+      "source": "Official HTO scoring snapshot only; not an award nomination"
     },
     {
       "name": "Saindon, Stephane",
-      "gp": 6,
-      "g": 3,
-      "a": 3,
-      "points": 6,
+      "gp": 9,
+      "g": 4,
+      "a": 6,
+      "points": 10,
       "rosterStatus": "FT",
-      "source": "Official HTO seven-game season statistics only; not a rated award nomination"
+      "source": "Official HTO scoring snapshot only; not an award nomination"
+    },
+    {
+      "name": "Pagnotta, Alex",
+      "gp": 8,
+      "g": 0,
+      "a": 8,
+      "points": 8,
+      "rosterStatus": "FT",
+      "source": "Official HTO scoring snapshot only; not an award nomination"
+    },
+    {
+      "name": "Povegliano, Adam",
+      "gp": 9,
+      "g": 3,
+      "a": 1,
+      "points": 4,
+      "rosterStatus": "FT",
+      "source": "Official HTO scoring snapshot only; not an award nomination"
     },
     {
       "name": "Rosenberg, Jamie",
-      "gp": 6,
+      "gp": 9,
       "g": 2,
       "a": 2,
       "points": 4,
       "rosterStatus": "FT",
-      "source": "Official HTO seven-game season statistics only; not a rated award nomination"
+      "source": "Official HTO scoring snapshot only; not an award nomination"
+    },
+    {
+      "name": "Pearsoll, Keith",
+      "gp": 5,
+      "g": 2,
+      "a": 2,
+      "points": 4,
+      "rosterStatus": "FT",
+      "source": "Official HTO scoring snapshot only; not an award nomination"
+    },
+    {
+      "name": "Triumbari, Francesco",
+      "gp": 10,
+      "g": 0,
+      "a": 3,
+      "points": 3,
+      "rosterStatus": "FT",
+      "source": "Official HTO scoring snapshot only; not an award nomination"
+    },
+    {
+      "name": "Brutto, Adam",
+      "gp": 9,
+      "g": 0,
+      "a": 3,
+      "points": 3,
+      "rosterStatus": "FT",
+      "source": "Official HTO scoring snapshot only; not an award nomination"
     },
     {
       "name": "Kober, Adam",
-      "gp": 6,
+      "gp": 8,
       "g": 1,
       "a": 2,
       "points": 3,
       "rosterStatus": "CU",
-      "source": "Official HTO seven-game season statistics only; not a rated award nomination"
-    },
-    {
-      "name": "Kong, Henry",
-      "gp": 7,
-      "g": 1,
-      "a": 1,
-      "points": 2,
-      "rosterStatus": "FT",
-      "source": "Official HTO seven-game season statistics only; not a rated award nomination"
-    },
-    {
-      "name": "Triumbari, Francesco",
-      "gp": 7,
-      "g": 0,
-      "a": 2,
-      "points": 2,
-      "rosterStatus": "FT",
-      "source": "Official HTO seven-game season statistics only; not a rated award nomination"
-    },
-    {
-      "name": "Povegliano, Adam",
-      "gp": 6,
-      "g": 2,
-      "a": 0,
-      "points": 2,
-      "rosterStatus": "FT",
-      "source": "Official HTO seven-game season statistics only; not a rated award nomination"
-    },
-    {
-      "name": "Pearsoll, Keith",
-      "gp": 4,
-      "g": 1,
-      "a": 1,
-      "points": 2,
-      "rosterStatus": "FT",
-      "source": "Official HTO seven-game season statistics only; not a rated award nomination"
+      "source": "Official HTO scoring snapshot only; not an award nomination"
     }
   ],
   "survey": {
     "title": "2026/27 Pilot Awards",
     "formTitle": "🏆Pilot Player Awards🏆",
     "responderUrl": "https://docs.google.com/forms/d/e/1FAIpQLSd8eeL45A3Hafv_k0xLV9ztcp8neEkaf78w2ruWMfPDhAs7Xg/viewform?usp=header",
-    "formEditUrl": "https://docs.google.com/forms/d/1rZy3J4mNNjA6dCI6P7CxDszGxXYLPaoF53idsGpFjIk/edit",
     "publicationStatus": "PUBLISHED_PILOT",
     "awardQuestions": [
       {
@@ -465,9 +464,8 @@
     "Founder 2026-10-19 ruling: fill early top five with workbook-ranked provisional players, replacing them preferentially with eligible players; strictly eligible-only once five qualify.",
     "Current HTO-fed projection model is working separately from the workbook AwardScoring snapshot, which remains pending validation.",
     "2026-10-19 new Founder gate: zero current-season GP cannot appear on weekly award race as either eligible or provisional. Preseason board empty. With fewer than five played, publish only actual participants.",
-    "Seven-game HTO and game sheet appearance data are independently source-reconciled. No AwardScoring current-season rating was generated.",
-    "Current official seven-game skater plus/minus includes one excluded unnamed prior game entry (Unknown, Johnny), not eligible as a named nominee.",
-    "The pinned HTO collector manifest has source SHA drift under separate Engineering review; this source-only dataset is not a production-accepted AwardScoring model.",
-    "No weekly award top-five has been computed. Historical reference scores and team voting ballot are unchanged."
+    "Current official HTO observations are not a validated AwardScoring model.",
+    "No weekly award top-five has been computed. Historical reference scores and team voting ballot are unchanged.",
+    "Observed performance data only; no scores, eligibility, shortlists or ballot changes."
   ]
 }
