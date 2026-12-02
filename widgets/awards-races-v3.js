@@ -165,6 +165,73 @@ function isVerifiedWeeklyRace(data,race,participants){
  }
  return true;
 }
+// Game form uses only official per-game observations, not award model inputs.
+// Missing ancillary values never suppress separately reconciled scoring.
+function verifiedObservedGameForm(player,participants){
+ const raw=player.currentHTORaw,events=player.currentHTOEventEvidence,p=player.sourceHTOGamePattern;
+ const count=n=>Number.isSafeInteger(n)&&n>=0;
+ if(!raw||!events||!p||p.season!==participants.season||raw.season!==participants.season
+    ||raw.gamesPlayed!==player.gp||!count(player.gp)||player.gp<1
+    ||!Array.isArray(p.games)||p.games.length!==player.gp
+    ||p.modelAwardSubscore!==null)return null;
+ const skater=player.position==="Skater",goalie=player.position==="Goalie";
+ if(!skater&&!goalie)return null;
+ if(p.status!==(skater?"HTO_PER_GAME_OBSERVATIONS_CROSSCHECKED_TO_CURRENT_SEASON":"HTO_GOALIE_PER_GAME_OBSERVATIONS_CROSSCHECKED_TO_CURRENT_SEASON"))return null;
+ const sources=participants.verifiedSourceReadback?.currentHTOGameEventAudit?.currentOfficialGameSources;
+ const played=events.playedOfficialHTOGameIds,admitted=participants.evidenceGameIds;
+ if(!Array.isArray(sources)||!Array.isArray(admitted)||!Array.isArray(played)||played.length!==player.gp
+    ||new Set(played).size!==player.gp||new Set(admitted).size!==admitted.length)return null;
+ const byId=new Map(sources.map(x=>[x.gameId,x]));
+ if(byId.size!==sources.length||sources.length!==admitted.length)return null;
+ const seen=new Set();
+ for(const g of p.games){
+  const source=byId.get(g.gameId);
+  if(!count(g.gameId)||g.gameId===0||seen.has(g.gameId)||!played.includes(g.gameId)||!admitted.includes(g.gameId)
+     ||!source||g.date!==source.date)return null;
+  try{
+   const u=new URL(source.url);
+   if(u.origin!=="https://www.htosports.com"||u.pathname!=="/teams/default.asp"||u.searchParams.get("u")!=="BRAVESHOCKEY"
+      ||u.searchParams.get("p")!=="boxscore"||u.searchParams.get("gameID")!==String(g.gameId))return null;
+  }catch{return null;}
+  seen.add(g.gameId);
+ }
+ if(!count(raw.playerOfTheGameCount))return null;
+ const sum=k=>p.games.reduce((n,g)=>n+g[k],0);
+ const known=k=>p.games.filter(g=>g[k]!==null).map(g=>g[k]);
+ const info=p.observedCounts;
+ if(skater){
+  if(![raw.goals,raw.assists,raw.points].every(count)
+     ||!p.games.every(g=>[g.g,g.a,g.points].every(count)&&g.g+g.a===g.points
+       &&(g.plusMinus===null||Number.isSafeInteger(g.plusMinus))&&[0,1].includes(g.playerOfTheGame))
+     ||sum("g")!==raw.goals||sum("a")!==raw.assists||sum("points")!==raw.points
+     ||raw.goals+raw.assists!==raw.points||sum("playerOfTheGame")!==raw.playerOfTheGameCount)return null;
+  const pm=known("plusMinus"),missing=player.gp-pm.length;
+  if(!info||info.gamesPlayed!==player.gp||info.playerOfTheGameCredits!==raw.playerOfTheGameCount
+     ||info.pointScoringGames!==p.games.filter(g=>g.points>=1).length
+     ||info.goalScoringGames!==p.games.filter(g=>g.g>=1).length
+     ||info.multiPointGames!==p.games.filter(g=>g.points>=2).length
+     ||info.threeOrMorePointGames!==p.games.filter(g=>g.points>=3).length
+     ||info.positivePlusMinusGames!==pm.filter(v=>v>0).length
+     ||info.negativePlusMinusGames!==pm.filter(v=>v<0).length
+     ||info.evenPlusMinusGames!==pm.filter(v=>v===0).length)return null;
+  if(missing){
+   if(info.unknownPlusMinusGames!==missing||events.unknownPlusMinusGameValues!==missing
+      ||participants.verifiedSourceReadback?.currentHTOGamePatterns?.status!=="OBSERVED_GAME_PATTERNS_RECONCILED_WITH_EXPLICIT_UNKNOWN_FIELDS")return null;
+  }else{
+   if((info.unknownPlusMinusGames??0)!==0||(events.unknownPlusMinusGameValues??0)!==0
+      ||!Number.isSafeInteger(raw.plusMinus)||pm.reduce((n,v)=>n+v,0)!==raw.plusMinus)return null;
+  }
+  return {unknownPlusMinus:missing,unknownPOTG:0};
+ }
+ if(!count(raw.goalsAgainst)||!p.games.every(g=>count(g.goalsAgainst)&&(g.playerOfTheGame===null||[0,1].includes(g.playerOfTheGame)))
+    ||sum("goalsAgainst")!==raw.goalsAgainst)return null;
+ const potg=known("playerOfTheGame"),missing=player.gp-potg.length,total=potg.reduce((n,v)=>n+v,0);
+ if((events.unknownPOTGGameValues??0)!==missing||total>raw.playerOfTheGameCount
+    ||raw.playerOfTheGameCount>total+missing)return null;
+ if(info&&(info.gamesPlayed!==player.gp||info.goalsAgainst!==raw.goalsAgainst
+    ||info.playerOfTheGameCredits!==total||(info.unknownPOTGGameValues??0)!==missing))return null;
+ return {unknownPlusMinus:0,unknownPOTG:missing};
+}
 function renderPlayerEvidence(card,player,participants){
  const raw=player.currentHTORaw,events=player.currentHTOEventEvidence,scoring=player.verifiedHTOScoringByStrength;
  if(!raw||raw.season!==participants.season||raw.gamesPlayed!==player.gp||!events)return;
@@ -191,19 +258,8 @@ function renderPlayerEvidence(card,player,participants){
    el(inside,"p",null,"No goalie penalty or goalie goal/assist recorded in the published HTO game summaries.");
  }else return box.remove();
  const pattern=player.sourceHTOGamePattern;
- if(pattern?.season===participants.season
-    &&Array.isArray(pattern.games)&&pattern.games.length===player.gp
-    &&["HTO_PER_GAME_OBSERVATIONS_CROSSCHECKED_TO_CURRENT_SEASON","HTO_GOALIE_PER_GAME_OBSERVATIONS_CROSSCHECKED_TO_CURRENT_SEASON"].includes(pattern.status)){
-  const uniqueIds=new Set(pattern.games.map(g=>g.gameId));
-  const rawScoringOkay=player.position!=="Skater" ||
-   (pattern.games.every(g=>[g.g,g.a,g.points,g.plusMinus,g.playerOfTheGame].every(Number.isInteger)&&g.g+g.a===g.points)
-     &&pattern.games.reduce((n,g)=>n+g.g,0)===raw.goals
-     &&pattern.games.reduce((n,g)=>n+g.a,0)===raw.assists
-     &&pattern.games.reduce((n,g)=>n+g.points,0)===raw.points);
-  const goalieOkay=player.position!=="Goalie" ||
-   (pattern.games.every(g=>Number.isInteger(g.goalsAgainst)&&g.goalsAgainst>=0)
-    &&pattern.games.reduce((n,g)=>n+g.goalsAgainst,0)===raw.goalsAgainst);
-  if(uniqueIds.size===player.gp&&rawScoringOkay&&goalieOkay){
+ const form=verifiedObservedGameForm(player,participants);
+ if(form){
    el(inside,"h4","game-form-heading","Game-by-game form");
    const list=el(inside,"div","player-form-games");
    for(const game of pattern.games){
@@ -215,14 +271,16 @@ function renderPlayerEvidence(card,player,participants){
      :game.g+" G · "+game.a+" A · "+game.points+" PTS";
     el(tile,"strong",null,score);
     if(game.playerOfTheGame===1)el(tile,"span","player-form-potg","POTG");
+    else if(game.playerOfTheGame===null)el(tile,"span",null,"POTG not reported");
    }
+   if(form.unknownPlusMinus)el(inside,"p","source-note","Plus/minus not reported for "+form.unknownPlusMinus+" appearance"+(form.unknownPlusMinus===1?"":"s")+". Scoring shown from verified game observations.");
+   if(form.unknownPOTG)el(inside,"p","source-note","Player of the Game not reported for "+form.unknownPOTG+" appearance"+(form.unknownPOTG===1?"":"s")+". No credit inferred.");
    if(player.position==="Skater"&&pattern.observedCounts){
     const info=pattern.observedCounts;
     if(Number.isInteger(info.pointScoringGames)&&Number.isInteger(info.multiPointGames)){
      el(inside,"p","player-form-summary",info.pointScoringGames+"/"+player.gp+" games with a point · "+info.multiPointGames+" multi-point games.");
     }
    }
-  }
  }
  const sources=participants.verifiedSourceReadback?.currentHTOGameEventAudit?.currentOfficialGameSources;
  const played=events.playedOfficialHTOGameIds||scoring?.sourceGameIds||player.verifiedGameIds;
