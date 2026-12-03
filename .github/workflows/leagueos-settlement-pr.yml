@@ -13,6 +13,17 @@ on:
       - 'widgets/leagueos-division-plan-v23.js'
       - 'widgets/leagueos-division-recommendations-v23.json'
       - 'widgets/leagueos-team-os-demo.html'
+      - 'scripts/build_leagueos_player_team_forecasts_v25.cjs'
+      - 'scripts/build_leagueos_division_lifecycle_v25.cjs'
+      - 'tests/test_leagueos_dynamic_refresh_v25.cjs'
+      - 'widgets/leagueos-roster-player-projections-v25.json'
+      - 'widgets/leagueos-division-lifecycle-v25.json'
+      - 'widgets/leagueos-player-history-priors-v25.json'
+      - 'widgets/leagueos-cross-night-player-bridge-v23.json'
+      - 'widgets/leagueos-source-qualified-current-fixtures-v4.json'
+      - 'widgets/leagueos-fixture-discovery-v24.json'
+      - 'widgets/leagueos-settled-delta-v23.json'
+      - '.github/workflows/leagueos-v23-daily-postgame-recommendations.yml'
       - '.github/workflows/leagueos-settlement-pr.yml'
 
 permissions:
@@ -40,5 +51,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Check division recommendations
-        run: node --test tests/test_leagueos_division_recommendations_v23.cjs
+      - name: Check division recommendations and dependent forecast data
+        run: >
+          node --test
+          tests/test_leagueos_division_recommendations_v23.cjs
+          tests/test_leagueos_dynamic_refresh_v25.cjs
