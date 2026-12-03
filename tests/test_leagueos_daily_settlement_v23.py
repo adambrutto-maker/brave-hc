@@ -93,6 +93,59 @@ class TestDailySettlement(unittest.TestCase):
     if g["date"]=="2026-11-18" and g["status"]=="FUTURE_RECIPROCAL_FIXTURE"}
    self.assertTrue(next_day)
    self.assertEqual({g["gameId"] for g in games if g["date"]=="2026-11-18"},next_day)
+ def test_hold_receipt_identifies_unresolved_games_while_another_date_advances(self):
+  def observe(fixture,side):
+   game=fixture["game_id"]
+   if game==127991:
+    return {"status":"UNSETTLED_ZERO_ZERO"}  # Both sources report the same hold.
+   if game==128001 and side=="away":
+    return {"status":"GAME_ID_MISSING_OR_AMBIGUOUS"}
+   if game==128002:
+    raise ConnectionError("internal-test-endpoint")
+   return leaf_good(fixture,side)
+
+  # The frozen registry has eight Tuesday games and ten Wednesday games.
+  details=[{"date":"2026-11-17","dueFixtures":8,"individuallyVerifiedFixtures":5,
+   "unresolvedFixtures":[
+    {"leagueId":568,"gameId":127991,"reasons":["UNSETTLED_ZERO_ZERO"]},
+    {"leagueId":568,"gameId":128001,"reasons":["GAME_ID_MISSING_OR_AMBIGUOUS"]},
+    {"leagueId":568,"gameId":128002,"reasons":["SOURCE_READ_OR_PARSE_ERROR"]}]}]
+  wednesday_ids=list(range(128039,128049))
+  discovery={"teamDirectory":[],"candidates":[],"lastMaterialChangeToronto":"2026-11-19"}
+  with TemporaryDirectory() as temp:
+   output=Path(temp)/"settled.json"
+   with patch("collect_leagueos_settled_delta_v23.OUT",output), \
+     patch("collect_leagueos_settled_delta_v23.load_discovery",return_value=discovery), \
+     patch("collect_leagueos_settled_delta_v23.leaf",side_effect=observe) as sources, \
+     patch.object(sys,"argv",["collect","--asof","2026-11-19"]):
+    with redirect_stdout(io.StringIO()) as changed:
+     main()
+    receipt=json.loads(changed.getvalue())
+    self.assertEqual(receipt["heldDateDetails"],details)
+    self.assertEqual(receipt["newGameIds"],wednesday_ids)
+    self.assertNotIn("internal-test-endpoint",changed.getvalue())
+    saved=output.read_bytes()
+    ledger=json.loads(saved)
+    self.assertEqual([g["gameId"] for g in ledger["games"]],wednesday_ids)
+    self.assertNotIn("heldDateDetails",ledger)
+
+    with redirect_stdout(io.StringIO()) as waiting:
+     main()
+    retried=json.loads(waiting.getvalue())
+    self.assertEqual(retried["state"],"WAITING_FOR_NEW_SETTLED_SOURCE")
+    self.assertEqual(retried["heldDateDetails"],details)
+    self.assertEqual(retried["verifiedNewGameCount"],0)
+    self.assertNotIn("internal-test-endpoint",waiting.getvalue())
+    self.assertEqual(output.read_bytes(),saved)
+
+    sources.side_effect=leaf_good
+    with redirect_stdout(io.StringIO()) as recovered:
+     main()
+    complete=json.loads(recovered.getvalue())
+    self.assertEqual(complete["heldDateDetails"],[])
+    self.assertEqual(complete["verifiedNewGameCount"],8)
+    self.assertEqual(len(json.loads(output.read_bytes())["games"]),18)
+
  def test_before_season_future_games_daily_gate_is_a_noop(self):
   self.assertTrue(REG.exists())
   with patch.object(sys,"argv",["collect","--asof","2026-09-01","--max-workers","4"]):
@@ -100,6 +153,7 @@ class TestDailySettlement(unittest.TestCase):
     main()
   result=json.loads(out.getvalue())
   self.assertEqual(result["state"],"NO_DUE_FIXTURES")
+  self.assertEqual(result["heldDateDetails"],[])
   self.assertEqual(result["verifiedNewGameCount"],0)
   self.assertFalse(result["publishedFileChanged"])
 if __name__=="__main__":unittest.main()

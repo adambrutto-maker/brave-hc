@@ -19,6 +19,13 @@ REG=W/"leagueos-source-qualified-current-fixtures-v4.json"
 OUT=W/"leagueos-settled-delta-v23.json"
 DISCOVERY=W/"leagueos-fixture-discovery-v24.json"
 SCHEMA="bruttech-leagueos-settled-results/v23"
+SOURCE_READ_ERROR="SOURCE_READ_OR_PARSE_ERROR"
+HOLD_REASON_CODES={
+ "DUPLICATED_SOURCE_GAME_ID_HOLD","GAME_ID_MISSING_OR_AMBIGUOUS",
+ "EXACT_GAME_ID_DATE_TIME_OR_OPPONENT_CONFLICT","UNSETTLED_ZERO_ZERO",
+ "RECIPROCAL_GOAL_CONFLICT","ZERO_ZERO_NOT_FINAL",
+ "DISCOVERY_SOURCE_DISAPPEARED","SOURCE_TEAM_UNRATED_RESEARCH_ONLY",SOURCE_READ_ERROR,
+}
 def need(x,reason):
  if not x:raise ValueError("DAILY_SETTLED_HOLD:"+reason)
 def load_discovery(base_hash):
@@ -85,8 +92,26 @@ def day_check(f):
    "homeSourceSha256":a["sha256"],"awaySourceSha256":b["sha256"],
    "recipientCoverage":"RECIPROCAL_TEAM_SCHEDULES_VERIFIED",
    "sourceURLs":[a["source"],b["source"]]}}
- except Exception as e:
-  return {"fixture":f,"state":"HOLD","reasons":[str(e)[:140]]}
+ except Exception:
+  return {"fixture":f,"state":"HOLD","reasons":[SOURCE_READ_ERROR]}
+
+def held_date_detail(day,events):
+ """Summarize pending source checks without exposing provider text in the run log."""
+ unresolved=[]
+ for event in events:
+  if event["state"]=="VERIFIED":continue
+  fixture=event["fixture"]
+  reasons=[]
+  for reason in event.get("reasons") or ():
+   if reason=="SOURCE_RESULT_PRESENT":continue
+   code=reason if isinstance(reason,str) and reason in HOLD_REASON_CODES else SOURCE_READ_ERROR
+   if code not in reasons:reasons.append(code)
+  unresolved.append({"leagueId":fixture["league_id"],"gameId":fixture["game_id"],
+   "reasons":reasons or [SOURCE_READ_ERROR]})
+ unresolved.sort(key=lambda row:(row["leagueId"],row["gameId"]))
+ return {"date":day,"dueFixtures":len(events),"individuallyVerifiedFixtures":len(events)-len(unresolved),
+  "unresolvedFixtures":unresolved}
+
 def main():
  parser=argparse.ArgumentParser();parser.add_argument("--asof",default=None,
   help="Toronto date YYYY-MM-DD override for local test only")
@@ -139,7 +164,7 @@ def main():
  old={(e["leagueId"],e["gameId"]):e for e in previous["games"]} if previous else {}
  if not due:
   print(json.dumps({"state":"NO_DUE_FIXTURES","asOfToronto":today,
-   "verifiedNewGameCount":0,"publishedFileChanged":False,"previousVerified":len(old)}));return
+   "verifiedNewGameCount":0,"publishedFileChanged":False,"previousVerified":len(old),"heldDateDetails":[]}));return
  allowedForRating={(x["league_id"],x["team_id"]) for x in
    json.loads((W/"leagueos_division_alignment_public_v2.json").read_text())["teams"]}
  def guarded_check(f):
@@ -154,8 +179,10 @@ def main():
  by_day={}
  for e in evaluated:by_day.setdefault(e["fixture"]["date"],[]).append(e)
  newly=[]
+ held_details=[]
  for day,events in sorted(by_day.items()):
   date_complete=all(e["state"]=="VERIFIED" for e in events)
+  if not date_complete:held_details.append(held_date_detail(day,events))
   for e in events:
    if e["state"]!="VERIFIED":continue
    v=e["evidence"];key=(v["leagueId"],v["gameId"])
@@ -171,7 +198,7 @@ def main():
    "asOfToronto":today,"dueFixtures":len(due),"completeDates":[day for day,es in by_day.items()
      if all(e["state"]=="VERIFIED" for e in es)],
    "heldDates":[day for day,es in by_day.items() if any(e["state"]!="VERIFIED" for e in es)],
-   "verifiedNewGameCount":0,"publishedFileChanged":False,"previousVerified":len(old)}));return
+   "verifiedNewGameCount":0,"publishedFileChanged":False,"previousVerified":len(old),"heldDateDetails":held_details}));return
  games=sorted([*old.values(),*newly],key=lambda r:(r["date"],r["leagueId"],r["gameId"]))
  data={"schema":SCHEMA,"createdAt":datetime.now(ZoneInfo("America/Toronto")).isoformat(),
   "asOfToronto":today,"baseFixtureSha256":baseHash,
@@ -186,7 +213,7 @@ def main():
  print(json.dumps({"state":"NEW_RECIPROCAL_SETTLED_GAMES_VERIFIED",
   "asOfToronto":today,"verifiedNewGameCount":len(newly),
   "totalVerifiedDelta":len(games),"newGameIds":[r["gameId"] for r in newly],
-  "heldDates":data["heldDates"],"publishedFileChanged":True},indent=2))
+  "heldDates":data["heldDates"],"publishedFileChanged":True,"heldDateDetails":held_details},indent=2))
 if __name__=="__main__":
  try:main()
  except Exception as e:
