@@ -246,3 +246,114 @@ test("removing held finals preserves all competitive forecasts and group members
   assert.equal(actual.actualGA-filtered.actualGA,extras.reduce((n,g)=>n+(g.homeTeamId===actual.teamId?g.awayGoals:g.homeGoals),0));
  }
 });
+
+function expectedFutureFixtures(){
+ const canonical=read("leagueos-source-qualified-current-fixtures-v4.json").fixtures;
+ const settledPath=path.join(W,"leagueos-settled-delta-v23.json");
+ const settled=fs.existsSync(settledPath)?JSON.parse(fs.readFileSync(settledPath,"utf8")).games:[];
+ const key=(league,game)=>league+":"+game;
+ const finals=new Set(settled.map(g=>key(g.leagueId,g.gameId)));
+ const expected=new Map();
+ function admit(row,discovered){
+  const id=key(row.league_id,row.game_id);
+  if(finals.has(id))return;
+  assert.ok(!expected.has(id),"Duplicate eligible source fixture "+id);
+  expected.set(id,{
+   leagueId:row.league_id,gameId:row.game_id,night:row.night,date:row.date,
+   timeLocal:row.time,homeTeamId:row.home_team_id,awayTeamId:row.away_team_id,
+   sourceUrl:discovered?row.officialGameUrl:row.official_game_url,
+   sourceOrigin:discovered?"NEW_RECIPROCAL_FUTURE_V24":"CANONICAL_20261116",
+   rink:discovered?null:(row.rink??null),
+   rinkVerified:discovered?false:Boolean(row.rink_verified_by_home_schedule)
+  });
+ }
+ for(const row of canonical)if(row.status==="FUTURE_RECIPROCAL_FIXTURE")admit(row,false);
+ for(const row of d.candidates)if(row.status==="NEW_FUTURE_RECIPROCAL"&&!row.missingFromCurrentSource)admit(row,true);
+ return expected;
+}
+function verifyFutureCoverage(actual,expected){
+ assert.equal(actual.length,expected.size,"Incomplete eligible source fixture coverage");
+ const seen=new Set();
+ for(const row of actual){
+  const id=row.leagueId+":"+row.gameId;
+  assert.ok(expected.has(id)&&!seen.has(id),"Unknown or duplicate fixture "+id);
+  seen.add(id);
+  for(const [field,value] of Object.entries(expected.get(id)))assert.equal(row[field],value,id+" "+field);
+ }
+}
+test("all eligible source fixtures retain their exact game, teams, slot and source",()=>{
+ const expected=expectedFutureFixtures();
+ verifyFutureCoverage(b.scheduleImpact,expected);
+ // Even a consistently recounted zero or truncated lifecycle must fail if its sources still list a game.
+ const one=new Map([["569:123",{leagueId:569,gameId:123}]]);
+ assert.throws(()=>verifyFutureCoverage([],one),/Incomplete eligible/);
+ assert.throws(()=>verifyFutureCoverage([{leagueId:569,gameId:124}],one),/Unknown or duplicate/);
+ verifyFutureCoverage([],new Map());
+ const sample=new Map([["569:123",{leagueId:569,gameId:123,date:"2030-01-06",sourceUrl:"verified-source"}]]);
+ assert.throws(()=>verifyFutureCoverage([{...sample.get("569:123"),date:"2030-02-30"}],sample),/date/);
+ assert.throws(()=>verifyFutureCoverage([{...sample.get("569:123"),sourceUrl:"other-source"}],sample),/sourceUrl/);
+});
+function competitionChecks(){
+ const ctx={window:{},document:{addEventListener(){}},localStorage:{getItem:()=>null}};
+ require("node:vm").runInNewContext(fs.readFileSync(path.join(W,"leagueos-competition-studio-v25.js"),"utf8"),ctx);
+ return ctx.window.LeagueOSCompetitionV25._test;
+}
+test("both panels compare upcoming rows to their independent source records before display",()=>{
+ const reconcile=competitionChecks().reconcileFixtureSources;
+ const registry=read("leagueos-source-qualified-current-fixtures-v4.json");
+ const settlement=fs.existsSync(path.join(W,"leagueos-settled-delta-v23.json"))?read("leagueos-settled-delta-v23.json"):null;
+ reconcile(b,registry,d,settlement);
+
+ // Exercise the original registry path even after every one of its current games has settled.
+ const source={league_id:570,game_id:123,night:"Sunday",date:"2030-01-06",time:"20:00",
+  home_team_id:1,away_team_id:2,rink:"4",rink_verified_by_home_schedule:true,reciprocal:true,
+  status:"FUTURE_RECIPROCAL_FIXTURE",official_game_url:"https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=570&gameid=123&page_type=Adult"};
+ const row={leagueId:570,gameId:123,night:source.night,date:source.date,timeLocal:source.time,
+  homeTeamId:1,awayTeamId:2,rink:"4",rinkVerified:true,sourceOrigin:"CANONICAL_20261116",sourceUrl:source.official_game_url};
+ const oldRegistry={...registry,fixtures:[source]},discovery={...d,candidates:[]};
+ const verify=(rows,sources=oldRegistry,finals=null)=>reconcile({scheduleImpact:rows},sources,discovery,finals);
+ verify([row]);
+ assert.throws(()=>verify([]),/source/);
+ assert.throws(()=>verify([{...row,date:"2030-01-07"}]),/source/);
+ assert.throws(()=>verify([{...row,sourceUrl:"https://example.org/"}]),/source/);
+ assert.throws(()=>verify([row],{...registry,fixtures:[{...source,reciprocal:false}]}),/source/);
+ const finals={schema:"bruttech-leagueos-settled-results/v23",games:[{leagueId:570,gameId:123}]};
+ verify([],oldRegistry,finals);
+ assert.throws(()=>verify([row],oldRegistry,finals),/no matching/);
+ assert.throws(()=>reconcile({scheduleImpact:[],sourceHashes:{settledSource:"required"}},oldRegistry,discovery,null),/unavailable/);
+});
+test("competition panel accepts a verified countdown to zero and rejects incomplete or conflicting fixture evidence",()=>{
+ const validate=competitionChecks().validate;
+ const coach=read("hockeyos-player-projections-v25.json"),history=read("leagueos-coach-division-context-v25.json");
+ const backtest=read("leagueos-competitive-balance-backtest-v25.json");
+ const check=l=>validate(a,l,coach,backtest,history);
+ const night=b.nights[0],group=night.proposedGroups.find(g=>g.teamIds.length>=2);
+ function countdown(count){
+  const scheduleImpact=Array.from({length:count},(_,index)=>{
+   const gameId=98000000+index;
+   return {leagueId:night.leagueId,gameId,night:night.night,date:"2030-01-06",timeLocal:"20:00",
+    homeTeamId:group.teamIds[0],awayTeamId:group.teamIds[1],rink:null,rinkVerified:false,
+    sourceUrl:"https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid="+night.leagueId+"&gameid="+gameId+"&page_type=Adult",
+    sourceOrigin:"NEW_RECIPROCAL_FUTURE_V24",modelCandidateImpact:"PRESERVE_SOURCE_MATCHUP_WITHIN_CANDIDATE_GROUP",
+    sourceFixtureCancelled:false,officialSourceUnchanged:true,newOfficialGameDate:null,needsConfirmedIceBeforeNewSchedule:true,
+    hypotheticalNewGroupHome:group.name,hypotheticalNewGroupAway:group.name};
+  });
+  return {...b,scheduleImpact,summary:{...b.summary,publishedFutureSourceFixtureReferences:count,
+   sourceMatchupsUnaffectedBySimulation:count,crossDivisionSourceMatchupsForCommissionerReview:0,teamOutsideModeledOrProgramHold:0}};
+ }
+ for(const count of [120,119,1,0]){
+  const l=countdown(count);
+  assert.equal(check(l).l,l);
+ }
+ for(const mutate of [
+  l=>{l.scheduleImpact.pop();}, l=>{l.scheduleImpact[1]=l.scheduleImpact[0];},
+  l=>{l.summary.sourceMatchupsUnaffectedBySimulation="2";}, l=>{delete l.summary.publishedFutureSourceFixtureReferences;},
+  l=>{delete l.scheduleImpact[0].sourceUrl;}, l=>{delete l.scheduleImpact[0].date;},
+  l=>{l.scheduleImpact[0].homeTeamId=l.scheduleImpact[0].awayTeamId;},
+  l=>{l.scheduleImpact[0].modelCandidateImpact="SOURCE_TEAM_UNRATED_OR_PROGRAM_HOLD";},
+  l=>{delete l.scheduleImpact[0].timeLocal;}, l=>{l.scheduleImpact[0].sourceFixtureCancelled=true;},
+  l=>{l.scheduleImpact[0].hypotheticalNewGroupHome="different";}, l=>{delete l.scheduleImpact[0].rink;}
+ ]){
+  const l=countdown(2);mutate(l);assert.throws(()=>check(l),/fixture/i);
+ }
+});
