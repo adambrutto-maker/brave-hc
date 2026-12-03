@@ -174,6 +174,40 @@ async function checkView(call, base, scenario, width, route, expected) {
   assert.equal(result.panelCount, route === "league-division-plan" ? expected.length : playerForecast.players.length, label);
 }
 
+async function stopBrowser(browser, closed, socket) {
+  if (!browser?.pid) return;
+  const waitForClose = ms => Promise.race([closed, delay(ms, false, {ref: false})]);
+  if (socket?.readyState === WebSocket.OPEN) {
+    // Chromium may disconnect the page before it acknowledges Browser.close.
+    try {
+      socket.send(JSON.stringify({id: 0, method: "Browser.close"}));
+      if (await waitForClose(5000)) return;
+    } catch {
+      // The debugger may have disconnected; terminate only the child we launched.
+    }
+  }
+  for (const signal of ["SIGTERM", "SIGKILL"]) {
+    if (browser.exitCode === null && !browser.signalCode) browser.kill(signal);
+    if (await waitForClose(3000)) return;
+  }
+  browser.stderr.destroy();
+  browser.unref();
+  throw Error("Chromium did not close after termination (PID " + browser.pid + ")");
+}
+
+async function removeProfile(profile) {
+  // Rescan the whole tree when Chromium briefly recreates or locks a profile file.
+  for (let attempt = 0; ; attempt++) {
+    try {
+      await fs.promises.rm(profile, {recursive: true, force: true});
+      return;
+    } catch (error) {
+      if (attempt === 8 || !["ENOTEMPTY", "EBUSY", "EPERM", "EACCES"].includes(error.code)) throw error;
+      await delay(150 * (attempt + 1));
+    }
+  }
+}
+
 async function main() {
   const edge = "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe";
   const executable = process.env.CHROME_PATH || (process.platform === "win32" ? edge : "google-chrome");
@@ -181,12 +215,17 @@ async function main() {
   await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
   const base = "http://127.0.0.1:" + server.address().port;
   const profile = fs.mkdtempSync(path.join(os.tmpdir(), "leagueos-fixture-qa-"));
-  let browser, socket;
+  let browser, closed, socket, failure;
   try {
     browser = spawn(executable, ["--headless=new", "--disable-gpu", "--disable-background-networking",
       "--no-first-run", "--remote-debugging-port=0", "--user-data-dir=" + profile, "about:blank"],
       {stdio: ["ignore", "ignore", "pipe"], windowsHide: true});
-    const cdp = await Promise.race([connect(profile, browser), new Promise((_, reject) => browser.once("error", reject))]);
+    closed = new Promise(resolve => browser.once("close", () => resolve(true)));
+    await new Promise((resolve, reject) => {
+      browser.once("spawn", resolve);
+      browser.once("error", reject);
+    });
+    const cdp = await connect(profile, browser);
     socket = cdp.socket;
     await cdp.call("Network.enable");
     await cdp.call("Network.setBlockedURLs", {urls: ["https://*"]});
@@ -199,16 +238,21 @@ async function main() {
         console.log("PASS", width, scenario.name, scenario.held ? "both routes held" : expected.length + " source games on both routes");
       }
     }
+  } catch (error) {
+    failure = error;
   } finally {
-    socket?.close();
-    if (browser?.pid && browser.exitCode === null) {
-      const exited = new Promise(resolve => browser.once("exit", resolve));
-      browser.kill();
-      await Promise.race([exited, delay(2000)]);
+    try {
+      await stopBrowser(browser, closed, socket);
+      await removeProfile(profile);
+    } catch (cleanupError) {
+      if (failure) throw new AggregateError([failure, cleanupError], "Fixture verification and browser cleanup failed");
+      throw cleanupError;
+    } finally {
+      socket?.close();
+      server.closeAllConnections();
+      await new Promise(resolve => server.close(resolve));
     }
-    server.closeAllConnections();
-    await new Promise(resolve => server.close(resolve));
-    fs.rmSync(profile, {recursive: true, force: true, maxRetries: 8, retryDelay: 150});
   }
+  if (failure) throw failure;
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });
