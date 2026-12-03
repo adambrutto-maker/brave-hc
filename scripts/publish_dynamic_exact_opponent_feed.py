@@ -11,7 +11,9 @@ from datetime import datetime,timezone
 from pathlib import Path
 import json,os,subprocess,sys
 sys.path.insert(0,str(Path(__file__).resolve().parent))
+from check_public_canonical_identities import validate_other_way,load_other_way_evidence
 from build_canonical_opponent_feed import build,load,Hold,SourceHold
+from reviewed_sugo_games import is_october_sugo_entry,is_reviewed_sugo_entry
 
 PUBLISH_REL="widgets/opponent-intelligence.json"
 class ReleaseHold(ValueError):pass
@@ -22,7 +24,7 @@ def git(repo,*args):
   raise ReleaseHold("GIT_"+args[0].upper()+"_FAILED:"+(result.stderr or result.stdout)[-330:])
  return result.stdout.strip()
 
-def require_public_scope(feed,standings):
+def require_public_scope(feed,standings,other_way_evidence=None):
  """Fail closed on unproven current membership and erased past opponents."""
  if (feed.get("schema")!="brave-hc-opponent-intelligence/v1" or
      feed.get("status")!="PUBLIC_VERIFIED_SOURCE_IDENTITY" or
@@ -49,10 +51,12 @@ def require_public_scope(feed,standings):
      any(x.get("sourceHTOGames",0)<1 or
          x.get("verification")=="NO_EXACT_HISTORY" for x in past)):
   raise ReleaseHold("SOURCE_QUALIFIED_DIVISION_AND_ARCHIVE_MEMBERSHIP_CONFLICT")
+ validate_other_way(rows,coverage["currentSeasonGames"],other_way_evidence)
  names={x.get("name"):x for x in rows}
  if ("Mohawks HC" not in names or "Sugo Sundays" not in names or
      names["Mohawks HC"].get("canonicalName")!="Mohawks H.C." or
-     names["Sugo Sundays"].get("canonicalName")!="Michelob Morts" or
+     (names["Sugo Sundays"].get("canonicalName")!="Michelob Morts" and
+      not is_reviewed_sugo_entry(names["Sugo Sundays"])) or
      names["Mohawks HC"].get("sourceHTOGames",0)<1 or
      names["Sugo Sundays"].get("sourceHTOGames",0)<1 or
      names["Sugo Sundays"].get("historicalRecordsAreLimited") is not True):
@@ -86,7 +90,8 @@ def require_retained_hto_opponents(previous,current):
       found.get("identityScope")!=p.get("identityScope") or
       found.get("canonicalName")!=p.get("canonicalName") or
       found.get("sourceNames")!=p.get("sourceNames")):
-   raise ReleaseHold("VERIFIED_OPPONENT_IDENTITY_SCOPE_REGRESSED_"+str(key))
+   if not (key=="Sugo Sundays" and is_october_sugo_entry(p) and is_reviewed_sugo_entry(found)):
+    raise ReleaseHold("VERIFIED_OPPONENT_IDENTITY_SCOPE_REGRESSED_"+str(key))
   count=found.get("sourceHTOGames")
   if type(count) is not int or count<n:
    raise ReleaseHold("HTO_OPPONENT_GAME_COVERAGE_REGRESSED_"+str(key))
@@ -127,12 +132,15 @@ def publish(repo,private,hto_source,report_file):
   # Validate source provenance/membership explicitly, not the spelling of
   # an old releaseScope sentence. The latter erroneously held correct SVHL
   # division changes when the accepted release scope was renamed.
-  require_public_scope(new, load(repo/"widgets"/"standings.json"))
+  require_public_scope(new,load(repo/"widgets"/"standings.json"),
+                       load_other_way_evidence(repo/"widgets",new))
   if old.get("status")=="PUBLIC_VERIFIED_SOURCE_IDENTITY":
    require_retained_hto_opponents(old,new)
   # A released source can be more recent while a completed-game record stays the same.
   # Keep the public data fresh, but do not churn when the exact JSON is unchanged.
-  target.write_text(json.dumps(new,indent=2,ensure_ascii=False)+"\n",encoding="utf8")
+  # The build clock changes on every invocation. Publish only source or content changes.
+  if {**new, "generatedAt": old.get("generatedAt")} != old:
+   target.write_bytes((json.dumps(new,indent=2,ensure_ascii=False)+"\n").encode("utf8"))
   changed=[line.strip() for line in git(repo,"status","--porcelain").splitlines()]
   if changed and changed!=["M widgets/opponent-intelligence.json"]:
    raise ReleaseHold("UNEXPECTED_PUBLIC_FILE_DIFF:"+repr(changed))

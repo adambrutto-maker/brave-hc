@@ -10,15 +10,19 @@ on:
       - 'widgets/opponent-intelligence.json'
       - 'widgets/standings.json'
       - 'widgets/current-opponent-identity-bridges.json'
+      - 'widgets/hockeyos-hto-games-v21.json'
+      - 'widgets/leagueos-source-qualified-current-fixtures-v4.json'
       - 'widgets/home-premium.js'
       - 'widgets/home-panels.html'
       - 'scripts/check_public_canonical_identities.py'
+      - 'scripts/reviewed_sugo_games.py'
       - 'scripts/publish_dynamic_exact_opponent_feed.py'
       - 'tests/test_public_canonical_publisher_release.py'
       - 'scripts/build_canonical_opponent_feed.py'
       - 'scripts/build_dynamic_exact_opponent_feed.py'
       - 'tests/test_canonical_future_hto_rollover_public.py'
       - 'tests/test_public_canonical_identity_contract.py'
+      - 'tests/test_canonical_home_names_browser.cjs'
       - '.github/workflows/brave-identity-integrity.yml'
   pull_request:
     branches: [main]
@@ -26,15 +30,19 @@ on:
       - 'widgets/opponent-intelligence.json'
       - 'widgets/standings.json'
       - 'widgets/current-opponent-identity-bridges.json'
+      - 'widgets/hockeyos-hto-games-v21.json'
+      - 'widgets/leagueos-source-qualified-current-fixtures-v4.json'
       - 'widgets/home-premium.js'
       - 'widgets/home-panels.html'
       - 'scripts/check_public_canonical_identities.py'
+      - 'scripts/reviewed_sugo_games.py'
       - 'scripts/publish_dynamic_exact_opponent_feed.py'
       - 'tests/test_public_canonical_publisher_release.py'
       - 'scripts/build_canonical_opponent_feed.py'
       - 'scripts/build_dynamic_exact_opponent_feed.py'
       - 'tests/test_canonical_future_hto_rollover_public.py'
       - 'tests/test_public_canonical_identity_contract.py'
+      - 'tests/test_canonical_home_names_browser.cjs'
       - '.github/workflows/brave-identity-integrity.yml'
   # Scheduled protection catches stale public identity data if BRUTTECH 1 is
   # offline and no source publisher push occurs. UTC avoids DST ambiguity.
@@ -70,3 +78,22 @@ jobs:
       - name: Confirm public feed freshness on daily schedule only
         if: github.event_name == 'schedule'
         run: python scripts/check_public_canonical_identities.py --check-fresh
+
+
+  opponent-display:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: browser-actions/setup-chrome@v2.2.0
+        id: chrome
+      - name: Install the browser test dependency
+        run: npm install --no-save --ignore-scripts "puppeteer-core@^24"
+      - name: Verify opponent names and game records on desktop and mobile
+        env:
+          BRAVE_CHROME_BIN: ${{ steps.chrome.outputs.chrome-path }}
+          BRAVE_PUPPETEER_MODULE: puppeteer-core
+        run: node tests/test_canonical_home_names_browser.cjs

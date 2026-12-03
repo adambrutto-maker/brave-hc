@@ -116,7 +116,9 @@ async function loadStandings(){
        drawStandingPage();
        for(const option of select.options){
          const identity=candidate.teams.find(x=>x.name===option.value);
-         if(identity?.canonicalName)option.textContent=identity.canonicalName+" (SVHL: "+option.value+")";
+         if(identity?.canonicalName && identity.canonicalName!==option.value){
+           option.textContent=identity.canonicalName+" (SVHL: "+option.value+")";
+         }
        }
        for(const archive of candidate.teams.filter(x=>x.membershipStatus==="SEASON_OPPONENT_ARCHIVE")){
          const opt=node("option","", (archive.canonicalName||archive.name)+" · 2026–27 past opponent");
@@ -218,8 +220,21 @@ async function loadStandings(){
     const scopeMessage=entry.notice||"Verified exact-name Brave H.C. match history.";
     if(entry.canonicalName && entry.leagueDisplayAlias){
       const provenance=node("div","intel-gate");
-      provenance.append(node("strong","",scopeMessage),
-        node("p","","HTO / workbook: "+entry.canonicalName+" · SVHL listing: "+entry.leagueDisplayAlias));
+      provenance.append(node("strong","",scopeMessage));
+      if(entry.historicalRecordsAreLimited && entry.sourceNames?.workbook===null && entry.sourceNames.hto){
+        const htoName=entry.sourceNames.hto, leagueName=entry.leagueDisplayAlias;
+        provenance.append(node("p","",htoName===leagueName
+          ? "HTO and SVHL list "+leagueName+"."
+          : "HTO lists "+htoName+". SVHL lists "+leagueName+"."));
+        const earlier=entry.earlierHtoLabel, game=verifiedSameGames.get(entry.name);
+        if(earlier && game && game.htogameId===earlier.htoGameId &&
+           game.htoRecordedOpponent===earlier.label && entry.reviewedGameIds?.includes(game.htogameId)){
+          const day=new Intl.DateTimeFormat("en-CA",{timeZone:"UTC",dateStyle:"long"}).format(new Date(game.date+"T12:00:00Z"));
+          provenance.append(node("p","","For the "+day+" game, HTO previously listed "+earlier.label+"."));
+        }
+      }else{
+        provenance.append(node("p","","HTO / workbook: "+entry.canonicalName+" · SVHL listing: "+entry.leagueDisplayAlias));
+      }
       if(entry.sourceLinks?.svhl && entry.sourceLinks?.hto){
         const links=node("div","same-game-links");
         for(const [label,url] of [["League fixture",entry.sourceLinks.svhl],["Official HTO boxscore",entry.sourceLinks.hto]]){
