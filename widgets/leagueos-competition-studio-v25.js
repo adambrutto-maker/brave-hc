@@ -329,6 +329,23 @@ function coachHistoryEvidence(){
  'Its memorial name remains independent of its future competitive grade. '+
  'Historical goal totals are not comparable between all Summer and Winter game lengths without duration verification.</p></details>';
 }
+function groupPlacementStatus(night,group){
+ const evidence=forecasts.experimentalDivisionGroups;
+ if(!Array.isArray(evidence)||!group.poolKey||!group.id)return null;
+ const pools=evidence.filter(p=>p?.poolKey===group.poolKey);
+ if(pools.length!==1)return null;
+ const pool=pools[0];
+ if(pool.leagueId!==night.leagueId||pool.night!==night.night||pool.program!==group.program||
+    pool.component!==group.sourceComponent||!Array.isArray(pool.groups))return null;
+ const matches=pool.groups.filter(g=>g?.groupKey===group.id);
+ if(matches.length!==1)return null;
+ const memberIds=matches[0].sourceTeamIds;
+ if(!Array.isArray(memberIds)||memberIds.length!==group.teamIds.length||
+    matches[0].name!==group.band)return null;
+ const members=new Set(memberIds);
+ if(members.size!==memberIds.length||!group.teamIds.every(id=>members.has(id)))return null;
+ return ["SOURCE_HOLD_KEEP_CURRENT","EXPERIMENTAL_ROSTER_AWARE_RESEARCH"].includes(pool.status)?pool.status:null;
+}
 function groupRecommendations(){
  const source=teamMap();
  return '<section class="v25-group-recommendations"><header><span>DECISION-READY TEAM GROUPINGS</span>'+
@@ -342,21 +359,25 @@ function groupRecommendations(){
    grouped.length+' proposed groups</span></div>'+
    '<div class="v25-groups-grid">'+grouped.map(g=>{
     const teams=g.teamIds.map(id=>source.get(n.leagueId+':'+id)).filter(Boolean);
-    const isHeld=lifecycle.schedulingHolds.some(h=>h.groupId===g.id);
+    const placement=groupPlacementStatus(n,g);
+    const placementHeld=placement==="SOURCE_HOLD_KEEP_CURRENT";
+    const pairingHeld=lifecycle.schedulingHolds.some(h=>h.groupId===g.id);
     const match=String(g.band||'').match(/Band\s+([A-D])/);
     const band=match?match[1]:null;
     const isCristillo=g.brandingAuthority==='SIMULATED_MEMORIAL_LINEAGE';
     const means=teams.length?
       teams.reduce((a,t)=>a+t.projectedGoalsForPerGame,0)/teams.length:null;
-    return '<article class="v25-group-card'+(isHeld?' is-held':'')+'">'+
+    return '<article class="v25-group-card'+(!placement||placementHeld||pairingHeld?' is-held':'')+'">'+
       '<div class="v25-group-top"><span>'+
-      (isHeld?'SOURCE HOLD':band?'PROVISIONAL '+band:'RESEARCH GROUP')+
+      (!placement?'PLACEMENT UNVERIFIED':placementHeld?'PLACEMENT HOLD':band?'PROVISIONAL '+band:'RESEARCH GROUP')+
       '</span><strong>'+esc(g.name)+'</strong><small>'+
-      g.teamIds.length+' teams · '+esc(g.program)+'</small></div>'+
+      g.teamIds.length+(g.teamIds.length===1?' team · ':' teams · ')+esc(g.program)+'</small></div>'+
       '<div class="v25-group-stat"><span>Projected goals/game</span><b>'+
       round(means,2)+'</b></div>'+
       (isCristillo?'<p class="v25-group-memorial">Memorial identity follows Brave H.C. in this scenario; league approval required</p>':'')+
-      (isHeld?'<p class="v25-group-memorial">Disconnected or undersized source group. No automatic move is authorized.</p>':'')+
+      (placementHeld?'<p class="v25-group-memorial">Keep the current team memberships until the placement evidence is verified.</p>':'')+
+      (!placement?'<p class="v25-group-memorial">The published placement evidence could not be matched to these teams.</p>':'')+
+      (pairingHeld?'<p class="v25-group-memorial">Pairing hold. Review this group before assigning matchups.</p>':'')+
       '<details><summary>Teams & why they fit</summary><div class="v25-group-team-list">'+
       teams.map(t=>'<div><b>'+esc(t.teamName)+'</b>'+
        '<span>Model '+esc(t.provisionalABCD)+' · Results rating '+round(t.currentResultStrength,0)+
