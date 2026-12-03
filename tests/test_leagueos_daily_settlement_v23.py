@@ -3,6 +3,8 @@ from __future__ import annotations
 import importlib.util,sys,unittest,io,json
 from contextlib import redirect_stdout
 from pathlib import Path
+from hashlib import sha256
+from tempfile import TemporaryDirectory
 from unittest.mock import patch
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"scripts"))
@@ -55,6 +57,42 @@ class TestDailySettlement(unittest.TestCase):
   with patch("collect_leagueos_settled_delta_v23.leaf",side_effect=ConnectionError("HTTP 503")):
    c=day_check(EXAMPLE)
   self.assertEqual(c["state"],"HOLD")
+ def test_changed_accepted_score_is_detected_even_when_another_game_is_held(self):
+  # The immutable registry starts with eight fixtures on Nov 17 and another
+  # full date on Nov 18. A Nov 17 hold must not hide a disputed accepted score.
+  observed_away_goals=3
+  accepted={"leagueId":568,"gameId":127990,"date":"2026-11-17",
+    "homeTeamId":13687,"awayTeamId":13723,"homeGoals":4,"awayGoals":2}
+  def observe(f):
+   if f["game_id"]==127991:
+    return {"fixture":f,"state":"HOLD","reasons":["UNSETTLED_ZERO_ZERO"]}
+   return {"fixture":f,"state":"VERIFIED","evidence":{
+    "leagueId":f["league_id"],"gameId":f["game_id"],"date":f["date"],
+    "homeTeamId":f["home_team_id"],"awayTeamId":f["away_team_id"],
+    "homeGoals":4,"awayGoals":observed_away_goals}}
+  with TemporaryDirectory() as temp:
+   output=Path(temp)/"settled.json"
+   prior=json.dumps({"schema":SCHEMA,"status":"RECIPROCAL_SETTLED_GAMES_ONLY",
+    "officialRecordsEdited":False,"baseFixtureSha256":sha256(REG.read_bytes()).hexdigest(),
+    "games":[accepted]}).encode("utf8")
+   output.write_bytes(prior)
+   discovery={"teamDirectory":[],"candidates":[],"lastMaterialChangeToronto":"2026-11-19"}
+   with patch("collect_leagueos_settled_delta_v23.OUT",output), \
+     patch("collect_leagueos_settled_delta_v23.load_discovery",return_value=discovery), \
+     patch("collect_leagueos_settled_delta_v23.day_check",side_effect=observe), \
+     patch.object(sys,"argv",["collect","--asof","2026-11-19"]),redirect_stdout(io.StringIO()):
+    with self.assertRaisesRegex(ValueError,r"Previously verified score changed: \(568, 127990\)"):
+     main()
+    self.assertEqual(output.read_bytes(),prior)
+    # Once both sources agree with the accepted score, only the complete date advances.
+    observed_away_goals=2
+    main()
+   games=json.loads(output.read_bytes())["games"]
+   self.assertEqual([g for g in games if g["date"]=="2026-11-17"],[accepted])
+   next_day={g["game_id"] for g in json.loads(REG.read_bytes())["fixtures"]
+    if g["date"]=="2026-11-18" and g["status"]=="FUTURE_RECIPROCAL_FIXTURE"}
+   self.assertTrue(next_day)
+   self.assertEqual({g["gameId"] for g in games if g["date"]=="2026-11-18"},next_day)
  def test_before_season_future_games_daily_gate_is_a_noop(self):
   self.assertTrue(REG.exists())
   with patch.object(sys,"argv",["collect","--asof","2026-09-01","--max-workers","4"]):

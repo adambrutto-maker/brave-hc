@@ -155,15 +155,17 @@ def main():
  for e in evaluated:by_day.setdefault(e["fixture"]["date"],[]).append(e)
  newly=[]
  for day,events in sorted(by_day.items()):
-  # Never publish partial result updates from the same scheduled league night.
-  if any(x["state"]!="VERIFIED" for x in events):continue
+  date_complete=all(e["state"]=="VERIFIED" for e in events)
   for e in events:
+   if e["state"]!="VERIFIED":continue
    v=e["evidence"];key=(v["leagueId"],v["gameId"])
-   v["sourceOrigin"]=e["fixture"].get("origin","CANONICAL_V4")
    if key in old:
+    # A held fixture on this date cannot hide a correction to an accepted final.
     for field in ("date","homeGoals","awayGoals","homeTeamId","awayTeamId"):
      need(old[key][field]==v[field],"Previously verified score changed: "+str(key))
-   else:newly.append(v)
+   elif date_complete:
+    v["sourceOrigin"]=e["fixture"].get("origin","CANONICAL_V4")
+    newly.append(v)
  if not newly:
   print(json.dumps({"state":"WAITING_FOR_NEW_SETTLED_SOURCE",
    "asOfToronto":today,"dueFixtures":len(due),"completeDates":[day for day,es in by_day.items()
