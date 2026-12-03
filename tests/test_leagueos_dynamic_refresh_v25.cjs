@@ -371,3 +371,101 @@ test("competition panel accepts a verified countdown to zero and rejects incompl
   const l=countdown(2);mutate(l);assert.throws(()=>check(l),/fixture/i);
  }
 });
+
+async function mountedGroupCards(forecast, lifecycle) {
+ const panel = {isConnected: true, innerHTML: ""};
+ const ctx = {
+  window: {}, localStorage: {getItem: () => null},
+  document: {addEventListener() {}, querySelector: selector =>
+   selector === "#leagueos-v25-competition-studio" ? panel : null},
+  fetch: async url => {
+   const file = path.basename(url);
+   const data = file === "leagueos-roster-player-projections-v25.json" ? forecast
+    : file === "leagueos-division-lifecycle-v25.json" ? lifecycle : read(file);
+   return {ok: true, status: 200, json: async () => data};
+  }
+ };
+ require("node:vm").runInNewContext(fs.readFileSync(path.join(W, "leagueos-competition-studio-v25.js"), "utf8"), ctx);
+ ctx.window.LeagueOSCompetitionV25.mount("league-division-plan");
+ await new Promise(resolve => setImmediate(resolve));
+ const cards = [...panel.innerHTML.matchAll(/<article class="v25-group-card[^"]*">([\s\S]*?)<\/article>/g)]
+  .map(match => match[1]);
+ const groups = lifecycle.nights.flatMap(night => night.proposedGroups.map(group => ({night, group})));
+ assert.equal(cards.length, groups.length, "Missing rendered group cards");
+ return new Map(groups.map(({night, group}) => {
+  const card = cards.find(html => group.teamIds.every(id => {
+   const name = forecast.teams.find(team => team.leagueId === night.leagueId && team.teamId === id).teamName;
+   const escaped = name.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;").replaceAll("'", "&#39;");
+   return html.includes("<b>" + escaped + "</b>");
+  }));
+  assert.ok(card, "Missing members for " + group.id);
+  const badge = card.match(/class="v25-group-top"><span>([^<]+)<\/span>/);
+  assert.ok(badge, "Missing placement decision for " + group.id);
+  return [group.id, {badge: badge[1], pairingHold: card.includes("Pairing hold")}];
+ }));
+}
+
+test("commissioner cards show each published placement review and each independent pairing hold", async () => {
+ const cards = await mountedGroupCards(a, b);
+ for (const night of b.nights) {
+  for (const group of night.proposedGroups) {
+   const pool = a.experimentalDivisionGroups.find(p => p.poolKey === group.poolKey);
+   const source = pool.groups.find(g => g.groupKey === group.id);
+   assert.deepEqual(new Set(source.sourceTeamIds), new Set(group.teamIds), group.id);
+   const band = /Band ([A-D])/.exec(group.band);
+   const expected = pool.status === "SOURCE_HOLD_KEEP_CURRENT" ? "PLACEMENT HOLD"
+    : band ? "PROVISIONAL " + band[1] : "RESEARCH GROUP";
+   assert.equal(cards.get(group.id).badge, expected, group.id);
+   assert.equal(cards.get(group.id).pairingHold, b.schedulingHolds.some(h => h.groupId === group.id), group.id);
+  }
+ }
+});
+
+test("groups with identical names keep separate placement and pairing decisions", async () => {
+ const pools = structuredClone(a.experimentalDivisionGroups);
+ const [first, second] = pools.filter(p => p.status === "EXPERIMENTAL_ROSTER_AWARE_RESEARCH");
+ const heldId = first.groups[0].groupKey, pairingOnlyId = second.groups[0].groupKey;
+ first.status = "SOURCE_HOLD_KEEP_CURRENT";
+ second.groups[0].sourceTeamIds.reverse(); // Membership is a set, independent of the order in the file.
+ const life = structuredClone(b);
+ for (const n of life.nights) for (const g of n.proposedGroups) g.name = "Same display name";
+ for (const fixture of life.scheduleImpact) {
+  if (fixture.hypotheticalNewGroupHome !== null) fixture.hypotheticalNewGroupHome = "Same display name";
+  if (fixture.hypotheticalNewGroupAway !== null) fixture.hypotheticalNewGroupAway = "Same display name";
+ }
+ life.schedulingHolds = [{groupId: pairingOnlyId, night: second.night,
+  teamCount: second.groups[0].sourceTeamIds.length, reason: "SOURCE_FRAGMENT_NOT_A_PLAYABLE_APPROVED_DIVISION"}];
+ const cards = await mountedGroupCards({...a, experimentalDivisionGroups: pools}, life);
+ assert.deepEqual(cards.get(heldId), {badge: "PLACEMENT HOLD", pairingHold: false});
+ assert.match(cards.get(pairingOnlyId).badge, /^PROVISIONAL [A-D]$|^RESEARCH GROUP$/);
+ assert.equal(cards.get(pairingOnlyId).pairingHold, true);
+});
+
+test("legacy, ambiguous and mismatched placement evidence leaves the affected decision unverified", async () => {
+ const legacy = {...a};
+ delete legacy.experimentalDivisionGroups;
+ for (const card of (await mountedGroupCards(legacy, b)).values()) assert.equal(card.badge, "PLACEMENT UNVERIFIED");
+ const mutations = [
+  (pool, pools) => pools.push({...pool}),
+  pool => pool.groups.push({...pool.groups[0]}),
+  pool => { pool.groups[0].sourceTeamIds[0] = -1; },
+  pool => { pool.groups[0].sourceTeamIds.push(pool.groups[0].sourceTeamIds[0]); },
+  pool => { pool.groups[0].name = "Wrong band"; },
+  pool => { pool.poolKey += "-different"; },
+  pool => { pool.groups[0].groupKey += "-different"; },
+  pool => { pool.component += 1; },
+  pool => { pool.leagueId += 1; },
+  pool => { pool.program += " different"; },
+  pool => { pool.night = "Another night"; },
+  pool => { pool.status = "UNRECOGNIZED_STATUS"; }
+ ];
+ for (const mutate of mutations) {
+  const pools = structuredClone(a.experimentalDivisionGroups);
+  const pool = pools.find(p => p.status === "EXPERIMENTAL_ROSTER_AWARE_RESEARCH");
+  const groupId = pool.groups[0].groupKey;
+  mutate(pool, pools);
+  const cards = await mountedGroupCards({...a, experimentalDivisionGroups: pools}, b);
+  assert.equal(cards.get(groupId).badge, "PLACEMENT UNVERIFIED", groupId);
+ }
+});
