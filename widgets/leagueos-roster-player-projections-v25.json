@@ -1,6 +1,6 @@
 {
   "schema": "bruttech-leagueos-roster-player-projections/v25",
-  "snapshotUtc": "2026-12-03T04:11:45.722Z",
+  "snapshotUtc": "2026-12-03T16:07:02.408Z",
   "status": "PUBLIC_DERIVED_PROJECTION_RESEARCH_NOT_OFFICIAL_STATISTICS",
   "projectionSeason": "Winter 2026/27",
   "projectionRegularWeeks": 24,
@@ -20,7 +20,7 @@
     "historicalPriorBaselineRosterSHA256": "e52b7807766ac0adb8a583d499cf31afefc38223238bdf9417d24ac0a8458843",
     "historicalArchiveSourceSHA256": "4ba0a8f004533ae0b073e7618387d9012bfa2fc95c093c8dc3bb0ad34bdc6fa8",
     "exactSourceSHA256": {
-      "model": "8ede9e57002c2dd571b7931c8e451ac3dd5904f42baf426165d63c0dafbf96e4",
+      "model": "1f7f6777bdb36ad3d127c99e2787474d4cdab5018172ac077a14db68c6ac5a68",
       "prior": "583daa060bb3d53e0df3fc10624f21259d9cb47d7ce13ba0ec6b590cca46ac3c",
       "roster": "bdf743300cf8add9f40eb603cdb1fa8fd534239e86451bab469b422127dcc034",
       "registry": "39d38f799c8d8c89c642306181e35c5efbb3f7f5da4d737c5445b7f8ca45c658",
