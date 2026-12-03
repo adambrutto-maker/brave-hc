@@ -1,0 +1,93 @@
+name: Verify Pages build and Game Centre delivery
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/actions/build-pages-site/**'
+      - '.github/pages-build-check/**'
+      - '.github/game-centre-delivery/**'
+      - '.github/workflows/pages.yml'
+      - '.github/workflows/brave-record-source-refresh.yml'
+      - '.github/workflows/game-centre-feed-delivery.yml'
+      - '.github/workflows/pages-site-integration-review.yml'
+
+permissions:
+  contents: read
+  pages: read
+
+jobs:
+  game-centre:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Test feed verification and recovery decisions
+        run: python3 -B -m unittest discover -s .github/game-centre-delivery -p 'test_*.py' -v
+      - name: Verify the two public Game Centre files against current main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/game-centre-delivery/check.py verify
+
+  compare:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        source: [published-release, candidate]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Build candidate with the original branch publisher recipe
+        if: matrix.source == 'candidate'
+        uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697
+        with:
+          source: .
+          destination: ./_site
+          future: false
+          build_revision: ${{ github.event.pull_request.head.sha }}
+
+      - name: Archive the independent reference outside the checkout
+        if: matrix.source == 'candidate'
+        shell: bash
+        run: |
+          set -euo pipefail
+          mv _site "$RUNNER_TEMP/branch-site"
+          tar --dereference --hard-dereference --directory "$RUNNER_TEMP/branch-site" \
+            --exclude=.git --exclude=.github --exclude=".[^/]*" -cf "$RUNNER_TEMP/branch.tar" .
+
+      - name: Build with the same action used by both production publishers
+        id: site
+        uses: ./.github/actions/build-pages-site
+        with:
+          revision: ${{ matrix.source == 'published-release' && 'ef82666a9dc6e498c838cfd2ff39f8aba2a35e62' || github.event.pull_request.head.sha }}
+
+      - name: Verify all packaged paths and file contents
+        shell: bash
+        env:
+          SITE_PATH: ${{ steps.site.outputs.site_path }}
+          SOURCE_CASE: ${{ matrix.source }}
+        run: |
+          set -euo pipefail
+          tar --dereference --hard-dereference --directory "$SITE_PATH" \
+            --exclude=.git --exclude=.github --exclude=".[^/]*" -cf "$RUNNER_TEMP/site.tar" .
+          if [[ "$SOURCE_CASE" == published-release ]]; then
+            python3 .github/pages-build-check/compare.py "$RUNNER_TEMP/site.tar" \
+              --digest 047746991b32fe458d06e1a964a688d89013c1718fb495566767f3221509dc09
+          else
+            python3 .github/pages-build-check/compare.py "$RUNNER_TEMP/site.tar" \
+              --reference "$RUNNER_TEMP/branch.tar"
+          fi

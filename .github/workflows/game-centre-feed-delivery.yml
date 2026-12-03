@@ -1,0 +1,53 @@
+name: Verify Game Centre feed delivery
+
+on:
+  workflow_run:
+    workflows: ['Brave H.C. SVHL schedule reconciliation', 'Confirm Brave H.C. Goaltender', 'Save Brave H.C. goalie request']
+    types: [completed]
+    branches: [main]
+
+permissions: {}
+
+# Coalesce successful producers. A waiting check always reads the newest main.
+concurrency:
+  group: game-centre-feeds-${{ github.event.workflow_run.head_repository.id }}-${{ github.event.workflow_run.conclusion }}
+  cancel-in-progress: false
+
+jobs:
+  inspect:
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.head_branch == 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      repair: ${{ steps.compare.outputs.repair }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: refs/heads/main
+          persist-credentials: false
+      - name: Compare both Game Centre feeds with current main
+        id: compare
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/game-centre-delivery/check.py inspect
+
+  recover:
+    needs: inspect
+    if: needs.inspect.outputs.repair == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: refs/heads/main
+          persist-credentials: false
+      - name: Recheck active publication and verify delivery after any recovery
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/game-centre-delivery/check.py recover
