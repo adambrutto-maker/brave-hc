@@ -37,5 +37,28 @@
       "htoSourceSHA256": "7b4c2ae4846250b0bad5be782625fa5f1ae46318788cac5cd901343e867f55d4"
     }
   ],
-  "notice": "These links validate two individual 2026/27 Braves games between official SVHL and HTO records. Earlier franchise history remains unmerged."
+  "notice": "These links validate two individual 2026/27 Braves games between official SVHL and HTO records. Earlier franchise history remains unmerged.",
+  "sugoReviewedGames": [
+    {
+      "htoGameId": 3369564,
+      "svhlGameId": 127783,
+      "date": "2026-10-04",
+      "opponent": "Sugo Sundays",
+      "bravesGoals": 2,
+      "opponentGoals": 3,
+      "htoSource": "https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&sportsHQ=BRAVESHOCKEY&gameID=3369564&p=boxscore",
+      "svhlSource": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=570&gameid=127783&page_type=Adult"
+    },
+    {
+      "htoGameId": 3375685,
+      "svhlGameId": 128098,
+      "date": "2026-11-15",
+      "opponent": "Sugo Sundays",
+      "bravesGoals": 4,
+      "opponentGoals": 6,
+      "htoSource": "https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&sportsHQ=BRAVESHOCKEY&gameID=3375685&p=boxscore",
+      "svhlSource": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=570&gameid=128098&page_type=Adult"
+    }
+  ],
+  "sugoSourcesObservedAtUTC": "2026-12-03T13:28:41+00:00"
 }

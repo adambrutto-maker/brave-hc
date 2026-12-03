@@ -3,7 +3,8 @@
 The Sports Village league team strings are fixture/standings aliases, not
 authoritative identities. This adapter preserves exact source game rows and
 only joins historically corroborated orthographic variants (Mohawks), while
-linking Michelob Morts to the *one certified 2026/27* Sugo game.
+preserving the earlier Michelob Morts observation and the separately reviewed
+current-season Sugo Sundays games.
 
 Never rewrites workbook, standings source, HTO game sheet or original ledger.
 """
@@ -17,6 +18,7 @@ from zipfile import ZipFile
 import json,os,sys
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from build_dynamic_exact_opponent_feed import build as build_exact, load, stats, Hold, require, SourceHold, MASTER_SHA
+from reviewed_sugo_games import EARLIER_HTO_LABEL, REVIEWED_GAMES, valid_sugo_proof
 
 N="{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
 AUDITED={
@@ -80,34 +82,49 @@ def certify_proof(proof,scores):
             "SOURCE_PROOF_TWO_GAMES_NOT_UNIQUE")
     source={g["htoGameId"]:g for g in scores["games"]}
     require(len(source)==len(scores["games"]),"HTO_COMPLETED_GAME_ID_DUPLICATED")
+    certified={}
     for row in rows:
-        cfg=AUDITED[row["divisionName"]]
+        name=row["divisionName"]
+        cfg=AUDITED[name]
         gid=cfg["proofGameId"]
         game=source.get(gid)
+        hto_name=cfg["htoExact"]
+        if name=="Sugo Sundays" and game and game.get("opponentExact")==name:
+            require(valid_sugo_proof(proof),"REVIEWED_SUGO_GAME_PROOF_MISSING_OR_CHANGED")
+            hto_name=name
+            certified[name]={**row,"sugoReviewedGames":list(REVIEWED_GAMES)}
+        else:
+            certified[name]=row
         require(game and row.get("scope")=="THIS_COMPLETED_GAME_ONLY" and
                 row.get("historicalFranchiseMergeAuthorized") is False and
                 row.get("htogameId")==gid and row.get("htoRecordedOpponent")==cfg["htoExact"] and
                 row.get("date")==cfg["date"] and row.get("bravesGoals")==cfg["gf"] and
                 row.get("opponentGoals")==cfg["ga"] and
                 (game["opponentExact"],game["date"],game["gf"],game["ga"])==
-                (cfg["htoExact"],cfg["date"],cfg["gf"],cfg["ga"]) and
+                (hto_name,cfg["date"],cfg["gf"],cfg["ga"]) and
                 game["result"]=="L","HTO_SVHL_SAME_GAME_EVIDENCE_CHANGED_"+cfg["canonicalName"])
         require(row.get("svhlSource","").startswith("https://leagues.sportsvillage.ca/TeamInfo.aspx?") and
                 row.get("htoSource","").startswith("https://www.htosports.com/teams/default.asp?"),
                 "HTO_SVHL_CANONICAL_LINK_MISSING")
-    return {r["divisionName"]:r for r in rows}
+    return certified
 def merge_opponent(cfg,history,now,proof):
+    name=next(k for k,v in AUDITED.items() if v is cfg)
+    reviewed=name=="Sugo Sundays" and proof.get("sugoReviewedGames")==list(REVIEWED_GAMES)
+    hto_name=name if reviewed else cfg["htoExact"]
     historical=[g for g in history if g["name"]==cfg["historicalExact"]] if cfg["historicalExact"] else []
-    current=[g for g in now if g["name"]==cfg["htoExact"]]
+    current=[g for g in now if g["name"]==hto_name]
+    if reviewed:
+        expected=[("HTO:"+str(g["htoGameId"]),g["date"],g["bravesGoals"],g["opponentGoals"],"L")
+                  for g in REVIEWED_GAMES]
+        observed=[(g["key"],g["date"],g["bravesGF"],g["bravesGA"],g["result"]) for g in current]
+        require(sorted(observed)==sorted(expected),"REVIEWED_SUGO_SCORE_HISTORY_CHANGED")
     # The first game establishes the cross-system alias. After admission,
     # HTO itself is primary for identity: additional OFFICIAL HTO boxscores
     # under the SAME canonical HTO name need no repeat SVHL punctuation proof.
     # The upstream operational and private ledger gates still require unique
     # game IDs, original Master calendar dates and HTO Stats/game parity.
-    known_alias={cfg["canonicalName"],cfg["historicalExact"],
-                 next(k for k,v in AUDITED.items() if v is cfg)}
-    divergent=[g for g in now if g["name"] in known_alias
-               and g["name"]!=cfg["htoExact"]]
+    known_alias={name,cfg["canonicalName"],cfg["historicalExact"]}
+    divergent=[g for g in now if g["name"] in known_alias and g["name"]!=hto_name]
     require(not divergent,"NEW_HTO_OPPONENT_NAME_CHANGE_NEEDS_SOURCE_REVIEW_"+cfg["canonicalName"])
     require(any(g["key"]=="HTO:"+str(cfg["proofGameId"]) for g in current),
             "ORIGINAL_CROSS_SYSTEM_GAME_PROOF_MISSING_"+cfg["canonicalName"])
@@ -129,11 +146,10 @@ def merge_opponent(cfg,history,now,proof):
     playoffs=stats([g for g in games if g["type"]=="Playoffs"])
     last=[{"date":g["date"],"result":g["result"],"gf":g["bravesGF"],"ga":g["bravesGA"]}
           for g in games[-5:]]
-    return {"name":next(k for k,v in AUDITED.items() if v is cfg),
-            "canonicalName":cfg["canonicalName"],
-            "leagueDisplayAlias":next(k for k,v in AUDITED.items() if v is cfg),
-            "sourceNames":{"workbook":cfg["historicalExact"],
-                           "hto":cfg["htoExact"]},
+    entry={"name":name,
+            "canonicalName":name if reviewed else cfg["canonicalName"],
+            "leagueDisplayAlias":name,
+            "sourceNames":{"workbook":cfg["historicalExact"],"hto":hto_name},
             "verification":cfg["verification"],"identityScope":cfg["historyScope"],
             "regularSeason":rs,"allTime":alltime,"playoffs":playoffs,
             "lastFive":last,"sourceHTOGames":len(current),
@@ -145,6 +161,10 @@ def merge_opponent(cfg,history,now,proof):
                       ("One source-verified current game only. No older Sugo/Michelob franchise history is asserted."
                        if len(current)==1 else
                        str(len(current))+" source-verified current-season HTO games only. No older Sugo/Michelob franchise history is asserted."))}
+    if reviewed:
+        entry["reviewedGameIds"]=[g["htoGameId"] for g in REVIEWED_GAMES]
+        entry["earlierHtoLabel"]=dict(EARLIER_HTO_LABEL)
+    return entry
 def build(master,scores,official_stats,prior_four,league,proof,book):
     baseline=build_exact(master,scores,official_stats,prior_four,league)
     editorial=workbook_editorial_verified(book)

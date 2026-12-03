@@ -13,6 +13,8 @@ from datetime import datetime,timezone,timedelta
 from pathlib import Path
 from urllib.parse import parse_qs,urlparse
 import json,re,sys
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from reviewed_sugo_games import is_reviewed_sugo_entry, valid_sugo_proof
 
 LEAGUE="Braves HC"
 CANONICAL="Brave H.C."
@@ -48,7 +50,99 @@ def source_url_is(url,kind,gid=None):
     return (u.scheme=="https" and u.hostname=="www.htosports.com"
             and u.path=="/teams/default.asp" and q.get("u")==["BRAVESHOCKEY"]
             and q.get("p")==["boxscore"] and q.get("gameID")==[str(gid)])
-def validate(standings,opponents,proof,html,js,now=None,check_fresh=False):
+def load_other_way_evidence(widgets,feed):
+    if feed["coverage"]["currentSeasonGames"]<7:
+        return None
+    return (load(widgets/"hockeyos-hto-games-v21.json"),
+            load(widgets/"leagueos-source-qualified-current-fixtures-v4.json"))
+
+def other_way_meetings(evidence):
+    require(evidence is not None,"OTHER_WAY_INDEPENDENT_SOURCES_REQUIRED")
+    hto,league=evidence
+    require(hto.get("schema")=="bruttech-hockeyos-hto-games/v21" and hto.get("team")==CANONICAL and
+            hto.get("season")=="Winter 2026/2027" and hto.get("sourceReadOnly") is True and
+            hto.get("officialRecordEdited") is False and league.get("schema")=="bruttech-svhl-current-fixture-window/v4",
+            "OTHER_WAY_SOURCE_SCOPE_INVALID")
+    fixtures={}
+    league_ids=[f.get("game_id") for f in league["fixtures"] if f.get("league_id")==570]
+    clubs={"Other Way":13704,LEAGUE:13679}
+    for f in league["fixtures"]:
+        if (f.get("league_id")!=570 or {f.get("home"),f.get("away")}!=set(clubs) or
+                f.get("status")!="COMPLETED_SOURCE_VERIFIED"):
+            continue
+        gid=f["game_id"]
+        key=(f["date"],f["time"])
+        require(type(gid) is int and gid>0 and league_ids.count(gid)==1 and key not in fixtures and
+                f.get("reciprocal") is True and f.get("source_count")==2 and
+                f.get("home_team_id")==clubs[f["home"]] and f.get("away_team_id")==clubs[f["away"]] and
+                f.get("official_game_url")==f"https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=570&gameid={gid}&page_type=Adult",
+                "OTHER_WAY_LEAGUE_GAME_NOT_QUALIFIED")
+        fixtures[key]=f
+    cards=[g for g in hto["games"] if g.get("opponent")=="Other Way" and g.get("status")=="COMPLETED_HTO_BOX_SCORE"]
+    hto_ids=[g.get("htoGameId") for g in hto["games"]]
+    meetings=[]
+    first_found=False
+    for g in sorted(cards,key=lambda row:(row["date"],row["timeLocal"])):
+        gid=g["htoGameId"]
+        key=(g["date"],g["timeLocal"])
+        f=fixtures.pop(key,None)
+        require(f is not None and isinstance(gid,str) and re.fullmatch(r"[1-9]\d*",gid) and
+                hto_ids.count(gid)==1 and source_url_is(g.get("sourceUrl"),"hto",gid) and
+                g.get("club")==CANONICAL and g.get("season")==hto["season"] and g.get("gameType")=="REGULAR SEASON",
+                "OTHER_WAY_HTO_GAME_NOT_QUALIFIED")
+        date=datetime.strptime(g["date"],"%Y-%m-%d").date()
+        require(date<=datetime.fromisoformat(hto["sourceCapturedAt"]).date() and
+                date<=datetime.strptime(league["captured_date"],"%Y-%m-%d").date(),
+                "OTHER_WAY_FUTURE_SOURCE_CLAIM")
+        home=f["home"]==LEAGUE
+        details="Other Way vs. Brave H.C." if home else "Brave H.C. vs. Other Way"
+        score=g["score"]
+        gf,ga=score["club"],score["opponent"]
+        source_scores=f["scores"]
+        expected=(source_scores["home"],source_scores["away"]) if home else (source_scores["away"],source_scores["home"])
+        periods=(score.get("clubPeriods"),score.get("opponentPeriods"))
+        require(all(isinstance(values,list) and values and
+                    all(type(v) is int and v>=0 for v in values) for values in periods) and
+                len(periods[0])==len(periods[1]) and g.get("sourceDetails")==details and
+                all(type(v) is int and v>=0 for v in (gf,ga,*expected)) and (gf,ga)==expected and
+                (gf or ga) and score.get("periodSumMatchesFinal") is True and
+                sum(score["clubPeriods"])==gf and sum(score["opponentPeriods"])==ga,
+                "OTHER_WAY_SCORE_OR_HOME_AWAY_CONFLICT")
+        result="W" if gf>ga else "L" if gf<ga else "T"
+        require(g.get("result")==result,"OTHER_WAY_HTO_RESULT_CONFLICT")
+        if gid=="3375684" or f["game_id"]==127954 or key==("2026-11-08","21:15"):
+            require(not meetings and (gid,f["game_id"],key,home,gf,ga)==("3375684",127954,("2026-11-08","21:15"),True,5,6),
+                    "OTHER_WAY_FIRST_MEETING_SOURCE_DRIFT")
+            first_found=True
+        meetings.append({"date":g["date"],"result":result,"gf":gf,"ga":ga})
+    require(first_found and meetings[0]["date"]=="2026-11-08" and not fixtures,
+            "OTHER_WAY_MATCHUP_MISSING_OR_AMBIGUOUS")
+    return meetings
+
+def validate_other_way(entries,current_games,evidence):
+    entry=next((row for row in entries if row.get("name")=="Other Way"),None)
+    # Nov 8 was the seventh completed HTO game. Earlier feeds had zero exact meetings.
+    if current_games<7:
+        if entry is not None:
+            require(entry.get("verification")=="NO_EXACT_HISTORY" and entry.get("sourceHTOGames",0)==0 and
+                    not any(k in entry for k in ("regularSeason","allTime","playoffs","lastFive","canonicalName")),
+                    "NO_HISTORY_MUST_NOT_BECOME_ZERO_GAME_RECORD")
+        return
+    require(entry is not None and entry.get("verification")=="VERIFIED_EXACT_NAME" and
+            entry.get("identityScope")=="EXACT_NAME_ONLY_NO_UNREVIEWED_ALIASES" and
+            not any(k in entry for k in ("canonicalName","leagueDisplayAlias","sourceNames","historicalWorkbookReport")),
+            "OTHER_WAY_EXACT_NAME_REQUIRED")
+    games=other_way_meetings(evidence)
+    require(type(entry.get("sourceHTOGames")) is int and entry["sourceHTOGames"]==len(games)<=current_games,
+            "OTHER_WAY_GAME_COUNT_CONFLICT")
+    regular={"gp":len(games),"w":sum(g["result"]=="W" for g in games),
+             "l":sum(g["result"]=="L" for g in games),"t":sum(g["result"]=="T" for g in games),
+             "gf":sum(g["gf"] for g in games),"ga":sum(g["ga"] for g in games)}
+    for field,expected in (("allTime",regular),("regularSeason",regular),("playoffs",dict.fromkeys(regular,0))):
+        require(total(entry.get(field),"OTHER_WAY_"+field)==expected,"OTHER_WAY_VERIFIED_TOTALS_CHANGED")
+    require(entry.get("lastFive")==games[-5:],"OTHER_WAY_RECENT_MEETINGS_CHANGED")
+
+def validate(standings,opponents,proof,html,js,now=None,check_fresh=False,other_way_evidence=None):
     now=now or datetime.now(timezone.utc)
     require(standings.get("schema")=="brave-hc-svhl-standings/v1" and
             standings.get("division")=="Cristillo" and standings.get("team")==LEAGUE,
@@ -123,12 +217,12 @@ def validate(standings,opponents,proof,html,js,now=None,check_fresh=False):
         if m.get("sourceHTOGames")==0:
             require(m["allTime"]==MAPLEWOLVES_HISTORICAL,
                     "MAPLEWOLVES_ORIGINAL_WORKBOOK_RESULTS_CHANGED")
-    if "Other Way" in identities:
-        remaining=identities["Other Way"]
-        require(remaining.get("verification")=="NO_EXACT_HISTORY" and
-                not any(k in remaining for k in ("regularSeason","allTime","playoffs","lastFive")),
-                "NO_HISTORY_MUST_NOT_BECOME_ZERO_GAME_RECORD")
+    validate_other_way(entries,coverage["currentSeasonGames"],other_way_evidence)
+    sugo_entry = identities.get("Sugo Sundays", {})
+    reviewed_sugo = sugo_entry.get("canonicalName") == "Sugo Sundays" or "reviewedGameIds" in sugo_entry
     for name,(canonical,status) in EXPECTED.items():
+        if reviewed_sugo and name=="Sugo Sundays":
+            canonical="Sugo Sundays"
         require(name in identities,"APPROVED_CANONICAL_IDENTITY_MISSING_"+name)
         e=identities[name]
         require(e.get("canonicalName")==canonical and
@@ -186,8 +280,8 @@ def validate(standings,opponents,proof,html,js,now=None,check_fresh=False):
     require(len(pairs)==2 and {g.get("divisionName") for g in pairs}==set(EXPECTED),
             "OFFICIAL_GAME_PROOF_SET_CHANGED")
     for g in pairs:
-        e=identities[g["divisionName"]]
-        require(g.get("htoRecordedOpponent")==e["canonicalName"] and
+        recorded_name = EXPECTED[g["divisionName"]][0]
+        require(g.get("htoRecordedOpponent")==recorded_name and
                 g.get("scope")=="THIS_COMPLETED_GAME_ONLY" and
                 g.get("historicalFranchiseMergeAuthorized") is False and
                 (g["htogameId"],g["date"],g["bravesGoals"],g["opponentGoals"])==
@@ -195,6 +289,10 @@ def validate(standings,opponents,proof,html,js,now=None,check_fresh=False):
                  else (3369564,"2026-10-04",2,3)) and
                 g.get("result")=="L",
                 "HTO_SVHL_ONE_GAME_PROOF_DRIFT")
+    if reviewed_sugo or "sugoReviewedGames" in proof:
+        require(valid_sugo_proof(proof), "REVIEWED_SUGO_GAME_PROOF_INVALID")
+    if reviewed_sugo:
+        require(is_reviewed_sugo_entry(sugo), "REVIEWED_SUGO_GAME_EVIDENCE_INVALID")
     require(re.search(r'src=["\'][^"\']*home-premium\.js\?v=[0-9][\w.-]+["\']',html) and
             'home-premium.css?v=20261026-readability' in html,
             "HTML_JS_CSS_RELEASE_VERSION_NOT_PINNED")
@@ -214,8 +312,9 @@ def validate(standings,opponents,proof,html,js,now=None,check_fresh=False):
             "seasonOpponentArchives":len(archived),
             "mohawksAllTimeGames":moh["allTime"]["gp"],
             "mohawksSourceHTOGames":moh["sourceHTOGames"],
-            "michelobCurrentGames":sugo["allTime"]["gp"],
-            "unmatchedOpponents":["Other Way"],"franchiseHistoryNotInvented":True}
+            "michelobCurrentGames":0 if reviewed_sugo else sugo["allTime"]["gp"],
+            "sugoCurrentGames":sugo["allTime"]["gp"] if reviewed_sugo else 0,
+            "unmatchedOpponents":[e["name"] for e in entries if e.get("verification")=="NO_EXACT_HISTORY"],"franchiseHistoryNotInvented":True}
 def main():
     p=ArgumentParser()
     p.add_argument("--widgets",default=str(Path(__file__).resolve().parents[1]/"widgets"))
@@ -223,11 +322,13 @@ def main():
     opt=p.parse_args()
     root=Path(opt.widgets)
     try:
-        result=validate(load(root/"standings.json"),load(root/"opponent-intelligence.json"),
+        opponents=load(root/"opponent-intelligence.json")
+        result=validate(load(root/"standings.json"),opponents,
             load(root/"current-opponent-identity-bridges.json"),
             (root/"home-panels.html").read_text(encoding="utf8"),
             (root/"home-premium.js").read_text(encoding="utf8"),
-            check_fresh=opt.check_fresh)
+            check_fresh=opt.check_fresh,
+            other_way_evidence=load_other_way_evidence(root,opponents))
         print(json.dumps(result));return 0
     except (IdentityHold,KeyError,TypeError,ValueError,OSError) as e:
         print(json.dumps({"status":"HOLD","reason":str(e),
