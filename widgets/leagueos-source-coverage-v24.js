@@ -11,6 +11,7 @@ const clock=s=>typeof s==="string"&&/^\d\d:\d\d$/.test(s)?
   (Number(s.slice(0,2))%12||12)+":"+s.slice(3)+(Number(s.slice(0,2))>=12?" PM":" AM"):"Time held";
 const allowed=new Set(["NEW_FUTURE_RECIPROCAL","NEW_RECIPROCAL_SETTLED",
  "NEW_PAST_ZERO_ZERO_HOLD","NEW_SAME_DAY_SCORE_HOLD","SOURCE_MISSING_REVIEW_HOLD"]);
+const validId=id=>Number.isSafeInteger(id)&&id>0;
 const safeHref=c=>{
  const expected="https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid="+c.league_id+
   "&gameid="+c.game_id+"&page_type=Adult";
@@ -54,15 +55,15 @@ function validate(d,h){
  }
  for(const f of d.candidates){
   const key=f.league_id+":"+f.game_id,done=f.status==="NEW_RECIPROCAL_SETTLED";
-  if(keys.has(key)||!allowed.has(f.status)||!NIGHTS.includes(f.night)||
+  if(!validId(f.league_id)||!validId(f.game_id)||keys.has(key)||!allowed.has(f.status)||!NIGHTS.includes(f.night)||
    !/^\d{4}-\d{2}-\d{2}$/.test(f.date||"")||
    f.officialWriteAllowed!==false||f.reciprocal!==true||f.sourceCount!==2||
    f.statusEvidence!=="EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY"||
    !safeHref(f)||f.home_team_id===f.away_team_id||
    !members.has(f.league_id+":"+f.home_team_id)||
    !members.has(f.league_id+":"+f.away_team_id)||
-   (done&&(!Number.isInteger(f.homeGoals)||!Number.isInteger(f.awayGoals)||
-     f.homeGoals+f.awayGoals<=0))||
+   (done&&(!Number.isSafeInteger(f.homeGoals)||!Number.isSafeInteger(f.awayGoals)||
+     f.homeGoals<0||f.awayGoals<0||f.homeGoals+f.awayGoals===0))||
    (!done&&(f.homeGoals!==null||f.awayGoals!==null)))
     throw Error("Discovered source game ID, teams or result not verified");
   keys.add(key);
@@ -81,7 +82,39 @@ function load(){
   .catch(e=>{promise=null;evidence=null;history=null;throw e});
  return promise;
 }
+function ratingDecisions(model){
+ const review=model?.settlementReview;
+ if(!Array.isArray(review?.appliedGameKeys)||!Array.isArray(review.heldGames)||
+    review.appliedGameKeys.length!==model.appliedNewSettledGames||
+    review.heldGames.length!==model.heldNewSettledGames||
+    model.appliedNewSettledGames+model.heldNewSettledGames!==model.verifiedNewSettledGames)return null;
+ const decisions=new Map();
+ for(const key of review.appliedGameKeys){
+  if(typeof key!=="string")return null;
+  const [leagueId,gameId]=key.split(":").map(Number);
+  if(!validId(leagueId)||!validId(gameId)||key!==leagueId+":"+gameId||decisions.has(key))return null;
+  decisions.set(key,"Used for ratings");
+ }
+ for(const game of review.heldGames){
+  if(!validId(game?.leagueId)||!validId(game.gameId))return null;
+  const key=game.leagueId+":"+game.gameId;
+  if(decisions.has(key))return null;
+  decisions.set(key,"Excluded from ratings");
+ }
+ return decisions;
+}
+const sourceLabels={
+ NEW_FUTURE_RECIPROCAL:"Scheduled",NEW_PAST_ZERO_ZERO_HOLD:"Awaiting final score",
+ NEW_SAME_DAY_SCORE_HOLD:"Game-day score under review",SOURCE_MISSING_REVIEW_HOLD:"Source listing under review"
+};
+function fixtureStatus(game,decisions){
+ if(game.status!=="NEW_RECIPROCAL_SETTLED")return sourceLabels[game.status];
+ const key=game.league_id+":"+game.game_id;
+ const rating=decisions?(decisions.get(key)||"Awaiting rating update"):"Rating status unavailable";
+ return "Final posted · "+game.homeGoals+"–"+game.awayGoals+"<br><small>"+rating+"</small>";
+}
 function fixtureRows(d){
+ const decisions=ratingDecisions(window.LeagueOSDivisionV23?._test?.getSource?.());
  const directory=new Map(d.teamDirectory.map(x=>[x.leagueId+":"+x.teamId,x]));
  return NIGHTS.map(night=>{
   const cases=d.candidates.filter(x=>x.night===night);
@@ -97,7 +130,7 @@ function fixtureRows(d){
       const away=directory.get(g.league_id+":"+g.away_team_id)?.name||"Unverified";
       return '<div class="v24-game-row"><div><strong>'+esc(home)+' vs '+esc(away)+
        '</strong><small>'+esc(clock(g.time))+' · Source game #'+g.game_id+'</small></div>'+
-       '<span>'+esc(g.status.replaceAll("_"," ").toLowerCase())+'</span>'+
+       '<span>'+fixtureStatus(g,decisions)+'</span>'+
        '<a href="'+esc(safeHref(g))+'" target="_blank" rel="noopener noreferrer">Public game page ↗</a></div>';
      }).join("")+'</div></details>';
    }).join(""):'<p>No additional source-listed games found for this night.</p>')+'</div>';
@@ -106,7 +139,7 @@ function fixtureRows(d){
 function fixtureView(d){
  const n=d.counts;
  return '<section class="v24-panel"><header><span>V24 · SOURCE EXPANSION</span>'+
- '<h3>Newly published fixture coverage</h3><p>Current public game IDs are matched across both team schedules. New entries are held out of numerical ratings until their final scores settle.</p></header>'+
+ '<h3>Newly published fixture coverage</h3><p>Open a date to see each game’s current public score in the team order shown. The rating status comes from the latest published division model, which can update later.</p></header>'+
  '<div class="v24-kpis">'+[
  ["Canonical baseline",411,"Nov 16 reference"],
  ["Additional source games",n.newCandidateCount,"Exact reciprocal game IDs"],
@@ -114,7 +147,7 @@ function fixtureView(d){
  ["Public team pages",n.currentLeagueTeams,"Current source directory"],
  ].map(([label,num,note])=>'<div><span>'+esc(label)+'</span><b>'+num+'</b><small>'+esc(note)+'</small></div>').join("")+'</div>'+
  '<div class="v24-metrics"><span><b>'+n.currentNewFuture+'</b> newly published future games</span>'+
- '<span><b>'+n.newSettled+'</b> settled results newly found</span>'+
+ '<span><b>'+n.newSettled+'</b> finals posted on both team schedules</span>'+
  '<span><b>'+n.unratedByCurrentDivisionModel+'</b> unrated current standings teams</span></div>'+
  '<details class="v24-details"><summary><strong>Inspect newly discovered game IDs</strong>'+
  '<small>Exact original source links; no inferred rink availability or official fixture acceptance</small></summary>'+
@@ -124,7 +157,7 @@ function fixtureView(d){
  '<div class="v24-unrated-grid">'+d.unratedTeams.map(x=>
  '<div><b>'+esc(x.name)+'</b><small>'+esc(x.night)+' · '+esc(x.division)+
  ' · team #'+x.teamId+'</small></div>').join("")+'</div></details>'+
- '<p class="v24-warning">The daily engine now recognizes these additional fixture IDs, but only exact-ID, two-team verified final results can change ratings after the Toronto game date. Zero–zero placeholders, conflicting scores and unsupported teams remain held.</p></section>';
+ '<p class="v24-warning">After the Toronto game date, every game due that day must pass verification before new results can enter the ratings review. A 0–0 placeholder, conflicting scores or an unrated team can hold the date. Only eligible games count toward division ratings.</p></section>';
 }
 function historyView(h){
  return '<section class="v24-panel"><header><span>V24 · LEAGUE DIVISION STRENGTH GOVERNANCE</span>'+
