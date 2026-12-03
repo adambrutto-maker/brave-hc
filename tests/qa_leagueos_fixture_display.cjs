@@ -91,12 +91,23 @@ async function connect(profile, browser) {
   let diagnostic = "";
   browser.stderr.setEncoding("utf8").on("data", chunk => { diagnostic = (diagnostic + chunk).slice(-1800); });
   const portFile = path.join(profile, "DevToolsActivePort");
-  for (let i = 0; i < 100 && !fs.existsSync(portFile); i++) {
-    if (browser.exitCode !== null || browser.signalCode) throw Error("Chromium stopped before startup: " + diagnostic);
-    await delay(100);
+  const started = performance.now();
+  const deadline = started + 30000;
+  let port;
+  while (!port) {
+    const now = performance.now();
+    const phase = " waiting for DevToolsActivePort after " + Math.round(now - started) + " ms: ";
+    if (browser.exitCode !== null || browser.signalCode) throw Error("Chromium stopped" + phase + diagnostic);
+    if (now >= deadline) throw Error("Chromium startup timed out" + phase + diagnostic);
+    try {
+      // A partial first line can look like a valid but different port.
+      const line = /^([1-9]\d{0,4})\r?\n/.exec(fs.readFileSync(portFile, "utf8"));
+      if (line && Number(line[1]) <= 65535) port = Number(line[1]);
+    } catch (error) {
+      if (error.code !== "ENOENT" && error.code !== "EBUSY") throw error;
+    }
+    if (!port) await delay(Math.min(100, deadline - now));
   }
-  assert.ok(fs.existsSync(portFile), "Chromium startup timed out: " + diagnostic);
-  const port = fs.readFileSync(portFile, "utf8").split(/\r?\n/)[0];
   const tabs = await (await fetch("http://127.0.0.1:" + port + "/json/list")).json();
   const socket = new WebSocket(tabs.find(t => t.type === "page").webSocketDebuggerUrl);
   await new Promise((ok, fail) => { socket.onopen = ok; socket.onerror = fail; });
@@ -107,10 +118,10 @@ async function connect(profile, browser) {
     const callback = pending.get(m.id);
     if (callback) { pending.delete(m.id); callback(m); }
   };
-  function call(method, params = {}) {
+  function call(method, params = {}, timeoutMs = 10000) {
     const request = ++id;
     return new Promise((resolve, reject) => {
-      const timeout = setTimeout(() => { pending.delete(request); reject(Error(method + " timed out")); }, 10000);
+      const timeout = setTimeout(() => { pending.delete(request); reject(Error(method + " timed out")); }, timeoutMs);
       pending.set(request, m => {
         clearTimeout(timeout);
         if (m.error) reject(Error(m.error.message)); else resolve(m.result);
@@ -121,14 +132,19 @@ async function connect(profile, browser) {
   return {socket, call};
 }
 
-// Evaluated inside the actual page after the route has rendered.
+// Evaluated inside the page to inspect either its loading phase or its rendered panel.
 function inspect(url, route) {
-  if (location.href !== url) return null;
+  if (location.href !== url) return {pending: "document"};
   const league = route === "league-division-plan";
   const root = document.querySelector(league ? "#leagueos-v25-competition-studio" : "#hockeyos-v25-projections");
   const fault = root?.querySelector(".v25-failed");
   if (fault) return {fault: fault.textContent, lists: root.querySelectorAll("details.v25-published-fixtures").length};
-  if (!root?.querySelector(league ? ".v25-league" : ".v25-team-heading")) return null;
+  if (!root?.querySelector(league ? ".v25-league" : ".v25-team-heading")) {
+    // Deferred application scripts can still be loading while readyState is interactive.
+    const navigation = performance.getEntriesByType("navigation")[0];
+    const loaded = navigation?.domContentLoadedEventEnd > 0 || document.readyState === "complete";
+    return {pending: loaded ? "panel" : "document"};
+  }
   const lists = root.querySelectorAll("details.v25-published-fixtures");
   if (lists.length !== 1) return {lists: lists.length};
   const list = lists[0], summary = list.querySelector("summary");
@@ -150,18 +166,38 @@ function inspect(url, route) {
 async function checkView(call, base, scenario, width, route, expected) {
   const url = base + "/" + scenario.name + "/leagueos-team-os-demo.html?w=" + width + "#" + route;
   const label = scenario.name + " / " + route + " / " + width;
-  // A full document navigation exercises each route's initial source fetch.
-  await call("Page.navigate", {url: "about:blank"});
-  await call("Page.navigate", {url});
-  let result;
-  for (let i = 0; i < 120 && !result; i++) {
-    const expression = "(" + inspect.toString() + ")(" + JSON.stringify(url) + "," + JSON.stringify(route) + ")";
-    const response = await call("Runtime.evaluate", {expression, returnByValue: true});
-    assert.ok(!response.exceptionDetails, label + ": " + response.exceptionDetails?.exception?.description);
-    result = response.result.value;
-    if (!result) await delay(100);
+  const expression = "(" + inspect.toString() + ")(" + JSON.stringify(url) + "," + JSON.stringify(route) + ")";
+  let phase = "document startup";
+  let deadline = performance.now() + 30000;
+  function remaining() {
+    const ms = Math.ceil(deadline - performance.now());
+    if (ms <= 0) throw Error("timed out");
+    return ms;
   }
-  assert.ok(result, label + " did not render");
+  let result;
+  try {
+    // A full document navigation exercises each route's initial source fetch.
+    for (const destination of ["about:blank", url]) {
+      const navigation = await call("Page.navigate", {url: destination}, remaining());
+      if (navigation.errorText) throw Error(navigation.errorText);
+    }
+    while (!result) {
+      const response = await call("Runtime.evaluate", {expression, returnByValue: true}, Math.min(10000, remaining()));
+      if (response.exceptionDetails) throw Error(response.exceptionDetails.exception?.description || response.exceptionDetails.text);
+      const view = response.result.value;
+      if (view && !view.pending) {
+        result = view;
+        break;
+      }
+      if (view?.pending === "panel" && phase === "document startup") {
+        phase = "panel rendering";
+        deadline = performance.now() + 12000;
+      }
+      await delay(Math.min(100, remaining()));
+    }
+  } catch (error) {
+    throw new Error(label + " / " + phase + ": " + error.message, {cause: error});
+  }
   if (scenario.held) {
     assert.match(result.fault || "", /source verification failed/i, label);
     assert.equal(result.lists, 0, label);
