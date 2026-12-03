@@ -80,7 +80,23 @@ const result={
  currentDivisions:active,historicalEvidence:historical,
  officialAssignmentEvents:[]
 };
-fs.writeFileSync(path.join(root,"leagueos-strength-level-history-v24.json"),JSON.stringify(result,null,2)+"\n");
+const destination=path.join(root,"leagueos-strength-level-history-v24.json");
+if(fs.existsSync(destination)){
+ const previous=JSON.parse(fs.readFileSync(destination,"utf8"));
+ need(previous.schema===result.schema&&previous.status===result.status&&previous.sourceReadonly===true&&
+  previous.officialChanges===false&&previous.officialApprovalsConnected===false&&
+  previous.counts?.officialCurrentAssignments===0&&previous.counts?.officialHistoricalAssignments===0&&
+  Array.isArray(previous.officialAssignmentEvents)&&previous.officialAssignmentEvents.length===0&&
+  Array.isArray(previous.currentDivisions)&&previous.currentDivisions.every(x=>
+   x.approvalStatus==="CURRENT_LEVEL_UNASSIGNED"&&x.officialStrengthLevel===null&&
+   x.officialApprovalRef===null&&x.approvedBy===null&&x.effectiveFrom===null&&x.effectiveTo===null&&
+   x.schedulePlacementAuthorized===false)&&
+  Array.isArray(previous.historicalEvidence)&&previous.historicalEvidence.every(x=>
+   x.approvalStatus==="HISTORICAL_LEVEL_NOT_VERIFIED"&&x.officialAssignedStrengthLevel===null&&
+   x.officialApprovalRef===null&&x.effectiveFrom===null&&x.effectiveTo===null&&x.permittedToCalibrateCrossNight===false),
+  "Existing strength history contains decisions outside the public evidence refresh");
+}
+fs.writeFileSync(destination,JSON.stringify(result,null,2)+"\n");
 console.log(JSON.stringify({status:result.status,counts:result.counts,
  historicalPreview:historical.slice(0,7).map(x=>({season:x.season,division:x.division,players:x.exactPlayerIdSourceCoverage})),
  officialChanges:false},null,2));

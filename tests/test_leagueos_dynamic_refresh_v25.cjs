@@ -123,3 +123,68 @@ test("evidence audits retain limited model scope and calibrated-test holds",()=>
  assert.equal(read("leagueos-coach-division-context-v25.json").
   privatePlayerRowsPublished,false);
 });
+
+const DIVISION_WIDGET=fs.readFileSync(path.join(W,"leagueos-division-plan-v23.js"),"utf8");
+test("division dashboard reports verified, applied and excluded finals for old and scoped feeds",()=>{
+ const context={window:{},document:{addEventListener(){}}};
+ require("node:vm").runInNewContext(DIVISION_WIDGET,context);
+ const summary=context.window.LeagueOSDivisionV23._test.settlementSummary;
+ assert.match(summary({verifiedNewSettledGames:0}),/No new verified finals/);
+ assert.match(summary({verifiedNewSettledGames:2}),/2 used for division ratings/);
+ const held={leagueId:567,gameId:123,reason:"PROGRAM_DIFFERS"};
+ const feed={verifiedNewSettledGames:2,appliedNewSettledGames:1,heldNewSettledGames:1,
+  settlementReview:{heldGames:[held]}};
+ const mixed=summary(feed);
+ assert.match(mixed,/2 verified finals. 1 used for division ratings. 1 excluded/);
+ assert.match(mixed,/League 567, game 123/);
+ assert.match(mixed,/Different programs/);
+ assert.match(summary({...feed,verifiedNewSettledGames:1,appliedNewSettledGames:0}),
+  /1 verified final. 0 used for division ratings. 1 excluded/);
+ assert.throws(()=>summary({...feed,heldNewSettledGames:0}),/Inconsistent/);
+});
+test("team observations use all verified results and comparative scoring uses only competition peers",()=>{
+ const registry=read("leagueos-source-qualified-current-fixtures-v4.json");
+ const deltaPath=path.join(W,"leagueos-settled-delta-v23.json");
+ const delta=fs.existsSync(deltaPath)?JSON.parse(fs.readFileSync(deltaPath,"utf8")).games:[];
+ const profiles=new Map(e.teams.map(t=>[t.leagueId+":"+t.teamId,t]));
+ const rows=[...registry.fixtures.filter(g=>g.status==="COMPLETED_SOURCE_VERIFIED"&&g.scores)
+  .map(g=>[g.league_id,g.home_team_id,g.away_team_id,g.scores.home,g.scores.away]),
+  ...delta.map(g=>[g.leagueId,g.homeTeamId,g.awayTeamId,g.homeGoals,g.awayGoals])];
+ const round=x=>Math.round(x*100)/100;
+ const samples=new Map();
+ for(const t of a.teams){
+  const all=[],peers=[];
+  for(const [league,home,away,hg,ag] of rows){
+   if(league!==t.leagueId||(t.teamId!==home&&t.teamId!==away))continue;
+   const obs=t.teamId===home?[hg,ag]:[ag,hg];
+   all.push(obs);
+   const opponent=profiles.get(league+":"+(t.teamId===home?away:home));
+   if(opponent&&opponent.night===t.night&&opponent.program===t.program&&opponent.component===t.component)
+    peers.push(obs);
+  }
+  const goals=(games,side)=>games.reduce((n,g)=>n+g[side],0);
+  assert.equal(t.sourceResultGP,all.length);assert.equal(t.actualGF,goals(all,0));assert.equal(t.actualGA,goals(all,1));
+  assert.equal(t.sourceTeamGames,Math.max(t.originalResearchModelGP,all.length));
+  if(e.settlementReview){
+   assert.equal(t.comparableResultGP,peers.length);
+   assert.equal(t.comparableGF,goals(peers,0));assert.equal(t.comparableGA,goals(peers,1));
+   assert.equal(t.currentComparableGFPerGame,peers.length?round(goals(peers,0)/peers.length):null);
+  }
+  samples.set(t.leagueId+":"+t.teamId,peers);
+ }
+ if(!e.settlementReview)return; // Historical V25 release predates the separate comparable-rate fields.
+ assert.equal(a.counts.acceptedNewSettledGames,delta.length);
+ assert.equal(a.counts.comparableNewSettledGames,e.appliedNewSettledGames);
+ assert.equal(a.counts.heldNewSettledGames,e.heldNewSettledGames);
+ for(const t of a.teams){
+  const peerGames=a.teams.filter(x=>x.leagueId===t.leagueId&&x.night===t.night&&x.program===t.program&&x.component===t.component)
+   .flatMap(x=>samples.get(x.leagueId+":"+x.teamId));
+  const poolRate=side=>peerGames.length?peerGames.reduce((v,g)=>v+g[side],0)/peerGames.length:3.8;
+  const baseGF=(t.comparableGF+4*poolRate(0))/(t.comparableResultGP+4);
+  const baseGA=(t.comparableGA+4*poolRate(1))/(t.comparableResultGP+4);
+  assert.equal(t.projectedGoalsAgainstPerGame,round(baseGA),"Comparative GA: "+t.teamName);
+  assert.ok(Math.abs(t.projectedGoalsForPerGame-baseGF)<=baseGF*.06+.00501,"Comparative GF: "+t.teamName);
+  assert.equal(t.comparableScoringBasis,t.comparableResultGP?"TEAM_AND_POOL":peerGames.length?"POOL_ONLY":"FALLBACK_3_8");
+  if(!t.comparableResultGP)assert.equal(t.projectedRosterScenarioDeltaElo,0);
+ }
+});

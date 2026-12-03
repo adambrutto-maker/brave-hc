@@ -104,9 +104,17 @@ const rank=team=>{
  return team.adjusted_rating;
 };
 const rankings=new Map(m.teams.map(team=>[team.league_id+":"+team.team_id,rank(team)]));
-const applied=new Set();
+const appliedGameKeys=[];
+const heldGames=[];
 if(delta.size){
  const all=new Map(l.fixtures.map(x=>[x.league_id+":"+x.game_id,x]));
+ const directory=new Map(discovery.teamDirectory.map(team=>[team.leagueId+":"+team.teamId,team]));
+ const unrated=new Set(discovery.unratedTeams.map(team=>team.leagueId+":"+team.teamId));
+ need(directory.size===discovery.teamDirectory.length&&unrated.size===discovery.unratedTeams.length&&
+  discovery.unratedTeams.every(team=>team.status==="NO_VERIFIED_COMPARABLE_TEAM_RATING"&&
+   directory.get(team.leagueId+":"+team.teamId)?.night===team.night)&&
+  [...unrated].every(key=>!allTeams.has(key))&&[...allTeams].every(([key,team])=>directory.get(key)?.night===team.night),
+  "Team directory and modeled competition identities differ");
  for(const g of [...delta.values()].sort((a,b)=>a.date.localeCompare(b.date)||a.gameId-b.gameId)){
   const key=g.leagueId+":"+g.gameId;
   const baseFixture=all.get(key)||null,discovered=discoveryLookup.get(key)||null;
@@ -119,22 +127,41 @@ if(delta.size){
   const f=baseFixture||discovered;
   need(f&&(baseFixture?f.status==="FUTURE_RECIPROCAL_FIXTURE":f.reciprocal===true)&&
    f.date===g.date&&f.home_team_id===g.homeTeamId&&
-   f.away_team_id===g.awayTeamId&&
-   allTeams.has(g.leagueId+":"+g.homeTeamId)&&
-   allTeams.has(g.leagueId+":"+g.awayTeamId),
+   f.away_team_id===g.awayTeamId&&g.homeTeamId!==g.awayTeamId,
    "Daily settled game cannot be mapped to accepted canonical or discovered source team");
   const keyH=g.leagueId+":"+g.homeTeamId,keyA=g.leagueId+":"+g.awayTeamId;
   const h=allTeams.get(keyH),a=allTeams.get(keyA);
-  need(h.program===a.program&&h.component_id===a.component_id&&h.night===a.night,
-   "Result cannot bridge unrelated competition components");
+  need(directory.has(keyH)&&directory.has(keyA)&&
+   directory.get(keyH).night===f.night&&directory.get(keyA).night===f.night&&
+   (h||unrated.has(keyH))&&(a||unrated.has(keyA)),
+   "Fixture participants must have source-confirmed team identities on the fixture night");
+  let reason;
+  if(!h||!a) reason="UNRATED_TEAM";
+  else {
+   need(Number.isInteger(h.component_id)&&Number.isInteger(a.component_id),
+    "Missing competition component for a rated team");
+   if(h.program!==a.program) reason="PROGRAM_DIFFERS";
+   else if(h.component_id!==a.component_id) reason="COMPONENT_ID_DIFFERS";
+  }
+  if(reason){
+   heldGames.push({leagueId:g.leagueId,gameId:g.gameId,homeTeamId:g.homeTeamId,awayTeamId:g.awayTeamId,reason});
+   continue;
+  }
   const preH=rankings.get(keyH),preA=rankings.get(keyA);
   const homeExpect=1/(1+Math.pow(10,(preA-preH)/400));
   const homeActual=g.homeGoals>g.awayGoals?1:g.homeGoals<g.awayGoals?0:.5;
   const marginFactor=1+Math.min(Math.abs(g.homeGoals-g.awayGoals),5)*.06;
   const shift=Math.max(-22,Math.min(22,18*marginFactor*(homeActual-homeExpect)));
   rankings.set(keyH,preH+shift);rankings.set(keyA,preA-shift);
-  applied.add(g.leagueId+":"+g.gameId);
+  appliedGameKeys.push(key);
  }
+}
+need(appliedGameKeys.length+heldGames.length===delta.size,"Settled result classification is incomplete");
+let dailyRefreshStatus="NO_NEW_RECIPROCAL_SETTLED_GAME_SOURCE";
+if(appliedGameKeys.length){
+ dailyRefreshStatus=heldGames.length?"RECIPROCAL_SETTLED_SOURCE_EVIDENCE_PARTIALLY_APPLIED":"NEW_RECIPROCAL_SETTLED_SOURCE_EVIDENCE_APPLIED";
+}else if(heldGames.length){
+ dailyRefreshStatus="RECIPROCAL_SETTLED_GAMES_HELD_FROM_PLACEMENT";
 }
 const byTeamPlayer=new Map();
 const crossNightIds=new Set(r.bridges.map(x=>x.playerId));
@@ -404,9 +431,11 @@ const output={
  schema:"bruttech-leagueos-night-division-recommendations/v23",
  generatedAt:new Date().toISOString(),sourcePublishedAt:m.created_at,
  status:"SOURCE_QUALIFIED_RESEARCH_NOT_LEAGUE_APPROVED",
- dailyRefreshStatus:delta.size?"NEW_RECIPROCAL_SETTLED_SOURCE_EVIDENCE_APPLIED":
-   "NO_NEW_RECIPROCAL_SETTLED_GAME_SOURCE",
+ dailyRefreshStatus,
  verifiedNewSettledGames:delta.size,
+ appliedNewSettledGames:appliedGameKeys.length,
+ heldNewSettledGames:heldGames.length,
+ settlementReview:{appliedGameKeys,heldGames},
  sourceAuthority:"Public SVHL reciprocal games and standings; exact public player ID roster facts",
  leagueAssignmentAuthority:"LEAGUE_OFFICIAL_APPROVAL_REQUIRED",
  officialCompetitionChanged:false,officialStandingsChanged:false,
@@ -421,7 +450,7 @@ const output={
   tierAssignments:"League must assign effective-dated, program-scoped strength levels to each division through authorized governance; public draft picker cannot authorize them",
   currentModelComponents:"Same-night, same-program and source-connected component only; no Masters/Open/Separate program mixing",
   uncertainty:"Estimated matchup parity is an internal pairwise model proxy, not a calibrated future win probability",
-  outcomeEligibility:"Only final reciprocal source-qualified fixtures affect the numeric rating; 0-0 holds and future games never count as settled",
+  outcomeEligibility:"Only reciprocal finals between rated teams in the same league night, program and connected component update placement ratings. Other verified finals remain in the results ledger.",
   groupSizePolicy:"Evaluate 4–10 team groups, allow size and division-count changes of at most one per source-connected pool, penalize odd/small/oversized groups and avoid nonmaterial changes",
   operationsHold:"Facility capacity, number of available ice sheets, season scheduling rules, cross-division playoff format and commissioner approval are not connected"},
  sources:{
@@ -434,7 +463,8 @@ const output={
     capturedAt:discovery.lastMaterialChangeToronto,
     candidateCount:discovery.counts.newCandidateCount,
     officialChanges:false},
-  ...(src.settled?{settled:{file:src.settled.file,sha256:src.settled.sha256,verifiedGames:delta.size}}:{})},
+  ...(src.settled?{settled:{file:src.settled.file,sha256:src.settled.sha256,verifiedGames:delta.size,
+     appliedToPlacement:appliedGameKeys.length,heldFromPlacement:heldGames.length}}:{})},
  overview:{
   leagueNights:nights.length,
   modeledTeams:96,rosterQualifiedTeams:r.counts.qualifiedTeams,heldRosterTeams:r.counts.heldTeams,
@@ -448,7 +478,7 @@ const output={
   nightModeledTeamCounts:Object.fromEntries(nightRows.map(n=>[n.night,n.sourceTeamCount])),
   poolRecommendations:poolRows.filter(x=>x.status==="PROVISIONAL_COMPETITIVE_REALIGNMENT").length,
   heldPools:poolRows.filter(x=>x.status==="SOURCE_QUALITY_HOLD_KEEP_CURRENT").length,
-  verifiedNewSettledGames:delta.size,
+  verifiedNewSettledGames:delta.size,appliedNewSettledGames:appliedGameKeys.length,heldNewSettledGames:heldGames.length,
   expandedPublicTeamDirectory:discovery.counts.currentLeagueTeams,
   newlyDiscoveredSourceFixtures:discovery.counts.newCandidateCount,
   newlyDiscoveredSourceFuture:discovery.counts.currentNewFuture,

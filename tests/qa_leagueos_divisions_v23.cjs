@@ -26,25 +26,40 @@ fs.mkdirSync(OUT,{recursive:true});
   check(JSON.stringify(heads)===JSON.stringify(["Sunday division plan","Tuesday division plan","Wednesday division plan","Thursday division plan"]),
    "Four league nights immediately visible without filters");
   check((await page.$$eval(".v23-night",els=>els.length))===4,"All four night panels in single view");
-  const texts=await page.$$eval(".v23-kpis>div",els=>els.map(x=>x.textContent));
-  check(texts.length===4&&texts[0].includes("96")&&texts[1].includes("70")&&
-   texts[2].includes("4")&&texts[3].includes("3"),"Verified team, player and held-pool counts");
+  const model=await page.evaluate(()=>window.LeagueOSDivisionV23._test.getSource());
+  const counts=await page.$$eval(".v23-kpis>div>b",els=>els.map(x=>Number(x.textContent)));
+  assert.deepEqual(counts,[96,model.overview.crossNightVerifiedPlayerIDs,
+   model.overview.poolRecommendations,model.overview.heldPools]);
+  checks.push("Verified team, player and held-pool counts");
   check((await page.$$eval(".v23-division-card.proposed .v23-team",els=>els.length))===96,
    "Every one of 96 source-rated teams appears in a proposed group exactly once");
   check((await page.$$eval(".v23-pool",els=>els.length))===9,"Nine separate league/program/source components visible");
-  const sunday=await page.$eval("#v23-sunday",e=>e.textContent);
-  check(sunday.includes("5 / 7 / 10")&&sunday.includes("8 / 8 / 6"),"Sunday candidate uses 8-8-6 instead of existing 5-7-10");
-  const tuesday=await page.$eval("#v23-tuesday",e=>e.textContent);
-  check(tuesday.includes("6 / 5 / 5")&&tuesday.includes("8 / 8"),"Tuesday candidate uses two groups of eight");
-  const wed=await page.$eval("#v23-wednesday",e=>e.textContent);
-  check(wed.includes("6 / 8 / 6")&&wed.includes("8 / 6 / 6"),"Wednesday complete twenty-team connected pool modeled");
+  const teamNames=new Map(model.teams.map(t=>[t.leagueId+":"+t.teamId,t.name]));
+  for(const n of model.nights){
+   const sizes=await page.$$eval("#v23-"+n.night.toLowerCase()+" .v23-col h5 small",els=>els.map(x=>x.textContent.trim()));
+   const expected=n.pools.flatMap(p=>[p.currentDivisionSizes.join(" / "),p.recommendedDivisionSizes.join(" / ")]);
+   assert.deepEqual(sizes,expected);
+   const cards=await page.$$eval("#v23-"+n.night.toLowerCase()+" .v23-division-card",els=>els.map(el=>({
+    label:el.querySelector(".v23-card-head strong").textContent,
+    members:[...el.querySelectorAll(".v23-team>b")].map(team=>team.textContent)
+   })));
+   const expectedCards=n.pools.flatMap(p=>[
+    ...p.current.map(g=>({label:g.name,ids:g.teamIds})),
+    ...p.proposed.map(g=>({label:g.provisionalLabel,ids:g.teams}))
+   ]).map(g=>({label:g.label,members:g.ids.map(id=>teamNames.get(n.leagueId+":"+id))}));
+   assert.deepEqual(cards,expectedCards);
+   checks.push(n.night+" division sizes, labels and memberships match every published pool");
+  }
   const thu=await page.$eval("#v23-thursday",e=>e.textContent);
-  check(thu.includes("4 / 5")&&thu.includes("Masters"),"Thursday can split one nine-team pool while Masters remain separate");
+  check(thu.includes("Masters"),"Thursday Masters program is identified");
   check(thu.includes("EVIDENCE HOLD")&&thu.includes("A & G Cleaners"),
    "Thursday disconnected source division is held, not automatically merged");
   const sourceText=await page.$eval(".v23-refresh",e=>e.textContent);
-  check(sourceText.includes("No newly verified reciprocal results")&&sourceText.includes("Newly settled source games: 0"),
-   "Daily gate makes no false claim of settled games");
+  const applied=model.appliedNewSettledGames??model.verifiedNewSettledGames;
+  const held=model.heldNewSettledGames??0;
+  check(model.verifiedNewSettledGames===0?sourceText.includes("No new verified finals"):
+   sourceText.includes(applied+" used for division ratings")&&sourceText.includes(held+" excluded from ratings"),
+   "Postgame display reports source-qualified rating coverage");
   check((await page.$eval(".v23-disclosure",e=>e.textContent)).includes("no source roster"),
    "Official read-only and no source roster writes disclosed");
   await page.screenshot({path:path.join(OUT,"league_divisions_desktop_v23.png"),fullPage:true});
@@ -55,7 +70,7 @@ fs.mkdirSync(OUT,{recursive:true});
 
   await page.click(".v23-evidence>summary");
   const evidence=await page.$eval(".v23-evidence",e=>e.textContent);
-  check(evidence.includes("70 exact player-ID")&&/calibration waits/i.test(evidence),
+  check(evidence.includes(model.bridgeEvidence.crossNightCurrentPlayerIds+" exact player-ID")&&/calibration waits/i.test(evidence),
    "Cross-night registered player observations visible with limitation");
   check((await page.$$eval(".v23-bridge-table tbody tr",els=>els.length))===15,
    "Top fifteen exact-ID division pair bridges inspected");
@@ -161,8 +176,9 @@ fs.mkdirSync(OUT,{recursive:true});
   check(sourceHeld,"Forged official data-change flag fails closed without a valid division model");
   await invalid.close();
 
-  const result={pass:true,checks:checks.length,source:{nights:4,teams:96,exactPlayerIds:70,
-   provisionalPoolChanges:4,heldPools:3,officialAssignedTiers:0},
+  const result={pass:true,checks:checks.length,source:{nights:heads.length,teams:counts[0],exactPlayerIds:counts[1],
+   provisionalPoolChanges:counts[2],heldPools:counts[3],officialAssignedTiers:model.overview.officialApprovedTiers,
+   verifiedNewSettledGames:model.verifiedNewSettledGames,appliedNewSettledGames:applied,heldNewSettledGames:held},
    mobile,serverWrites:writes,pageErrors:errors,officialChanges:0,
    tested:checks,screenshots:["league_divisions_desktop_v23.png","league_divisions_mobile_v23.png",
      "division_tiers_mobile_v23.png"]};

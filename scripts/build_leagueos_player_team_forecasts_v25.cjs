@@ -48,18 +48,31 @@ const leagueMean={
  A:qualifiedPlayerRows.reduce((n,p)=>n+p.a,0)/qualifiedPlayerRows.reduce((n,p)=>n+p.gp,0)
 };
 need(leagueMean.G>0&&leagueMean.A>0,"No source mean from current qualified roster");
-const scored=new Map();
-function accumulate(id,gf,ga){
+const scored=new Map(),comparable=new Map();
+function accumulate(totals,id,gf,ga){
  if(!allModel.has(id))return;
- const x=scored.get(id)||{GP:0,GF:0,GA:0};
- x.GP++;x.GF+=gf;x.GA+=ga;scored.set(id,x);
+ const x=totals.get(id)||{GP:0,GF:0,GA:0};
+ x.GP++;x.GF+=gf;x.GA+=ga;totals.set(id,x);
+}
+// Each verified final counts toward observed totals for its modeled participants.
+// Forecast rate samples require both clubs in the same modeled competition.
+function recordResult(leagueId,homeId,awayId,hg,ag){
+ const h=leagueId+":"+homeId,a=leagueId+":"+awayId;
+ accumulate(scored,h,hg,ag);
+ accumulate(scored,a,ag,hg);
+ const home=allModel.get(h),away=allModel.get(a);
+ if(!home||!away||home.night!==away.night||home.program!==away.program||
+    home.component!==away.component)return false;
+ accumulate(comparable,h,hg,ag);
+ accumulate(comparable,a,ag,hg);
+ return true;
 }
 for(const g of G.fixtures){
  if(g.status!=="COMPLETED_SOURCE_VERIFIED"||!g.scores)continue;
  if(!Number.isInteger(g.scores.home)||!Number.isInteger(g.scores.away))continue;
- accumulate(g.league_id+":"+g.home_team_id,g.scores.home,g.scores.away);
- accumulate(g.league_id+":"+g.away_team_id,g.scores.away,g.scores.home);
+ recordResult(g.league_id,g.home_team_id,g.away_team_id,g.scores.home,g.scores.away);
 }
+const heldDelta=new Set();
 if(settled){
  const delta=settled.d;
  need(delta.schema==="bruttech-leagueos-settled-results/v23"&&
@@ -90,10 +103,24 @@ if(settled){
       !c.missingFromCurrentSource),
     "New completed result must match exact registered V24 source discovery");
   }
-  accumulate(g.leagueId+":"+g.homeTeamId,g.homeGoals,g.awayGoals);
-  accumulate(g.leagueId+":"+g.awayTeamId,g.awayGoals,g.homeGoals);
+  if(!recordResult(g.leagueId,g.homeTeamId,g.awayTeamId,g.homeGoals,g.awayGoals)){
+   heldDelta.add(key);
+  }
  }
 }
+const verifiedDelta=settled?.d.games.length||0;
+need(M.verifiedNewSettledGames===verifiedDelta&&
+ (!verifiedDelta||M.sources?.settled?.sha256===settled.sha256),
+ "V25 forecast and V23 rankings must use the same settlement revision");
+if(M.settlementReview){
+ const rows=M.settlementReview.heldGames;
+ need(Array.isArray(rows)&&M.heldNewSettledGames===heldDelta.size&&
+  rows.length===heldDelta.size&&M.appliedNewSettledGames===verifiedDelta-heldDelta.size,
+  "V23 and V25 settlement counts disagree");
+ const reported=new Set(rows.map(g=>g.leagueId+":"+g.gameId));
+ need(reported.size===rows.length&&[...heldDelta].every(id=>reported.has(id)),
+  "V23 and V25 classified different games as outside comparable pools");
+}else need(!heldDelta.size,"Mixed competition settlement needs V23 comparability decisions");
 const pairsByNight=new Map();
 for(const t of M.teams){
  const key=t.night+"|"+t.program+"|"+t.component;
@@ -186,8 +213,9 @@ for(const team of M.teams){
   a.futureRosterGoals+=b.goalsPerAppearance*b.impliedAttendance;
   return a;
  },{g:0,a:0,gp:0,currentG:0,currentA:0,futureRosterGoals:0});
+ const sample=comparable.get(key)||{GP:0,GF:0,GA:0};
  const group=pairsByNight.get(team.night+"|"+team.program+"|"+team.component)||[];
- const scoredPool=group.map(x=>scored.get(x.leagueId+":"+x.teamId))
+ const scoredPool=group.map(x=>comparable.get(x.leagueId+":"+x.teamId))
   .filter(x=>x&&x.GP>0);
  const poolMeanGF=scoredPool.length?
   scoredPool.reduce((s,x)=>s+x.GF,0)/scoredPool.reduce((s,x)=>s+x.GP,0):3.8;
@@ -195,8 +223,8 @@ for(const team of M.teams){
   scoredPool.reduce((s,x)=>s+x.GA,0)/scoredPool.reduce((s,x)=>s+x.GP,0):3.8;
  const gNow=s.GP?s.GF/s.GP:null,gaNow=s.GP?s.GA/s.GP:null;
  const bGames=4;
- const baseGF=(s.GF+poolMeanGF*bGames)/(s.GP+bGames);
- const baseGA=(s.GA+poolMeanGA*bGames)/(s.GP+bGames);
+ const baseGF=(sample.GF+poolMeanGF*bGames)/(sample.GP+bGames);
+ const baseGA=(sample.GA+poolMeanGA*bGames)/(sample.GP+bGames);
  const expRosterFutureGoals=totals.futureRosterGoals;
  const observedRosterGPerTeamGame=teamGP?
   totals.currentG/teamGP:expRosterFutureGoals;
@@ -208,7 +236,7 @@ for(const team of M.teams){
   clamp(.24*relativeRosterChange,-.06,.06):0;
  const expectedGF=baseGF*(1+scenarioRosterGoalEffect);
  const expectedGA=baseGA;
- const proposedLift=cur.status==="PUBLIC_FACTS_QUALIFIED"?
+ const proposedLift=sample.GP>0&&cur.status==="PUBLIC_FACTS_QUALIFIED"?
    clamp((expectedGF-baseGF)*20,-15,15):0;
  const rookie=players.filter(x=>x.historyGP<3).length;
  const historical=players.map(x=>history.get(x.playerId))
@@ -226,6 +254,9 @@ for(const team of M.teams){
   originalResearchModelGP:researchGP,sourceResultGP:s.GP,
   modelVsResultGPAligned:s.GP===researchGP,
   actualGF:s.GF,actualGA:s.GA,
+  comparableResultGP:sample.GP,comparableGF:sample.GF,comparableGA:sample.GA,
+  comparableScoringBasis:sample.GP?"TEAM_AND_POOL":scoredPool.length?"POOL_ONLY":"FALLBACK_3_8",
+  currentComparableGFPerGame:sample.GP?round(sample.GF/sample.GP,2):null,
   currentGoalsForPerGame:gNow===null?null:round(gNow,2),
   currentGoalsAgainstPerGame:gaNow===null?null:round(gaNow,2),
   expectedRemainingGames:Math.max(0,PROJECTION_SEASON_WEEKS-teamGP),
@@ -252,13 +283,13 @@ for(const team of M.teams){
   currentResultStrength:team.resultAdjustedRating,
   projectedScenarioStrength:round(team.resultAdjustedRating+proposedLift,1),
   projectedRosterScenarioDeltaElo:round(proposedLift,1),
-  lateGoalEnvironmentUncertainty:!s.GP,
+  lateGoalEnvironmentUncertainty:!sample.GP,
   goaliePerformanceModelQualified:false,
   identityAndEligibilityVerified:false,
   rosterQuality:cur.status==="PUBLIC_FACTS_QUALIFIED"?"SOURCE_QUALIFIED_PUBLIC_SKATERS":
     "ROSTER_SOURCE_HELD_NO_PLAYER_FORECAST",
   forecastConfidence:cur.status!=="PUBLIC_FACTS_QUALIFIED"?"LOW":
-     reliable>=Math.ceil(players.length*.5)&&s.GP>=5?"MEDIUM":"LOW",
+     reliable>=Math.ceil(players.length*.5)&&sample.GP>=5?"MEDIUM":"LOW",
   modelUse:"EXPERIMENTAL_ROSTER_CONSTRUCTION_SCENARIO_NOT_VALIDATED_OFFICIAL_TIER",
   playerIds:players.map(x=>x.playerId)
  };
@@ -336,7 +367,9 @@ for(const bridge of R.bridges){
 const counts={
  sourceRatedTeams:teams.length,
  historicalPriorSnapshotOlderThanCurrentRoster:staleHistoricalRosterBaseline,
- acceptedNewSettledGames: Number(settled?.d?.games?.length||0),
+ acceptedNewSettledGames:verifiedDelta,
+ comparableNewSettledGames:verifiedDelta-heldDelta.size,
+ heldNewSettledGames:heldDelta.size,
  currentTeamPages:R.teams.length,
  qualifiedCurrentTeamRosters:teams.filter(x=>x.rosterQuality==="SOURCE_QUALIFIED_PUBLIC_SKATERS").length,
  estimatedSkaterProjections:allPlayers.length,
@@ -368,6 +401,7 @@ const doc={
   exactSourceSHA256:Object.fromEntries(Object.entries(src).map(([k,v])=>[k,v.sha256]))
  },
  methodology:{
+  comparableScoring:"Observed result GP and GF/GA include all qualified finals. Forward scoring rates use opponents in the same league night, program and connected component. A team without a comparable final uses its pool rate. An empty pool uses the existing 3.8-goal assumption. Neither fallback supplies a roster rating lift.",
   playerStats:"Exact public SVHL player IDs; current GP/G/A/points, eligible archive stats from Winter 2011/12 onward",
   model:"Empirical Bayes additive G/A rates with 4–14 source-prior pseudo-GP and current attendance shrinkage; new IDs without archival priors use qualified public league mean",
   historicalDivisionExperience:"Retained as contextual evidence, unapproved official A–D tier",

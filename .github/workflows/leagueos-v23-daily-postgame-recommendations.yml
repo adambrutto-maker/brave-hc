@@ -44,6 +44,7 @@ jobs:
             scripts/collect_leagueos_settled_delta_v23.py \
             scripts/capture_svhl_crossnight_player_bridge_v23.py
           node --check scripts/build_leagueos_division_recommendations_v23.cjs
+          node --check scripts/seed_leagueos_strength_history_v24.cjs
           node --check widgets/leagueos-division-plan-v23.js
           node --check widgets/leagueos-source-coverage-v24.js
           node --check scripts/build_leagueos_player_team_forecasts_v25.cjs
@@ -93,6 +94,10 @@ jobs:
         if: steps.source.outputs.changed == 'true'
         run: node scripts/build_leagueos_player_team_forecasts_v25.cjs
 
+      - name: Refresh unassigned division history from its current source files
+        if: steps.source.outputs.changed == 'true' || steps.fixture.outputs.changed == 'true'
+        run: node scripts/seed_leagueos_strength_history_v24.cjs
+
       - name: Refresh unslotted candidate schedule impacts on source fixture or result changes
         if: steps.source.outputs.changed == 'true' || steps.fixture.outputs.changed == 'true'
         run: node scripts/build_leagueos_division_lifecycle_v25.cjs
@@ -130,7 +135,8 @@ jobs:
             widgets/leagueos-cross-night-player-bridge-v23.json \
             widgets/leagueos-division-recommendations-v23.json \
             widgets/leagueos-roster-player-projections-v25.json \
-            widgets/leagueos-division-lifecycle-v25.json
+            widgets/leagueos-division-lifecycle-v25.json \
+            widgets/leagueos-strength-level-history-v24.json
           if git diff --cached --quiet; then
             echo "No new qualifying data; previous live model retained."
             exit 0
