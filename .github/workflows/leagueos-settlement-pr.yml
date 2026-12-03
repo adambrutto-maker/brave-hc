@@ -66,5 +66,30 @@ jobs:
           tests/test_leagueos_dynamic_refresh_v25.cjs
       - name: Verify visible fixtures in the Division Plan and player projections
         run: |
+          set -euo pipefail
           google-chrome --version
-          node tests/qa_leagueos_fixture_display.cjs
+          cat > "$RUNNER_TEMP/leagueos-delayed-chrome" <<'SCRIPT'
+          #!/usr/bin/env bash
+          echo "Waiting 14 seconds before Chrome starts" >> "$LEAGUEOS_LAUNCH_TRACE"
+          sleep 14
+          echo "Starting real Chrome" >> "$LEAGUEOS_LAUNCH_TRACE"
+          exec google-chrome "$@"
+          SCRIPT
+          chmod u+x "$RUNNER_TEMP/leagueos-delayed-chrome"
+          export CHROME_PATH="$RUNNER_TEMP/leagueos-delayed-chrome"
+          git fetch --no-tags --depth=1 origin 2790f3861bb447678dbca262fdf2c98d5dbed7da
+          git show 2790f3861bb447678dbca262fdf2c98d5dbed7da:tests/qa_leagueos_fixture_display.cjs > tests/previous-startup-probe.cjs
+          export LEAGUEOS_LAUNCH_TRACE="$RUNNER_TEMP/leagueos-baseline-start.log"
+          if node tests/previous-startup-probe.cjs > "$RUNNER_TEMP/baseline-output.log" 2>&1; then
+            echo "Unexpected success of baseline under 14-second delay"
+            exit 1
+          fi
+          cat "$RUNNER_TEMP/baseline-output.log" "$LEAGUEOS_LAUNCH_TRACE"
+          grep -Fq 'Chromium startup timed out' "$RUNNER_TEMP/baseline-output.log"
+          if grep -q '^PASS ' "$RUNNER_TEMP/baseline-output.log"; then exit 1; fi
+          if grep -q '^Starting real Chrome$' "$LEAGUEOS_LAUNCH_TRACE"; then exit 1; fi
+          export LEAGUEOS_LAUNCH_TRACE="$RUNNER_TEMP/leagueos-candidate-start.log"
+          node tests/qa_leagueos_fixture_display.cjs | tee "$RUNNER_TEMP/candidate-output.log"
+          cat "$LEAGUEOS_LAUNCH_TRACE"
+          test "$(grep -c '^Starting real Chrome$' "$LEAGUEOS_LAUNCH_TRACE")" -eq 1
+          test "$(grep -Ec '^PASS (1280|390) ' "$RUNNER_TEMP/candidate-output.log")" -eq 12
