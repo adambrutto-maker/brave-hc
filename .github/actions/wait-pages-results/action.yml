@@ -1,0 +1,26 @@
+name: Wait for the uploaded Pages artifact
+description: Check the upload ID in the same scoped Results listing used by deploy-pages.
+inputs:
+  artifact_id:
+    description: ID returned by the current Pages upload
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Prepare the locked GitHub artifact client outside the site
+      id: prepare
+      shell: bash
+      run: |
+        set -euo pipefail
+        worker="$(mktemp -d "$RUNNER_TEMP/brave-pages-results.XXXXXX")"
+        cp "$GITHUB_ACTION_PATH"/{package.json,package-lock.json,wait.mjs} "$worker/"
+        npm ci --prefix "$worker" --ignore-scripts --no-audit --no-fund
+        echo "script=$worker/wait.mjs" >> "$GITHUB_OUTPUT"
+    - name: Wait for the upload ID in GitHub Actions Results
+      uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
+      env:
+        EXPECTED_PAGES_ARTIFACT_ID: ${{ inputs.artifact_id }}
+        PAGES_RESULTS_WORKER: ${{ steps.prepare.outputs.script }}
+      with:
+        script: |
+          await exec.exec(process.execPath, [process.env.PAGES_RESULTS_WORKER])
