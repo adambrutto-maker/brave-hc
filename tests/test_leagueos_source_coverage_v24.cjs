@@ -205,3 +205,140 @@ test("refreshing historical division evidence preserves recorded league decision
   assert.equal(fs.readFileSync(ledger,"utf8"),before);
  }
 });
+
+function exampleGame(gameId, status, night = "Wednesday") {
+ const [home, away] = discovery.teamDirectory.filter(team => team.night === night);
+ const posted = status === "NEW_RECIPROCAL_SETTLED";
+ const leagueId = home.leagueId;
+ const sourceURL = team => "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=" +
+  leagueId + "&teamid=" + team.teamId + "&page_type=Adult";
+ return {
+  league_id: leagueId, game_id: gameId, night, date: night === "Wednesday" ? "2026-12-02" : "2026-11-26",
+  time: "21:00", home_team_id: home.teamId, away_team_id: away.teamId, status,
+  homeGoals: posted ? 3 : null, awayGoals: posted ? 1 : null, reciprocal: true, sourceCount: 2,
+  statusEvidence: "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY", officialWriteAllowed: false,
+  sourceTeamPageSHA256: ["a".repeat(64), "b".repeat(64)], sourceURLs: [sourceURL(home), sourceURL(away)],
+  officialGameUrl: "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=" + leagueId +
+   "&gameid=" + gameId + "&page_type=Adult", missingFromCurrentSource: status === "SOURCE_MISSING_REVIEW_HOLD"
+ };
+}
+
+const gameKey = game => game.league_id + ":" + game.game_id;
+
+function exampleModel(applied = [], excluded = []) {
+ const review = {
+  appliedGameKeys: applied.map(gameKey),
+  heldGames: excluded.map(([game, reason]) => ({
+   leagueId: game.league_id, gameId: game.game_id, homeTeamId: game.home_team_id,
+   awayTeamId: game.away_team_id, reason
+  }))
+ };
+ const counts = {
+  verifiedNewSettledGames: applied.length + excluded.length,
+  appliedNewSettledGames: applied.length,
+  heldNewSettledGames: excluded.length
+ };
+ return {
+  ...model, ...counts, settlementReview: review, overview: {...model.overview, ...counts},
+  sources: {...model.sources, settled: {...model.sources.settled,
+   verifiedGames: counts.verifiedNewSettledGames, appliedToPlacement: applied.length, heldFromPlacement: excluded.length}}
+ };
+}
+
+async function mountCoverage(games, recommendation) {
+ const panel = {isConnected: true, innerHTML: ""};
+ const data = {...discovery, candidates: games, counts: {...discovery.counts,
+  newCandidateCount: games.length, newSettled: games.filter(g => g.status === "NEW_RECIPROCAL_SETTLED").length,
+  currentNewFuture: games.filter(g => g.status === "NEW_FUTURE_RECIPROCAL").length,
+  newHeld: games.filter(g => g.status.endsWith("_HOLD")).length, sourceGameIDsObserved: 411 + games.length}};
+ const files = {"./leagueos-fixture-discovery-v24.json": data, "./leagueos-strength-level-history-v24.json": history};
+ const context = {
+  window: {LeagueOSDivisionV23: {_test: {getSource: () => recommendation}}},
+  document: {getElementById: id => id === "leagueos-v24-fixture-coverage" ? panel : null},
+  fetch: async url => ({ok: Object.hasOwn(files, url), json: async () => files[url]})
+ };
+ vm.runInNewContext(fs.readFileSync(path.join(root, "leagueos-source-coverage-v24.js"), "utf8"), context);
+ context.window.LeagueOSCoverageV24.mount();
+ await new Promise(resolve => setImmediate(resolve));
+ assert.match(panel.innerHTML, /Inspect newly discovered game IDs/);
+ return panel.innerHTML;
+}
+
+function renderedRow(html, game) {
+ const link = game.officialGameUrl.replaceAll("&", "&amp;");
+ const rows = html.split('<div class="v24-game-row">').slice(1).map(row => row.split("</a>")[0]);
+ const row = rows.find(value => value.includes('href="' + link + '"'));
+ assert.ok(row, "Missing official game link for " + gameKey(game));
+ assert.ok(row.includes("Source game #" + game.game_id));
+ return row.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+}
+
+test("posted fixtures show the score and the current rating decision for that league and game", async () => {
+ const used = exampleGame(900001, "NEW_RECIPROCAL_SETTLED");
+ const excluded = exampleGame(900002, "NEW_RECIPROCAL_SETTLED");
+ const pending = exampleGame(900001, "NEW_RECIPROCAL_SETTLED", "Thursday");
+ pending.homeGoals = 0;
+ pending.awayGoals = 4;
+ const html = await mountCoverage([used, excluded, pending], exampleModel([used], [[excluded, "PROGRAM_DIFFERS"]]));
+ const cases = [
+  [used, "Final posted · 3–1", "Used for ratings"],
+  [excluded, "Final posted · 3–1", "Excluded from ratings"],
+  [pending, "Final posted · 0–4", "Awaiting rating update"]
+ ];
+ for (const [game, score, decision] of cases) {
+  const row = renderedRow(html, game);
+  assert.ok(row.includes(score), row);
+  assert.ok(row.includes(decision), row);
+  assert.equal(row.match(/Used for ratings|Excluded from ratings|Awaiting rating update|Rating status unavailable/g).length, 1);
+ }
+});
+
+test("a valid empty rating review differs from unavailable or contradictory evidence", async () => {
+ const game = exampleGame(900003, "NEW_RECIPROCAL_SETTLED");
+ const pending = renderedRow(await mountCoverage([game], exampleModel()), game);
+ assert.match(pending, /Awaiting rating update/);
+ const updated = renderedRow(await mountCoverage([game], exampleModel([game])), game);
+ assert.match(updated, /Used for ratings/);
+ const legacy = exampleModel();
+ delete legacy.settlementReview;
+ const incomplete = exampleModel([game]);
+ incomplete.settlementReview.appliedGameKeys = [];
+ const malformed = exampleModel([game]);
+ malformed.settlementReview.appliedGameKeys[0] = String(game.game_id);
+ for (const source of [null, legacy, incomplete, malformed, exampleModel([game, game]),
+                       exampleModel([game], [[game, "COMPONENT_ID_DIFFERS"]])]) {
+  const row = renderedRow(await mountCoverage([game], source), game);
+  assert.match(row, /Final posted · 3–1/);
+  assert.match(row, /Rating status unavailable/);
+  assert.doesNotMatch(row, /Used for ratings|Excluded from ratings|Awaiting rating update/);
+ }
+});
+
+test("scheduled games and held sources display their status without claiming a final or rating decision", async () => {
+ const cases = [
+  ["NEW_FUTURE_RECIPROCAL", "Scheduled"],
+  ["NEW_PAST_ZERO_ZERO_HOLD", "Awaiting final score"],
+  ["NEW_SAME_DAY_SCORE_HOLD", "Game-day score under review"],
+  ["SOURCE_MISSING_REVIEW_HOLD", "Source listing under review"]
+ ].map(([state, label], i) => [exampleGame(900010 + i, state), label]);
+ const games = cases.map(([game]) => game);
+ // A previously published rating can outlive a listing that has returned to review.
+ const html = await mountCoverage(games, exampleModel(games));
+ for (const [game, label] of cases) {
+  const row = renderedRow(html, game);
+  assert.ok(row.includes(label), row);
+  assert.doesNotMatch(row, /Final posted|0[–-]0|Used for ratings|Excluded from ratings|Awaiting rating update|Rating status unavailable/i);
+ }
+ const empty = await mountCoverage([], exampleModel());
+ assert.doesNotMatch(empty, /class="v24-game-row"/);
+ assert.match(empty, /No additional source-listed games/);
+});
+
+test("negative goals cannot qualify a score as posted even with a positive total", () => {
+ const game = exampleGame(900020, "NEW_RECIPROCAL_SETTLED");
+ for (const [homeGoals, awayGoals] of [[-1, 3], [3, -1]]) {
+  const candidate = {...game, homeGoals, awayGoals};
+  const data = {...discovery, candidates: [candidate], counts: {...discovery.counts, newCandidateCount: 1}};
+  assert.throws(() => api.validate(data, history));
+ }
+});

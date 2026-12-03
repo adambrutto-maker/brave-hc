@@ -10,7 +10,9 @@ on:
       - 'tests/test_leagueos_fixture_discovery_v24.py'
       - 'scripts/build_leagueos_division_recommendations_v23.cjs'
       - 'tests/test_leagueos_division_recommendations_v23.cjs'
+      - 'tests/test_leagueos_source_coverage_v24.cjs'
       - 'widgets/leagueos-division-plan-v23.js'
+      - 'widgets/leagueos-source-coverage-v24.js'
       - 'widgets/leagueos-competition-studio-v25.js'
       - 'widgets/leagueos-competition-studio-v25.css'
       - 'widgets/leagueos-platform-v2.js'
@@ -63,6 +65,7 @@ jobs:
         run: >
           node --test
           tests/test_leagueos_division_recommendations_v23.cjs
+          tests/test_leagueos_source_coverage_v24.cjs
           tests/test_leagueos_dynamic_refresh_v25.cjs
       - name: Verify visible fixtures in the Division Plan and player projections
         run: |
