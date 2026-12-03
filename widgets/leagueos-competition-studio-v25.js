@@ -9,7 +9,10 @@ const REFS=[
  "./leagueos-division-lifecycle-v25.json",
  "./hockeyos-player-projections-v25.json",
  "./leagueos-competitive-balance-backtest-v25.json",
- "./leagueos-coach-division-context-v25.json"];
+ "./leagueos-coach-division-context-v25.json",
+ "./leagueos-source-qualified-current-fixtures-v4.json",
+ "./leagueos-fixture-discovery-v24.json"];
+const SETTLED="./leagueos-settled-delta-v23.json";
 const KEY="leagueos-v25-commissioner-policy-draft";
 const NIGHTS=["Sunday","Tuesday","Wednesday","Thursday"];
 const esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'" :"&#39;"}[c]));
@@ -83,6 +86,45 @@ function allDraftGames(l,p=policy){
  }
  return entries;
 }
+function validateFixtureImpacts(lifecycle,groupsByTeam){
+ const rows=lifecycle.scheduleImpact,summary=lifecycle.summary;
+ if(!Array.isArray(rows)||summary.publishedFutureSourceFixtureReferences!==rows.length)
+  throw Error("Published fixture count does not match schedule evidence");
+ const nights=new Map(lifecycle.nights.map(n=>[n.leagueId,n.night]));
+ const ids=new Set();
+ let retained=0,crossGroup=0,held=0;
+ for(const row of rows){
+  if(!row||![row.leagueId,row.gameId,row.homeTeamId,row.awayTeamId].every(id=>Number.isSafeInteger(id)&&id>0)||
+    row.homeTeamId===row.awayTeamId||!nights.has(row.leagueId)||nights.get(row.leagueId)!==row.night||
+    typeof row.date!=="string"||!row.date||typeof row.sourceUrl!=="string"||!row.sourceUrl||
+    !(row.timeLocal===null||typeof row.timeLocal==="string")||!(row.rink===null||typeof row.rink==="string")||
+    typeof row.rinkVerified!=="boolean"||(row.rinkVerified&&!row.rink)||
+    (row.sourceOrigin==="NEW_RECIPROCAL_FUTURE_V24"&&(row.rink!==null||row.rinkVerified))||
+    !["CANONICAL_20261116","NEW_RECIPROCAL_FUTURE_V24"].includes(row.sourceOrigin)||
+    row.sourceFixtureCancelled!==false||row.officialSourceUnchanged!==true||
+    row.newOfficialGameDate!==null||row.needsConfirmedIceBeforeNewSchedule!==true)
+   throw Error("Published fixture evidence is invalid");
+  const key=row.leagueId+":"+row.gameId;
+  if(ids.has(key))throw Error("Duplicate published fixture "+key);
+  ids.add(key);
+  const home=groupsByTeam.get(row.leagueId+":"+row.homeTeamId);
+  const away=groupsByTeam.get(row.leagueId+":"+row.awayTeamId);
+  let expected;
+  if(!home||!away||home.program!==away.program){
+   expected="SOURCE_TEAM_UNRATED_OR_PROGRAM_HOLD";held++;
+  }else if(home.id===away.id){
+   expected="PRESERVE_SOURCE_MATCHUP_WITHIN_CANDIDATE_GROUP";retained++;
+  }else{
+   expected="CROSS_GROUP_FIXTURE_REVIEW_IF_LEAGUE_REALIGNS";crossGroup++;
+  }
+  if(row.modelCandidateImpact!==expected||row.hypotheticalNewGroupHome!==(home?.name??null)||
+     row.hypotheticalNewGroupAway!==(away?.name??null))throw Error("Fixture impact disagrees with proposed groups");
+ }
+ if(summary.sourceMatchupsUnaffectedBySimulation!==retained||
+    summary.crossDivisionSourceMatchupsForCommissionerReview!==crossGroup||
+    summary.teamOutsideModeledOrProgramHold!==held)
+  throw Error("Fixture impact totals do not match schedule evidence");
+}
 function validate(f,l,t,b,c){
  if(!f||f.schema!=="bruttech-leagueos-roster-player-projections/v25"||
  f.status!=="PUBLIC_DERIVED_PROJECTION_RESEARCH_NOT_OFFICIAL_STATISTICS"||
@@ -99,7 +141,7 @@ function validate(f,l,t,b,c){
  l.officialScheduleModified!==false||l.officialStandingsModified!==false||
  l.policy?.firstReviewAfterWeek!==5||
  l.policy?.pointsCarryToNewDivision!==true||
- l.summary?.sourceModeledTeams!==96||l.summary?.publishedFutureSourceFixtureReferences<120||
+ l.summary?.sourceModeledTeams!==96||
  l.summary?.scheduledIceSlots!==0||!Array.isArray(l.teamPlacements)||
  l.teamPlacements.length!==96||!Array.isArray(l.unslottedMatchupDraft)||
  !l.memorialBranding?.some(b=>b.id==="cristillo-memorial-identity"&&
@@ -145,23 +187,63 @@ function validate(f,l,t,b,c){
   throw Error("Projected team source or tier invalid");
   ids.add(key);
  }
- const assigned=new Set();
+ const assigned=new Map();
  for(const n of l.nights){
   for(const g of n.proposedGroups)for(const id of g.teamIds){
    const key=n.leagueId+":"+id;
    if(assigned.has(key)||!ids.has(key))throw Error("Proposed team membership not conserved");
-   assigned.add(key);
+   assigned.set(key,g);
   }
  }
  if(assigned.size!==96)throw Error("Proposed competition assignments incomplete");
+ validateFixtureImpacts(l,assigned);
  if(!policyValid(defaultPolicy))throw Error("Product stage policy invalid");
  return{f,l,t,b,c};
 }
+function reconcileFixtureSources(lifecycle,registry,discovery,settled){
+ if(registry?.schema!=="bruttech-svhl-current-fixture-window/v4"||!Array.isArray(registry.fixtures)||
+    discovery?.schema!=="bruttech-leagueos-four-night-fixture-discovery/v24"||
+    !Array.isArray(discovery.candidates)||!Array.isArray(discovery.teamDirectory)||
+    (!settled&&lifecycle.sourceHashes?.settledSource)||
+    (settled&&(settled.schema!=="bruttech-leagueos-settled-results/v23"||!Array.isArray(settled.games))))
+  throw Error("Fixture source files unavailable");
+ const finals=new Set((settled?.games||[]).map(g=>g.leagueId+":"+g.gameId));
+ const remaining=new Map(lifecycle.scheduleImpact.map(row=>[row.leagueId+":"+row.gameId,row]));
+ function match(source,discovered){
+  const id=source.league_id+":"+source.game_id;
+  if(finals.has(id))return;
+  const row=remaining.get(id);
+  const officialUrl=discovered?source.officialGameUrl:source.official_game_url;
+  if(!row||source.reciprocal!==true||row.night!==source.night||row.date!==source.date||
+     row.timeLocal!==source.time||row.homeTeamId!==source.home_team_id||row.awayTeamId!==source.away_team_id||
+     row.rink!==(discovered?null:(source.rink??null))||
+     row.rinkVerified!==(!discovered&&Boolean(source.rink_verified_by_home_schedule))||
+     row.sourceOrigin!==(discovered?"NEW_RECIPROCAL_FUTURE_V24":"CANONICAL_20261116")||
+     row.sourceUrl!==officialUrl||
+     officialUrl!=="https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid="+row.leagueId+"&gameid="+row.gameId+"&page_type=Adult")
+   throw Error("Published fixture disagrees with its source: "+id);
+  remaining.delete(id);
+ }
+ for(const source of registry.fixtures)if(source.status==="FUTURE_RECIPROCAL_FIXTURE")match(source,false);
+ for(const source of discovery.candidates)
+  if(source.status==="NEW_FUTURE_RECIPROCAL"&&!source.missingFromCurrentSource)match(source,true);
+ if(remaining.size)throw Error("Published fixtures have no matching upcoming source");
+}
+let fixtureTeams=null;
+async function readSource(url){
+ const response=await fetch(url,{cache:"no-store"});
+ if(url===SETTLED&&response.status===404)return null;
+ if(!response.ok)throw Error("HTTP "+response.status);
+ return response.json();
+}
 function load(){
- if(!promise)promise=Promise.all(REFS.map(u=>fetch(u,{cache:"no-store"}).then(r=>{
-   if(!r.ok)throw Error("HTTP "+r.status);return r.json()
- }))).then(([f,l,t,b,c])=>{validate(f,l,t,b,c);forecasts=f;lifecycle=l;hto=t;backtest=b;coachContext=c;return{f,l,t,b,c}})
- .catch(err=>{promise=null;forecasts=null;lifecycle=null;hto=null;backtest=null;coachContext=null;throw err});
+ if(!promise)promise=Promise.all([...REFS,SETTLED].map(readSource)).then(([f,l,t,b,c,registry,discovery,settled])=>{
+  validate(f,l,t,b,c);
+  reconcileFixtureSources(l,registry,discovery,settled);
+  fixtureTeams=new Map(discovery.teamDirectory.map(team=>[team.leagueId+":"+team.teamId,team.name]));
+  forecasts=f;lifecycle=l;hto=t;backtest=b;coachContext=c;
+  return {f,l,t,b,c};
+ }).catch(err=>{promise=null;forecasts=null;lifecycle=null;hto=null;backtest=null;coachContext=null;fixtureTeams=null;throw err});
  return promise;
 }
 function teamMap(){return new Map(forecasts.teams.map(x=>[x.leagueId+":"+x.teamId,x]))}
@@ -333,6 +415,23 @@ function memCard(){
  esc(assigned?.name||"Source review required")+
  ' · future name-transfer requires league approval</small></div></section>';
 }
+function publishedFixtureList(){
+ const games=lifecycle.scheduleImpact.slice().sort((a,b)=>a.date.localeCompare(b.date)||
+  (a.timeLocal||"").localeCompare(b.timeLocal||"")||a.leagueId-b.leagueId||a.gameId-b.gameId);
+ const teamName=(league,id)=>fixtureTeams.get(league+":"+id)||"Team #"+id;
+ const rows=games.map(game=>{
+  const when=[game.date,game.night,game.timeLocal].filter(Boolean);
+  if(game.rinkVerified)when.push(game.rink);
+  return '<div role="listitem" data-league-id="'+game.leagueId+'" data-game-id="'+game.gameId+'"><b>'+
+   esc(when.join(" · "))+'</b><span>'+esc(teamName(game.leagueId,game.awayTeamId))+' at '+
+   esc(teamName(game.leagueId,game.homeTeamId))+'</span><small><a href="'+esc(game.sourceUrl)+
+   '" target="_blank" rel="noopener noreferrer">League game #'+game.gameId+'</a></small></div>';
+ });
+ return '<details class="v25-published-fixtures"><summary>Published league schedule ('+games.length+
+  (games.length===1?' game)':' games)')+'</summary>'+
+  (rows.length?'<div class="v25-conflicts" role="list">'+rows.join("")+'</div>':
+   '<p>No upcoming games are listed in the verified schedule.</p>')+'</details>';
+}
 function schedulePreview(){
  const cases=lifecycle.scheduleImpact;
  const c=lifecycle.summary,week=stageAt(selectedWeek,policy),draft=allDraftGames(lifecycle);
@@ -361,6 +460,7 @@ function schedulePreview(){
  ' vs '+esc(noName(x.leagueId+":"+x.awayTeamId))+'</span>'+
  '<small>'+esc(x.groupName)+' · date/time/rink unassigned</small></div>').join("")+
  '</div>':'<p class="v25-preview-placeholder">Generate a draft to view weekly pairings. Ice allocation, home/away rules and actual release remain with the facility and commissioner.</p>')+
+ publishedFixtureList()+
  '<details><summary>Inspect the first five future fixtures that would need review</summary>'+
  '<div class="v25-conflicts">'+conflicts.slice(0,5).map(f=>
  '<div><b>'+esc(f.date)+' · '+esc(f.night)+'</b><span>'+
@@ -446,6 +546,7 @@ function teamUI(){
  '<td>'+round(x.projectedSeasonGP,1)+'</td><td>'+round(x.projectedSeasonG,1)+'</td>'+
  '<td>'+round(x.projectedSeasonA,1)+'</td><td><b>'+round(x.projectedSeasonPoints,1)+'</b></td>'+
  '<td>'+esc(x.confidence)+'</td></tr>').join("")+'</tbody></table></div>'+
+ '<section class="v25-schedule">'+publishedFixtureList()+'</section>'+
  '<div class="v25-source-notice"><strong>Source and confidentiality boundary</strong><p>'+
  hto.counts.playersWithCoachBaseline+' source player rows have an exact same-team name-and-jersey prior match. '+hto.counts.unmatchedSourcePlayers+' currently published players use public-source-only priors. No private scouting notes, birth dates, contact details or original workbook formulas were published. Model uncertainty is indicative, and official source statistics remain separate.</p>'+
  '<button type="button" data-go="team-stats">Official HTO statistics</button>'+
@@ -515,7 +616,7 @@ document.addEventListener("change",ev=>{
   selectedNight=ev.target.value;leagueUI()
  }
 });
-window.LeagueOSCompetitionV25={mount,page,_test:{validate,policyValid,stageAt,roundRobin,allDraftGames,
+window.LeagueOSCompetitionV25={mount,page,_test:{validate,reconcileFixtureSources,policyValid,stageAt,roundRobin,allDraftGames,
  getForecaster:()=>forecasts,getLifecycle:()=>lifecycle,getHockey:()=>hto,
  getBacktest:()=>backtest,getCoachContext:()=>coachContext}};
 })();

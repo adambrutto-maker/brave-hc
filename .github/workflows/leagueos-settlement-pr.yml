@@ -11,6 +11,7 @@ on:
       - 'scripts/build_leagueos_division_recommendations_v23.cjs'
       - 'tests/test_leagueos_division_recommendations_v23.cjs'
       - 'widgets/leagueos-division-plan-v23.js'
+      - 'widgets/leagueos-competition-studio-v25.js'
       - 'widgets/leagueos-division-recommendations-v23.json'
       - 'widgets/leagueos-team-os-demo.html'
       - 'scripts/build_leagueos_player_team_forecasts_v25.cjs'
