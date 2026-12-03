@@ -65,8 +65,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          mv _site "$RUNNER_TEMP/branch-site"
-          tar --dereference --hard-dereference --directory "$RUNNER_TEMP/branch-site" \
+          tar --dereference --hard-dereference --directory _site \
             --exclude=.git --exclude=.github --exclude=".[^/]*" -cf "$RUNNER_TEMP/branch.tar" .
 
       - name: Build with the same action used by both production publishers
