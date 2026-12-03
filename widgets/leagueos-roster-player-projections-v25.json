@@ -36,7 +36,7 @@
     "goalsAssistsPoints": "Full-season indicative counts including published current values, not guaranteed performance or official source updates",
     "scoringOutput": "Show current record, roster-aware future goal environment and projected G/A/P with uncertainty",
     "rosterScenario": "Assumes the qualified roster repeats its published player appearance mix. Compare projected goals at those same appearances with the roster's observed goals. The scoring effect is capped at +/-6% and the rating adjustment at +/-15 Elo. It is neutral without comparable games, qualified appearances or observed roster goals. This is descriptive roster context, not verified game-specific attendance.",
-    "crossNight": "70 exact public cross-night player IDs measured; numerical tier transfer weight zero pending division-level approvals and prospective validation",
+    "crossNight": "72 exact public cross-night player IDs measured; numerical tier transfer weight zero pending division-level approvals and prospective validation",
     "goalieAndSignedAttendance": "Goalie statistics and signed game-sheet identities not verified at uniform quality, therefore no invented goalie ability/attendance",
     "uncertainty": "80% descriptive Poisson-style bands are NOT independently calibrated predictive intervals",
     "divisionGroupSize": "Retain V23 validated group sizes and connected program boundaries; experimentally reorder teams by bounded roster scenario rating",
