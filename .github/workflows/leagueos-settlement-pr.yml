@@ -1,0 +1,30 @@
+name: Verify LeagueOS settlement on pull requests
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/collect_leagueos_settled_delta_v23.py'
+      - 'scripts/discover_leagueos_fixtures_v24.py'
+      - 'tests/test_leagueos_daily_settlement_v23.py'
+      - 'tests/test_leagueos_fixture_discovery_v24.py'
+      - '.github/workflows/leagueos-settlement-pr.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  settlement:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check fixture discovery and final-score safeguards
+        run: |
+          python -B tests/test_leagueos_fixture_discovery_v24.py
+          python -B tests/test_leagueos_daily_settlement_v23.py
