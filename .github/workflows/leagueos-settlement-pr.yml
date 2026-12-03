@@ -88,6 +88,34 @@ jobs:
           grep -Fq 'Chromium startup timed out' "$RUNNER_TEMP/baseline-output.log"
           if grep -q '^PASS ' "$RUNNER_TEMP/baseline-output.log"; then exit 1; fi
           if grep -q '^Starting real Chrome$' "$LEAGUEOS_LAUNCH_TRACE"; then exit 1; fi
+          cat > "$RUNNER_TEMP/leagueos-slow-document.cjs" <<'SCRIPT'
+          const fs = require('node:fs');
+          const path = require('node:path');
+          let delayed = false;
+          const read = fs.readFile;
+          fs.readFile = function (file, ...args) {
+            if (!delayed && typeof file === 'string' && path.basename(file) === 'leagueos-platform-v2.js') {
+              delayed = true;
+              const complete = args.pop();
+              args.push((...result) => {
+                console.error('Holding one deferred application script for 17 seconds');
+                setTimeout(() => complete(...result), 17000);
+              });
+            }
+            return read.call(this, file, ...args);
+          };
+          SCRIPT
+          git fetch --no-tags --depth=1 origin dc9562d4c263d50af31c694cf26eb4d7fcca0e88
+          git show dc9562d4c263d50af31c694cf26eb4d7fcca0e88:tests/qa_leagueos_fixture_display.cjs > tests/previous-document-probe.cjs
+          export NODE_OPTIONS="--require=$RUNNER_TEMP/leagueos-slow-document.cjs"
+          if CHROME_PATH=google-chrome node tests/previous-document-probe.cjs > "$RUNNER_TEMP/previous-document.log" 2>&1; then
+            cat "$RUNNER_TEMP/previous-document.log"
+            echo 'Previous panel timer unexpectedly accepted the controlled document delay'
+            exit 1
+          fi
+          cat "$RUNNER_TEMP/previous-document.log"
+          grep -Fq 'Holding one deferred application script for 17 seconds' "$RUNNER_TEMP/previous-document.log"
+          grep -Fq 'committed / league-division-plan / 1280 did not render' "$RUNNER_TEMP/previous-document.log"
           export LEAGUEOS_LAUNCH_TRACE="$RUNNER_TEMP/leagueos-candidate-start.log"
           node tests/qa_leagueos_fixture_display.cjs | tee "$RUNNER_TEMP/candidate-output.log"
           cat "$LEAGUEOS_LAUNCH_TRACE"
