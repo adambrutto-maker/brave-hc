@@ -64,10 +64,7 @@ jobs:
           node --test
           tests/test_leagueos_division_recommendations_v23.cjs
           tests/test_leagueos_dynamic_refresh_v25.cjs
-      - name: Set up Chrome for the schedule display check
-        id: chrome
-        uses: browser-actions/setup-chrome@v2.2.0
       - name: Verify visible fixtures in the Division Plan and player projections
-        env:
-          CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
-        run: node tests/qa_leagueos_fixture_display.cjs
+        run: |
+          google-chrome --version
+          node tests/qa_leagueos_fixture_display.cjs

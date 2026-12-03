@@ -88,11 +88,14 @@ function serve() {
 }
 
 async function connect(profile, browser) {
+  let diagnostic = "";
+  browser.stderr.setEncoding("utf8").on("data", chunk => { diagnostic = (diagnostic + chunk).slice(-1800); });
   const portFile = path.join(profile, "DevToolsActivePort");
   for (let i = 0; i < 100 && !fs.existsSync(portFile); i++) {
-    assert.equal(browser.exitCode, null, "Chromium stopped before exposing DevTools");
+    if (browser.exitCode !== null || browser.signalCode) throw Error("Chromium stopped before startup: " + diagnostic);
     await delay(100);
   }
+  assert.ok(fs.existsSync(portFile), "Chromium startup timed out: " + diagnostic);
   const port = fs.readFileSync(portFile, "utf8").split(/\r?\n/)[0];
   const tabs = await (await fetch("http://127.0.0.1:" + port + "/json/list")).json();
   const socket = new WebSocket(tabs.find(t => t.type === "page").webSocketDebuggerUrl);
@@ -182,7 +185,7 @@ async function main() {
   try {
     browser = spawn(executable, ["--headless=new", "--disable-gpu", "--disable-background-networking",
       "--no-first-run", "--remote-debugging-port=0", "--user-data-dir=" + profile, "about:blank"],
-      {stdio: "ignore", windowsHide: true});
+      {stdio: ["ignore", "ignore", "pipe"], windowsHide: true});
     const cdp = await Promise.race([connect(profile, browser), new Promise((_, reject) => browser.once("error", reject))]);
     socket = cdp.socket;
     await cdp.call("Network.enable");
