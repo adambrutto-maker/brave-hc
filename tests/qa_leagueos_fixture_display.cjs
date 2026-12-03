@@ -91,12 +91,23 @@ async function connect(profile, browser) {
   let diagnostic = "";
   browser.stderr.setEncoding("utf8").on("data", chunk => { diagnostic = (diagnostic + chunk).slice(-1800); });
   const portFile = path.join(profile, "DevToolsActivePort");
-  for (let i = 0; i < 100 && !fs.existsSync(portFile); i++) {
-    if (browser.exitCode !== null || browser.signalCode) throw Error("Chromium stopped before startup: " + diagnostic);
-    await delay(100);
+  const started = performance.now();
+  const deadline = started + 30000;
+  let port;
+  while (!port) {
+    const now = performance.now();
+    const phase = " waiting for DevToolsActivePort after " + Math.round(now - started) + " ms: ";
+    if (browser.exitCode !== null || browser.signalCode) throw Error("Chromium stopped" + phase + diagnostic);
+    if (now >= deadline) throw Error("Chromium startup timed out" + phase + diagnostic);
+    try {
+      // A partial first line can look like a valid but different port.
+      const line = /^([1-9]\d{0,4})\r?\n/.exec(fs.readFileSync(portFile, "utf8"));
+      if (line && Number(line[1]) <= 65535) port = Number(line[1]);
+    } catch (error) {
+      if (error.code !== "ENOENT" && error.code !== "EBUSY") throw error;
+    }
+    if (!port) await delay(Math.min(100, deadline - now));
   }
-  assert.ok(fs.existsSync(portFile), "Chromium startup timed out: " + diagnostic);
-  const port = fs.readFileSync(portFile, "utf8").split(/\r?\n/)[0];
   const tabs = await (await fetch("http://127.0.0.1:" + port + "/json/list")).json();
   const socket = new WebSocket(tabs.find(t => t.type === "page").webSocketDebuggerUrl);
   await new Promise((ok, fail) => { socket.onopen = ok; socket.onerror = fail; });
