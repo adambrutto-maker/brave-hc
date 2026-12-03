@@ -210,9 +210,10 @@ for(const team of M.teams){
   a.gp+=b.projectedFinalGP;
   a.currentG+=b.sourceGoals;
   a.currentA+=b.sourceAssists;
-  a.futureRosterGoals+=b.goalsPerAppearance*b.impliedAttendance;
+  a.sourceAppearances+=b.sourceGP;
+  a.expectedGoalsAtObservedAppearances+=b.goalsPerAppearance*b.sourceGP;
   return a;
- },{g:0,a:0,gp:0,currentG:0,currentA:0,futureRosterGoals:0});
+ },{g:0,a:0,gp:0,currentG:0,currentA:0,sourceAppearances:0,expectedGoalsAtObservedAppearances:0});
  const sample=comparable.get(key)||{GP:0,GF:0,GA:0};
  const group=pairsByNight.get(team.night+"|"+team.program+"|"+team.component)||[];
  const scoredPool=group.map(x=>comparable.get(x.leagueId+":"+x.teamId))
@@ -225,19 +226,16 @@ for(const team of M.teams){
  const bGames=4;
  const baseGF=(sample.GF+poolMeanGF*bGames)/(sample.GP+bGames);
  const baseGA=(sample.GA+poolMeanGA*bGames)/(sample.GP+bGames);
- const expRosterFutureGoals=totals.futureRosterGoals;
- const observedRosterGPerTeamGame=teamGP?
-  totals.currentG/teamGP:expRosterFutureGoals;
- const relativeRosterChange=cur.status==="PUBLIC_FACTS_QUALIFIED"&&observedRosterGPerTeamGame>.35?
-  clamp((expRosterFutureGoals-observedRosterGPerTeamGame)/
-    observedRosterGPerTeamGame,-.25,.25):0;
- // Only a bounded *scenario* signal. No official tier claim and no blind historical transfer.
- const scenarioRosterGoalEffect=cur.status==="PUBLIC_FACTS_QUALIFIED"?
-  clamp(.24*relativeRosterChange,-.06,.06):0;
+ // Compare observed and projected goals at the same qualified skater appearance mix.
+ // Team attendance and full-season player forecasts above still use all verified games.
+ const rosterMixQualified=cur.status==="PUBLIC_FACTS_QUALIFIED"&&sample.GP>0&&
+  totals.sourceAppearances>0&&totals.currentG>0;
+ const relativeRosterChange=rosterMixQualified?
+  clamp((totals.expectedGoalsAtObservedAppearances-totals.currentG)/totals.currentG,-.25,.25):0;
+ const scenarioRosterGoalEffect=clamp(.24*relativeRosterChange,-.06,.06);
  const expectedGF=baseGF*(1+scenarioRosterGoalEffect);
  const expectedGA=baseGA;
- const proposedLift=sample.GP>0&&cur.status==="PUBLIC_FACTS_QUALIFIED"?
-   clamp((expectedGF-baseGF)*20,-15,15):0;
+ const proposedLift=clamp((expectedGF-baseGF)*20,-15,15);
  const rookie=players.filter(x=>x.historyGP<3).length;
  const historical=players.map(x=>history.get(x.playerId))
   .filter(h=>h&&h.historyGP>0&&Number.isFinite(h.careerGoalRate)&&Number.isFinite(h.careerAssistRate));
@@ -283,6 +281,8 @@ for(const team of M.teams){
   currentResultStrength:team.resultAdjustedRating,
   projectedScenarioStrength:round(team.resultAdjustedRating+proposedLift,1),
   projectedRosterScenarioDeltaElo:round(proposedLift,1),
+  rosterScenarioSourceAppearances:totals.sourceAppearances,
+  rosterScenarioBasis:rosterMixQualified?"QUALIFIED_REPORTED_APPEARANCE_MIX":"NEUTRAL_INSUFFICIENT_EVIDENCE",
   lateGoalEnvironmentUncertainty:!sample.GP,
   goaliePerformanceModelQualified:false,
   identityAndEligibilityVerified:false,
@@ -408,7 +408,7 @@ const doc={
   playerConfidence:"Reported LOW/MEDIUM/HIGH based on qualified current and prior GP",
   goalsAssistsPoints:"Full-season indicative counts including published current values, not guaranteed performance or official source updates",
   scoringOutput:"Show current record, roster-aware future goal environment and projected G/A/P with uncertainty",
-  rosterScenario:"Bounded +/-6% projected GF scenario signal, limited to +/-15 Elo; research-only, not an approved relative division tier",
+  rosterScenario:"Assumes the qualified roster repeats its published player appearance mix. Compare projected goals at those same appearances with the roster's observed goals. The scoring effect is capped at +/-6% and the rating adjustment at +/-15 Elo. It is neutral without comparable games, qualified appearances or observed roster goals. This is descriptive roster context, not verified game-specific attendance.",
   crossNight:"70 exact public cross-night player IDs measured; numerical tier transfer weight zero pending division-level approvals and prospective validation",
   goalieAndSignedAttendance:"Goalie statistics and signed game-sheet identities not verified at uniform quality, therefore no invented goalie ability/attendance",
   uncertainty:"80% descriptive Poisson-style bands are NOT independently calibrated predictive intervals",
