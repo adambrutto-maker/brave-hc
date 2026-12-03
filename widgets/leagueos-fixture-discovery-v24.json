@@ -3,7 +3,7 @@
   "status": "READ_ONLY_CANDIDATE_SOURCE_NOT_LEAGUE_APPROVED",
   "baseFixtureSha256": "39d38f799c8d8c89c642306181e35c5efbb3f7f5da4d737c5445b7f8ca45c658",
   "firstCapturedToronto": "2026-11-17",
-  "lastMaterialChangeToronto": "2026-11-17",
+  "lastMaterialChangeToronto": "2026-12-02",
   "officialRecordsEdited": false,
   "noAvailableIceInference": true,
   "sourcePolicy": "Exact game IDs + two reciprocal current team pages. New fixtures are source candidates, not official ice allocations or approved division changes.",
@@ -30,7 +30,7 @@
       "leagueId": 569,
       "night": "Thursday",
       "currentTeamCount": 35,
-      "sourceInvalidStandingRows": 1
+      "sourceInvalidStandingRows": 0
     }
   ],
   "counts": {
@@ -39,14 +39,14 @@
     "sourceNights": 4,
     "sourcePagesAccepted": 102,
     "sourcePagesHeld": 0,
-    "sourceGameIDsObserved": 472,
-    "newCandidateCount": 61,
-    "currentNewFuture": 61,
-    "newSettled": 0,
-    "newHeld": 0,
+    "sourceGameIDsObserved": 612,
+    "newCandidateCount": 203,
+    "currentNewFuture": 160,
+    "newSettled": 38,
+    "newHeld": 5,
     "unpairedSourceGameIdsHeld": 0,
     "sourceDuplicateZeroZeroHolds": 0,
-    "sourceInvalidStandingsRows": 1
+    "sourceInvalidStandingsRows": 0
   },
   "teamDirectory": [
     {
@@ -103,7 +103,7 @@
       "night": "Wednesday",
       "teamId": 13677,
       "name": "DD Degens",
-      "division": "Franco Canadian"
+      "division": "Burrell Overhead Division"
     },
     {
       "leagueId": 567,
@@ -159,7 +159,7 @@
       "night": "Wednesday",
       "teamId": 13699,
       "name": "Bridge Boys Hockey",
-      "division": "Burrell Overhead Division"
+      "division": "Franco Canadian"
     },
     {
       "leagueId": 567,
@@ -424,7 +424,7 @@
       "leagueId": 569,
       "night": "Thursday",
       "teamId": 13635,
-      "name": "Panthers H/C",
+      "name": "Raiders",
       "division": "Kool Stuff Masters"
     },
     {
@@ -816,6 +816,482 @@
   ],
   "candidates": [
     {
+      "league_id": 569,
+      "game_id": 128301,
+      "night": "Thursday",
+      "date": "2026-11-26",
+      "time": "22:00",
+      "home_team_id": 13622,
+      "away_team_id": 13633,
+      "status": "NEW_RECIPROCAL_SETTLED",
+      "homeGoals": 2,
+      "awayGoals": 6,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "1a29239186602fcd8f8d01130af05d087940cd5c4eb1347c89597fba457ce3ac",
+        "f4bd44ea25f95e95b13f2eee3dd3b82b0382d887c6d0c56da9af10ea2a7c131f"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13622&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13633&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=569&gameid=128301&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 569,
+      "game_id": 128302,
+      "night": "Thursday",
+      "date": "2026-11-26",
+      "time": "22:30",
+      "home_team_id": 13632,
+      "away_team_id": 13637,
+      "status": "NEW_RECIPROCAL_SETTLED",
+      "homeGoals": 1,
+      "awayGoals": 0,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "40c269dded88399e2ea26c1a097b20730d3928afaeac663a5e9b37c1d4090aec",
+        "9e64007c1f2c9c52b7a5b0880aa4a774d025c23bc27c6e2f1e818d87e1040564"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13632&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13637&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=569&gameid=128302&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 569,
+      "game_id": 128303,
+      "night": "Thursday",
+      "date": "2026-11-26",
+      "time": "21:30",
+      "home_team_id": 13621,
+      "away_team_id": 13634,
+      "status": "NEW_RECIPROCAL_SETTLED",
+      "homeGoals": 4,
+      "awayGoals": 1,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "ac28f075b2cf2943ff9ba02c19f8659553a57f9512c6e4dc807b020526c778cf",
+        "e88c3594d3020c237be300169883dec2d9a2f077cf4eade00381d823960c0c45"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13621&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13634&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=569&gameid=128303&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 569,
+      "game_id": 128310,
+      "night": "Thursday",
+      "date": "2026-11-26",
+      "time": "23:00",
+      "home_team_id": 13624,
+      "away_team_id": 13638,
+      "status": "NEW_RECIPROCAL_SETTLED",
+      "homeGoals": 2,
+      "awayGoals": 2,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "6e157792c35d06b07e97cf4b5300791fdd214a3673759938c4e726de0a6adca7",
+        "7b141b1b1d8bb4d7f91895eb3a9323b35ccda5b8a3135b3218667e4bb9eb37f7"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13624&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13638&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=569&gameid=128310&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 569,
+      "game_id": 128311,
+      "night": "Thursday",
+      "date": "2026-11-26",
+      "time": "22:15",
+      "home_team_id": 13618,
+      "away_team_id": 13635,
+      "status": "NEW_RECIPROCAL_SETTLED",
+      "homeGoals": 2,
+      "awayGoals": 0,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "d5fad1d8ea96616768c3d2e39ac9910c067e639ca9df535bc86527dcf2fe338b",
+        "8c717a13b870148ba48d03854241c21a7a0b332c576525f426331da419127d05"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13618&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13635&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=569&gameid=128311&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 569,
+      "game_id": 128312,
+      "night": "Thursday",
+      "date": "2026-11-26",
+      "time": "22:15",
+      "home_team_id": 13636,
+      "away_team_id": 13656,
+      "status": "NEW_RECIPROCAL_SETTLED",
+      "homeGoals": 4,
+      "awayGoals": 5,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "3cc9f77b5b15a9f1e579446169b3608a946961373c6887b04abfdf5cb6f458c8",
+        "afc78b580ae39067845c6ca69d64d420b9aa86a89c8d8f45f9206f36bc1c6add"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13636&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13656&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=569&gameid=128312&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 569,
+      "game_id": 128319,
+      "night": "Thursday",
+      "date": "2026-11-26",
+      "time": "19:00",
+      "home_team_id": 13617,
+      "away_team_id": 13661,
+      "status": "NEW_RECIPROCAL_SETTLED",
+      "homeGoals": 4,
+      "awayGoals": 0,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "cfedd27f7ec063d1ca2eb9a1e3fb6f95debccc806cf213a899f14660f5ca6776",
+        "115644fe5912f8e4c88a25e53ea455fb0b1ec155ba072098a07a1db95742e582"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13617&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13661&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=569&gameid=128319&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 569,
+      "game_id": 128320,
+      "night": "Thursday",
+      "date": "2026-11-26",
+      "time": "19:15",
+      "home_team_id": 13628,
+      "away_team_id": 13654,
+      "status": "NEW_RECIPROCAL_SETTLED",
+      "homeGoals": 5,
+      "awayGoals": 2,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "03e66942336b5a9aa01f1fb67fed4876a843dd52535488cd06bee103193c289a",
+        "5b903a25ae2f109b9fbca75d479a5cbd34ea35c898d9ac60422e4e49e8298343"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13628&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13654&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=569&gameid=128320&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 569,
+      "game_id": 128321,
+      "night": "Thursday",
+      "date": "2026-11-26",
+      "time": "19:15",
+      "home_team_id": 13646,
+      "away_team_id": 13662,
+      "status": "NEW_RECIPROCAL_SETTLED",
+      "homeGoals": 6,
+      "awayGoals": 2,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "8af5a5cb41ef2d1bf1538eaf5ce9993235d46ad959d62f500d59a97d00cebe87",
+        "b82d59802068fe33e6ede7cce1e1750c7375ad0f2c3286461b9bce39de57645a"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13646&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13662&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=569&gameid=128321&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 569,
+      "game_id": 128322,
+      "night": "Thursday",
+      "date": "2026-11-26",
+      "time": "19:30",
+      "home_team_id": 13655,
+      "away_team_id": 13732,
+      "status": "NEW_RECIPROCAL_SETTLED",
+      "homeGoals": 2,
+      "awayGoals": 10,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "1022e1a611b3dfb73abe3f766e1a66604942cda6f248ee55acab6cda1cf8c5cf",
+        "e05301fd4d9a7c34a2deb4b5ca855796635c333fdcd421914259748d9cd63ee2"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13655&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13732&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=569&gameid=128322&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 569,
+      "game_id": 128331,
+      "night": "Thursday",
+      "date": "2026-11-26",
+      "time": "20:00",
+      "home_team_id": 13652,
+      "away_team_id": 13639,
+      "status": "NEW_RECIPROCAL_SETTLED",
+      "homeGoals": 1,
+      "awayGoals": 0,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "f75ec9540dea597960ca9b3b662ef326e3d0559f8557212124f101a85613299a",
+        "f7ec4bee61677fb029ed6cf18e0faefa51a141caeebf28bb3611382177875f75"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13652&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13639&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=569&gameid=128331&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 569,
+      "game_id": 128332,
+      "night": "Thursday",
+      "date": "2026-11-26",
+      "time": "20:15",
+      "home_team_id": 13626,
+      "away_team_id": 13642,
+      "status": "NEW_RECIPROCAL_SETTLED",
+      "homeGoals": 3,
+      "awayGoals": 2,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "00820bfe348984bf46a97265f0a16f54c55158595344c75e4f09b91970aaf93f",
+        "f5af8a9df96cb32a7efd8dc9b84d37fa193b62b39283627a42de4569bad18489"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13626&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13642&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=569&gameid=128332&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 569,
+      "game_id": 128333,
+      "night": "Thursday",
+      "date": "2026-11-26",
+      "time": "20:15",
+      "home_team_id": 13631,
+      "away_team_id": 13625,
+      "status": "NEW_RECIPROCAL_SETTLED",
+      "homeGoals": 4,
+      "awayGoals": 1,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "6bded25944ff63116d5b481f03a7c5ff4013023c36d299c500465eca4109eb89",
+        "23ae5705c086dfe4c59e1240717baca90d8d04ef77dd2bf43901621f334466ff"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13631&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13625&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=569&gameid=128333&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 569,
+      "game_id": 128334,
+      "night": "Thursday",
+      "date": "2026-11-26",
+      "time": "20:30",
+      "home_team_id": 13653,
+      "away_team_id": 13630,
+      "status": "NEW_RECIPROCAL_SETTLED",
+      "homeGoals": 5,
+      "awayGoals": 0,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "ae91c2ebf6228bef61070d2282e12a37e241836b36669743257950eaeff1efe0",
+        "0bce3f53300536d14645c69b7deeb696730c0bfe872370a10a425bb71563f086"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13653&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13630&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=569&gameid=128334&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 569,
+      "game_id": 128343,
+      "night": "Thursday",
+      "date": "2026-11-26",
+      "time": "21:00",
+      "home_team_id": 13651,
+      "away_team_id": 13657,
+      "status": "NEW_RECIPROCAL_SETTLED",
+      "homeGoals": 2,
+      "awayGoals": 2,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "d7af834eb73434f17c7265bd0b4fef3db6b15e25ee8b412130d11edb08dafdfd",
+        "0cfb471b4f6d334d20ae8cc320e81e06189cf57cb78449e29ec50afe58da86b3"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13651&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13657&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=569&gameid=128343&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 569,
+      "game_id": 128344,
+      "night": "Thursday",
+      "date": "2026-11-26",
+      "time": "21:15",
+      "home_team_id": 13645,
+      "away_team_id": 13659,
+      "status": "NEW_RECIPROCAL_SETTLED",
+      "homeGoals": 4,
+      "awayGoals": 5,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "ee945053483fee95e04a4c0591d4a92220de8f7e42e755b90d9af6c50d68cae1",
+        "90a0fd3b4c8bfb632b8282c2322cbb1eba6d0d6666ca9a3ec5f571ce4faa1db1"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13645&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13659&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=569&gameid=128344&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 569,
+      "game_id": 128345,
+      "night": "Thursday",
+      "date": "2026-11-26",
+      "time": "21:15",
+      "home_team_id": 13658,
+      "away_team_id": 13650,
+      "status": "NEW_RECIPROCAL_SETTLED",
+      "homeGoals": 5,
+      "awayGoals": 1,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "62f69eeddf43a690dd06c98a253290ce88964b8fbf41d71d47e68250107c8453",
+        "21662c3c6d2c12c44a67bc6b80c922878dff2fb346927480ff8efc2a152bca0a"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13658&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13650&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=569&gameid=128345&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
       "league_id": 570,
       "game_id": 128136,
       "night": "Sunday",
@@ -823,15 +1299,15 @@
       "time": "20:15",
       "home_team_id": 13649,
       "away_team_id": 13709,
-      "status": "NEW_FUTURE_RECIPROCAL",
-      "homeGoals": null,
-      "awayGoals": null,
+      "status": "NEW_RECIPROCAL_SETTLED",
+      "homeGoals": 4,
+      "awayGoals": 2,
       "reciprocal": true,
       "sourceCount": 2,
       "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
       "sourceTeamPageSHA256": [
-        "54748beb10e5fafc7a713552c7011700ada36772dacf4f42e4a3dd8043422ea2",
-        "1603d3012699d32276bc48c54179bf59e331e22cad66237af068b24c2d7a2c67"
+        "7301fb4c098ace2bd1cd77b93c05ec864fb16802e6f6f742bccee49d33e5f886",
+        "a5d56ad1d78736d18ad190bfe0f0aa84b29c4cc775c69b5620bfea500b550862"
       ],
       "sourceURLs": [
         "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=570&teamid=13649&page_type=Adult",
@@ -840,7 +1316,7 @@
       "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=570&gameid=128136&page_type=Adult",
       "officialWriteAllowed": false,
       "firstSeenAt": "2026-11-17",
-      "lastChangedAt": "2026-11-17",
+      "lastChangedAt": "2026-12-02",
       "missingFromCurrentSource": false
     },
     {
@@ -851,15 +1327,15 @@
       "time": "21:00",
       "home_team_id": 13679,
       "away_team_id": 13712,
-      "status": "NEW_FUTURE_RECIPROCAL",
-      "homeGoals": null,
-      "awayGoals": null,
+      "status": "NEW_RECIPROCAL_SETTLED",
+      "homeGoals": 1,
+      "awayGoals": 4,
       "reciprocal": true,
       "sourceCount": 2,
       "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
       "sourceTeamPageSHA256": [
-        "8658bbec050d34906b5d7fb14b8e435e4937d7f11874a3f91cd327533b4cb588",
-        "b76403a088e9a043e7b843d60fc439a4ae20d240e60b677dab87fae289bf956a"
+        "1d3f19424e6d577e05fc686e155f188537a7cb1f6fabb20b9d7850bcecfa1982",
+        "943a68b54e3da930a06cc5b18d62575944b5617ab19c3cc2139cfc394e7cbe21"
       ],
       "sourceURLs": [
         "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=570&teamid=13679&page_type=Adult",
@@ -868,7 +1344,7 @@
       "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=570&gameid=128137&page_type=Adult",
       "officialWriteAllowed": false,
       "firstSeenAt": "2026-11-17",
-      "lastChangedAt": "2026-11-17",
+      "lastChangedAt": "2026-12-02",
       "missingFromCurrentSource": false
     },
     {
@@ -879,15 +1355,15 @@
       "time": "21:15",
       "home_team_id": 13668,
       "away_team_id": 13704,
-      "status": "NEW_FUTURE_RECIPROCAL",
-      "homeGoals": null,
-      "awayGoals": null,
+      "status": "NEW_RECIPROCAL_SETTLED",
+      "homeGoals": 2,
+      "awayGoals": 3,
       "reciprocal": true,
       "sourceCount": 2,
       "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
       "sourceTeamPageSHA256": [
-        "70641a2cc0f2759ee786b4abf8b16a4de39ba93559014f47fc553ee855ee94ca",
-        "5746e448f275863f6d9d1703e43304322b613f484bb27a101a41039d044d7e77"
+        "966431261aee96a8e5c4b7ff8dfca0365ca3b9828db811c6944279bd29d089ff",
+        "65f4f8dc2bb2f534c468c6593502c1b49130662fce8d124aab56f9c314573ed6"
       ],
       "sourceURLs": [
         "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=570&teamid=13668&page_type=Adult",
@@ -896,7 +1372,7 @@
       "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=570&gameid=128138&page_type=Adult",
       "officialWriteAllowed": false,
       "firstSeenAt": "2026-11-17",
-      "lastChangedAt": "2026-11-17",
+      "lastChangedAt": "2026-12-02",
       "missingFromCurrentSource": false
     },
     {
@@ -907,15 +1383,15 @@
       "time": "21:15",
       "home_team_id": 13680,
       "away_team_id": 13708,
-      "status": "NEW_FUTURE_RECIPROCAL",
-      "homeGoals": null,
-      "awayGoals": null,
+      "status": "NEW_RECIPROCAL_SETTLED",
+      "homeGoals": 4,
+      "awayGoals": 6,
       "reciprocal": true,
       "sourceCount": 2,
       "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
       "sourceTeamPageSHA256": [
-        "f0cb79f6b0cb1a1236c4ca5d49242b6a0ad3d6491cac4c5eac848f88f267f7c2",
-        "7908fc42ec858ac7c130b2cbd4ff9cdac584d7a673448ee9d7f846fbdb2b53c4"
+        "0589992e6c8e2fb03d8dd0011884e1bd477b8014865a5d84e80e07529da9c327",
+        "dcdaa4302b92f44b68bb904006571ba24cb87f7765f5cf41a6ed01cbfd773d66"
       ],
       "sourceURLs": [
         "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=570&teamid=13680&page_type=Adult",
@@ -924,7 +1400,7 @@
       "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=570&gameid=128139&page_type=Adult",
       "officialWriteAllowed": false,
       "firstSeenAt": "2026-11-17",
-      "lastChangedAt": "2026-11-17",
+      "lastChangedAt": "2026-12-02",
       "missingFromCurrentSource": false
     },
     {
@@ -935,15 +1411,15 @@
       "time": "22:00",
       "home_team_id": 13730,
       "away_team_id": 13716,
-      "status": "NEW_FUTURE_RECIPROCAL",
-      "homeGoals": null,
-      "awayGoals": null,
+      "status": "NEW_RECIPROCAL_SETTLED",
+      "homeGoals": 3,
+      "awayGoals": 1,
       "reciprocal": true,
       "sourceCount": 2,
       "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
       "sourceTeamPageSHA256": [
-        "7e0c8d4618831c63f3fbb9088f31a6de78661b9b8f28a1c6bb32f056a26fb264",
-        "72120a7dc91bf28b4b65390dbc0767c94a3aa70e23d41f2f9ba5a35a515a3303"
+        "97316572f488ada1dbb0ce4ccc588764d4474faa904ca052e74b10703895a5c9",
+        "ac72785eafb1d98702f47f08c7287d61ea773b758c8ad9aee4fcaba18496d0c3"
       ],
       "sourceURLs": [
         "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=570&teamid=13730&page_type=Adult",
@@ -952,7 +1428,7 @@
       "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=570&gameid=128140&page_type=Adult",
       "officialWriteAllowed": false,
       "firstSeenAt": "2026-11-17",
-      "lastChangedAt": "2026-11-17",
+      "lastChangedAt": "2026-12-02",
       "missingFromCurrentSource": false
     },
     {
@@ -963,15 +1439,15 @@
       "time": "19:15",
       "home_team_id": 13596,
       "away_team_id": 13686,
-      "status": "NEW_FUTURE_RECIPROCAL",
-      "homeGoals": null,
-      "awayGoals": null,
+      "status": "NEW_RECIPROCAL_SETTLED",
+      "homeGoals": 4,
+      "awayGoals": 3,
       "reciprocal": true,
       "sourceCount": 2,
       "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
       "sourceTeamPageSHA256": [
-        "e8c551e09f42c14f0b28dacc49964c95d115b1db85f476c1f884f7f8d4f21df6",
-        "d1028daa8b7932f8685019fe747e25c933ad80e876f1e8484d897dda0d5806f6"
+        "c55069f015dd00ab4724343e4060c02e34dac374a3d3c82d572f83efc0fff5a6",
+        "c50e3eba7abb152fe0b6a4d2fd6149bf38d284588bc8eec059b3a37b341c1303"
       ],
       "sourceURLs": [
         "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=570&teamid=13596&page_type=Adult",
@@ -980,7 +1456,7 @@
       "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=570&gameid=128161&page_type=Adult",
       "officialWriteAllowed": false,
       "firstSeenAt": "2026-11-17",
-      "lastChangedAt": "2026-11-17",
+      "lastChangedAt": "2026-12-02",
       "missingFromCurrentSource": false
     },
     {
@@ -991,15 +1467,15 @@
       "time": "18:15",
       "home_team_id": 13627,
       "away_team_id": 13671,
-      "status": "NEW_FUTURE_RECIPROCAL",
-      "homeGoals": null,
-      "awayGoals": null,
+      "status": "NEW_RECIPROCAL_SETTLED",
+      "homeGoals": 3,
+      "awayGoals": 2,
       "reciprocal": true,
       "sourceCount": 2,
       "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
       "sourceTeamPageSHA256": [
-        "959af32ccdc913e7341bd5a8fad1163c82996691b181bce5ca15b7e76a1a5e9c",
-        "6252deb14ab4989d94e611f1f75c8f7f1e48795626296a81d7a828a9cee4170a"
+        "98444b434d0d7a858143b4708ce7c93be3d91e24ab6cfe4f9f3ebb266cee243c",
+        "56c77dca3cf1191550523293f340c74954bc961c540ef85a0f251a52c2cc0b0f"
       ],
       "sourceURLs": [
         "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=570&teamid=13627&page_type=Adult",
@@ -1008,7 +1484,7 @@
       "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=570&gameid=128162&page_type=Adult",
       "officialWriteAllowed": false,
       "firstSeenAt": "2026-11-17",
-      "lastChangedAt": "2026-11-17",
+      "lastChangedAt": "2026-12-02",
       "missingFromCurrentSource": false
     },
     {
@@ -1019,15 +1495,15 @@
       "time": "18:15",
       "home_team_id": 13700,
       "away_team_id": 13663,
-      "status": "NEW_FUTURE_RECIPROCAL",
-      "homeGoals": null,
-      "awayGoals": null,
+      "status": "NEW_RECIPROCAL_SETTLED",
+      "homeGoals": 4,
+      "awayGoals": 1,
       "reciprocal": true,
       "sourceCount": 2,
       "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
       "sourceTeamPageSHA256": [
-        "f166a09a70ebfe5048a03dcb1f921b0ba10663605b774c1bbb448e1c75170b3b",
-        "d1e0c957f6da1b52003c3bf5de0ed8ab90f31daf554fe76a148cd69391bb4643"
+        "72409f64bfebc6d3e3ffe719614d9295ae63708133078e7d15a8e15e5adb9f5f",
+        "1346d4ad1df19263db2dc83c04773d9dbc322f95a8ddf283ac22ad68d6a758cf"
       ],
       "sourceURLs": [
         "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=570&teamid=13700&page_type=Adult",
@@ -1036,7 +1512,7 @@
       "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=570&gameid=128163&page_type=Adult",
       "officialWriteAllowed": false,
       "firstSeenAt": "2026-11-17",
-      "lastChangedAt": "2026-11-17",
+      "lastChangedAt": "2026-12-02",
       "missingFromCurrentSource": false
     },
     {
@@ -1047,15 +1523,15 @@
       "time": "19:15",
       "home_team_id": 13710,
       "away_team_id": 13713,
-      "status": "NEW_FUTURE_RECIPROCAL",
-      "homeGoals": null,
-      "awayGoals": null,
+      "status": "NEW_RECIPROCAL_SETTLED",
+      "homeGoals": 3,
+      "awayGoals": 3,
       "reciprocal": true,
       "sourceCount": 2,
       "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
       "sourceTeamPageSHA256": [
-        "4d5bca199750da8cbca037c1ec9caf5ac4f9f80ecf90fa90d958542895ba1139",
-        "dddd1746c5a02605653445187c2eba81423bfd0cdcb77a9b2d5b42d2e3f183fb"
+        "b8680eebfcbcf8d4a5f48cdd49088589acdd304f51ab43f88e3cccda962a4e5d",
+        "c95f15f35722797603d011667711f82c0664e1d1e8cd5289836cfc7c1fb6ef33"
       ],
       "sourceURLs": [
         "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=570&teamid=13710&page_type=Adult",
@@ -1064,7 +1540,7 @@
       "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=570&gameid=128176&page_type=Adult",
       "officialWriteAllowed": false,
       "firstSeenAt": "2026-11-17",
-      "lastChangedAt": "2026-11-17",
+      "lastChangedAt": "2026-12-02",
       "missingFromCurrentSource": false
     },
     {
@@ -1075,15 +1551,15 @@
       "time": "20:00",
       "home_team_id": 13711,
       "away_team_id": 13714,
-      "status": "NEW_FUTURE_RECIPROCAL",
-      "homeGoals": null,
-      "awayGoals": null,
+      "status": "NEW_RECIPROCAL_SETTLED",
+      "homeGoals": 3,
+      "awayGoals": 1,
       "reciprocal": true,
       "sourceCount": 2,
       "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
       "sourceTeamPageSHA256": [
-        "cf8821ce283ea434897096a59c923e0d8d10d26eef0639c605bc7385e0426108",
-        "8a7d24c42634b8835384fa52dd77c47a775a5032f2b8586c4e736821ae23d246"
+        "cdef551c46c8ab475c3978ac6584a3cd10d6e86bb4612e5d62c434a12a12e557",
+        "e865bd5b2605ed0b96f88d65779c49345364e724307ead9c932fcf96d85ba7b9"
       ],
       "sourceURLs": [
         "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=570&teamid=13711&page_type=Adult",
@@ -1092,7 +1568,7 @@
       "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=570&gameid=128177&page_type=Adult",
       "officialWriteAllowed": false,
       "firstSeenAt": "2026-11-17",
-      "lastChangedAt": "2026-11-17",
+      "lastChangedAt": "2026-12-02",
       "missingFromCurrentSource": false
     },
     {
@@ -1103,15 +1579,15 @@
       "time": "20:15",
       "home_team_id": 13715,
       "away_team_id": 13717,
-      "status": "NEW_FUTURE_RECIPROCAL",
-      "homeGoals": null,
-      "awayGoals": null,
+      "status": "NEW_RECIPROCAL_SETTLED",
+      "homeGoals": 3,
+      "awayGoals": 5,
       "reciprocal": true,
       "sourceCount": 2,
       "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
       "sourceTeamPageSHA256": [
-        "30aafe10a77abf4b404fd359912a3347abcc59d82bf9411781e3c2cd75de1514",
-        "070e6669df3296f687e429848de1d4bd834a8f307b4ff5732f94952f052ed754"
+        "0986df49aa129faee4b91b9cd7b3d81ef504ace79ef6a0c4061b4fbd69bd9daa",
+        "dd637a421f12df7957047a02525a7c8a47e25eb70c96b6b767e02bb90340ae45"
       ],
       "sourceURLs": [
         "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=570&teamid=13715&page_type=Adult",
@@ -1120,7 +1596,7 @@
       "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=570&gameid=128178&page_type=Adult",
       "officialWriteAllowed": false,
       "firstSeenAt": "2026-11-17",
-      "lastChangedAt": "2026-11-17",
+      "lastChangedAt": "2026-12-02",
       "missingFromCurrentSource": false
     },
     {
@@ -1131,15 +1607,15 @@
       "time": "18:00",
       "home_team_id": 13735,
       "away_team_id": 13734,
-      "status": "NEW_FUTURE_RECIPROCAL",
-      "homeGoals": null,
-      "awayGoals": null,
+      "status": "NEW_RECIPROCAL_SETTLED",
+      "homeGoals": 1,
+      "awayGoals": 1,
       "reciprocal": true,
       "sourceCount": 2,
       "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
       "sourceTeamPageSHA256": [
-        "ed651d4b97aa1440828fd8aa5a1866ec8f8f45941cf0308a0660fcba1dd8c3eb",
-        "9b5f330049293daeb0ae2052a30afcbfe0a28af550015de93b987ede6908b4ea"
+        "967bcf45ed0c263dd4bc04005a7fd45d65aeac4ebbebe1d5729bd06cdc7ce280",
+        "885400641962272a0cba403bfd52b33971ce181f35d70f4ca21f7797bcfdd37c"
       ],
       "sourceURLs": [
         "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=570&teamid=13735&page_type=Adult",
@@ -1148,7 +1624,7 @@
       "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=570&gameid=128191&page_type=Adult",
       "officialWriteAllowed": false,
       "firstSeenAt": "2026-11-17",
-      "lastChangedAt": "2026-11-17",
+      "lastChangedAt": "2026-12-02",
       "missingFromCurrentSource": false
     },
     {
@@ -1159,15 +1635,15 @@
       "time": "19:00",
       "home_team_id": 13736,
       "away_team_id": 13737,
-      "status": "NEW_FUTURE_RECIPROCAL",
-      "homeGoals": null,
-      "awayGoals": null,
+      "status": "NEW_RECIPROCAL_SETTLED",
+      "homeGoals": 5,
+      "awayGoals": 3,
       "reciprocal": true,
       "sourceCount": 2,
       "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
       "sourceTeamPageSHA256": [
-        "a9817248d63efbb965c6ddcdc678b8136756b1497ee2af9a68dad1e4adfb1d16",
-        "646795c52f1ce35835de0d1ceec004051697670bdb8619082f9f03c10166a45a"
+        "60148b07672aaeef55659cf8ec32dcfe31d3e16e1ee11930bae05a8c42b91cd6",
+        "0cb503729a4cb22a732254db498c576bc59bbe8a6b173e964c83f6993f47be16"
       ],
       "sourceURLs": [
         "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=570&teamid=13736&page_type=Adult",
@@ -1176,7 +1652,987 @@
       "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=570&gameid=128192&page_type=Adult",
       "officialWriteAllowed": false,
       "firstSeenAt": "2026-11-17",
-      "lastChangedAt": "2026-11-17",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 568,
+      "game_id": 128197,
+      "night": "Tuesday",
+      "date": "2026-12-01",
+      "time": "19:00",
+      "home_team_id": 13719,
+      "away_team_id": 13676,
+      "status": "NEW_RECIPROCAL_SETTLED",
+      "homeGoals": 1,
+      "awayGoals": 0,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "6c2054bfa30457655a31288d977072827cffee89d4c9fc91586042df66fb44a0",
+        "30b9fe4c2dcdf158012d82c5085c93a297e7f64f71212d6ddff4478d8965fa12"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13719&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13676&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=568&gameid=128197&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 568,
+      "game_id": 128198,
+      "night": "Tuesday",
+      "date": "2026-12-01",
+      "time": "19:15",
+      "home_team_id": 13691,
+      "away_team_id": 13623,
+      "status": "NEW_RECIPROCAL_SETTLED",
+      "homeGoals": 2,
+      "awayGoals": 1,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "e3059adeecb63a2166ae286053fc78b372df89f36fa1c844759d5c5b18b34175",
+        "4ca4b0bc6cbc3c5d09d5ff3f36fd02989dc3a5b12776f690387a12cc989a12ff"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13691&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13623&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=568&gameid=128198&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 568,
+      "game_id": 128199,
+      "night": "Tuesday",
+      "date": "2026-12-01",
+      "time": "20:00",
+      "home_team_id": 13693,
+      "away_team_id": 13721,
+      "status": "NEW_RECIPROCAL_SETTLED",
+      "homeGoals": 1,
+      "awayGoals": 2,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "208f99b529097925c53433cdd23cd45facd64337065e377b82a82bda55191a20",
+        "c35a4adb13d9dd56aaf168814bbf7f0241c5280ae9679a3f847906b3b6b1d285"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13693&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13721&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=568&gameid=128199&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 568,
+      "game_id": 128212,
+      "night": "Tuesday",
+      "date": "2026-12-01",
+      "time": "20:15",
+      "home_team_id": 13692,
+      "away_team_id": 13687,
+      "status": "NEW_RECIPROCAL_SETTLED",
+      "homeGoals": 3,
+      "awayGoals": 2,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "89beede88e4e713bcd2be2e5244381c103198a4403a1227b9a45c00267b23d24",
+        "071d696a6adaebf5434e9d2f5d42d3c67778b156da73402a8a92843013ad6f29"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13692&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13687&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=568&gameid=128212&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 568,
+      "game_id": 128213,
+      "night": "Tuesday",
+      "date": "2026-12-01",
+      "time": "21:00",
+      "home_team_id": 13722,
+      "away_team_id": 13643,
+      "status": "NEW_RECIPROCAL_SETTLED",
+      "homeGoals": 2,
+      "awayGoals": 0,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "8ec831dbf251e88c7ee1d2cd998fc1e72f053a48639f28c3b1972247585b7ad0",
+        "67febe16bb74d62f82f9250af9381c10cb509e3bc57a04566d1341097fd3abb1"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13722&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13643&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=568&gameid=128213&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 568,
+      "game_id": 128214,
+      "night": "Tuesday",
+      "date": "2026-12-01",
+      "time": "21:15",
+      "home_team_id": 13723,
+      "away_team_id": 13667,
+      "status": "NEW_RECIPROCAL_SETTLED",
+      "homeGoals": 0,
+      "awayGoals": 3,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "cb67c01532923f4cc6b882d1cf621a08ac8597b682ff4d878459f917e3e82e78",
+        "84f971215b4c134fd4e9687a462891f60516ee561cb8dc593062a83d46b09abe"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13723&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13667&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=568&gameid=128214&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 568,
+      "game_id": 128227,
+      "night": "Tuesday",
+      "date": "2026-12-01",
+      "time": "22:00",
+      "home_team_id": 13647,
+      "away_team_id": 13675,
+      "status": "NEW_RECIPROCAL_SETTLED",
+      "homeGoals": 3,
+      "awayGoals": 1,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "e369b445c61ea946d43cef1d89aef5fe516f2cf3d00b99f361bd6b3cb1674dc4",
+        "5adf92384707326537a342900e9157b2012ef0925e25d7a82370ae8ae01f8f59"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13647&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13675&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=568&gameid=128227&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 568,
+      "game_id": 128228,
+      "night": "Tuesday",
+      "date": "2026-12-01",
+      "time": "22:15",
+      "home_team_id": 13725,
+      "away_team_id": 13718,
+      "status": "NEW_RECIPROCAL_SETTLED",
+      "homeGoals": 2,
+      "awayGoals": 4,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "0fe20116d32dc14ccb5866ddd69c0ed85eb6253eb84152a81cd9ef073997c8c2",
+        "f7ecc0ef3dcbb2661d744e3ee120f59cb3ed5940be6f7800152341e488602d03"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13725&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13718&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=568&gameid=128228&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 567,
+      "game_id": 128237,
+      "night": "Wednesday",
+      "date": "2026-12-02",
+      "time": "19:15",
+      "home_team_id": 13666,
+      "away_team_id": 13695,
+      "status": "NEW_SAME_DAY_SCORE_HOLD",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "cfcb809b3b6c6e0fe363330cd7dba3b5702981e7ee9f75397e3965f67d45b21d",
+        "f858cddb33839ed886611ee0b130d94d5fcaf062205dc93ff9839a150236f589"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13666&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13695&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=567&gameid=128237&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 567,
+      "game_id": 128238,
+      "night": "Wednesday",
+      "date": "2026-12-02",
+      "time": "20:15",
+      "home_team_id": 13672,
+      "away_team_id": 13697,
+      "status": "NEW_SAME_DAY_SCORE_HOLD",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "955378d48fbcd618d97480e38c2f50078bac4967c310c1235cb15684ec7caf47",
+        "4598ee5600961471160675ef85d43136847eda8396a353f061fefdfc767f2804"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13672&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13697&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=567&gameid=128238&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 567,
+      "game_id": 128239,
+      "night": "Wednesday",
+      "date": "2026-12-02",
+      "time": "20:30",
+      "home_team_id": 13731,
+      "away_team_id": 13669,
+      "status": "NEW_SAME_DAY_SCORE_HOLD",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "ef54e97a1d133720adbe30c8d71754d2fff2eca912d4d681868190af765ab988",
+        "c55cf564eac6758c7cdf932880fefbed20008a08826234ab52148e24d55a5d96"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13731&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13669&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=567&gameid=128239&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 567,
+      "game_id": 128252,
+      "night": "Wednesday",
+      "date": "2026-12-02",
+      "time": "21:30",
+      "home_team_id": 13694,
+      "away_team_id": 13698,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "de01c668e1ed4c7ab10c719b0bf6005dbf889021e37d4c752fdba9b9bf8228fd",
+        "56665d8a3a3a1898aea7971b7326eafb3d68be212f16f889492bf904135b89ef"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13694&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13698&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=567&gameid=128252&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 567,
+      "game_id": 128253,
+      "night": "Wednesday",
+      "date": "2026-12-02",
+      "time": "21:15",
+      "home_team_id": 13673,
+      "away_team_id": 13683,
+      "status": "NEW_SAME_DAY_SCORE_HOLD",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "ddc93255968bc7f8b26727085125cc66acfdc5043b74108b061458619bdffb9a",
+        "837edd3e5fa9d9aff9982d647be0b24d690f5f9c98ef8d9c9c67b037069adc49"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13673&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13683&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=567&gameid=128253&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 567,
+      "game_id": 128254,
+      "night": "Wednesday",
+      "date": "2026-12-02",
+      "time": "21:15",
+      "home_team_id": 13674,
+      "away_team_id": 13733,
+      "status": "NEW_SAME_DAY_SCORE_HOLD",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "d1166fdbdd873041b44362a423cd83bca4a39f166dfbb650bd208818da41fedb",
+        "e5269d9310ca0435f527e23b4aaa859efc36b448c513a9f4f9bbf6760ee94cbf"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13674&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13733&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=567&gameid=128254&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 567,
+      "game_id": 128255,
+      "night": "Wednesday",
+      "date": "2026-12-02",
+      "time": "22:15",
+      "home_team_id": 13665,
+      "away_team_id": 13678,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "552cd2b6de41778925cd6a20bd2f1f123a625e077f5d72f1d63261ea336dd7bf",
+        "f1e4fb1b00b45cab7f9b155708377018b19f5f2b42e5eaae4294cef67fb3459c"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13665&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13678&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=567&gameid=128255&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 567,
+      "game_id": 128272,
+      "night": "Wednesday",
+      "date": "2026-12-02",
+      "time": "23:15",
+      "home_team_id": 13699,
+      "away_team_id": 13729,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "6841eec2a6d399940e2b3d65f2ce7cf1088981f248149f6d416b164298ccf107",
+        "e99d316257c44eedcdcbec67ecae51e465a4083237419e057d056fb43f193fd4"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13699&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13729&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=567&gameid=128272&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 567,
+      "game_id": 128273,
+      "night": "Wednesday",
+      "date": "2026-12-02",
+      "time": "22:15",
+      "home_team_id": 13696,
+      "away_team_id": 13641,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "4002884448e990c13520b251366e39018805f72682eaa08c7431bc7234fdee89",
+        "0f42e625e840acfdd722abee2557e08a65ded413842623a66a918e08a96478cf"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13696&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13641&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=567&gameid=128273&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 567,
+      "game_id": 128287,
+      "night": "Wednesday",
+      "date": "2026-12-02",
+      "time": "22:30",
+      "home_team_id": 13677,
+      "away_team_id": 13726,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "c3a21cf27dbf3dfa0ef9d537cdc79bcb519c2d92a338984eedcdb9a3ecb8faf4",
+        "dc6b592b577894fd08aad71b3c49a019b212612c64cc1490b016159a47568b9a"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13677&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13726&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=567&gameid=128287&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 569,
+      "game_id": 128304,
+      "night": "Thursday",
+      "date": "2026-12-03",
+      "time": "23:15",
+      "home_team_id": 13633,
+      "away_team_id": 13634,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "f4bd44ea25f95e95b13f2eee3dd3b82b0382d887c6d0c56da9af10ea2a7c131f",
+        "e88c3594d3020c237be300169883dec2d9a2f077cf4eade00381d823960c0c45"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13633&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13634&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=569&gameid=128304&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 569,
+      "game_id": 128305,
+      "night": "Thursday",
+      "date": "2026-12-03",
+      "time": "23:15",
+      "home_team_id": 13621,
+      "away_team_id": 13637,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "ac28f075b2cf2943ff9ba02c19f8659553a57f9512c6e4dc807b020526c778cf",
+        "9e64007c1f2c9c52b7a5b0880aa4a774d025c23bc27c6e2f1e818d87e1040564"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13621&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13637&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=569&gameid=128305&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 569,
+      "game_id": 128306,
+      "night": "Thursday",
+      "date": "2026-12-03",
+      "time": "22:30",
+      "home_team_id": 13622,
+      "away_team_id": 13632,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "1a29239186602fcd8f8d01130af05d087940cd5c4eb1347c89597fba457ce3ac",
+        "40c269dded88399e2ea26c1a097b20730d3928afaeac663a5e9b37c1d4090aec"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13622&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13632&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=569&gameid=128306&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 569,
+      "game_id": 128313,
+      "night": "Thursday",
+      "date": "2026-12-03",
+      "time": "19:15",
+      "home_team_id": 13638,
+      "away_team_id": 13635,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "7b141b1b1d8bb4d7f91895eb3a9323b35ccda5b8a3135b3218667e4bb9eb37f7",
+        "8c717a13b870148ba48d03854241c21a7a0b332c576525f426331da419127d05"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13638&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13635&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=569&gameid=128313&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 569,
+      "game_id": 128314,
+      "night": "Thursday",
+      "date": "2026-12-03",
+      "time": "19:15",
+      "home_team_id": 13624,
+      "away_team_id": 13636,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "6e157792c35d06b07e97cf4b5300791fdd214a3673759938c4e726de0a6adca7",
+        "3cc9f77b5b15a9f1e579446169b3608a946961373c6887b04abfdf5cb6f458c8"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13624&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13636&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=569&gameid=128314&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 569,
+      "game_id": 128315,
+      "night": "Thursday",
+      "date": "2026-12-03",
+      "time": "19:30",
+      "home_team_id": 13618,
+      "away_team_id": 13661,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "d5fad1d8ea96616768c3d2e39ac9910c067e639ca9df535bc86527dcf2fe338b",
+        "115644fe5912f8e4c88a25e53ea455fb0b1ec155ba072098a07a1db95742e582"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13618&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13661&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=569&gameid=128315&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 569,
+      "game_id": 128323,
+      "night": "Thursday",
+      "date": "2026-12-03",
+      "time": "20:15",
+      "home_team_id": 13628,
+      "away_team_id": 13617,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "03e66942336b5a9aa01f1fb67fed4876a843dd52535488cd06bee103193c289a",
+        "cfedd27f7ec063d1ca2eb9a1e3fb6f95debccc806cf213a899f14660f5ca6776"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13628&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13617&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=569&gameid=128323&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 569,
+      "game_id": 128324,
+      "night": "Thursday",
+      "date": "2026-12-03",
+      "time": "20:15",
+      "home_team_id": 13646,
+      "away_team_id": 13654,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "8af5a5cb41ef2d1bf1538eaf5ce9993235d46ad959d62f500d59a97d00cebe87",
+        "5b903a25ae2f109b9fbca75d479a5cbd34ea35c898d9ac60422e4e49e8298343"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13646&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13654&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=569&gameid=128324&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 569,
+      "game_id": 128325,
+      "night": "Thursday",
+      "date": "2026-12-03",
+      "time": "20:30",
+      "home_team_id": 13655,
+      "away_team_id": 13656,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "1022e1a611b3dfb73abe3f766e1a66604942cda6f248ee55acab6cda1cf8c5cf",
+        "afc78b580ae39067845c6ca69d64d420b9aa86a89c8d8f45f9206f36bc1c6add"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13655&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13656&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=569&gameid=128325&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 569,
+      "game_id": 128326,
+      "night": "Thursday",
+      "date": "2026-12-03",
+      "time": "20:30",
+      "home_team_id": 13732,
+      "away_team_id": 13662,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "e05301fd4d9a7c34a2deb4b5ca855796635c333fdcd421914259748d9cd63ee2",
+        "b82d59802068fe33e6ede7cce1e1750c7375ad0f2c3286461b9bce39de57645a"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13732&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13662&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=569&gameid=128326&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 569,
+      "game_id": 128335,
+      "night": "Thursday",
+      "date": "2026-12-03",
+      "time": "21:15",
+      "home_team_id": 13626,
+      "away_team_id": 13652,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "00820bfe348984bf46a97265f0a16f54c55158595344c75e4f09b91970aaf93f",
+        "f75ec9540dea597960ca9b3b662ef326e3d0559f8557212124f101a85613299a"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13626&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13652&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=569&gameid=128335&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 569,
+      "game_id": 128336,
+      "night": "Thursday",
+      "date": "2026-12-03",
+      "time": "21:15",
+      "home_team_id": 13630,
+      "away_team_id": 13642,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "0bce3f53300536d14645c69b7deeb696730c0bfe872370a10a425bb71563f086",
+        "f5af8a9df96cb32a7efd8dc9b84d37fa193b62b39283627a42de4569bad18489"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13630&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13642&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=569&gameid=128336&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 569,
+      "game_id": 128337,
+      "night": "Thursday",
+      "date": "2026-12-03",
+      "time": "21:30",
+      "home_team_id": 13639,
+      "away_team_id": 13625,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "f7ec4bee61677fb029ed6cf18e0faefa51a141caeebf28bb3611382177875f75",
+        "23ae5705c086dfe4c59e1240717baca90d8d04ef77dd2bf43901621f334466ff"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13639&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13625&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=569&gameid=128337&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 569,
+      "game_id": 128338,
+      "night": "Thursday",
+      "date": "2026-12-03",
+      "time": "21:30",
+      "home_team_id": 13631,
+      "away_team_id": 13657,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "6bded25944ff63116d5b481f03a7c5ff4013023c36d299c500465eca4109eb89",
+        "0cfb471b4f6d334d20ae8cc320e81e06189cf57cb78449e29ec50afe58da86b3"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13631&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13657&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=569&gameid=128338&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 569,
+      "game_id": 128346,
+      "night": "Thursday",
+      "date": "2026-12-03",
+      "time": "22:15",
+      "home_team_id": 13645,
+      "away_team_id": 13653,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "ee945053483fee95e04a4c0591d4a92220de8f7e42e755b90d9af6c50d68cae1",
+        "ae91c2ebf6228bef61070d2282e12a37e241836b36669743257950eaeff1efe0"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13645&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13653&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=569&gameid=128346&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 569,
+      "game_id": 128347,
+      "night": "Thursday",
+      "date": "2026-12-03",
+      "time": "22:15",
+      "home_team_id": 13650,
+      "away_team_id": 13659,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "21662c3c6d2c12c44a67bc6b80c922878dff2fb346927480ff8efc2a152bca0a",
+        "90a0fd3b4c8bfb632b8282c2322cbb1eba6d0d6666ca9a3ec5f571ce4faa1db1"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13650&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13659&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=569&gameid=128347&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 569,
+      "game_id": 128348,
+      "night": "Thursday",
+      "date": "2026-12-03",
+      "time": "22:30",
+      "home_team_id": 13651,
+      "away_team_id": 13658,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "d7af834eb73434f17c7265bd0b4fef3db6b15e25ee8b412130d11edb08dafdfd",
+        "62f69eeddf43a690dd06c98a253290ce88964b8fbf41d71d47e68250107c8453"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13651&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13658&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=569&gameid=128348&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
       "missingFromCurrentSource": false
     },
     {
@@ -1544,6 +3000,538 @@
       "missingFromCurrentSource": false
     },
     {
+      "league_id": 568,
+      "game_id": 128200,
+      "night": "Tuesday",
+      "date": "2026-12-08",
+      "time": "20:00",
+      "home_team_id": 13721,
+      "away_team_id": 13691,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "c35a4adb13d9dd56aaf168814bbf7f0241c5280ae9679a3f847906b3b6b1d285",
+        "e3059adeecb63a2166ae286053fc78b372df89f36fa1c844759d5c5b18b34175"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13721&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13691&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=568&gameid=128200&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 568,
+      "game_id": 128201,
+      "night": "Tuesday",
+      "date": "2026-12-08",
+      "time": "20:15",
+      "home_team_id": 13623,
+      "away_team_id": 13676,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "4ca4b0bc6cbc3c5d09d5ff3f36fd02989dc3a5b12776f690387a12cc989a12ff",
+        "30b9fe4c2dcdf158012d82c5085c93a297e7f64f71212d6ddff4478d8965fa12"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13623&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13676&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=568&gameid=128201&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 568,
+      "game_id": 128202,
+      "night": "Tuesday",
+      "date": "2026-12-08",
+      "time": "21:00",
+      "home_team_id": 13719,
+      "away_team_id": 13693,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "6c2054bfa30457655a31288d977072827cffee89d4c9fc91586042df66fb44a0",
+        "208f99b529097925c53433cdd23cd45facd64337065e377b82a82bda55191a20"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13719&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13693&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=568&gameid=128202&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 568,
+      "game_id": 128215,
+      "night": "Tuesday",
+      "date": "2026-12-08",
+      "time": "21:15",
+      "home_team_id": 13692,
+      "away_team_id": 13722,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "89beede88e4e713bcd2be2e5244381c103198a4403a1227b9a45c00267b23d24",
+        "8ec831dbf251e88c7ee1d2cd998fc1e72f053a48639f28c3b1972247585b7ad0"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13692&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13722&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=568&gameid=128215&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 568,
+      "game_id": 128216,
+      "night": "Tuesday",
+      "date": "2026-12-08",
+      "time": "22:00",
+      "home_team_id": 13687,
+      "away_team_id": 13718,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "071d696a6adaebf5434e9d2f5d42d3c67778b156da73402a8a92843013ad6f29",
+        "f7ecc0ef3dcbb2661d744e3ee120f59cb3ed5940be6f7800152341e488602d03"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13687&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13718&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=568&gameid=128216&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 568,
+      "game_id": 128217,
+      "night": "Tuesday",
+      "date": "2026-12-08",
+      "time": "22:15",
+      "home_team_id": 13643,
+      "away_team_id": 13723,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "67febe16bb74d62f82f9250af9381c10cb509e3bc57a04566d1341097fd3abb1",
+        "cb67c01532923f4cc6b882d1cf621a08ac8597b682ff4d878459f917e3e82e78"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13643&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13723&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=568&gameid=128217&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 568,
+      "game_id": 128229,
+      "night": "Tuesday",
+      "date": "2026-12-08",
+      "time": "19:00",
+      "home_team_id": 13675,
+      "away_team_id": 13667,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "5adf92384707326537a342900e9157b2012ef0925e25d7a82370ae8ae01f8f59",
+        "84f971215b4c134fd4e9687a462891f60516ee561cb8dc593062a83d46b09abe"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13675&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13667&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=568&gameid=128229&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 568,
+      "game_id": 128230,
+      "night": "Tuesday",
+      "date": "2026-12-08",
+      "time": "19:15",
+      "home_team_id": 13725,
+      "away_team_id": 13647,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "0fe20116d32dc14ccb5866ddd69c0ed85eb6253eb84152a81cd9ef073997c8c2",
+        "e369b445c61ea946d43cef1d89aef5fe516f2cf3d00b99f361bd6b3cb1674dc4"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13725&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13647&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=568&gameid=128230&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 567,
+      "game_id": 128240,
+      "night": "Wednesday",
+      "date": "2026-12-09",
+      "time": "21:15",
+      "home_team_id": 13669,
+      "away_team_id": 13672,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "c55cf564eac6758c7cdf932880fefbed20008a08826234ab52148e24d55a5d96",
+        "955378d48fbcd618d97480e38c2f50078bac4967c310c1235cb15684ec7caf47"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13669&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13672&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=567&gameid=128240&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 567,
+      "game_id": 128241,
+      "night": "Wednesday",
+      "date": "2026-12-09",
+      "time": "21:15",
+      "home_team_id": 13673,
+      "away_team_id": 13729,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "ddc93255968bc7f8b26727085125cc66acfdc5043b74108b061458619bdffb9a",
+        "e99d316257c44eedcdcbec67ecae51e465a4083237419e057d056fb43f193fd4"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13673&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13729&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=567&gameid=128241&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 567,
+      "game_id": 128242,
+      "night": "Wednesday",
+      "date": "2026-12-09",
+      "time": "21:30",
+      "home_team_id": 13696,
+      "away_team_id": 13698,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "4002884448e990c13520b251366e39018805f72682eaa08c7431bc7234fdee89",
+        "56665d8a3a3a1898aea7971b7326eafb3d68be212f16f889492bf904135b89ef"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13696&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13698&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=567&gameid=128242&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 567,
+      "game_id": 128256,
+      "night": "Wednesday",
+      "date": "2026-12-09",
+      "time": "22:15",
+      "home_team_id": 13695,
+      "away_team_id": 13697,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "f858cddb33839ed886611ee0b130d94d5fcaf062205dc93ff9839a150236f589",
+        "4598ee5600961471160675ef85d43136847eda8396a353f061fefdfc767f2804"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13695&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13697&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=567&gameid=128256&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 567,
+      "game_id": 128257,
+      "night": "Wednesday",
+      "date": "2026-12-09",
+      "time": "23:15",
+      "home_team_id": 13665,
+      "away_team_id": 13733,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "552cd2b6de41778925cd6a20bd2f1f123a625e077f5d72f1d63261ea336dd7bf",
+        "e5269d9310ca0435f527e23b4aaa859efc36b448c513a9f4f9bbf6760ee94cbf"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13665&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13733&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=567&gameid=128257&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 567,
+      "game_id": 128258,
+      "night": "Wednesday",
+      "date": "2026-12-09",
+      "time": "22:15",
+      "home_team_id": 13678,
+      "away_team_id": 13674,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "f1e4fb1b00b45cab7f9b155708377018b19f5f2b42e5eaae4294cef67fb3459c",
+        "d1166fdbdd873041b44362a423cd83bca4a39f166dfbb650bd208818da41fedb"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13678&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13674&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=567&gameid=128258&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 567,
+      "game_id": 128259,
+      "night": "Wednesday",
+      "date": "2026-12-09",
+      "time": "22:30",
+      "home_team_id": 13683,
+      "away_team_id": 13699,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "837edd3e5fa9d9aff9982d647be0b24d690f5f9c98ef8d9c9c67b037069adc49",
+        "6841eec2a6d399940e2b3d65f2ce7cf1088981f248149f6d416b164298ccf107"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13683&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13699&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=567&gameid=128259&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 567,
+      "game_id": 128288,
+      "night": "Wednesday",
+      "date": "2026-12-09",
+      "time": "19:15",
+      "home_team_id": 13726,
+      "away_team_id": 13641,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "dc6b592b577894fd08aad71b3c49a019b212612c64cc1490b016159a47568b9a",
+        "0f42e625e840acfdd722abee2557e08a65ded413842623a66a918e08a96478cf"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13726&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13641&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=567&gameid=128288&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 567,
+      "game_id": 128289,
+      "night": "Wednesday",
+      "date": "2026-12-09",
+      "time": "20:15",
+      "home_team_id": 13694,
+      "away_team_id": 13677,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "de01c668e1ed4c7ab10c719b0bf6005dbf889021e37d4c752fdba9b9bf8228fd",
+        "c3a21cf27dbf3dfa0ef9d537cdc79bcb519c2d92a338984eedcdb9a3ecb8faf4"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13694&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13677&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=567&gameid=128289&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 567,
+      "game_id": 128290,
+      "night": "Wednesday",
+      "date": "2026-12-09",
+      "time": "20:30",
+      "home_team_id": 13731,
+      "away_team_id": 13666,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "ef54e97a1d133720adbe30c8d71754d2fff2eca912d4d681868190af765ab988",
+        "cfcb809b3b6c6e0fe363330cd7dba3b5702981e7ee9f75397e3965f67d45b21d"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13731&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13666&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=567&gameid=128290&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 569,
+      "game_id": 128352,
+      "night": "Thursday",
+      "date": "2026-12-13",
+      "time": "21:00",
+      "home_team_id": 13651,
+      "away_team_id": 13657,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "d7af834eb73434f17c7265bd0b4fef3db6b15e25ee8b412130d11edb08dafdfd",
+        "0cfb471b4f6d334d20ae8cc320e81e06189cf57cb78449e29ec50afe58da86b3"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13651&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13657&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=569&gameid=128352&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
       "league_id": 570,
       "game_id": 128146,
       "night": "Sunday",
@@ -1849,6 +3837,986 @@
       "officialWriteAllowed": false,
       "firstSeenAt": "2026-11-17",
       "lastChangedAt": "2026-11-17",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 568,
+      "game_id": 128203,
+      "night": "Tuesday",
+      "date": "2026-12-15",
+      "time": "22:00",
+      "home_team_id": 13721,
+      "away_team_id": 13623,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "c35a4adb13d9dd56aaf168814bbf7f0241c5280ae9679a3f847906b3b6b1d285",
+        "4ca4b0bc6cbc3c5d09d5ff3f36fd02989dc3a5b12776f690387a12cc989a12ff"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13721&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13623&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=568&gameid=128203&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 568,
+      "game_id": 128204,
+      "night": "Tuesday",
+      "date": "2026-12-15",
+      "time": "22:15",
+      "home_team_id": 13691,
+      "away_team_id": 13719,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "e3059adeecb63a2166ae286053fc78b372df89f36fa1c844759d5c5b18b34175",
+        "6c2054bfa30457655a31288d977072827cffee89d4c9fc91586042df66fb44a0"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13691&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13719&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=568&gameid=128204&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 568,
+      "game_id": 128205,
+      "night": "Tuesday",
+      "date": "2026-12-15",
+      "time": "21:15",
+      "home_team_id": 13676,
+      "away_team_id": 13693,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "30b9fe4c2dcdf158012d82c5085c93a297e7f64f71212d6ddff4478d8965fa12",
+        "208f99b529097925c53433cdd23cd45facd64337065e377b82a82bda55191a20"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13676&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13693&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=568&gameid=128205&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 568,
+      "game_id": 128218,
+      "night": "Tuesday",
+      "date": "2026-12-15",
+      "time": "19:00",
+      "home_team_id": 13692,
+      "away_team_id": 13643,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "89beede88e4e713bcd2be2e5244381c103198a4403a1227b9a45c00267b23d24",
+        "67febe16bb74d62f82f9250af9381c10cb509e3bc57a04566d1341097fd3abb1"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13692&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13643&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=568&gameid=128218&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 568,
+      "game_id": 128219,
+      "night": "Tuesday",
+      "date": "2026-12-15",
+      "time": "19:15",
+      "home_team_id": 13687,
+      "away_team_id": 13723,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "071d696a6adaebf5434e9d2f5d42d3c67778b156da73402a8a92843013ad6f29",
+        "cb67c01532923f4cc6b882d1cf621a08ac8597b682ff4d878459f917e3e82e78"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13687&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13723&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=568&gameid=128219&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 568,
+      "game_id": 128220,
+      "night": "Tuesday",
+      "date": "2026-12-15",
+      "time": "20:00",
+      "home_team_id": 13722,
+      "away_team_id": 13647,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "8ec831dbf251e88c7ee1d2cd998fc1e72f053a48639f28c3b1972247585b7ad0",
+        "e369b445c61ea946d43cef1d89aef5fe516f2cf3d00b99f361bd6b3cb1674dc4"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13722&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13647&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=568&gameid=128220&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 568,
+      "game_id": 128231,
+      "night": "Tuesday",
+      "date": "2026-12-15",
+      "time": "20:15",
+      "home_team_id": 13675,
+      "away_team_id": 13725,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "5adf92384707326537a342900e9157b2012ef0925e25d7a82370ae8ae01f8f59",
+        "0fe20116d32dc14ccb5866ddd69c0ed85eb6253eb84152a81cd9ef073997c8c2"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13675&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13725&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=568&gameid=128231&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 568,
+      "game_id": 128232,
+      "night": "Tuesday",
+      "date": "2026-12-15",
+      "time": "21:00",
+      "home_team_id": 13718,
+      "away_team_id": 13667,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "f7ecc0ef3dcbb2661d744e3ee120f59cb3ed5940be6f7800152341e488602d03",
+        "84f971215b4c134fd4e9687a462891f60516ee561cb8dc593062a83d46b09abe"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13718&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13667&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=568&gameid=128232&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 567,
+      "game_id": 128243,
+      "night": "Wednesday",
+      "date": "2026-12-16",
+      "time": "23:15",
+      "home_team_id": 13641,
+      "away_team_id": 13698,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "0f42e625e840acfdd722abee2557e08a65ded413842623a66a918e08a96478cf",
+        "56665d8a3a3a1898aea7971b7326eafb3d68be212f16f889492bf904135b89ef"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13641&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13698&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=567&gameid=128243&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 567,
+      "game_id": 128245,
+      "night": "Wednesday",
+      "date": "2026-12-16",
+      "time": "22:30",
+      "home_team_id": 13731,
+      "away_team_id": 13695,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "ef54e97a1d133720adbe30c8d71754d2fff2eca912d4d681868190af765ab988",
+        "f858cddb33839ed886611ee0b130d94d5fcaf062205dc93ff9839a150236f589"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13731&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13695&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=567&gameid=128245&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 567,
+      "game_id": 128260,
+      "night": "Wednesday",
+      "date": "2026-12-16",
+      "time": "21:15",
+      "home_team_id": 13678,
+      "away_team_id": 13699,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "f1e4fb1b00b45cab7f9b155708377018b19f5f2b42e5eaae4294cef67fb3459c",
+        "6841eec2a6d399940e2b3d65f2ce7cf1088981f248149f6d416b164298ccf107"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13678&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13699&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=567&gameid=128260&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 567,
+      "game_id": 128261,
+      "night": "Wednesday",
+      "date": "2026-12-16",
+      "time": "19:15",
+      "home_team_id": 13673,
+      "away_team_id": 13674,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "ddc93255968bc7f8b26727085125cc66acfdc5043b74108b061458619bdffb9a",
+        "d1166fdbdd873041b44362a423cd83bca4a39f166dfbb650bd208818da41fedb"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13673&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13674&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=567&gameid=128261&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 567,
+      "game_id": 128262,
+      "night": "Wednesday",
+      "date": "2026-12-16",
+      "time": "20:15",
+      "home_team_id": 13665,
+      "away_team_id": 13729,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "552cd2b6de41778925cd6a20bd2f1f123a625e077f5d72f1d63261ea336dd7bf",
+        "e99d316257c44eedcdcbec67ecae51e465a4083237419e057d056fb43f193fd4"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13665&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13729&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=567&gameid=128262&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 567,
+      "game_id": 128263,
+      "night": "Wednesday",
+      "date": "2026-12-16",
+      "time": "20:30",
+      "home_team_id": 13683,
+      "away_team_id": 13733,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "837edd3e5fa9d9aff9982d647be0b24d690f5f9c98ef8d9c9c67b037069adc49",
+        "e5269d9310ca0435f527e23b4aaa859efc36b448c513a9f4f9bbf6760ee94cbf"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13683&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13733&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=567&gameid=128263&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 567,
+      "game_id": 128291,
+      "night": "Wednesday",
+      "date": "2026-12-16",
+      "time": "22:15",
+      "home_team_id": 13672,
+      "away_team_id": 13666,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "955378d48fbcd618d97480e38c2f50078bac4967c310c1235cb15684ec7caf47",
+        "cfcb809b3b6c6e0fe363330cd7dba3b5702981e7ee9f75397e3965f67d45b21d"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13672&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13666&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=567&gameid=128291&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 567,
+      "game_id": 128292,
+      "night": "Wednesday",
+      "date": "2026-12-16",
+      "time": "22:15",
+      "home_team_id": 13697,
+      "away_team_id": 13669,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "4598ee5600961471160675ef85d43136847eda8396a353f061fefdfc767f2804",
+        "c55cf564eac6758c7cdf932880fefbed20008a08826234ab52148e24d55a5d96"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13697&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13669&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=567&gameid=128292&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 567,
+      "game_id": 128293,
+      "night": "Wednesday",
+      "date": "2026-12-16",
+      "time": "21:15",
+      "home_team_id": 13696,
+      "away_team_id": 13677,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "4002884448e990c13520b251366e39018805f72682eaa08c7431bc7234fdee89",
+        "c3a21cf27dbf3dfa0ef9d537cdc79bcb519c2d92a338984eedcdb9a3ecb8faf4"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13696&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13677&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=567&gameid=128293&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 567,
+      "game_id": 128294,
+      "night": "Wednesday",
+      "date": "2026-12-16",
+      "time": "21:30",
+      "home_team_id": 13694,
+      "away_team_id": 13726,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "de01c668e1ed4c7ab10c719b0bf6005dbf889021e37d4c752fdba9b9bf8228fd",
+        "dc6b592b577894fd08aad71b3c49a019b212612c64cc1490b016159a47568b9a"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13694&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13726&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=567&gameid=128294&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 569,
+      "game_id": 128307,
+      "night": "Thursday",
+      "date": "2026-12-17",
+      "time": "19:15",
+      "home_team_id": 13632,
+      "away_team_id": 13633,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "40c269dded88399e2ea26c1a097b20730d3928afaeac663a5e9b37c1d4090aec",
+        "f4bd44ea25f95e95b13f2eee3dd3b82b0382d887c6d0c56da9af10ea2a7c131f"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13632&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13633&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=569&gameid=128307&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 569,
+      "game_id": 128308,
+      "night": "Thursday",
+      "date": "2026-12-17",
+      "time": "19:15",
+      "home_team_id": 13634,
+      "away_team_id": 13637,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "e88c3594d3020c237be300169883dec2d9a2f077cf4eade00381d823960c0c45",
+        "9e64007c1f2c9c52b7a5b0880aa4a774d025c23bc27c6e2f1e818d87e1040564"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13634&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13637&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=569&gameid=128308&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 569,
+      "game_id": 128309,
+      "night": "Thursday",
+      "date": "2026-12-17",
+      "time": "19:30",
+      "home_team_id": 13621,
+      "away_team_id": 13622,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "ac28f075b2cf2943ff9ba02c19f8659553a57f9512c6e4dc807b020526c778cf",
+        "1a29239186602fcd8f8d01130af05d087940cd5c4eb1347c89597fba457ce3ac"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13621&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13622&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=569&gameid=128309&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 569,
+      "game_id": 128316,
+      "night": "Thursday",
+      "date": "2026-12-17",
+      "time": "20:15",
+      "home_team_id": 13636,
+      "away_team_id": 13638,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "3cc9f77b5b15a9f1e579446169b3608a946961373c6887b04abfdf5cb6f458c8",
+        "7b141b1b1d8bb4d7f91895eb3a9323b35ccda5b8a3135b3218667e4bb9eb37f7"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13636&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13638&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=569&gameid=128316&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 569,
+      "game_id": 128317,
+      "night": "Thursday",
+      "date": "2026-12-17",
+      "time": "20:15",
+      "home_team_id": 13618,
+      "away_team_id": 13624,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "d5fad1d8ea96616768c3d2e39ac9910c067e639ca9df535bc86527dcf2fe338b",
+        "6e157792c35d06b07e97cf4b5300791fdd214a3673759938c4e726de0a6adca7"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13618&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13624&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=569&gameid=128317&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 569,
+      "game_id": 128318,
+      "night": "Thursday",
+      "date": "2026-12-17",
+      "time": "20:30",
+      "home_team_id": 13635,
+      "away_team_id": 13646,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "8c717a13b870148ba48d03854241c21a7a0b332c576525f426331da419127d05",
+        "8af5a5cb41ef2d1bf1538eaf5ce9993235d46ad959d62f500d59a97d00cebe87"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13635&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13646&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=569&gameid=128318&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 569,
+      "game_id": 128327,
+      "night": "Thursday",
+      "date": "2026-12-17",
+      "time": "20:30",
+      "home_team_id": 13656,
+      "away_team_id": 13661,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "afc78b580ae39067845c6ca69d64d420b9aa86a89c8d8f45f9206f36bc1c6add",
+        "115644fe5912f8e4c88a25e53ea455fb0b1ec155ba072098a07a1db95742e582"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13656&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13661&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=569&gameid=128327&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 569,
+      "game_id": 128328,
+      "night": "Thursday",
+      "date": "2026-12-17",
+      "time": "21:15",
+      "home_team_id": 13617,
+      "away_team_id": 13655,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "cfedd27f7ec063d1ca2eb9a1e3fb6f95debccc806cf213a899f14660f5ca6776",
+        "1022e1a611b3dfb73abe3f766e1a66604942cda6f248ee55acab6cda1cf8c5cf"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13617&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13655&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=569&gameid=128328&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 569,
+      "game_id": 128329,
+      "night": "Thursday",
+      "date": "2026-12-17",
+      "time": "21:15",
+      "home_team_id": 13628,
+      "away_team_id": 13662,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "03e66942336b5a9aa01f1fb67fed4876a843dd52535488cd06bee103193c289a",
+        "b82d59802068fe33e6ede7cce1e1750c7375ad0f2c3286461b9bce39de57645a"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13628&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13662&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=569&gameid=128329&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 569,
+      "game_id": 128330,
+      "night": "Thursday",
+      "date": "2026-12-17",
+      "time": "21:30",
+      "home_team_id": 13654,
+      "away_team_id": 13732,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "5b903a25ae2f109b9fbca75d479a5cbd34ea35c898d9ac60422e4e49e8298343",
+        "e05301fd4d9a7c34a2deb4b5ca855796635c333fdcd421914259748d9cd63ee2"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13654&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13732&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=569&gameid=128330&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 569,
+      "game_id": 128339,
+      "night": "Thursday",
+      "date": "2026-12-17",
+      "time": "21:30",
+      "home_team_id": 13631,
+      "away_team_id": 13642,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "6bded25944ff63116d5b481f03a7c5ff4013023c36d299c500465eca4109eb89",
+        "f5af8a9df96cb32a7efd8dc9b84d37fa193b62b39283627a42de4569bad18489"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13631&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13642&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=569&gameid=128339&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 569,
+      "game_id": 128340,
+      "night": "Thursday",
+      "date": "2026-12-17",
+      "time": "22:15",
+      "home_team_id": 13626,
+      "away_team_id": 13625,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "00820bfe348984bf46a97265f0a16f54c55158595344c75e4f09b91970aaf93f",
+        "23ae5705c086dfe4c59e1240717baca90d8d04ef77dd2bf43901621f334466ff"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13626&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13625&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=569&gameid=128340&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 569,
+      "game_id": 128341,
+      "night": "Thursday",
+      "date": "2026-12-17",
+      "time": "22:15",
+      "home_team_id": 13630,
+      "away_team_id": 13652,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "0bce3f53300536d14645c69b7deeb696730c0bfe872370a10a425bb71563f086",
+        "f75ec9540dea597960ca9b3b662ef326e3d0559f8557212124f101a85613299a"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13630&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13652&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=569&gameid=128341&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 569,
+      "game_id": 128342,
+      "night": "Thursday",
+      "date": "2026-12-17",
+      "time": "22:30",
+      "home_team_id": 13639,
+      "away_team_id": 13658,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "f7ec4bee61677fb029ed6cf18e0faefa51a141caeebf28bb3611382177875f75",
+        "62f69eeddf43a690dd06c98a253290ce88964b8fbf41d71d47e68250107c8453"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13639&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13658&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=569&gameid=128342&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 569,
+      "game_id": 128349,
+      "night": "Thursday",
+      "date": "2026-12-17",
+      "time": "23:15",
+      "home_team_id": 13650,
+      "away_team_id": 13653,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "21662c3c6d2c12c44a67bc6b80c922878dff2fb346927480ff8efc2a152bca0a",
+        "ae91c2ebf6228bef61070d2282e12a37e241836b36669743257950eaeff1efe0"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13650&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13653&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=569&gameid=128349&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 569,
+      "game_id": 128350,
+      "night": "Thursday",
+      "date": "2026-12-17",
+      "time": "23:15",
+      "home_team_id": 13651,
+      "away_team_id": 13659,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "d7af834eb73434f17c7265bd0b4fef3db6b15e25ee8b412130d11edb08dafdfd",
+        "90a0fd3b4c8bfb632b8282c2322cbb1eba6d0d6666ca9a3ec5f571ce4faa1db1"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13651&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13659&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=569&gameid=128350&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 569,
+      "game_id": 128351,
+      "night": "Thursday",
+      "date": "2026-12-17",
+      "time": "22:30",
+      "home_team_id": 13657,
+      "away_team_id": 13645,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "0cfb471b4f6d334d20ae8cc320e81e06189cf57cb78449e29ec50afe58da86b3",
+        "ee945053483fee95e04a4c0591d4a92220de8f7e42e755b90d9af6c50d68cae1"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13657&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=13645&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=569&gameid=128351&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
       "missingFromCurrentSource": false
     },
     {
@@ -2216,6 +5184,510 @@
       "missingFromCurrentSource": false
     },
     {
+      "league_id": 568,
+      "game_id": 128206,
+      "night": "Tuesday",
+      "date": "2026-12-22",
+      "time": "19:00",
+      "home_team_id": 13721,
+      "away_team_id": 13719,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "c35a4adb13d9dd56aaf168814bbf7f0241c5280ae9679a3f847906b3b6b1d285",
+        "6c2054bfa30457655a31288d977072827cffee89d4c9fc91586042df66fb44a0"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13721&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13719&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=568&gameid=128206&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 568,
+      "game_id": 128207,
+      "night": "Tuesday",
+      "date": "2026-12-22",
+      "time": "19:15",
+      "home_team_id": 13676,
+      "away_team_id": 13691,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "30b9fe4c2dcdf158012d82c5085c93a297e7f64f71212d6ddff4478d8965fa12",
+        "e3059adeecb63a2166ae286053fc78b372df89f36fa1c844759d5c5b18b34175"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13676&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13691&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=568&gameid=128207&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 568,
+      "game_id": 128208,
+      "night": "Tuesday",
+      "date": "2026-12-22",
+      "time": "20:00",
+      "home_team_id": 13693,
+      "away_team_id": 13623,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "208f99b529097925c53433cdd23cd45facd64337065e377b82a82bda55191a20",
+        "4ca4b0bc6cbc3c5d09d5ff3f36fd02989dc3a5b12776f690387a12cc989a12ff"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13693&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13623&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=568&gameid=128208&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 568,
+      "game_id": 128221,
+      "night": "Tuesday",
+      "date": "2026-12-22",
+      "time": "20:15",
+      "home_team_id": 13722,
+      "away_team_id": 13723,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "8ec831dbf251e88c7ee1d2cd998fc1e72f053a48639f28c3b1972247585b7ad0",
+        "cb67c01532923f4cc6b882d1cf621a08ac8597b682ff4d878459f917e3e82e78"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13722&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13723&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=568&gameid=128221&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 568,
+      "game_id": 128222,
+      "night": "Tuesday",
+      "date": "2026-12-22",
+      "time": "21:00",
+      "home_team_id": 13687,
+      "away_team_id": 13643,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "071d696a6adaebf5434e9d2f5d42d3c67778b156da73402a8a92843013ad6f29",
+        "67febe16bb74d62f82f9250af9381c10cb509e3bc57a04566d1341097fd3abb1"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13687&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13643&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=568&gameid=128222&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 568,
+      "game_id": 128223,
+      "night": "Tuesday",
+      "date": "2026-12-22",
+      "time": "21:15",
+      "home_team_id": 13692,
+      "away_team_id": 13725,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "89beede88e4e713bcd2be2e5244381c103198a4403a1227b9a45c00267b23d24",
+        "0fe20116d32dc14ccb5866ddd69c0ed85eb6253eb84152a81cd9ef073997c8c2"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13692&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13725&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=568&gameid=128223&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 568,
+      "game_id": 128233,
+      "night": "Tuesday",
+      "date": "2026-12-22",
+      "time": "22:15",
+      "home_team_id": 13718,
+      "away_team_id": 13675,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "f7ecc0ef3dcbb2661d744e3ee120f59cb3ed5940be6f7800152341e488602d03",
+        "5adf92384707326537a342900e9157b2012ef0925e25d7a82370ae8ae01f8f59"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13718&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13675&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=568&gameid=128233&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 568,
+      "game_id": 128234,
+      "night": "Tuesday",
+      "date": "2026-12-22",
+      "time": "22:00",
+      "home_team_id": 13647,
+      "away_team_id": 13667,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "e369b445c61ea946d43cef1d89aef5fe516f2cf3d00b99f361bd6b3cb1674dc4",
+        "84f971215b4c134fd4e9687a462891f60516ee561cb8dc593062a83d46b09abe"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13647&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13667&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=568&gameid=128234&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 567,
+      "game_id": 128246,
+      "night": "Wednesday",
+      "date": "2026-12-23",
+      "time": "19:15",
+      "home_team_id": 13697,
+      "away_team_id": 13731,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "4598ee5600961471160675ef85d43136847eda8396a353f061fefdfc767f2804",
+        "ef54e97a1d133720adbe30c8d71754d2fff2eca912d4d681868190af765ab988"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13697&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13731&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=567&gameid=128246&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 567,
+      "game_id": 128247,
+      "night": "Wednesday",
+      "date": "2026-12-23",
+      "time": "20:15",
+      "home_team_id": 13672,
+      "away_team_id": 13695,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "955378d48fbcd618d97480e38c2f50078bac4967c310c1235cb15684ec7caf47",
+        "f858cddb33839ed886611ee0b130d94d5fcaf062205dc93ff9839a150236f589"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13672&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13695&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=567&gameid=128247&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 567,
+      "game_id": 128248,
+      "night": "Wednesday",
+      "date": "2026-12-23",
+      "time": "20:30",
+      "home_team_id": 13669,
+      "away_team_id": 13666,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "c55cf564eac6758c7cdf932880fefbed20008a08826234ab52148e24d55a5d96",
+        "cfcb809b3b6c6e0fe363330cd7dba3b5702981e7ee9f75397e3965f67d45b21d"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13669&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13666&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=567&gameid=128248&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 567,
+      "game_id": 128264,
+      "night": "Wednesday",
+      "date": "2026-12-23",
+      "time": "21:30",
+      "home_team_id": 13673,
+      "away_team_id": 13699,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "ddc93255968bc7f8b26727085125cc66acfdc5043b74108b061458619bdffb9a",
+        "6841eec2a6d399940e2b3d65f2ce7cf1088981f248149f6d416b164298ccf107"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13673&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13699&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=567&gameid=128264&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 567,
+      "game_id": 128265,
+      "night": "Wednesday",
+      "date": "2026-12-23",
+      "time": "22:15",
+      "home_team_id": 13698,
+      "away_team_id": 13726,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "56665d8a3a3a1898aea7971b7326eafb3d68be212f16f889492bf904135b89ef",
+        "dc6b592b577894fd08aad71b3c49a019b212612c64cc1490b016159a47568b9a"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13698&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13726&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=567&gameid=128265&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 567,
+      "game_id": 128266,
+      "night": "Wednesday",
+      "date": "2026-12-23",
+      "time": "21:15",
+      "home_team_id": 13678,
+      "away_team_id": 13733,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "f1e4fb1b00b45cab7f9b155708377018b19f5f2b42e5eaae4294cef67fb3459c",
+        "e5269d9310ca0435f527e23b4aaa859efc36b448c513a9f4f9bbf6760ee94cbf"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13678&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13733&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=567&gameid=128266&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 567,
+      "game_id": 128267,
+      "night": "Wednesday",
+      "date": "2026-12-23",
+      "time": "21:15",
+      "home_team_id": 13674,
+      "away_team_id": 13665,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "d1166fdbdd873041b44362a423cd83bca4a39f166dfbb650bd208818da41fedb",
+        "552cd2b6de41778925cd6a20bd2f1f123a625e077f5d72f1d63261ea336dd7bf"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13674&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13665&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=567&gameid=128267&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 567,
+      "game_id": 128295,
+      "night": "Wednesday",
+      "date": "2026-12-23",
+      "time": "23:15",
+      "home_team_id": 13683,
+      "away_team_id": 13729,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "837edd3e5fa9d9aff9982d647be0b24d690f5f9c98ef8d9c9c67b037069adc49",
+        "e99d316257c44eedcdcbec67ecae51e465a4083237419e057d056fb43f193fd4"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13683&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13729&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=567&gameid=128295&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 567,
+      "game_id": 128296,
+      "night": "Wednesday",
+      "date": "2026-12-23",
+      "time": "22:15",
+      "home_team_id": 13696,
+      "away_team_id": 13694,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "4002884448e990c13520b251366e39018805f72682eaa08c7431bc7234fdee89",
+        "de01c668e1ed4c7ab10c719b0bf6005dbf889021e37d4c752fdba9b9bf8228fd"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13696&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13694&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=567&gameid=128296&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 567,
+      "game_id": 128297,
+      "night": "Wednesday",
+      "date": "2026-12-23",
+      "time": "22:30",
+      "home_team_id": 13641,
+      "away_team_id": 13677,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "0f42e625e840acfdd722abee2557e08a65ded413842623a66a918e08a96478cf",
+        "c3a21cf27dbf3dfa0ef9d537cdc79bcb519c2d92a338984eedcdb9a3ecb8faf4"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13641&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13677&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=567&gameid=128297&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
       "league_id": 570,
       "game_id": 128156,
       "night": "Sunday",
@@ -2521,6 +5993,510 @@
       "officialWriteAllowed": false,
       "firstSeenAt": "2026-11-17",
       "lastChangedAt": "2026-11-17",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 568,
+      "game_id": 128209,
+      "night": "Tuesday",
+      "date": "2026-12-29",
+      "time": "20:00",
+      "home_team_id": 13721,
+      "away_team_id": 13676,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "c35a4adb13d9dd56aaf168814bbf7f0241c5280ae9679a3f847906b3b6b1d285",
+        "30b9fe4c2dcdf158012d82c5085c93a297e7f64f71212d6ddff4478d8965fa12"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13721&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13676&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=568&gameid=128209&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 568,
+      "game_id": 128210,
+      "night": "Tuesday",
+      "date": "2026-12-29",
+      "time": "20:15",
+      "home_team_id": 13719,
+      "away_team_id": 13623,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "6c2054bfa30457655a31288d977072827cffee89d4c9fc91586042df66fb44a0",
+        "4ca4b0bc6cbc3c5d09d5ff3f36fd02989dc3a5b12776f690387a12cc989a12ff"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13719&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13623&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=568&gameid=128210&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 568,
+      "game_id": 128211,
+      "night": "Tuesday",
+      "date": "2026-12-29",
+      "time": "21:00",
+      "home_team_id": 13693,
+      "away_team_id": 13691,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "208f99b529097925c53433cdd23cd45facd64337065e377b82a82bda55191a20",
+        "e3059adeecb63a2166ae286053fc78b372df89f36fa1c844759d5c5b18b34175"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13693&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13691&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=568&gameid=128211&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 568,
+      "game_id": 128224,
+      "night": "Tuesday",
+      "date": "2026-12-29",
+      "time": "22:15",
+      "home_team_id": 13687,
+      "away_team_id": 13722,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "071d696a6adaebf5434e9d2f5d42d3c67778b156da73402a8a92843013ad6f29",
+        "8ec831dbf251e88c7ee1d2cd998fc1e72f053a48639f28c3b1972247585b7ad0"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13687&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13722&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=568&gameid=128224&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 568,
+      "game_id": 128225,
+      "night": "Tuesday",
+      "date": "2026-12-29",
+      "time": "22:00",
+      "home_team_id": 13692,
+      "away_team_id": 13723,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "89beede88e4e713bcd2be2e5244381c103198a4403a1227b9a45c00267b23d24",
+        "cb67c01532923f4cc6b882d1cf621a08ac8597b682ff4d878459f917e3e82e78"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13692&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13723&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=568&gameid=128225&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 568,
+      "game_id": 128226,
+      "night": "Tuesday",
+      "date": "2026-12-29",
+      "time": "21:15",
+      "home_team_id": 13643,
+      "away_team_id": 13675,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "67febe16bb74d62f82f9250af9381c10cb509e3bc57a04566d1341097fd3abb1",
+        "5adf92384707326537a342900e9157b2012ef0925e25d7a82370ae8ae01f8f59"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13643&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13675&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=568&gameid=128226&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 568,
+      "game_id": 128235,
+      "night": "Tuesday",
+      "date": "2026-12-29",
+      "time": "19:00",
+      "home_team_id": 13718,
+      "away_team_id": 13647,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "f7ecc0ef3dcbb2661d744e3ee120f59cb3ed5940be6f7800152341e488602d03",
+        "e369b445c61ea946d43cef1d89aef5fe516f2cf3d00b99f361bd6b3cb1674dc4"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13718&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13647&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=568&gameid=128235&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 568,
+      "game_id": 128236,
+      "night": "Tuesday",
+      "date": "2026-12-29",
+      "time": "19:15",
+      "home_team_id": 13725,
+      "away_team_id": 13667,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "0fe20116d32dc14ccb5866ddd69c0ed85eb6253eb84152a81cd9ef073997c8c2",
+        "84f971215b4c134fd4e9687a462891f60516ee561cb8dc593062a83d46b09abe"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13725&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13667&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=568&gameid=128236&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 567,
+      "game_id": 128249,
+      "night": "Wednesday",
+      "date": "2026-12-30",
+      "time": "20:15",
+      "home_team_id": 13674,
+      "away_team_id": 13699,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "d1166fdbdd873041b44362a423cd83bca4a39f166dfbb650bd208818da41fedb",
+        "6841eec2a6d399940e2b3d65f2ce7cf1088981f248149f6d416b164298ccf107"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13674&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13699&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=567&gameid=128249&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 567,
+      "game_id": 128250,
+      "night": "Wednesday",
+      "date": "2026-12-30",
+      "time": "21:00",
+      "home_team_id": 13695,
+      "away_team_id": 13669,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "f858cddb33839ed886611ee0b130d94d5fcaf062205dc93ff9839a150236f589",
+        "c55cf564eac6758c7cdf932880fefbed20008a08826234ab52148e24d55a5d96"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13695&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13669&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=567&gameid=128250&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 567,
+      "game_id": 128251,
+      "night": "Wednesday",
+      "date": "2026-12-30",
+      "time": "21:15",
+      "home_team_id": 13666,
+      "away_team_id": 13697,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "cfcb809b3b6c6e0fe363330cd7dba3b5702981e7ee9f75397e3965f67d45b21d",
+        "4598ee5600961471160675ef85d43136847eda8396a353f061fefdfc767f2804"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13666&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13697&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=567&gameid=128251&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 567,
+      "game_id": 128268,
+      "night": "Wednesday",
+      "date": "2026-12-30",
+      "time": "21:15",
+      "home_team_id": 13672,
+      "away_team_id": 13731,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "955378d48fbcd618d97480e38c2f50078bac4967c310c1235cb15684ec7caf47",
+        "ef54e97a1d133720adbe30c8d71754d2fff2eca912d4d681868190af765ab988"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13672&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13731&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=567&gameid=128268&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 567,
+      "game_id": 128269,
+      "night": "Wednesday",
+      "date": "2026-12-30",
+      "time": "22:00",
+      "home_team_id": 13733,
+      "away_team_id": 13729,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "e5269d9310ca0435f527e23b4aaa859efc36b448c513a9f4f9bbf6760ee94cbf",
+        "e99d316257c44eedcdcbec67ecae51e465a4083237419e057d056fb43f193fd4"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13733&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13729&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=567&gameid=128269&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 567,
+      "game_id": 128270,
+      "night": "Wednesday",
+      "date": "2026-12-30",
+      "time": "22:15",
+      "home_team_id": 13673,
+      "away_team_id": 13665,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "ddc93255968bc7f8b26727085125cc66acfdc5043b74108b061458619bdffb9a",
+        "552cd2b6de41778925cd6a20bd2f1f123a625e077f5d72f1d63261ea336dd7bf"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13673&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13665&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=567&gameid=128270&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 567,
+      "game_id": 128271,
+      "night": "Wednesday",
+      "date": "2026-12-30",
+      "time": "22:15",
+      "home_team_id": 13683,
+      "away_team_id": 13678,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "837edd3e5fa9d9aff9982d647be0b24d690f5f9c98ef8d9c9c67b037069adc49",
+        "f1e4fb1b00b45cab7f9b155708377018b19f5f2b42e5eaae4294cef67fb3459c"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13683&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13678&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=567&gameid=128271&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 567,
+      "game_id": 128298,
+      "night": "Wednesday",
+      "date": "2026-12-30",
+      "time": "19:00",
+      "home_team_id": 13696,
+      "away_team_id": 13726,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "4002884448e990c13520b251366e39018805f72682eaa08c7431bc7234fdee89",
+        "dc6b592b577894fd08aad71b3c49a019b212612c64cc1490b016159a47568b9a"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13696&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13726&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=567&gameid=128298&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 567,
+      "game_id": 128299,
+      "night": "Wednesday",
+      "date": "2026-12-30",
+      "time": "19:15",
+      "home_team_id": 13698,
+      "away_team_id": 13677,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "56665d8a3a3a1898aea7971b7326eafb3d68be212f16f889492bf904135b89ef",
+        "c3a21cf27dbf3dfa0ef9d537cdc79bcb519c2d92a338984eedcdb9a3ecb8faf4"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13698&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13677&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=567&gameid=128299&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
+      "missingFromCurrentSource": false
+    },
+    {
+      "league_id": 567,
+      "game_id": 128300,
+      "night": "Wednesday",
+      "date": "2026-12-30",
+      "time": "20:00",
+      "home_team_id": 13641,
+      "away_team_id": 13694,
+      "status": "NEW_FUTURE_RECIPROCAL",
+      "homeGoals": null,
+      "awayGoals": null,
+      "reciprocal": true,
+      "sourceCount": 2,
+      "statusEvidence": "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+      "sourceTeamPageSHA256": [
+        "0f42e625e840acfdd722abee2557e08a65ded413842623a66a918e08a96478cf",
+        "de01c668e1ed4c7ab10c719b0bf6005dbf889021e37d4c752fdba9b9bf8228fd"
+      ],
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13641&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13694&page_type=Adult"
+      ],
+      "officialGameUrl": "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=567&gameid=128300&page_type=Adult",
+      "officialWriteAllowed": false,
+      "firstSeenAt": "2026-12-02",
+      "lastChangedAt": "2026-12-02",
       "missingFromCurrentSource": false
     }
   ],
