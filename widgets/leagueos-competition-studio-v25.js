@@ -371,7 +371,7 @@ function groupRecommendations(){
       '<div class="v25-group-top"><span>'+
       (!placement?'PLACEMENT UNVERIFIED':placementHeld?'PLACEMENT HOLD':band?'PROVISIONAL '+band:'RESEARCH GROUP')+
       '</span><strong>'+esc(g.name)+'</strong><small>'+
-      g.teamIds.length+' teams · '+esc(g.program)+'</small></div>'+
+      g.teamIds.length+(g.teamIds.length===1?' team · ':' teams · ')+esc(g.program)+'</small></div>'+
       '<div class="v25-group-stat"><span>Projected goals/game</span><b>'+
       round(means,2)+'</b></div>'+
       (isCristillo?'<p class="v25-group-memorial">Memorial identity follows Brave H.C. in this scenario; league approval required</p>':'')+
