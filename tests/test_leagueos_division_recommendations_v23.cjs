@@ -265,6 +265,10 @@ test("placement keeps verified crossover scores and applies only eligible games"
  const mixed = accepted([disconnected, unrated, eligible, crossover]);
  const team = data => data.teams.find(row => row.leagueId === leagueId && row.teamId === eligible.awayTeamId);
  assert.notEqual(team(none).resultAdjustedRating, team(eligibleOnly).resultAdjustedRating);
+ assert.equal(team(eligibleOnly).playedGames,team(none).playedGames);
+ assert.equal(team(eligibleOnly).appliedGamesSinceBaseline,1);
+ assert.equal(team(heldOnly).appliedGamesSinceBaseline,0);
+ assert.equal(eligibleOnly.teams.reduce((sum,row)=>sum+row.appliedGamesSinceBaseline,0),2);
  assert.deepEqual(heldOnly.teams, none.teams);
  assert.deepEqual(heldOnly.nights, none.nights);
  assert.deepEqual(mixed.teams, eligibleOnly.teams);
@@ -296,4 +300,33 @@ test("placement keeps verified crossover scores and applies only eligible games"
  rejected([crossover, crossover]);
  writeDiscovery([...extra, unknown]);
  rejected([unknown]);
+});
+
+test("rating game counts distinguish current, historical and incomplete team cards",()=>{
+ const label=api.ratingGameLabel;
+ assert.equal(label({playedGames:8,appliedGamesSinceBaseline:2}),"10 games in rating (8 baseline + 2 added)");
+ assert.equal(label({playedGames:1,appliedGamesSinceBaseline:0}),"1 game in rating");
+ assert.equal(label({playedGames:0,appliedGamesSinceBaseline:0}),"0 games in rating");
+ assert.equal(label({playedGames:1}),"1 baseline game");
+ assert.equal(label({playedGames:8}),"8 baseline games");
+ for(const invalid of [undefined,null,"8",-1,1.5]){
+  assert.equal(label({playedGames:invalid,appliedGamesSinceBaseline:2}),"Game count unavailable");
+  assert.equal(label({playedGames:8,appliedGamesSinceBaseline:invalid}),"8 baseline games");
+ }
+});
+test("published per-team game counts match distinct applied home and away appearances",()=>{
+ const games=read("leagueos-settled-delta-v23.json").games;
+ const applied=new Set(src.settlementReview.appliedGameKeys);
+ const counts=new Map();
+ for(const game of games){
+  if(!applied.has(game.leagueId+":"+game.gameId))continue;
+  for(const id of [game.homeTeamId,game.awayTeamId]){
+   const key=game.leagueId+":"+id;
+   counts.set(key,(counts.get(key)||0)+1);
+  }
+ }
+ for(const team of src.teams){
+  assert.equal(team.appliedGamesSinceBaseline,counts.get(team.leagueId+":"+team.teamId)||0);
+ }
+ assert.equal(src.teams.reduce((sum,team)=>sum+team.appliedGamesSinceBaseline,0),2*applied.size);
 });

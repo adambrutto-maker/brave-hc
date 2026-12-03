@@ -8,6 +8,11 @@ on:
       - 'scripts/discover_leagueos_fixtures_v24.py'
       - 'tests/test_leagueos_daily_settlement_v23.py'
       - 'tests/test_leagueos_fixture_discovery_v24.py'
+      - 'scripts/build_leagueos_division_recommendations_v23.cjs'
+      - 'tests/test_leagueos_division_recommendations_v23.cjs'
+      - 'widgets/leagueos-division-plan-v23.js'
+      - 'widgets/leagueos-division-recommendations-v23.json'
+      - 'widgets/leagueos-team-os-demo.html'
       - '.github/workflows/leagueos-settlement-pr.yml'
 
 permissions:
@@ -19,6 +24,10 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+        env:
+          GIT_CONFIG_COUNT: '1'
+          GIT_CONFIG_KEY_0: core.autocrlf
+          GIT_CONFIG_VALUE_0: 'false'
         with:
           persist-credentials: false
       - uses: actions/setup-python@v5
@@ -28,3 +37,8 @@ jobs:
         run: |
           python -B tests/test_leagueos_fixture_discovery_v24.py
           python -B tests/test_leagueos_daily_settlement_v23.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Check division recommendations
+        run: node --test tests/test_leagueos_division_recommendations_v23.cjs

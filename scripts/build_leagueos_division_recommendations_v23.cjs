@@ -105,6 +105,7 @@ const rank=team=>{
 };
 const rankings=new Map(m.teams.map(team=>[team.league_id+":"+team.team_id,rank(team)]));
 const appliedGameKeys=[];
+const appliedGamesByTeam=new Map();
 const heldGames=[];
 if(delta.size){
  const all=new Map(l.fixtures.map(x=>[x.league_id+":"+x.game_id,x]));
@@ -154,6 +155,9 @@ if(delta.size){
   const shift=Math.max(-22,Math.min(22,18*marginFactor*(homeActual-homeExpect)));
   rankings.set(keyH,preH+shift);rankings.set(keyA,preA-shift);
   appliedGameKeys.push(key);
+  for(const teamKey of [keyH,keyA]){
+   appliedGamesByTeam.set(teamKey,(appliedGamesByTeam.get(teamKey)||0)+1);
+  }
  }
 }
 need(appliedGameKeys.length+heldGames.length===delta.size,"Settled result classification is incomplete");
@@ -329,7 +333,8 @@ for(const team of m.teams){
   teamId:team.team_id,leagueId:team.league_id,name:team.team_name,night:team.night,
   program:team.program,sourceDivision:team.division,component:team.component_id,
   resultAdjustedRating:Math.round(rankings.get(key)*10)/10,
-  playedGames:team.source_games,uniqueOpponents:team.unique_opponents,
+  playedGames:team.source_games,appliedGamesSinceBaseline:appliedGamesByTeam.get(key)||0,
+  uniqueOpponents:team.unique_opponents,
   sourceStandingsValid:team.standings_source_valid,
   priorRosterSamples:team.roster_prior_samples,priorRosterHistoryFraction:team.prior_roster_history_pct,
   rosterPriorRelativeScoring:team.prior_roster_relative_scoring,

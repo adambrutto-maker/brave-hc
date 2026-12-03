@@ -73,6 +73,16 @@ function download(str,filename){
  setTimeout(()=>URL.revokeObjectURL(url),2000);
 }
 function teamMap(){return new Map(data.teams.map(t=>[t.leagueId+":"+t.teamId,t]))}
+function ratingGameLabel(team){
+ const baseline=team.playedGames, added=team.appliedGamesSinceBaseline;
+ if(!Number.isSafeInteger(baseline)||baseline<0)return "Game count unavailable";
+ if(!Number.isSafeInteger(added)||added<0||!Number.isSafeInteger(baseline+added)){
+  return baseline+(baseline===1?" baseline game":" baseline games");
+ }
+ const count=baseline+added;
+ const total=count+(count===1?" game in rating":" games in rating");
+ return added?total+" ("+baseline+" baseline + "+added+" added)":total;
+}
 function statsRow(team){
  const prior=team.priorRosterSamples||0,bridges=team.crossNightRosterIDs||0;
  const archive=team.archivedDivisionEvidence;
@@ -81,7 +91,7 @@ function statsRow(team){
   ' ('+esc(archive.divisions.slice(0,2).map(x=>x.division).join(', '))+')':'';
  return '<span class="v23-team"><b>'+esc(team.name)+'</b>'+
  '<small>Relative rating '+esc(safeNumber(team.resultAdjustedRating))+
- ' · '+esc(team.playedGames)+' source games'+
+ ' · '+esc(ratingGameLabel(team))+
  (prior?' · '+esc(prior)+' prior roster observations':'')+
  (bridges?' · '+esc(bridges)+' cross-night players':'')+
  (team.rosterQualified?'':' · roster evidence held')+archival+'</small></span>';
@@ -308,6 +318,6 @@ document.addEventListener("click",e=>{
  else if(b.hasAttribute("data-v23-save-tiers"))saveTierDrafts();
  else if(b.hasAttribute("data-v23-export-tiers"))exportTierDrafts();
 });
-window.LeagueOSDivisionV23={page,mount,_test:{validate,readDraft,settlementSummary,expectedSourceTeams:96,
+window.LeagueOSDivisionV23={page,mount,_test:{validate,readDraft,settlementSummary,ratingGameLabel,expectedSourceTeams:96,
  getSource:()=>data,getTiers:()=>tiers}};
 })();
