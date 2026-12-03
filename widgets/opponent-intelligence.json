@@ -2,17 +2,17 @@
   "schema": "brave-hc-opponent-intelligence/v1",
   "status": "PUBLIC_VERIFIED_SOURCE_IDENTITY",
   "publishable": true,
-  "asOf": "2026-10-26T18:31:00.585Z",
+  "asOf": "2026-12-03T13:31:00.634Z",
   "source": "Original Brave H.C. Master Schedule and its historical reports, plus verified HTO completed boxscores. SVHL names are display aliases, not master franchise identities.",
   "releaseScope": "DYNAMIC_SVHL_DIVISION_KEYS; WORKBOOK_HTO_HISTORICAL_NAME_LINK; VERIFIED_HTO_SEASON_ARCHIVE",
   "workbookScope": "Private Master Workbook preserved. Not an online editable workbook.",
-  "generatedAt": "2026-10-26T18:34:19.008213+00:00",
+  "generatedAt": "2026-12-03T13:41:06.348163+00:00",
   "coverage": {
     "historicalGameRecords": 358,
-    "currentSeasonGames": 5,
-    "sourceQualifiedOpponents": 8,
+    "currentSeasonGames": 10,
+    "sourceQualifiedOpponents": 9,
     "aliasesNeedingReview": 0,
-    "noExactHistory": 1,
+    "noExactHistory": 0,
     "currentDivisionOpponents": 9,
     "seasonOpponentArchives": 0,
     "canonicalHistoricalLinks": 1,
@@ -21,25 +21,103 @@
   },
   "teams": [
     {
+      "name": "Other Way",
+      "verification": "VERIFIED_EXACT_NAME",
+      "identityScope": "EXACT_NAME_ONLY_NO_UNREVIEWED_ALIASES",
+      "sourceHTOGames": 1,
+      "regularSeason": {
+        "gp": 1,
+        "w": 0,
+        "l": 1,
+        "t": 0,
+        "gf": 5,
+        "ga": 6
+      },
+      "allTime": {
+        "gp": 1,
+        "w": 0,
+        "l": 1,
+        "t": 0,
+        "gf": 5,
+        "ga": 6
+      },
+      "playoffs": {
+        "gp": 0,
+        "w": 0,
+        "l": 0,
+        "t": 0,
+        "gf": 0,
+        "ga": 0
+      },
+      "lastFive": [
+        {
+          "date": "2026-11-08",
+          "result": "L",
+          "gf": 5,
+          "ga": 6
+        }
+      ],
+      "membershipStatus": "CURRENT_DIVISION"
+    },
+    {
+      "name": "Zamboner Crew",
+      "verification": "VERIFIED_EXACT_NAME",
+      "identityScope": "EXACT_NAME_ONLY_NO_UNREVIEWED_ALIASES",
+      "sourceHTOGames": 1,
+      "regularSeason": {
+        "gp": 1,
+        "w": 0,
+        "l": 1,
+        "t": 0,
+        "gf": 1,
+        "ga": 7
+      },
+      "allTime": {
+        "gp": 1,
+        "w": 0,
+        "l": 1,
+        "t": 0,
+        "gf": 1,
+        "ga": 7
+      },
+      "playoffs": {
+        "gp": 0,
+        "w": 0,
+        "l": 0,
+        "t": 0,
+        "gf": 0,
+        "ga": 0
+      },
+      "lastFive": [
+        {
+          "date": "2026-10-18",
+          "result": "L",
+          "gf": 1,
+          "ga": 7
+        }
+      ],
+      "membershipStatus": "CURRENT_DIVISION"
+    },
+    {
       "name": "Mid Ice Crisis",
       "verification": "VERIFIED_EXACT_NAME",
       "identityScope": "EXACT_NAME_ONLY_NO_UNREVIEWED_ALIASES",
-      "sourceHTOGames": 0,
+      "sourceHTOGames": 1,
       "regularSeason": {
-        "gp": 5,
+        "gp": 6,
         "w": 1,
-        "l": 2,
-        "t": 2,
-        "gf": 13,
-        "ga": 19
-      },
-      "allTime": {
-        "gp": 7,
-        "w": 1,
-        "l": 4,
+        "l": 3,
         "t": 2,
         "gf": 15,
-        "ga": 25
+        "ga": 26
+      },
+      "allTime": {
+        "gp": 8,
+        "w": 1,
+        "l": 5,
+        "t": 2,
+        "gf": 17,
+        "ga": 32
       },
       "playoffs": {
         "gp": 2,
@@ -50,12 +128,6 @@
         "ga": 6
       },
       "lastFive": [
-        {
-          "date": "2025-03-16",
-          "result": "T",
-          "gf": 2,
-          "ga": 2
-        },
         {
           "date": "2025-03-30",
           "result": "L",
@@ -79,6 +151,12 @@
           "result": "T",
           "gf": 3,
           "ga": 3
+        },
+        {
+          "date": "2026-11-01",
+          "result": "L",
+          "gf": 2,
+          "ga": 7
         }
       ],
       "membershipStatus": "CURRENT_DIVISION"
@@ -160,9 +238,109 @@
       "membershipStatus": "CURRENT_DIVISION"
     },
     {
-      "name": "Other Way",
-      "verification": "NO_EXACT_HISTORY",
-      "message": "No completed Brave H.C. meeting under this exact opponent name has been admitted to the verified source ledger.",
+      "name": "Sugo Sundays",
+      "canonicalName": "Sugo Sundays",
+      "leagueDisplayAlias": "Sugo Sundays",
+      "sourceNames": {
+        "workbook": null,
+        "hto": "Sugo Sundays"
+      },
+      "verification": "VERIFIED_CURRENT_NAME_ALIAS_ONLY",
+      "identityScope": "HTO_CURRENT_GAME_ONLY",
+      "regularSeason": {
+        "gp": 2,
+        "w": 0,
+        "l": 2,
+        "t": 0,
+        "gf": 6,
+        "ga": 9
+      },
+      "allTime": {
+        "gp": 2,
+        "w": 0,
+        "l": 2,
+        "t": 0,
+        "gf": 6,
+        "ga": 9
+      },
+      "playoffs": {
+        "gp": 0,
+        "w": 0,
+        "l": 0,
+        "t": 0,
+        "gf": 0,
+        "ga": 0
+      },
+      "lastFive": [
+        {
+          "date": "2026-10-04",
+          "result": "L",
+          "gf": 2,
+          "ga": 3
+        },
+        {
+          "date": "2026-11-15",
+          "result": "L",
+          "gf": 4,
+          "ga": 6
+        }
+      ],
+      "sourceHTOGames": 2,
+      "sourceLinks": {
+        "svhl": "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=570&teamid=13709&page_type=Adult",
+        "hto": "https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&sportsHQ=BRAVESHOCKEY&gameID=3369564&p=boxscore"
+      },
+      "historicalWorkbookReport": null,
+      "historicalRecordsAreLimited": true,
+      "notice": "2 source-verified current-season HTO games only. No older Sugo/Michelob franchise history is asserted.",
+      "reviewedGameIds": [
+        3369564,
+        3375685
+      ],
+      "earlierHtoLabel": {
+        "htoGameId": 3369564,
+        "label": "Michelob Morts",
+        "observedAt": "2026-10-26T16:11:06.543974+00:00"
+      },
+      "membershipStatus": "CURRENT_DIVISION"
+    },
+    {
+      "name": "Young Guns",
+      "verification": "VERIFIED_EXACT_NAME",
+      "identityScope": "EXACT_NAME_ONLY_NO_UNREVIEWED_ALIASES",
+      "sourceHTOGames": 0,
+      "regularSeason": {
+        "gp": 1,
+        "w": 1,
+        "l": 0,
+        "t": 0,
+        "gf": 11,
+        "ga": 1
+      },
+      "allTime": {
+        "gp": 1,
+        "w": 1,
+        "l": 0,
+        "t": 0,
+        "gf": 11,
+        "ga": 1
+      },
+      "playoffs": {
+        "gp": 0,
+        "w": 0,
+        "l": 0,
+        "t": 0,
+        "gf": 0,
+        "ga": 0
+      },
+      "lastFive": [
+        {
+          "date": "2017-06-18",
+          "result": "W",
+          "gf": 11,
+          "ga": 1
+        }
+      ],
       "membershipStatus": "CURRENT_DIVISION"
     },
     {
@@ -229,127 +407,25 @@
       "membershipStatus": "CURRENT_DIVISION"
     },
     {
-      "name": "Zamboner Crew",
-      "verification": "VERIFIED_EXACT_NAME",
-      "identityScope": "EXACT_NAME_ONLY_NO_UNREVIEWED_ALIASES",
-      "sourceHTOGames": 1,
-      "regularSeason": {
-        "gp": 1,
-        "w": 0,
-        "l": 1,
-        "t": 0,
-        "gf": 1,
-        "ga": 7
-      },
-      "allTime": {
-        "gp": 1,
-        "w": 0,
-        "l": 1,
-        "t": 0,
-        "gf": 1,
-        "ga": 7
-      },
-      "playoffs": {
-        "gp": 0,
-        "w": 0,
-        "l": 0,
-        "t": 0,
-        "gf": 0,
-        "ga": 0
-      },
-      "lastFive": [
-        {
-          "date": "2026-10-18",
-          "result": "L",
-          "gf": 1,
-          "ga": 7
-        }
-      ],
-      "membershipStatus": "CURRENT_DIVISION"
-    },
-    {
-      "name": "Dateline Predators",
-      "verification": "VERIFIED_EXACT_NAME",
-      "identityScope": "EXACT_NAME_ONLY_NO_UNREVIEWED_ALIASES",
-      "sourceHTOGames": 1,
-      "regularSeason": {
-        "gp": 11,
-        "w": 8,
-        "l": 3,
-        "t": 0,
-        "gf": 41,
-        "ga": 25
-      },
-      "allTime": {
-        "gp": 13,
-        "w": 8,
-        "l": 5,
-        "t": 0,
-        "gf": 47,
-        "ga": 35
-      },
-      "playoffs": {
-        "gp": 2,
-        "w": 0,
-        "l": 2,
-        "t": 0,
-        "gf": 6,
-        "ga": 10
-      },
-      "lastFive": [
-        {
-          "date": "2025-12-07",
-          "result": "W",
-          "gf": 5,
-          "ga": 3
-        },
-        {
-          "date": "2026-01-11",
-          "result": "W",
-          "gf": 6,
-          "ga": 3
-        },
-        {
-          "date": "2026-02-01",
-          "result": "W",
-          "gf": 5,
-          "ga": 1
-        },
-        {
-          "date": "2026-03-01",
-          "result": "L",
-          "gf": 3,
-          "ga": 4
-        },
-        {
-          "date": "2026-09-20",
-          "result": "L",
-          "gf": 0,
-          "ga": 3
-        }
-      ],
-      "membershipStatus": "CURRENT_DIVISION"
-    },
-    {
       "name": "Maplewolves",
       "verification": "VERIFIED_EXACT_NAME",
       "identityScope": "EXACT_NAME_ONLY_NO_UNREVIEWED_ALIASES",
-      "sourceHTOGames": 0,
+      "sourceHTOGames": 1,
       "regularSeason": {
-        "gp": 8,
+        "gp": 9,
         "w": 2,
-        "l": 5,
-        "t": 1,
-        "gf": 28,
-        "ga": 44
-      },
-      "allTime": {
-        "gp": 10,
-        "w": 3,
         "l": 6,
         "t": 1,
-        "gf": 39,
-        "ga": 56
+        "gf": 29,
+        "ga": 48
+      },
+      "allTime": {
+        "gp": 11,
+        "w": 3,
+        "l": 7,
+        "t": 1,
+        "gf": 40,
+        "ga": 60
       },
       "playoffs": {
         "gp": 2,
@@ -360,12 +436,6 @@
         "ga": 12
       },
       "lastFive": [
-        {
-          "date": "2015-12-20",
-          "result": "W",
-          "gf": 3,
-          "ga": 2
-        },
         {
           "date": "2016-06-12",
           "result": "L",
@@ -389,93 +459,78 @@
           "result": "L",
           "gf": 4,
           "ga": 5
+        },
+        {
+          "date": "2026-11-29",
+          "result": "L",
+          "gf": 1,
+          "ga": 4
         }
       ],
       "membershipStatus": "CURRENT_DIVISION"
     },
     {
-      "name": "Sugo Sundays",
-      "canonicalName": "Michelob Morts",
-      "leagueDisplayAlias": "Sugo Sundays",
-      "sourceNames": {
-        "workbook": null,
-        "hto": "Michelob Morts"
-      },
-      "verification": "VERIFIED_CURRENT_NAME_ALIAS_ONLY",
-      "identityScope": "HTO_CURRENT_GAME_ONLY",
+      "name": "Dateline Predators",
+      "verification": "VERIFIED_EXACT_NAME",
+      "identityScope": "EXACT_NAME_ONLY_NO_UNREVIEWED_ALIASES",
+      "sourceHTOGames": 2,
       "regularSeason": {
-        "gp": 1,
-        "w": 0,
-        "l": 1,
-        "t": 0,
-        "gf": 2,
-        "ga": 3
+        "gp": 12,
+        "w": 8,
+        "l": 3,
+        "t": 1,
+        "gf": 43,
+        "ga": 27
       },
       "allTime": {
-        "gp": 1,
-        "w": 0,
-        "l": 1,
-        "t": 0,
-        "gf": 2,
-        "ga": 3
+        "gp": 14,
+        "w": 8,
+        "l": 5,
+        "t": 1,
+        "gf": 49,
+        "ga": 37
       },
       "playoffs": {
-        "gp": 0,
+        "gp": 2,
         "w": 0,
-        "l": 0,
+        "l": 2,
         "t": 0,
-        "gf": 0,
-        "ga": 0
+        "gf": 6,
+        "ga": 10
       },
       "lastFive": [
         {
-          "date": "2026-10-04",
-          "result": "L",
-          "gf": 2,
+          "date": "2026-01-11",
+          "result": "W",
+          "gf": 6,
           "ga": 3
+        },
+        {
+          "date": "2026-02-01",
+          "result": "W",
+          "gf": 5,
+          "ga": 1
+        },
+        {
+          "date": "2026-03-01",
+          "result": "L",
+          "gf": 3,
+          "ga": 4
+        },
+        {
+          "date": "2026-09-20",
+          "result": "L",
+          "gf": 0,
+          "ga": 3
+        },
+        {
+          "date": "2026-11-22",
+          "result": "T",
+          "gf": 2,
+          "ga": 2
         }
       ],
-      "sourceHTOGames": 1,
-      "sourceLinks": {
-        "svhl": "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=570&teamid=13709&page_type=Adult",
-        "hto": "https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&sportsHQ=BRAVESHOCKEY&gameID=3369564&p=boxscore"
-      },
-      "historicalWorkbookReport": null,
-      "historicalRecordsAreLimited": true,
-      "notice": "One source-verified current game only. No older Sugo/Michelob franchise history is asserted.",
       "membershipStatus": "CURRENT_DIVISION"
-    },
-    {
-      "name": "Young Guns",
-      "verification": "VERIFIED_EXACT_NAME",
-      "identityScope": "EXACT_NAME_ONLY_NO_UNREVIEWED_ALIASES",
-      "sourceHTOGames": 0,
-      "regularSeason": {
-        "gp": 1,
-        "w": 1,
-        "l": 0,
-        "t": 0,
-        "gf": 11,
-        "ga": 1
-      },
-      "allTime": {
-        "gp": 1,
-        "w": 1,
-        "l": 0,
-        "t": 0,
-        "gf": 11,
-        "ga": 1
-      },
-      "playoffs": {
-        "gp": 0,
-        "w": 0,
-        "l": 0,
-        "t": 0,
-        "gf": 0,
-        "ga": 0
-      },
-      "membershipStatus": "CURRENT_DIVISION",
-      "notice": "Exact-name historical result from the source-qualified Brave matchup archive. No additional current-season HTO game admitted."
     }
   ],
   "sourceTeamCanonical": "Brave H.C.",
