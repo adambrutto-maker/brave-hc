@@ -1,6 +1,7 @@
 "use strict";
 const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path");
 const weekly=require("../widgets/weekly-strength-stability.js");
+const scope=require("../widgets/adult-league-scope.js");
 const published=JSON.parse(fs.readFileSync(path.join(__dirname,"../widgets/league-intelligence.json"),"utf8"));
 const copy=o=>JSON.parse(JSON.stringify(o));
 // Exercise the one-week baseline with the latest source-backed snapshot only.
@@ -76,7 +77,30 @@ const tests=[
    assert.ok(a.transitions.every(t=>t.bandCrossings===0 && t.meanAbsoluteScoreChange===0));
    assert.equal(a.verifiedBandMovement,0);
    assert.equal(a.latestWeekBandRetention,100);
-   assert.equal(a.dataReadyForHumanReview,false); // no actual ten-game team evidence
+   const adults=scope.teams(doc);
+   const required=Math.ceil(adults.length*0.75);
+   const playedTen=adults.filter(t=>t.record.gp>=10).length;
+   assert.equal(a.dataReadyForHumanReview,playedTen>=required);
+   assert.equal(a.recommendationIssued,false);
+   // Keep the four consecutive observations fixed while changing only game coverage.
+   for (const qualifying of [required-1,required]) {
+     const fixture=copy(doc);
+     const teamIds=new Set(adults.slice(0,qualifying).map(t=>t.sourceTeamId));
+     const gamesFor=id=>teamIds.has(id)?10:9;
+     for (const team of scope.teams(fixture)) {
+       team.record.gp=gamesFor(team.sourceTeamId);
+     }
+     const adultIds=new Set(adults.map(t=>t.sourceTeamId));
+     for (const week of fixture.weeklyLedger.weeks) {
+       for (const row of week.teams.filter(t=>adultIds.has(t.sourceTeamId))) {
+         row.gp=gamesFor(row.sourceTeamId);
+       }
+     }
+     const review=weekly.analyze(fixture);
+     assert.equal(review.completedGameCoverage.teamsAtLeastTen,qualifying);
+     assert.equal(review.dataReadyForHumanReview,qualifying===required);
+     assert.equal(review.recommendationIssued,false);
+   }
    assert.equal(source.weeklyLedger.weeks.length,1);
  }],
  ["A missing calendar week is disclosed rather than interpolated",()=>{

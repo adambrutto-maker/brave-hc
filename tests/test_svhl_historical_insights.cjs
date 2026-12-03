@@ -52,11 +52,23 @@ const tests=[
    assert.ok(review.groups.every(x=>x.avgGames>=0 && x.spread>=0));
    assert.ok(review.groups.every(x=>x.crossDivisionGameRows>=0));
  }],
- ["Not enough weekly games means no formal division recommendation",()=>{
+ ["Division review requires four weeks and ten games for at least 75% of adult teams",()=>{
+   const adults=require("../widgets/adult-league-scope.js").teams(league);
+   const playedTen=adults.filter(team=>team.record.gp>=10).length;
+   const enough=league.weeklyLedger.weeks.length>=4 && playedTen>=Math.ceil(adults.length*0.75);
    const review=model.divisionReview(league,archive);
-   assert.equal(review.proposalReady,false);
-   assert.equal(review.status,"EARLY_RESEARCH_NOT_A_DIVISION_RECOMMENDATION");
-   assert.ok(review.rationale.includes("four weekly observations"));
+   assert.equal(review.atLeastTenGames,playedTen);
+   assert.equal(review.proposalReady,enough);
+   assert.equal(review.status,enough ? "EVIDENCE_THRESHOLD_MET_REVIEW_REQUIRED"
+                                    : "EARLY_RESEARCH_NOT_A_DIVISION_RECOMMENDATION");
+
+   const early=structuredClone(league);
+   early.weeklyLedger.weeks=early.weeklyLedger.weeks.slice(-3);
+   early.weeklyLedger.weeksRecorded=early.weeklyLedger.weeks.length;
+   const earlyReview=model.divisionReview(early,archive);
+   assert.equal(earlyReview.proposalReady,false);
+   assert.equal(earlyReview.status,"EARLY_RESEARCH_NOT_A_DIVISION_RECOMMENDATION");
+   assert.match(earlyReview.rationale,/four weekly observations/);
  }],
  ["Weekly base has no invented change from an unavailable prior week",()=>{
    const seeded=structuredClone(league);
