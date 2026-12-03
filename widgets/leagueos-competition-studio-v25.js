@@ -193,8 +193,8 @@ function shortTable(night){
  '<th>Current division</th><th>Model A–D</th><th>Past roster P/GP</th>'+
  '<th>Now GF/G</th><th>Proj. GF/G</th><th>Trend</th><th>Evidence</th></tr></thead><tbody>'+
  records.map(t=>{
-  const trend=t.currentGoalsForPerGame===null?null:
-   t.projectedGoalsForPerGame-t.currentGoalsForPerGame;
+  const trendBase=t.currentComparableGFPerGame===undefined?t.currentGoalsForPerGame:t.currentComparableGFPerGame;
+  const trend=trendBase===null?null:t.projectedGoalsForPerGame-trendBase;
   const badge=t.provisionalABCD==="UNRATED"?"v25-hold":"v25-grade grade-"+t.provisionalABCD;
   return '<tr><td><strong>'+esc(t.teamName)+'</strong>'+
   (t.teamId===13679?'<small class="v25-cristillo">Cristillo memorial naming retained</small>':'')+
@@ -202,7 +202,7 @@ function shortTable(night){
   '<td><span class="'+badge+'">'+esc(t.provisionalABCD)+'</span></td>'+
   '<td>'+round(t.historicalRosterPointsPerAppearance,2)+'</td>'+
   '<td>'+round(t.currentGoalsForPerGame,2)+'</td>'+
-  '<td><b>'+round(t.projectedGoalsForPerGame,2)+'</b></td>'+
+  '<td><b>'+round(t.projectedGoalsForPerGame,2)+'</b>'+scoringCoverage(t)+'</td>'+
   '<td>'+padTrend(trend)+'</td><td>'+esc(t.forecastConfidence)+
   (t.rosterQuality!=="SOURCE_QUALIFIED_PUBLIC_SKATERS"?' · held':'')+
   '</td></tr>';
@@ -415,6 +415,13 @@ function page(route){
    '<div class="v25-loading"><h2>Validating Brave H.C. player forecasts…</h2>'+
    '<p>Official HTO actuals and a controlled coach research baseline are being checked.</p></div></section>';
  return "";
+}
+function scoringCoverage(t){
+ if(!Number.isInteger(t.comparableResultGP))return '';
+ const basis=t.comparableScoringBasis==="POOL_ONLY"?" (pool average)":
+  t.comparableScoringBasis==="FALLBACK_3_8"?" (3.8-goal assumption)":"";
+ return '<small>'+esc(t.comparableResultGP)+' comparable / '+esc(t.sourceResultGP)+
+  ' observed games'+basis+'</small>';
 }
 function teamUI(){
  const root=$("#hockeyos-v25-projections");if(!root||!hto)return;

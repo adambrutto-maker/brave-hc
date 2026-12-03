@@ -123,3 +123,126 @@ test("evidence audits retain limited model scope and calibrated-test holds",()=>
  assert.equal(read("leagueos-coach-division-context-v25.json").
   privatePlayerRowsPublished,false);
 });
+
+const DIVISION_WIDGET=fs.readFileSync(path.join(W,"leagueos-division-plan-v23.js"),"utf8");
+test("division dashboard reports verified, applied and excluded finals for old and scoped feeds",()=>{
+ const context={window:{},document:{addEventListener(){}}};
+ require("node:vm").runInNewContext(DIVISION_WIDGET,context);
+ const summary=context.window.LeagueOSDivisionV23._test.settlementSummary;
+ assert.match(summary({verifiedNewSettledGames:0}),/No new verified finals/);
+ assert.match(summary({verifiedNewSettledGames:2}),/2 used for division ratings/);
+ const held={leagueId:567,gameId:123,reason:"PROGRAM_DIFFERS"};
+ const feed={verifiedNewSettledGames:2,appliedNewSettledGames:1,heldNewSettledGames:1,
+  settlementReview:{heldGames:[held]}};
+ const mixed=summary(feed);
+ assert.match(mixed,/2 verified finals. 1 used for division ratings. 1 excluded/);
+ assert.match(mixed,/League 567, game 123/);
+ assert.match(mixed,/Different programs/);
+ assert.match(summary({...feed,verifiedNewSettledGames:1,appliedNewSettledGames:0}),
+  /1 verified final. 0 used for division ratings. 1 excluded/);
+ assert.throws(()=>summary({...feed,heldNewSettledGames:0}),/Inconsistent/);
+});
+test("team observations use all verified results and comparative scoring uses only competition peers",()=>{
+ const registry=read("leagueos-source-qualified-current-fixtures-v4.json");
+ const deltaPath=path.join(W,"leagueos-settled-delta-v23.json");
+ const delta=fs.existsSync(deltaPath)?JSON.parse(fs.readFileSync(deltaPath,"utf8")).games:[];
+ const profiles=new Map(e.teams.map(t=>[t.leagueId+":"+t.teamId,t]));
+ const rows=[...registry.fixtures.filter(g=>g.status==="COMPLETED_SOURCE_VERIFIED"&&g.scores)
+  .map(g=>[g.league_id,g.home_team_id,g.away_team_id,g.scores.home,g.scores.away]),
+  ...delta.map(g=>[g.leagueId,g.homeTeamId,g.awayTeamId,g.homeGoals,g.awayGoals])];
+ const round=x=>Math.round(x*100)/100;
+ const samples=new Map();
+ for(const t of a.teams){
+  const all=[],peers=[];
+  for(const [league,home,away,hg,ag] of rows){
+   if(league!==t.leagueId||(t.teamId!==home&&t.teamId!==away))continue;
+   const obs=t.teamId===home?[hg,ag]:[ag,hg];
+   all.push(obs);
+   const opponent=profiles.get(league+":"+(t.teamId===home?away:home));
+   if(opponent&&opponent.night===t.night&&opponent.program===t.program&&opponent.component===t.component)
+    peers.push(obs);
+  }
+  const goals=(games,side)=>games.reduce((n,g)=>n+g[side],0);
+  assert.equal(t.sourceResultGP,all.length);assert.equal(t.actualGF,goals(all,0));assert.equal(t.actualGA,goals(all,1));
+  assert.equal(t.sourceTeamGames,Math.max(t.originalResearchModelGP,all.length));
+  if(e.settlementReview){
+   assert.equal(t.comparableResultGP,peers.length);
+   assert.equal(t.comparableGF,goals(peers,0));assert.equal(t.comparableGA,goals(peers,1));
+   assert.equal(t.currentComparableGFPerGame,peers.length?round(goals(peers,0)/peers.length):null);
+  }
+  samples.set(t.leagueId+":"+t.teamId,peers);
+ }
+ if(!e.settlementReview)return; // Historical V25 release predates the separate comparable-rate fields.
+ assert.equal(a.counts.acceptedNewSettledGames,delta.length);
+ assert.equal(a.counts.comparableNewSettledGames,e.appliedNewSettledGames);
+ assert.equal(a.counts.heldNewSettledGames,e.heldNewSettledGames);
+ for(const t of a.teams){
+  const peerGames=a.teams.filter(x=>x.leagueId===t.leagueId&&x.night===t.night&&x.program===t.program&&x.component===t.component)
+   .flatMap(x=>samples.get(x.leagueId+":"+x.teamId));
+  const poolRate=side=>peerGames.length?peerGames.reduce((v,g)=>v+g[side],0)/peerGames.length:3.8;
+  const baseGF=(t.comparableGF+4*poolRate(0))/(t.comparableResultGP+4);
+  const baseGA=(t.comparableGA+4*poolRate(1))/(t.comparableResultGP+4);
+  assert.equal(t.projectedGoalsAgainstPerGame,round(baseGA),"Comparative GA: "+t.teamName);
+  assert.ok(Math.abs(t.projectedGoalsForPerGame-baseGF)<=baseGF*.06+.00501,"Comparative GF: "+t.teamName);
+  assert.equal(t.comparableScoringBasis,t.comparableResultGP?"TEAM_AND_POOL":peerGames.length?"POOL_ONLY":"FALLBACK_3_8");
+  if(!t.comparableResultGP)assert.equal(t.projectedRosterScenarioDeltaElo,0);
+ }
+});
+
+test("removing held finals preserves all competitive forecasts and group memberships",t=>{
+ const folder=fs.mkdtempSync(path.join(require("node:os").tmpdir(),"leagueos-forecast-scope-"));
+ t.after(()=>fs.rmSync(folder,{recursive:true,force:true}));
+ const widgets=path.join(folder,"widgets"),scripts=path.join(folder,"scripts");
+ fs.mkdirSync(widgets);fs.mkdirSync(scripts);
+ const builders=["build_leagueos_division_recommendations_v23.cjs","build_leagueos_player_team_forecasts_v25.cjs"];
+ for(const name of builders)fs.copyFileSync(path.join(__dirname,"..","scripts",name),path.join(scripts,name));
+ const required=["model","roster","historical","tiers","fixtures","discovery"].map(k=>e.sources[k].file);
+ required.push("leagueos-player-history-priors-v25.json");
+ for(const name of required)fs.copyFileSync(path.join(W,name),path.join(widgets,name));
+ const deltaName="leagueos-settled-delta-v23.json";
+ const baseline={schema:"bruttech-leagueos-settled-results/v23",status:"RECIPROCAL_SETTLED_GAMES_ONLY",
+  baseFixtureSha256:e.sources.fixtures.sha256,officialRecordsEdited:false,asOfToronto:"2026-12-02",games:[]};
+ const delta=fs.existsSync(path.join(W,deltaName))?read(deltaName):baseline;
+ const games=[...delta.games];
+ if(!e.heldNewSettledGames){
+  // The older checked-in feed predates the observed Thursday crossover. Use its registered fixture.
+  const game=read(e.sources.fixtures.file).fixtures.find(g=>g.league_id===569&&g.game_id===128088);
+  assert.equal(game.status,"FUTURE_RECIPROCAL_FIXTURE");
+  const teamURL=id=>"https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid="+id+"&page_type=Adult";
+  assert.ok(!games.some(g=>g.leagueId===569&&g.gameId===128088));
+  games.push({leagueId:569,gameId:128088,homeTeamId:game.home_team_id,awayTeamId:game.away_team_id,
+   homeGoals:2,awayGoals:7,date:game.date,sourceOrigin:"CANONICAL_V4",recipientCoverage:"RECIPROCAL_TEAM_SCHEDULES_VERIFIED",
+   homeSourceSha256:"a".repeat(64),awaySourceSha256:"b".repeat(64),
+   sourceURLs:[teamURL(game.home_team_id),teamURL(game.away_team_id)]});
+ }
+ const key=g=>g.leagueId+":"+g.gameId;
+ function project(input){
+  fs.writeFileSync(path.join(widgets,deltaName),JSON.stringify({...delta,games:input}));
+  for(const name of builders){
+   const result=require("node:child_process").spawnSync(process.execPath,[path.join(scripts,name)],{encoding:"utf8"});
+   if(result.error)throw result.error;
+   assert.equal(result.status,0,result.stderr);
+  }
+  return {ratings:JSON.parse(fs.readFileSync(path.join(widgets,"leagueos-division-recommendations-v23.json"))),
+   forecast:JSON.parse(fs.readFileSync(path.join(widgets,"leagueos-roster-player-projections-v25.json")))};
+ }
+ const all=project(games);
+ const held=new Set(all.ratings.settlementReview.heldGames.map(key));
+ assert.ok(held.size>0);
+ const scoped=project(games.filter(g=>!held.has(key(g))));
+ assert.deepEqual(all.ratings.teams,scoped.ratings.teams);
+ assert.deepEqual(all.forecast.experimentalDivisionGroups,scoped.forecast.experimentalDivisionGroups);
+ const comparative=["leagueId","teamId","comparableResultGP","comparableGF","comparableGA","currentResultStrength",
+  "projectedGoalsForPerGame","projectedGoalsAgainstPerGame","projectedRosterScenarioDeltaElo","projectedScenarioStrength",
+  "provisionalABCD","rosterScenarioBasis","rosterScenarioSourceAppearances"];
+ assert.equal(all.forecast.teams.length,96);
+ for(let i=0;i<96;i++){
+  const actual=all.forecast.teams[i],filtered=scoped.forecast.teams[i];
+  for(const field of comparative)assert.deepEqual(actual[field],filtered[field],actual.teamName+" "+field);
+  const extras=games.filter(g=>held.has(key(g))&&g.leagueId===actual.leagueId&&
+   (g.homeTeamId===actual.teamId||g.awayTeamId===actual.teamId));
+  assert.equal(actual.sourceResultGP-filtered.sourceResultGP,extras.length);
+  assert.equal(actual.actualGF-filtered.actualGF,extras.reduce((n,g)=>n+(g.homeTeamId===actual.teamId?g.homeGoals:g.awayGoals),0));
+  assert.equal(actual.actualGA-filtered.actualGA,extras.reduce((n,g)=>n+(g.homeTeamId===actual.teamId?g.awayGoals:g.homeGoals),0));
+ }
+});

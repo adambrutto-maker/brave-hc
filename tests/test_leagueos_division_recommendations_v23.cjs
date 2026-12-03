@@ -190,3 +190,110 @@ test("official business rule never changes Masters/Separate program eligibility"
  assert.ok(src.overview.programsProtected.includes("Masters"));
  assert.ok(src.overview.programsProtected.includes("Separate program"));
 });
+
+test("placement keeps verified crossover scores and applies only eligible games", t => {
+ const {mkdtempSync, mkdirSync, copyFileSync, writeFileSync, rmSync} = fs;
+ const folder = mkdtempSync(path.join(require("node:os").tmpdir(), "leagueos-placement-"));
+ t.after(() => rmSync(folder, {recursive: true, force: true}));
+ const widgets = path.join(folder, "widgets");
+ const scripts = path.join(folder, "scripts");
+ mkdirSync(widgets);
+ mkdirSync(scripts);
+ const builder = "build_leagueos_division_recommendations_v23.cjs";
+ copyFileSync(path.join(__dirname, "..", "scripts", builder), path.join(scripts, builder));
+ for (const key of ["model", "roster", "historical", "tiers", "fixtures", "discovery"]) {
+  const file = src.sources[key].file;
+  copyFileSync(path.join(root, file), path.join(widgets, file));
+ }
+
+ const leagueId = 569;
+ const hashes = ["a".repeat(64), "b".repeat(64)];
+ const teamURL = id => "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=569&teamid=" + id + "&page_type=Adult";
+ function settlement(gameId, date, homeTeamId, awayTeamId, homeGoals, awayGoals, sourceOrigin) {
+  return {leagueId, gameId, date, homeTeamId, awayTeamId, homeGoals, awayGoals, sourceOrigin,
+   homeSourceSha256: hashes[0], awaySourceSha256: hashes[1],
+   recipientCoverage: "RECIPROCAL_TEAM_SCHEDULES_VERIFIED",
+   sourceURLs: [teamURL(homeTeamId), teamURL(awayTeamId)]};
+ }
+ // The first three rows use actual game identities. The final two rows are synthetic
+ // cases for a directory team explicitly marked unrated and a nonexistent team ID.
+ const crossover = settlement(128088, "2026-11-19", 13624, 13732, 2, 7, "CANONICAL_V4");
+ const eligible = settlement(128322, "2026-11-26", 13655, 13732, 2, 10, "DISCOVERY_V24");
+ const disconnected = settlement(128334, "2026-11-26", 13653, 13630, 5, 0, "DISCOVERY_V24");
+ const unrated = settlement(99999001, "2026-11-27", 13660, 13732, 2, 1, "DISCOVERY_V24");
+ const unknown = settlement(99999002, "2026-11-27", 99999000, 13732, 2, 1, "DISCOVERY_V24");
+ const discovery = read(src.sources.discovery.file);
+ assert.ok(discovery.unratedTeams.some(row => row.leagueId === leagueId && row.teamId === unrated.homeTeamId));
+ assert.ok(!discovery.teamDirectory.some(row => row.leagueId === leagueId && row.teamId === unknown.homeTeamId));
+ const extra = [eligible, disconnected, unrated];
+ function writeDiscovery(rows) {
+  const fixtures = structuredClone(discovery);
+  for (const row of rows) {
+   const index = fixtures.candidates.findIndex(g => g.league_id === leagueId && g.game_id === row.gameId);
+   const item = {league_id: leagueId, game_id: row.gameId, night: "Thursday", date: row.date, time: "19:30",
+    home_team_id: row.homeTeamId, away_team_id: row.awayTeamId, homeGoals: row.homeGoals, awayGoals: row.awayGoals,
+    reciprocal: true, sourceCount: 2, sourceURLs: row.sourceURLs, sourceTeamPageSHA256: hashes,
+    officialGameUrl: "https://leagues.sportsvillage.ca/gameinfo.aspx?leagueid=569&gameid=" + row.gameId + "&page_type=Adult",
+    officialWriteAllowed: false, status: "NEW_RECIPROCAL_SETTLED", statusEvidence: "EXACT_TWO_TEAM_SOURCE_GAME_ID_PARITY",
+    firstSeenAt: row.date, lastChangedAt: "2026-12-02", missingFromCurrentSource: false};
+   if (index < 0) fixtures.candidates.push(item);
+   else fixtures.candidates[index] = item;
+  }
+  fixtures.counts.newCandidateCount = fixtures.candidates.length;
+  fixtures.counts.newSettled = fixtures.candidates.filter(g => g.status === "NEW_RECIPROCAL_SETTLED").length;
+  fixtures.counts.currentNewFuture = fixtures.candidates.filter(g => g.status === "NEW_FUTURE_RECIPROCAL").length;
+  writeFileSync(path.join(widgets, src.sources.discovery.file), JSON.stringify(fixtures));
+ }
+ writeDiscovery(extra);
+ const resultPath = path.join(widgets, "leagueos-division-recommendations-v23.json");
+ function build(games) {
+  const settled = {schema: "bruttech-leagueos-settled-results/v23", status: "RECIPROCAL_SETTLED_GAMES_ONLY",
+   asOfToronto: "2026-12-02", baseFixtureSha256: src.sources.fixtures.sha256, officialRecordsEdited: false, games};
+  writeFileSync(path.join(widgets, "leagueos-settled-delta-v23.json"), JSON.stringify(settled));
+  const run = require("node:child_process").spawnSync(process.execPath, [path.join(scripts, builder)], {encoding: "utf8"});
+  if (run.error) throw run.error;
+  return run;
+ }
+ function accepted(games) {
+  const run = build(games);
+  assert.equal(run.status, 0, run.stderr);
+  return JSON.parse(fs.readFileSync(resultPath, "utf8"));
+ }
+ const none = accepted([]);
+ const eligibleOnly = accepted([eligible]);
+ const heldOnly = accepted([disconnected, unrated, crossover]);
+ const mixed = accepted([disconnected, unrated, eligible, crossover]);
+ const team = data => data.teams.find(row => row.leagueId === leagueId && row.teamId === eligible.awayTeamId);
+ assert.notEqual(team(none).resultAdjustedRating, team(eligibleOnly).resultAdjustedRating);
+ assert.deepEqual(heldOnly.teams, none.teams);
+ assert.deepEqual(heldOnly.nights, none.nights);
+ assert.deepEqual(mixed.teams, eligibleOnly.teams);
+ assert.deepEqual(mixed.nights, eligibleOnly.nights);
+ for (const [data, count, applied, held] of [[none,0,0,0], [eligibleOnly,1,1,0], [heldOnly,3,0,3], [mixed,4,1,3]]) {
+  assert.equal(data.verifiedNewSettledGames, count);
+  assert.equal(data.appliedNewSettledGames, applied);
+  assert.equal(data.heldNewSettledGames, held);
+  assert.equal(data.appliedNewSettledGames + data.heldNewSettledGames, count);
+  assert.equal(data.officialCompetitionChanged, false);
+  assert.equal(data.officialStandingsChanged, false);
+ }
+ assert.equal(heldOnly.dailyRefreshStatus, "RECIPROCAL_SETTLED_GAMES_HELD_FROM_PLACEMENT");
+ assert.deepEqual(heldOnly.settlementReview.appliedGameKeys, []);
+ assert.deepEqual(mixed.settlementReview.appliedGameKeys, ["569:128322"]);
+ const reasons = mixed.settlementReview.heldGames.map(({leagueId, gameId, reason}) => [leagueId, gameId, reason]);
+ assert.deepEqual(reasons.sort((first, second) => first[1] - second[1]), [
+  [569,128088,"PROGRAM_DIFFERS"], [569,128334,"COMPONENT_ID_DIFFERS"], [569,99999001,"UNRATED_TEAM"]
+ ]);
+ const acceptedBytes = fs.readFileSync(resultPath);
+ function rejected(games) {
+  const run = build(games);
+  assert.notEqual(run.status, 0);
+  assert.match(run.stderr, /V23 SOURCE HOLD/);
+  assert.deepEqual(fs.readFileSync(resultPath), acceptedBytes);
+ }
+ rejected([{...crossover, homeTeamId: crossover.awayTeamId, awayTeamId: crossover.homeTeamId}]);
+ rejected([{...crossover, homeSourceSha256: "unverified"}]);
+ rejected([crossover, crossover]);
+ writeDiscovery([...extra, unknown]);
+ rejected([unknown]);
+});

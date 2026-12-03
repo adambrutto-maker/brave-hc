@@ -52,6 +52,7 @@ function validate(d,t){
  const ids=d.teams.map(x=>x.leagueId+":"+x.teamId);
  if(new Set(ids).size!==96)throw Error("Duplicate source team identity");
  if(!d.sources?.tiers?.sha256||!d.sources?.model?.sha256||!d.sources?.historical?.sha256)throw Error("Source hashes missing");
+ settlementSummary(d);
  return {recommendations:d,tiers:t};
 }
 function readDraft(store=localStorage){
@@ -140,6 +141,24 @@ function nightCard(n,byId){
  '<b>'+n.sourceBridgePlayerIDs+'</b><small>exact-ID players appearing on other nights</small></div></header>'+
  n.pools.map(p=>poolCard(p,byId)).join("")+'</section>';
 }
+function settlementSummary(d){
+ const total=d.verifiedNewSettledGames;
+ if(!Number.isInteger(total)||total<0)throw Error("Invalid verified final count");
+ const legacy=d.appliedNewSettledGames===undefined&&d.heldNewSettledGames===undefined&&d.settlementReview===undefined;
+ const applied=legacy?total:d.appliedNewSettledGames,held=legacy?0:d.heldNewSettledGames;
+ const rows=legacy?[]:d.settlementReview?.heldGames;
+ if(!Number.isInteger(applied)||applied<0||!Number.isInteger(held)||held<0||
+    applied+held!==total||!Array.isArray(rows)||rows.length!==held)
+  throw Error("Inconsistent division rating coverage");
+ const reasons={PROGRAM_DIFFERS:"Different programs",COMPONENT_ID_DIFFERS:"Separate competition groups",
+  UNRATED_TEAM:"Team outside the rated pool"};
+ const details=rows.length?'<details><summary>Games excluded from division ratings</summary><ul>'+
+  rows.map(g=>'<li>League '+esc(g.leagueId)+', game '+esc(g.gameId)+' &mdash; '+
+   esc(reasons[g.reason]||"Eligibility under review")+'</li>').join('')+'</ul></details>':'';
+ if(!total)return "No new verified finals. The last validated recommendation remains in place.";
+ return esc(total)+' verified '+(total===1?'final':'finals')+'. '+esc(applied)+
+  ' used for division ratings. '+esc(held)+' excluded from ratings.'+details;
+}
 function headline(){
  const x=data.overview;
  return '<div class="v23-title"><div><span>LEAGUEOS · AUTOMATIC DIVISION PLANNING</span>'+
@@ -152,13 +171,10 @@ function headline(){
  ["Candidate pool changes",x.poolRecommendations,"Not official league relocations"],
  ["Held source pools",x.heldPools,"Insufficient or disconnected evidence"],
  ].map(([label,value,note])=>'<div><span>'+esc(label)+'</span><b>'+value+'</b><small>'+esc(note)+'</small></div>').join("")+'</div>'+
- '<div class="v23-refresh"><div><strong>Post-game refresh gate</strong><p>'+
- (data.dailyRefreshStatus==="NO_NEW_RECIPROCAL_SETTLED_GAME_SOURCE"?
- "No newly verified reciprocal results beyond the accepted source window. The last validated recommendation remains in place.":
- "Newly verified reciprocal final results have been incorporated without altering published official results.")+
- '</p></div><div><small>Source model: '+esc(day(data.sourcePublishedAt))+
+ '<div class="v23-refresh"><div><strong>Results used for division ratings</strong><div>'+
+ settlementSummary(data)+'</div></div><div><small>Source model: '+esc(day(data.sourcePublishedAt))+
  '</small><small>Cross-night roster capture: '+esc(day(data.sources.roster.capturedAt))+
- '</small><small>Newly settled source games: '+data.verifiedNewSettledGames+'</small></div></div>';
+ '</small></div></div>';
 }
 function allNightsAtGlance(){
  return '<section class="v23-at-glance"><header><strong>All four nights — current versus recommended</strong>'+
@@ -292,6 +308,6 @@ document.addEventListener("click",e=>{
  else if(b.hasAttribute("data-v23-save-tiers"))saveTierDrafts();
  else if(b.hasAttribute("data-v23-export-tiers"))exportTierDrafts();
 });
-window.LeagueOSDivisionV23={page,mount,_test:{validate,readDraft,expectedSourceTeams:96,
+window.LeagueOSDivisionV23={page,mount,_test:{validate,readDraft,settlementSummary,expectedSourceTeams:96,
  getSource:()=>data,getTiers:()=>tiers}};
 })();

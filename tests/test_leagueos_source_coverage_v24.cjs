@@ -93,10 +93,24 @@ test("current division strength remains unassigned for all fifteen source groups
  x.officialApprovalRef===null&&x.schedulePlacementAuthorized===false));
  assert.equal(tiers.assignments.length,15);
 });
-test("historical Sunday archive presents 39 division-season labels without invented tiers",()=>{
- assert.equal(history.counts.historicalDivisionSeasonLabels,39);
+test("historical division labels match the qualified Sunday archive without invented tiers",()=>{
+ const roster=read("svhl-roster-intelligence.json");
+ const expectedKeys=new Set();
+ for(const team of roster.teams){
+  for(const player of team.players){
+   if(!/^\d{3,9}$/.test(String(player.playerId)))continue;
+   for(const row of player.previousOfficialObservations||[]){
+    if(row.statStatus==="PUBLISHED_ARITHMETICALLY_CONSISTENT"&&Number.isInteger(row.gp)&&row.gp>0&&
+     Number.isInteger(row.leagueId)&&typeof row.season==="string"&&
+     typeof row.division==="string"&&row.division.trim())
+     expectedKeys.add([row.leagueId,row.season,row.division].join("|"));
+   }
+  }
+ }
+ assert.ok(expectedKeys.size>=18);
+ assert.equal(history.counts.historicalDivisionSeasonLabels,expectedKeys.size);
  assert.equal(history.counts.officialHistoricalAssignments,0);
- assert.equal(history.historicalEvidence.length,39);
+ assert.deepEqual(history.historicalEvidence.map(x=>x.key).sort(),[...expectedKeys].sort());
  assert.ok(history.historicalEvidence.every(x=>x.officialAssignedStrengthLevel===null&&
  x.permittedToCalibrateCrossNight===false&&x.approvalStatus==="HISTORICAL_LEVEL_NOT_VERIFIED"));
  assert.equal(history.officialAssignmentEvents.length,0);
@@ -155,4 +169,39 @@ test("source collection and placement rules do not infer player eligibility or i
  assert.equal(model.bridgeEvidence.numericTierCalibrationEnabled,false);
  assert.equal(model.policy.rosterWeightInPlacement,0);
  assert.equal(model.policy.crossNightWeightInPlacement,0);
+});
+
+test("refreshing historical division evidence preserves recorded league decisions", t => {
+ const folder=fs.mkdtempSync(path.join(require("node:os").tmpdir(),"leagueos-history-"));
+ t.after(()=>fs.rmSync(folder,{recursive:true,force:true}));
+ const widgets=path.join(folder,"widgets"),scripts=path.join(folder,"scripts");
+ fs.mkdirSync(widgets);
+ fs.mkdirSync(scripts);
+ for(const file of ["leagueos-division-strength-levels-v23.json","svhl-roster-intelligence.json",
+                    "leagueos-strength-level-history-v24.json"]){
+  fs.copyFileSync(path.join(root,file),path.join(widgets,file));
+ }
+ const seed=path.join(scripts,"seed_leagueos_strength_history_v24.cjs");
+ fs.copyFileSync(path.join(__dirname,"../scripts",path.basename(seed)),seed);
+ const ledger=path.join(widgets,"leagueos-strength-level-history-v24.json");
+ const run=()=>require("node:child_process").spawnSync(process.execPath,[seed],{encoding:"utf8"});
+ const first=run();
+ assert.equal(first.status,0,first.stderr);
+ const rebuilt=fs.readFileSync(ledger,"utf8");
+ assert.equal(JSON.parse(rebuilt).sourceSha256.historicalSundayRoster,
+  crypto.createHash("sha256").update(fs.readFileSync(path.join(widgets,"svhl-roster-intelligence.json"))).digest("hex"));
+ assert.equal(run().status,0);
+ assert.equal(fs.readFileSync(ledger,"utf8"),rebuilt);
+ for(const mark of [x=>x.officialAssignmentEvents.push({ref:"test-decision"}),
+                    x=>{x.currentDivisions[0].officialStrengthLevel=3},
+                    x=>{x.historicalEvidence[0].officialApprovalRef="test-decision"}]){
+  const protectedLedger=JSON.parse(rebuilt);
+  mark(protectedLedger);
+  const before=JSON.stringify(protectedLedger);
+  fs.writeFileSync(ledger,before);
+  const rejected=run();
+  assert.notEqual(rejected.status,0);
+  assert.match(rejected.stderr,/Existing strength history contains decisions/);
+  assert.equal(fs.readFileSync(ledger,"utf8"),before);
+ }
 });
