@@ -12,11 +12,18 @@ on:
       - 'tests/test_leagueos_division_recommendations_v23.cjs'
       - 'widgets/leagueos-division-plan-v23.js'
       - 'widgets/leagueos-competition-studio-v25.js'
+      - 'widgets/leagueos-competition-studio-v25.css'
+      - 'widgets/leagueos-platform-v2.js'
+      - 'widgets/sportsos-site-layout-v19.js'
+      - 'widgets/hockeyos-player-projections-v25.json'
+      - 'widgets/leagueos-competitive-balance-backtest-v25.json'
+      - 'widgets/leagueos-coach-division-context-v25.json'
       - 'widgets/leagueos-division-recommendations-v23.json'
       - 'widgets/leagueos-team-os-demo.html'
       - 'scripts/build_leagueos_player_team_forecasts_v25.cjs'
       - 'scripts/build_leagueos_division_lifecycle_v25.cjs'
       - 'tests/test_leagueos_dynamic_refresh_v25.cjs'
+      - 'tests/qa_leagueos_fixture_display.cjs'
       - 'widgets/leagueos-roster-player-projections-v25.json'
       - 'widgets/leagueos-division-lifecycle-v25.json'
       - 'widgets/leagueos-player-history-priors-v25.json'
@@ -57,3 +64,10 @@ jobs:
           node --test
           tests/test_leagueos_division_recommendations_v23.cjs
           tests/test_leagueos_dynamic_refresh_v25.cjs
+      - name: Set up Chrome for the schedule display check
+        id: chrome
+        uses: browser-actions/setup-chrome@v2.2.0
+      - name: Verify visible fixtures in the Division Plan and player projections
+        env:
+          CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
+        run: node tests/qa_leagueos_fixture_display.cjs
