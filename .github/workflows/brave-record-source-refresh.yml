@@ -237,6 +237,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        id: checkout
         with:
           ref: main
       - uses: actions/setup-python@v5
@@ -249,17 +250,18 @@ jobs:
         run: python scripts/refresh_brave_source_bundle.py --check --receipt "${RUNNER_TEMP}/brave-bundle-predeploy.json"
       - name: Preserve the public lineup privacy gate
         run: node --test tests/test_lineup_availability_snapshot.cjs
-      - name: Package only tracked release bytes
-        shell: bash
-        run: |
-          set -euo pipefail
-          mkdir -p "$RUNNER_TEMP/brave-pages"
-          git archive HEAD | tar -x -C "$RUNNER_TEMP/brave-pages"
       - uses: actions/configure-pages@v5
+        id: pages_config
+      - name: Build the published site from the checked-out release
+        id: site_build
+        uses: ./.github/actions/build-pages-site
+        with:
+          revision: ${{ steps.checkout.outputs.commit }}
+          base_url: ${{ steps.pages_config.outputs.base_url }}
       - uses: actions/upload-pages-artifact@v4
         id: pages_upload
         with:
-          path: ${{ runner.temp }}/brave-pages
+          path: ${{ steps.site_build.outputs.site_path }}
       - name: Confirm this run's Pages artifact is visible
         env:
           GH_TOKEN: ${{ github.token }}

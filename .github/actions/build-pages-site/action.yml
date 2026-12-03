@@ -1,0 +1,51 @@
+name: Build the published Pages site
+description: Render tracked files from one release commit using the qualified GitHub Pages build.
+inputs:
+  revision:
+    description: Full SHA of the release commit to build
+    required: true
+  base_url:
+    description: Published project site address from configure-pages
+    default: https://adambrutto-maker.github.io/brave-hc
+outputs:
+  site_path:
+    description: Rendered site directory relative to the workspace
+    value: ${{ steps.stage.outputs.site }}
+runs:
+  using: composite
+  steps:
+    - name: Stage the tracked release files
+      id: stage
+      shell: bash
+      env:
+        RELEASE_REVISION: ${{ inputs.revision }}
+      run: |
+        set -euo pipefail
+        cd "$GITHUB_WORKSPACE"
+        [[ "$RELEASE_REVISION" =~ ^[0-9a-f]{40}$ ]]
+        test "$(git cat-file -t "$RELEASE_REVISION")" = commit
+        stage=$(mktemp -d .pages-build.XXXXXXXX)
+        mkdir "$stage/source"
+        git -c core.autocrlf=false archive "$RELEASE_REVISION" | tar -x -C "$stage/source"
+        python3 "$GITHUB_ACTION_PATH/check_site.py" "$stage/source"
+        echo "source=$stage/source" >> "$GITHUB_OUTPUT"
+        echo "site=$stage/site" >> "$GITHUB_OUTPUT"
+
+    - name: Render the release with the production Jekyll action
+      uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697
+      with:
+        source: ${{ steps.stage.outputs.source }}
+        destination: ${{ steps.stage.outputs.site }}
+        future: false
+        build_revision: ${{ inputs.revision }}
+
+    - name: Check rendered routes and public widget data
+      shell: bash
+      env:
+        STAGED_SOURCE: ${{ steps.stage.outputs.source }}
+        RENDERED_SITE: ${{ steps.stage.outputs.site }}
+        RELEASE_REVISION: ${{ inputs.revision }}
+        SITE_BASE_URL: ${{ inputs.base_url }}
+      run: |
+        python3 "$GITHUB_ACTION_PATH/check_site.py" "$GITHUB_WORKSPACE/$STAGED_SOURCE" \
+          "$GITHUB_WORKSPACE/$RENDERED_SITE" --revision "$RELEASE_REVISION" --base-url "$SITE_BASE_URL"

@@ -23,19 +23,28 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
+        id: checkout
         uses: actions/checkout@v6
 
       - name: Guard public lineup privacy
         run: node --test tests/test_lineup_availability_snapshot.cjs
 
       - name: Setup Pages
+        id: pages_config
         uses: actions/configure-pages@v5
+
+      - name: Build the published site from the checked-out release
+        id: site_build
+        uses: ./.github/actions/build-pages-site
+        with:
+          revision: ${{ steps.checkout.outputs.commit }}
+          base_url: ${{ steps.pages_config.outputs.base_url }}
 
       - name: Upload artifact
         id: pages_upload
         uses: actions/upload-pages-artifact@v4
         with:
-          path: '.'
+          path: ${{ steps.site_build.outputs.site_path }}
 
       - name: Confirm this run's Pages artifact is visible
         env:

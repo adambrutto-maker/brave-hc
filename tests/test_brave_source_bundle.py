@@ -172,12 +172,29 @@ class ReleaseWorkflowContract(unittest.TestCase):
         deploy=workflow[workflow.index("  deploy:\n"):]
         order=["refresh_brave_source_bundle.py --check",
                "tests/test_lineup_availability_snapshot.cjs",
-               "git archive HEAD | tar -x",
+               "uses: ./.github/actions/build-pages-site",
                "actions/upload-pages-artifact@v4","actions/deploy-pages@v4",
                "check_brave_hosted_bundle.py --attempts 5"]
         positions=[deploy.index(item) for item in order]
         self.assertEqual(positions,sorted(positions))
         self.assertNotIn("path: '.'",deploy)
         self.assertIn("cancel-in-progress: false",deploy)
+
+    def test_both_publishers_build_tracked_release_and_upload_rendered_output(self):
+        action=(ROOT/".github/actions/build-pages-site/action.yml").read_text(encoding="utf8")
+        self.assertIn('git -c core.autocrlf=false archive "$RELEASE_REVISION" | tar -x',action)
+        self.assertIn('build_revision: ${{ inputs.revision }}',action)
+        for name in ("pages.yml","brave-record-source-refresh.yml"):
+            workflow=(ROOT/".github/workflows"/name).read_text(encoding="utf8")
+            deploy=workflow[workflow.index("  deploy:\n"):]
+            with self.subTest(workflow=name):
+                self.assertIn("revision: ${{ steps.checkout.outputs.commit }}",deploy)
+                self.assertIn("path: ${{ steps.site_build.outputs.site_path }}",deploy)
+                steps=["tests/test_lineup_availability_snapshot.cjs",
+                       "./.github/actions/build-pages-site","actions/upload-pages-artifact",
+                       "scripts/wait_pages_artifact.py","./.github/actions/wait-pages-results",
+                       "actions/deploy-pages"]
+                positions=[deploy.index(step) for step in steps]
+                self.assertEqual(positions,sorted(positions))
 
 if __name__=="__main__":unittest.main()
