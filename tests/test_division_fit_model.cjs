@@ -44,9 +44,26 @@ const tests=[
  ["Exploratory scenarios never count as official assignments or win probabilities",()=>{
   const result=model.analyze(src,history);
   assert.equal(result.proposalReady,false);
-  assert.equal(result.status,"EXPLORATORY_ONLY_INSUFFICIENT_SEASON_EVIDENCE");
-  assert.equal(result.weekCount,src.weeklyLedger.weeks.length);
-  assert.equal(result.playedTen,src.teams.filter(t=>model.poolDivisions.includes(t.divisionNow)&&t.record.gp>=10).length);
+  const adults=src.teams.filter(t=>model.poolDivisions.includes(t.divisionNow));
+  const playedTen=adults.filter(t=>t.record.gp>=10).length;
+  const weekCount=src.weeklyLedger.weeks.length;
+  const divisions=new Map(adults.map(t=>[t.leagueName,t.divisionNow]));
+  const crossGames=adults.reduce((sum,team)=>sum+team.completedGames.filter(game=>
+    divisions.has(game.opponent) && divisions.get(game.opponent)!==team.divisionNow
+  ).length,0)/2; // Both teams report each game.
+  assert.equal(result.gameGraph.crossCurrentDivisionGames,crossGames);
+  const enough=weekCount>=4 && playedTen>=Math.ceil(adults.length*0.75) && crossGames>=4;
+  assert.equal(result.status,enough ? "SOURCE_COVERAGE_MINIMUM_MET_HUMAN_REVIEW_REQUIRED"
+                                  : "EXPLORATORY_ONLY_INSUFFICIENT_SEASON_EVIDENCE");
+  assert.equal(result.readiness.minimumsMet,enough);
+  assert.equal(result.weekCount,weekCount);
+  assert.equal(result.playedTen,playedTen);
+  const early=copy(src);
+  early.weeklyLedger.weeks=early.weeklyLedger.weeks.slice(-3);
+  early.weeklyLedger.weeksRecorded=early.weeklyLedger.weeks.length;
+  const earlyResult=model.analyze(early,history);
+  assert.equal(earlyResult.status,"EXPLORATORY_ONLY_INSUFFICIENT_SEASON_EVIDENCE");
+  assert.equal(earlyResult.proposalReady,false);
   assert.equal(result.scenarios[0].kind,"ACTUAL_SOURCE_ASSIGNMENTS");
   assert.ok(result.scenarios.slice(1).every(x=>x.kind==="WHAT_IF_UNAPPROVED"));
  }],

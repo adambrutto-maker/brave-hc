@@ -17,7 +17,13 @@ assert.equal(braves.record,[acceptedBraves.record.w,acceptedBraves.record.l,acce
 assert.equal(braves.offense,acceptedBraves.record.gf/acceptedBraves.record.gp);
 assert.equal(braves.against,acceptedBraves.record.ga/acceptedBraves.record.gp);
 assert.equal(braves.context,acceptedBraves.strengthContext.contextIndex);
-assert.ok(braves.limited);
+assert.equal(braves.limited,acceptedBraves.record.gp<10);
+for (const [gamesPlayed, expectedLimited] of [[9, true], [10, false], [11, false]]) {
+  const team = {...acceptedBraves, record: {...acceptedBraves.record, gp: gamesPlayed}};
+  const fixture = {...source, teams: adults.map(t => t === acceptedBraves ? team : t)};
+  assert.equal(cards.snapshot(fixture, team.leagueName).limited, expectedLimited,
+    `Early-sample warning at ${gamesPlayed} games played`);
+}
 assert.ok(braves.sampleTeams>0);
 assert.equal(braves.division,"The Cristillo Division");
 for(const t of adults){
