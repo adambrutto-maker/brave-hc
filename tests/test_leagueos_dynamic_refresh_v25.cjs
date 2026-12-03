@@ -48,6 +48,20 @@ test("all current source files exactly match their stored SHA-256 provenance",()
  assert.equal(a.sourceModels.historicalArchiveSourceSHA256,
   read("leagueos-competitive-balance-backtest-v25.json").sourceArchiveSHA256);
 });
+test("cross-night methodology reports the distinct player IDs with appearances on multiple nights",()=>{
+ const roster=read("leagueos-cross-night-player-bridge-v23.json");
+ const nightsByPlayer=new Map();
+ for(const team of roster.teams.filter(team=>team.status==="PUBLIC_FACTS_QUALIFIED")){
+  for(const player of team.players.filter(player=>player.gp>0)){
+   if(!nightsByPlayer.has(player.id))nightsByPlayer.set(player.id,new Set());
+   nightsByPlayer.get(player.id).add(team.night);
+  }
+ }
+ const crossNightIds=[...nightsByPlayer].filter(([,nights])=>nights.size>1).map(([id])=>id).sort();
+ assert.deepEqual(roster.bridges.map(row=>row.playerId).sort(),crossNightIds);
+ assert.equal(a.counts.crossNightExactPlayerIDs,crossNightIds.length);
+ assert.ok(a.methodology.crossNight.startsWith(crossNightIds.length+" exact public cross-night player IDs measured;"));
+});
 test("all 96 teams conserve single source identity and valid player G/A/P arithmetic",()=>{
  assert.equal(a.teams.length,96);
  const ids=new Set(a.teams.map(x=>x.leagueId+":"+x.teamId));
