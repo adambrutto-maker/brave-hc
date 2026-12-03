@@ -32,6 +32,7 @@ jobs:
         uses: actions/configure-pages@v5
 
       - name: Upload artifact
+        id: pages_upload
         uses: actions/upload-pages-artifact@v4
         with:
           path: '.'
@@ -40,6 +41,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python scripts/wait_pages_artifact.py
+      - name: Confirm the deployment service can see this upload
+        uses: ./.github/actions/wait-pages-results
+        timeout-minutes: 2
+        with:
+          artifact_id: ${{ steps.pages_upload.outputs.artifact_id }}
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4

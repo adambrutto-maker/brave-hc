@@ -19,6 +19,8 @@ on:
       - '.github/workflows/pages.yml'
       - 'scripts/wait_pages_artifact.py'
       - 'tests/test_wait_pages_artifact.py'
+      - '.github/actions/wait-pages-results/**'
+      - 'tests/test_pages_results_visibility.mjs'
       - 'scripts/build_automatic_record_candidates.py'
       - 'scripts/reconcile_record_book.py'
       - 'docs/hto-highlights-rollout/261020_Game_Level_Readbacks.json'
@@ -74,6 +76,8 @@ jobs:
           python-version: '3.12'
       - name: Test artifact visibility behavior
         run: python -m unittest discover -s tests -p test_wait_pages_artifact.py
+      - name: Test deployment-service visibility and upload identity
+        run: node --test tests/test_pages_results_visibility.mjs
       - name: Prepare harmless artifact fixture
         shell: bash
         run: |
@@ -81,9 +85,15 @@ jobs:
           mkdir -p "$RUNNER_TEMP/pages-visibility-fixture"
           printf '%s\n' '<!doctype html><title>PR-only artifact fixture</title>' > "$RUNNER_TEMP/pages-visibility-fixture/index.html"
       - uses: actions/upload-pages-artifact@v4
+        id: pages_upload
         with:
           path: ${{ runner.temp }}/pages-visibility-fixture
       - name: Verify actual same-run artifact visibility without deployment
         env:
           GH_TOKEN: ${{ github.token }}
         run: python scripts/wait_pages_artifact.py
+      - name: Confirm the deployment service can see this upload
+        uses: ./.github/actions/wait-pages-results
+        timeout-minutes: 2
+        with:
+          artifact_id: ${{ steps.pages_upload.outputs.artifact_id }}
