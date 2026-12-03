@@ -58,7 +58,7 @@ jobs:
           python -B tests/test_leagueos_daily_settlement_v23.py
       - uses: actions/setup-node@v4
         with:
-          node-version: '24'
+          node-version: '22'
       - name: Check division recommendations and dependent forecast data
         run: >
           node --test

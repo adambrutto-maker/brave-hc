@@ -151,6 +151,7 @@ jobs:
             tests/test_leagueos_source_coverage_v24.cjs \
             tests/test_leagueos_division_recommendations_v23.cjs \
             tests/test_leagueos_dynamic_refresh_v25.cjs
+          node tests/qa_leagueos_fixture_display.cjs
           git diff --check
           git push origin HEAD:main
           # GITHUB_TOKEN commits do not trigger push-based Pages builds.
