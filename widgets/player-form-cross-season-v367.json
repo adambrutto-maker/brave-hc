@@ -2,11 +2,11 @@
   "schema": "brave-hc-hto-cross-season-player-appearances/v1",
   "status": "VERIFIED_SEASON_SCOPED_CROSS_SEASON_APPEARANCES",
   "version": "3.6.7",
-  "asOf": "2026-11-30T14:35:07.401Z",
+  "asOf": "2026-12-04T09:12:10.083Z",
   "season": "W2026/27",
   "currentSource": {
     "status": "VERIFIED_COMPLETE_PLAYER_APPEARANCES",
-    "asOf": "2026-11-30T14:35:07.401Z",
+    "asOf": "2026-12-04T09:12:10.083Z",
     "gameIds": [
       3356177,
       3356178,
@@ -48,7 +48,7 @@
     "docs/hto-highlights-rollout/game-audit-evidence/261020_Continued_Boxscores_21.json": "386ae945e7687c780d3f3a48de6cace1db12379bbd54d32d5295ead61a04b096",
     "docs/hto-highlights-rollout/game-audit-evidence/261020_Continued_Boxscores_22.json": "b735667c3a599e606861243d89bf194985ccecbf30788e6529e40b6ae08721f0",
     "docs/hto-highlights-rollout/game-audit-evidence/261020_Continued_Boxscores_23.json": "99d16ff0f1a4758868bb1d6a336919d1d364b0bbff6c5b5ebd5918467f954075",
-    "docs/hto-highlights-rollout/game-audit-evidence/live_boxscores.json": "3f96d70fa126c1af7d7936863b331802e83bbd876fda458a42bda095f30a0622"
+    "docs/hto-highlights-rollout/game-audit-evidence/live_boxscores.json": "6cb9312bab38854e97930a3daa0d51848b9ee160453f22dd4baf2a7d355a23ca"
   },
   "scoringBasis": {
     "rawRate": "Raw sum of points divided by actual player appearances.",

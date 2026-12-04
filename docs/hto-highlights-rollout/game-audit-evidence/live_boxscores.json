@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-11-30T14:34:47.631015+00:00",
+  "capturedAt": "2026-12-04T09:12:04.164691+00:00",
   "sourceAuthority": "PUBLIC_HTO_HTTP_READBACK",
   "games": [
     {
@@ -2102,15 +2102,15 @@
               "cells": [
                 "1",
                 "4:37",
-                "89 Justin Carosi",
+                "8 Mario Provenzano",
                 "Brave H.C.",
                 "Slashing (Minor)",
                 "2:00"
               ],
               "players": [
                 {
-                  "href": "https://www.htosports.com/teams/default.asp?s=hockey&u=BRAVESHOCKEY&p=profile&sportsHQ=BRAVESHOCKEY&playerID=354060",
-                  "name": "89 Justin Carosi"
+                  "href": "https://www.htosports.com/teams/default.asp?s=hockey&u=BRAVESHOCKEY&p=profile&sportsHQ=BRAVESHOCKEY&playerID=354045",
+                  "name": "8 Mario Provenzano"
                 }
               ]
             },
@@ -2198,7 +2198,7 @@
                 "2",
                 "2.00",
                 "0",
-                "2",
+                "0",
                 "2",
                 "0"
               ],
@@ -2336,7 +2336,7 @@
                 "0",
                 ".00",
                 "0",
-                "2",
+                "4",
                 "2",
                 "0"
               ],
