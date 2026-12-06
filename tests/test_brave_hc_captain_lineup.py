@@ -92,4 +92,15 @@ class Game369InterimQA(unittest.TestCase):
  def test_full_time_forward_priority(self):
   self.doc["forwards"][2]["LW"],self.doc["defence"][1]["LD"]=self.doc["defence"][1]["LD"],self.doc["forwards"][2]["LW"]
   with self.assertRaisesRegex(v.CaptainRulesHold,"GAME369_FULL_TIME_FORWARD_PRIORITY"):v.validate(self.doc,self.rule,check_assets=False)
+class Game369WithdrawalQA(unittest.TestCase):
+ def test_13_skater_final_preserves_forward_goalie(self):
+  old=v.load(v.ASSETS/"game-369-2026-12-06-working-r2.lineup.json")
+  new=v.load(v.ASSETS/"game-369-2026-12-06-working-r3.lineup.json")
+  self.assertEqual(new["forwards"],old["forwards"])
+  self.assertEqual(new["goalie"],old["goalie"])
+  self.assertEqual(v.validate(new,v.load(v.RULES),check_assets=True,check_public=True)["playerCount"],13)
+ def test_withdrawn_player_cannot_return_in_revision_three(self):
+  old=v.load(v.ASSETS/"game-369-2026-12-06-working-r2.lineup.json")
+  old["revision"]=3
+  with self.assertRaisesRegex(v.CaptainRulesHold,"GAME369_FULL_TIME_FORWARD_PRIORITY"):v.validate(old,v.load(v.RULES),check_assets=False)
 if __name__=="__main__":unittest.main()

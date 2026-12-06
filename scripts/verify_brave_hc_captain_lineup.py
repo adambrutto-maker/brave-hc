@@ -152,10 +152,14 @@ def validate(record,rule,base=ASSETS,*,check_assets=True,check_public=False):
           "GAME367_GOALIE_INCORRECT")
  if record.get("gameId")=="369":
   require(record.get("officialHTOGameId")=="3384268" and record.get("gameDate")=="2026-12-06" and record.get("opponent")=="Mid Ice Crisis" and record.get("gameTime")=="19:15" and record.get("rink")=="A Rink","GAME369_FIXTURE_MISMATCH")
-  require(set(wing_names+centres)=={"Povegliano, Adam","Saindon, Stephane","Rosenberg, Jamie","Provenzano, Mario","Carosi, Justin","Provenzano, Michael","Kong, Henry","Pearsoll, Keith"} and set(defender_names)=={"Brutto, Adam","Pagnotta, Alex","Cristillo, Andre","Congiusti, Marco","Rajkumar, Sanjay","Triumbari, Francesco"},"GAME369_FULL_TIME_FORWARD_PRIORITY_OR_ROSTER_MISMATCH")
+  expected_d={"Brutto, Adam","Pagnotta, Alex","Congiusti, Marco","Rajkumar, Sanjay","Triumbari, Francesco"}
+  if record.get("revision") in (1,2):expected_d.add("Cristillo, Andre")
+  else:require(record.get("revision")==3 and not interim,"GAME369_WITHDRAWAL_REVISION_INVALID")
+  require(set(wing_names+centres)=={"Povegliano, Adam","Saindon, Stephane","Rosenberg, Jamie","Provenzano, Mario","Carosi, Justin","Provenzano, Michael","Kong, Henry","Pearsoll, Keith"} and set(defender_names)==expected_d,"GAME369_FULL_TIME_FORWARD_PRIORITY_OR_ROSTER_MISMATCH")
   require(centres==["Saindon, Stephane","Carosi, Justin"],"GAME369_CENTRE_ROTATION_MISMATCH")
   require([{r["LW"]["name"],r["RW"]["name"]} for r in record["forwards"]]==[{"Povegliano, Adam","Rosenberg, Jamie"},{"Provenzano, Mario","Provenzano, Michael"},{"Kong, Henry","Pearsoll, Keith"}],"GAME369_WINGER_UNIT_MISMATCH")
-  require([[r["LD"]["name"],r["RD"]["name"]] for r in record["defence"]]==[["Brutto, Adam","Pagnotta, Alex"],["Cristillo, Andre","Congiusti, Marco"],["Rajkumar, Sanjay","Triumbari, Francesco"]],"GAME369_DEFENCE_UNIT_MISMATCH")
+  expected_pairs=[["Brutto, Adam","Pagnotta, Alex"],["Cristillo, Andre","Congiusti, Marco"],["Rajkumar, Sanjay","Triumbari, Francesco"]] if record.get("revision") in (1,2) else [["Brutto, Adam","Pagnotta, Alex"],["Rajkumar, Sanjay","Triumbari, Francesco"],[None,"Congiusti, Marco"]]
+  require([[r[k]["name"] if r.get(k) else None for k in ("LD","RD")] for r in record["defence"]]==expected_pairs,"GAME369_DEFENCE_UNIT_MISMATCH")
  # Final image/PDF must exist, be exactly hash-bound and PDF one-page plausible.
  if check_assets:
   pdf=base/Path(record["pdf"]["path"]).name

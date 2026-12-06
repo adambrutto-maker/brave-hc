@@ -1,0 +1,175 @@
+{
+  "schema": "brave-hc-published-captain-lineup/v1",
+  "season": "W2026/27",
+  "notLeagueOfficialScorekeeperRelease": true,
+  "currentRotationUsedVerifiedActualIceTime": false,
+  "line3CentreDisplay": "-",
+  "captainLineupPolicy": "scripts/brave_hc_captain_lineup_rules.json",
+  "printSpec": {
+    "source": "Exact original approved Brave H.C. workbook Lines!G5:J16",
+    "pixelWidth": 3300,
+    "pixelHeight": 2550,
+    "allPlayerCellsSameFontSizePx": 58,
+    "fontFamily": "Arial Bold",
+    "independentFontShrinkApplied": false,
+    "publicRoleLabelsIncluded": false
+  },
+  "namedPollVotesIncluded": false,
+  "privateWhatsAppGroupContentIncluded": false,
+  "venueDataCopiedFromVerifiedHTOandSVHL": true,
+  "gameId": "369",
+  "officialHTOGameId": "3384268",
+  "gameDate": "2026-12-06",
+  "opponent": "Mid Ice Crisis",
+  "gameTime": "19:15",
+  "rink": "A Rink",
+  "status": "FINAL_TEAM_LINEUP",
+  "userManagerApproved": true,
+  "userManagerAuthorizedInterim": true,
+  "sourceOfManagerAuthorization": "Captain directly withdrew Andre Cristillo and requested 8F/5D; previously confirmed Matthew Greenberg and forward assignments retained.",
+  "rotationContext": "Three winger pairs share two alternating centres; five defencemen rotate through two on-ice slots, retaining established partnerships where practical. Starting slots are not measured ice time.",
+  "forwards": [
+    {
+      "line": 1,
+      "LW": {
+        "name": "Povegliano, Adam",
+        "jerseyNumber": "22",
+        "playerFontPx": 58,
+        "displayText": "#22 - Povegliano, Adam"
+      },
+      "C": {
+        "name": "Saindon, Stephane",
+        "jerseyNumber": "20",
+        "playerFontPx": 58,
+        "displayText": "#20 - Saindon, Stephane"
+      },
+      "RW": {
+        "name": "Rosenberg, Jamie",
+        "jerseyNumber": "18",
+        "playerFontPx": 58,
+        "displayText": "#18 - Rosenberg, Jamie"
+      }
+    },
+    {
+      "line": 2,
+      "LW": {
+        "name": "Provenzano, Mario",
+        "jerseyNumber": "8",
+        "playerFontPx": 58,
+        "displayText": "#8 - Provenzano, Mario"
+      },
+      "C": {
+        "name": "Carosi, Justin",
+        "jerseyNumber": "89",
+        "playerFontPx": 58,
+        "displayText": "#89 - Carosi, Justin"
+      },
+      "RW": {
+        "name": "Provenzano, Michael",
+        "jerseyNumber": "25",
+        "playerFontPx": 58,
+        "displayText": "#25 - Provenzano, Michael"
+      }
+    },
+    {
+      "line": 3,
+      "LW": {
+        "name": "Kong, Henry",
+        "jerseyNumber": "34",
+        "playerFontPx": 58,
+        "displayText": "#34 - Kong, Henry"
+      },
+      "C": null,
+      "RW": {
+        "name": "Pearsoll, Keith",
+        "jerseyNumber": "39",
+        "playerFontPx": 58,
+        "displayText": "#39 - Pearsoll, Keith"
+      }
+    }
+  ],
+  "defence": [
+    {
+      "pair": 1,
+      "LD": {
+        "name": "Brutto, Adam",
+        "jerseyNumber": "28",
+        "playerFontPx": 58,
+        "displayText": "#28 - Brutto, Adam"
+      },
+      "RD": {
+        "name": "Pagnotta, Alex",
+        "jerseyNumber": "44",
+        "playerFontPx": 58,
+        "displayText": "#44 - Pagnotta, Alex"
+      }
+    },
+    {
+      "pair": 2,
+      "LD": {
+        "name": "Rajkumar, Sanjay",
+        "jerseyNumber": "49",
+        "playerFontPx": 58,
+        "displayText": "#49 - Rajkumar, Sanjay"
+      },
+      "RD": {
+        "name": "Triumbari, Francesco",
+        "jerseyNumber": "67",
+        "playerFontPx": 58,
+        "displayText": "#67 - Triumbari, Francesco"
+      }
+    },
+    {
+      "pair": 3,
+      "LD": null,
+      "RD": {
+        "name": "Congiusti, Marco",
+        "jerseyNumber": "3",
+        "playerFontPx": 58,
+        "displayText": "#3 - Congiusti, Marco"
+      }
+    }
+  ],
+  "goalie": {
+    "name": "Greenberg, Matthew",
+    "jerseyNumber": "0",
+    "playerFontPx": 58,
+    "displayText": "#0 - Greenberg, Matthew"
+  },
+  "centreRotation": [
+    "Saindon, Stephane",
+    "Carosi, Justin"
+  ],
+  "hardBuddyPairs": [
+    [
+      "Povegliano, Adam",
+      "Rosenberg, Jamie"
+    ],
+    [
+      "Provenzano, Mario",
+      "Provenzano, Michael"
+    ],
+    [
+      "Kong, Henry",
+      "Pearsoll, Keith"
+    ]
+  ],
+  "revision": 3,
+  "pdf": {
+    "path": "assets/lineups/game-369-2026-12-06-working-r3.pdf",
+    "sha256": "db92fdb0aef102fc7212e3bfeddbd2ede4fa960fdac4cb3dbfde5a6aad457793"
+  },
+  "png": {
+    "path": "assets/lineups/game-369-2026-12-06-working-r3.png",
+    "sha256": "e5bb57cb8c78bd4d281a8e016686c5f09c5b9dc8c9a5dd81538553c9f0c77c18"
+  },
+  "jpeg": {
+    "path": "assets/lineups/game-369-2026-12-06-working-r3.jpg",
+    "sha256": "5d46dab5fc132aaf891bea743fcb325cbebbca011b4fd74098caee443476a801",
+    "pixelSize": [
+      3300,
+      2550
+    ],
+    "dpi": 300
+  }
+}
