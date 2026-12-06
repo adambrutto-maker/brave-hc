@@ -33,8 +33,12 @@ def validate(record,rule,base=ASSETS,*,check_assets=True,check_public=False):
  require(rule.get("schema")=="brave-hc-captain-lineup-rules/v1","CAPTAIN_POLICY_INVALID")
  require(record.get("schema")=="brave-hc-published-captain-lineup/v1","LINEUP_SOURCE_SCHEMA")
  require(record.get("season")==rule.get("season"),"SEASON_MISMATCH")
- require(record.get("status")=="FINAL_TEAM_LINEUP" and record.get("userManagerApproved") is True,
-         "CAPTAIN_FINAL_APPROVAL_NOT_GRANTED")
+ interim=record.get("status")=="INTERIM_TEAM_LINEUP"
+ if interim:
+  require(record.get("userManagerAuthorizedInterim") is True and record.get("userManagerApproved") is False and record.get("goalie") is None,"CAPTAIN_INTERIM_AUTHORIZATION_OR_GOALIE_INVALID")
+ else:
+  require(record.get("status")=="FINAL_TEAM_LINEUP" and record.get("userManagerApproved") is True,
+          "CAPTAIN_FINAL_APPROVAL_NOT_GRANTED")
  require(record.get("namedPollVotesIncluded") is False and
          record.get("privateWhatsAppGroupContentIncluded") is False,"PRIVATE_POLL_CONTENT_NOT_ALLOWED")
  all_players=people(record)
@@ -67,8 +71,8 @@ def validate(record,rule,base=ASSETS,*,check_assets=True,check_public=False):
  require(len(defender_names)==6 if len(names)==14 else True,"14_SKATER_DEFENCE_PAIRS_REQUIRED")
  # Exactly one uniform type size across all skater+goalie names.
  goalie=record.get("goalie")
- require(isinstance(goalie,dict),"GOALIE_REQUIRED")
- visible=all_players+[goalie]
+ require(goalie is None if interim else isinstance(goalie,dict),"GOALIE_REQUIRED_OR_INTERIM_SLOT_NOT_EMPTY")
+ visible=all_players if interim else all_players+[goalie]
  sz=[v.get("playerFontPx") for v in visible]
  require(all(type(n)==int and 24<=n<=78 for n in sz) and len(set(sz))==1,
          "INCONSISTENT_PLAYER_NAME_FONT")
@@ -146,6 +150,12 @@ def validate(record,rule,base=ASSETS,*,check_assets=True,check_public=False):
           "GAME367_DEFENSIVE_PARTNERSHIP_OR_FIFTH_D_BROKEN")
   require(goalie.get("name")=="Logue, Stephen" and goalie.get("jerseyNumber")=="70",
           "GAME367_GOALIE_INCORRECT")
+ if record.get("gameId")=="369":
+  require(record.get("officialHTOGameId")=="3384268" and record.get("gameDate")=="2026-12-06" and record.get("opponent")=="Mid Ice Crisis" and record.get("gameTime")=="19:15" and record.get("rink")=="A Rink","GAME369_FIXTURE_MISMATCH")
+  require(set(wing_names+centres)=={"Povegliano, Adam","Saindon, Stephane","Rosenberg, Jamie","Provenzano, Mario","Carosi, Justin","Provenzano, Michael","Kong, Henry","Pearsoll, Keith"} and set(defender_names)=={"Brutto, Adam","Pagnotta, Alex","Cristillo, Andre","Congiusti, Marco","Rajkumar, Sanjay","Triumbari, Francesco"},"GAME369_FULL_TIME_FORWARD_PRIORITY_OR_ROSTER_MISMATCH")
+  require(centres==["Saindon, Stephane","Carosi, Justin"],"GAME369_CENTRE_ROTATION_MISMATCH")
+  require([{r["LW"]["name"],r["RW"]["name"]} for r in record["forwards"]]==[{"Povegliano, Adam","Rosenberg, Jamie"},{"Provenzano, Mario","Provenzano, Michael"},{"Kong, Henry","Pearsoll, Keith"}],"GAME369_WINGER_UNIT_MISMATCH")
+  require([[r["LD"]["name"],r["RD"]["name"]] for r in record["defence"]]==[["Brutto, Adam","Pagnotta, Alex"],["Cristillo, Andre","Congiusti, Marco"],["Rajkumar, Sanjay","Triumbari, Francesco"]],"GAME369_DEFENCE_UNIT_MISMATCH")
  # Final image/PDF must exist, be exactly hash-bound and PDF one-page plausible.
  if check_assets:
   pdf=base/Path(record["pdf"]["path"]).name
@@ -168,7 +178,8 @@ def validate(record,rule,base=ASSETS,*,check_assets=True,check_public=False):
           (current.get("sha256")==record["pdf"]["sha256"] or
            current.get("previewSHA256")==record["png"]["sha256"]))
   if active:
-   require(current.get("managerLineupStatus")=="FINAL_TEAM_LINEUP" and
+   require(current.get("managerLineupStatus")==record.get("status") and
+           (not interim or (current.get("goalieConfirmed") is False and current.get("managerConfirmedGoalie") is None and current.get("rentalGoalie") is None and current.get("managerFinalReplacementAuthorized") is False and current.get("authorizedForPublic") is True)) and
            current.get("sha256")==record["pdf"]["sha256"] and
            current.get("previewSHA256")==record["png"]["sha256"],"LIVE_FINAL_MANIFEST_NOT_MATCHING_CONTRACT")
    require(manifest.get("privateWhatsAppPollDataPublished") is False,"PUBLIC_PRIVATE_POLL_VIOLATION")

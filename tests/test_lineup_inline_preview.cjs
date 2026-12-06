@@ -30,8 +30,7 @@ test('one Lineup tab click reveals the verified final card without opening a PDF
  assert.equal(h.get('lineup-pdf-frame').hidden,true);
  assert.equal(h.get('lineup-pdf-frame').src,undefined);
  assert.equal(h.get('lineup-open').href,entry.url);
- assert.match(h.get('lineup-pdf-preview').alt,/Final team lineup/);
- assert.ok(h.get('lineup-pdf-preview').alt.includes(manifest.publishedWorkingCard.managerConfirmedGoalie.name));
+ if(entry.goalieConfirmed){assert.match(h.get('lineup-pdf-preview').alt,/Final team lineup/);assert.ok(h.get('lineup-pdf-preview').alt.includes(entry.managerConfirmedGoalie.name))}else{assert.match(h.get('lineup-pdf-preview').alt,/Working skater lineup/);assert.match(h.get('lineup-pdf-preview').alt,/Goalie unconfirmed/);assert.match(h.get('lineup-notice').textContent,/INTERIM LINEUP/)}
 });
 test('PNG integrity failure retains PDF fallback without displaying an unverified image',async()=>{
  const h=harness({png:false});await h.c.drawLineup();

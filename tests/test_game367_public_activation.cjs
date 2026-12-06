@@ -28,6 +28,6 @@ test('real public Game Centre explicitly enables only the gated lineup card disp
 test('manager approval is not league authority and historical card remains retained',()=>{
  assert.equal(manifest.approved,null);
  assert.equal(manifest.status,'BLANK_PENDING_APPROVAL');
- assert.equal(e.managerLineupStatus,'FINAL_TEAM_LINEUP');
+ if(e.goalieConfirmed){assert.equal(e.managerLineupStatus,'FINAL_TEAM_LINEUP')}else{assert.equal(e.managerLineupStatus,'INTERIM_TEAM_LINEUP');assert.equal(e.managerFinalReplacementAuthorized,false);assert.equal(e.managerConfirmedGoalie,null);assert.equal(e.rentalGoalie,null)}
  assert.ok(fs.existsSync(path.join(root,'assets/lineups/game-366-2026-11-15-working-r5.lineup.json')));
 });

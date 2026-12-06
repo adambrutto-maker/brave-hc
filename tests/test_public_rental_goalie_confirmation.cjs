@@ -1,7 +1,7 @@
 'use strict';
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const root=path.join(__dirname,'../widgets');
-const pub=JSON.parse(fs.readFileSync(path.join(root,'game-centre-lineup-public.json'),'utf8'));
+const pub=JSON.parse(fs.readFileSync(path.join(__dirname,'fixtures/game368-confirmed-goalie-manifest.json'),'utf8'));
 const js=fs.readFileSync(path.join(root,'game-centre-next.js'),'utf8');
 const sel=vm.runInNewContext('('+js.slice(js.indexOf('function publicWorkingEntry('),js.indexOf('let lineupLoadVersion=')).trim()+')',{
  allowedPdfPath:p=>/^\.\/assets\/lineups\/[\w-]+\.pdf$/.test(p)

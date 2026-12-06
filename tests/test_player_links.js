@@ -47,7 +47,7 @@ test('Every active public HockeyOS page loads the shared linker',()=>{
   'index.html','preview.html'
  ]) {
   const html=fs.readFileSync(path.resolve(__dirname,'../widgets',file),'utf8');
-  assert.match(html,/<script defer src="\.\/player-links\.js\?v=3"><\/script>/,file);
+  assert.match(html,/<script defer(?:="")? src="\.\/player-links\.js\?v=3"><\/script>/,file);
  }
 });
 
@@ -67,7 +67,7 @@ test('Legacy projection and standings routes reach the linked canonical panel',(
    vm.runInNewContext(script[1],{URL,location:{href:base,replace:url=>navigations.push(url)}},{timeout:1000});
   }
   assert.deepEqual(navigations,[expected],file+' JavaScript redirect');
-  assert.match(read('home-panels.html'),/<script defer src="\.\/player-links\.js\?v=3"><\/script>/);
+  assert.match(read('home-panels.html'),/<script defer(?:="")? src="\.\/player-links\.js\?v=3"><\/script>/);
  }
 });
 

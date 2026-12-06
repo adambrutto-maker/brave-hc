@@ -74,4 +74,22 @@ class CaptainLineupPolicyQA(unittest.TestCase):
  def test_20_current_public_manifest_matches_contract(self):
   result=v.validate(self.doc,self.policy,check_assets=True,check_public=True)
   self.assertEqual(result["gameId"],"3375685")
+class Game369InterimQA(unittest.TestCase):
+ def setUp(self):
+  self.doc=v.load(v.ASSETS/"game-369-2026-12-06-working.lineup.json")
+  self.rule=v.load(v.RULES)
+ def test_interim_valid(self):
+  self.assertEqual(v.validate(self.doc,self.rule,check_assets=True,check_public=True)["playerCount"],14)
+ def test_no_false_final(self):
+  self.doc["status"]="FINAL_TEAM_LINEUP"
+  with self.assertRaisesRegex(v.CaptainRulesHold,"CAPTAIN_FINAL_APPROVAL"):v.validate(self.doc,self.rule,check_assets=False)
+ def test_interim_requires_authorization(self):
+  self.doc["userManagerAuthorizedInterim"]=False
+  with self.assertRaisesRegex(v.CaptainRulesHold,"CAPTAIN_INTERIM_AUTHORIZATION"):v.validate(self.doc,self.rule,check_assets=False)
+ def test_interim_cannot_name_unconfirmed_goalie(self):
+  self.doc["goalie"]=self.doc["forwards"][0]["LW"]
+  with self.assertRaisesRegex(v.CaptainRulesHold,"CAPTAIN_INTERIM_AUTHORIZATION"):v.validate(self.doc,self.rule,check_assets=False)
+ def test_full_time_forward_priority(self):
+  self.doc["forwards"][2]["LW"],self.doc["defence"][1]["LD"]=self.doc["defence"][1]["LD"],self.doc["forwards"][2]["LW"]
+  with self.assertRaisesRegex(v.CaptainRulesHold,"GAME369_FULL_TIME_FORWARD_PRIORITY"):v.validate(self.doc,self.rule,check_assets=False)
 if __name__=="__main__":unittest.main()
