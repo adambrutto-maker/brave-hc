@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-04T09:12:04.164691+00:00",
+  "capturedAt": "2026-12-07T08:27:16.661735+00:00",
   "sourceAuthority": "PUBLIC_HTO_HTTP_READBACK",
   "games": [
     {
@@ -4213,6 +4213,317 @@
       ],
       "url": "https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=boxscore&sportsHQ=BRAVESHOCKEY&gameID=3375686",
       "heading": "SCORE BOARD\nREGULAR SEASON\n\t1\t2\t3\tF\n\nDateline Predators\n0\t1\t1\t2\n\nBrave H.C.\n0\t1\t1\t2\n"
+    },
+    {
+      "schedule": {
+        "href": "https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=boxscore&sportsHQ=BRAVESHOCKEY&gameID=3384268",
+        "text": "Box Score\n\t\nSun, 12/6/26\n\t\n7:15 pm\n\t\nMid Ice Crisis\n\t\nL 3 - 0\n\t\nVaughan Sports Village - A Rink",
+        "season": "Winter 2026/2027"
+      },
+      "tables": [
+        {
+          "rows": [
+            {
+              "cells": [
+                "No",
+                "Name",
+                "POS",
+                "",
+                "GP",
+                "PIM",
+                "+/-"
+              ],
+              "players": []
+            },
+            {
+              "cells": [
+                "28",
+                "Brutto, Adam",
+                "LD",
+                "",
+                "1",
+                "0",
+                "-3"
+              ],
+              "players": [
+                {
+                  "href": "https://www.htosports.com/teams/default.asp?t=&s=hockey&u=BRAVESHOCKEY&p=profile&sportsHQ=BRAVESHOCKEY&playerID=354054",
+                  "name": "Brutto, Adam"
+                }
+              ]
+            },
+            {
+              "cells": [
+                "89",
+                "Carosi, Justin",
+                "C",
+                "",
+                "1",
+                "0",
+                "-3"
+              ],
+              "players": [
+                {
+                  "href": "https://www.htosports.com/teams/default.asp?t=&s=hockey&u=BRAVESHOCKEY&p=profile&sportsHQ=BRAVESHOCKEY&playerID=354060",
+                  "name": "Carosi, Justin"
+                }
+              ]
+            },
+            {
+              "cells": [
+                "3",
+                "Congiusti, Marco",
+                "RD",
+                "",
+                "1",
+                "0",
+                "-3"
+              ],
+              "players": [
+                {
+                  "href": "https://www.htosports.com/teams/default.asp?t=&s=hockey&u=BRAVESHOCKEY&p=profile&sportsHQ=BRAVESHOCKEY&playerID=354041",
+                  "name": "Congiusti, Marco"
+                }
+              ]
+            },
+            {
+              "cells": [
+                "34",
+                "Kong, Henry",
+                "F/D",
+                "",
+                "1",
+                "0",
+                "-3"
+              ],
+              "players": [
+                {
+                  "href": "https://www.htosports.com/teams/default.asp?t=&s=hockey&u=BRAVESHOCKEY&p=profile&sportsHQ=BRAVESHOCKEY&playerID=846200",
+                  "name": "Kong, Henry"
+                }
+              ]
+            },
+            {
+              "cells": [
+                "44",
+                "Pagnotta, Alex",
+                "RD",
+                "",
+                "1",
+                "2",
+                "-3"
+              ],
+              "players": [
+                {
+                  "href": "https://www.htosports.com/teams/default.asp?t=&s=hockey&u=BRAVESHOCKEY&p=profile&sportsHQ=BRAVESHOCKEY&playerID=354058",
+                  "name": "Pagnotta, Alex"
+                }
+              ]
+            },
+            {
+              "cells": [
+                "39",
+                "Pearsoll, Keith",
+                "RW",
+                "",
+                "1",
+                "0",
+                "-3"
+              ],
+              "players": [
+                {
+                  "href": "https://www.htosports.com/teams/default.asp?t=&s=hockey&u=BRAVESHOCKEY&p=profile&sportsHQ=BRAVESHOCKEY&playerID=354056",
+                  "name": "Pearsoll, Keith"
+                }
+              ]
+            },
+            {
+              "cells": [
+                "22",
+                "Povegliano, Adam",
+                "F",
+                "",
+                "1",
+                "0",
+                "-3"
+              ],
+              "players": [
+                {
+                  "href": "https://www.htosports.com/teams/default.asp?t=&s=hockey&u=BRAVESHOCKEY&p=profile&sportsHQ=BRAVESHOCKEY&playerID=844036",
+                  "name": "Povegliano, Adam"
+                }
+              ]
+            },
+            {
+              "cells": [
+                "8",
+                "Provenzano, Mario",
+                "C",
+                "",
+                "1",
+                "0",
+                "-3"
+              ],
+              "players": [
+                {
+                  "href": "https://www.htosports.com/teams/default.asp?t=&s=hockey&u=BRAVESHOCKEY&p=profile&sportsHQ=BRAVESHOCKEY&playerID=354045",
+                  "name": "Provenzano, Mario"
+                }
+              ]
+            },
+            {
+              "cells": [
+                "25",
+                "Provenzano, Michael",
+                "C/LW",
+                "",
+                "1",
+                "0",
+                "-3"
+              ],
+              "players": [
+                {
+                  "href": "https://www.htosports.com/teams/default.asp?t=&s=hockey&u=BRAVESHOCKEY&p=profile&sportsHQ=BRAVESHOCKEY&playerID=686216",
+                  "name": "Provenzano, Michael"
+                }
+              ]
+            },
+            {
+              "cells": [
+                "49",
+                "Rajkumar, Sanjay",
+                "D/LD",
+                "",
+                "1",
+                "0",
+                "-3"
+              ],
+              "players": [
+                {
+                  "href": "https://www.htosports.com/teams/default.asp?t=&s=hockey&u=BRAVESHOCKEY&p=profile&sportsHQ=BRAVESHOCKEY&playerID=845365",
+                  "name": "Rajkumar, Sanjay"
+                }
+              ]
+            },
+            {
+              "cells": [
+                "18",
+                "Rosenberg, Jamie",
+                "C/LW",
+                "",
+                "1",
+                "0",
+                "-3"
+              ],
+              "players": [
+                {
+                  "href": "https://www.htosports.com/teams/default.asp?t=&s=hockey&u=BRAVESHOCKEY&p=profile&sportsHQ=BRAVESHOCKEY&playerID=843644",
+                  "name": "Rosenberg, Jamie"
+                }
+              ]
+            },
+            {
+              "cells": [
+                "20",
+                "Saindon, Stephane",
+                "C",
+                "",
+                "1",
+                "0",
+                "-3"
+              ],
+              "players": [
+                {
+                  "href": "https://www.htosports.com/teams/default.asp?t=&s=hockey&u=BRAVESHOCKEY&p=profile&sportsHQ=BRAVESHOCKEY&playerID=738846",
+                  "name": "Saindon, Stephane"
+                }
+              ]
+            },
+            {
+              "cells": [
+                "67",
+                "Triumbari, Francesco",
+                "LD",
+                "",
+                "1",
+                "0",
+                "-3"
+              ],
+              "players": [
+                {
+                  "href": "https://www.htosports.com/teams/default.asp?t=&s=hockey&u=BRAVESHOCKEY&p=profile&sportsHQ=BRAVESHOCKEY&playerID=845364",
+                  "name": "Triumbari, Francesco"
+                }
+              ]
+            },
+            {
+              "cells": [
+                "",
+                "Team Stats",
+                "",
+                "",
+                "13",
+                "2",
+                "-39"
+              ],
+              "players": []
+            }
+          ]
+        },
+        {
+          "rows": [
+            {
+              "cells": [
+                "No",
+                "Name",
+                "",
+                "GP",
+                "L",
+                "GA",
+                "GAA",
+                "POTG",
+                "+/-"
+              ],
+              "players": []
+            },
+            {
+              "cells": [
+                "0",
+                "Greenberg, Matthew",
+                "",
+                "1",
+                "1",
+                "3",
+                "3.00",
+                "1",
+                "-3"
+              ],
+              "players": [
+                {
+                  "href": "https://www.htosports.com/teams/default.asp?t=&s=hockey&u=BRAVESHOCKEY&p=profile&sportsHQ=BRAVESHOCKEY&playerID=829463",
+                  "name": "Greenberg, Matthew"
+                }
+              ]
+            },
+            {
+              "cells": [
+                "",
+                "Team Stats",
+                "",
+                "1",
+                "1",
+                "3",
+                "3.00",
+                "1",
+                "-3"
+              ],
+              "players": []
+            }
+          ]
+        }
+      ],
+      "url": "https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=boxscore&sportsHQ=BRAVESHOCKEY&gameID=3384268",
+      "heading": "SCORE BOARD\nREGULAR SEASON\n\t1\t2\t3\tF\n\nMid Ice Crisis\n0\t1\t2\t3\n\nBrave H.C.\n0\t0\t0\t0\n"
     },
     {
       "schedule": {

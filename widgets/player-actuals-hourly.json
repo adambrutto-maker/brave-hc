@@ -4,10 +4,10 @@
   "source": "Official Brave H.C. HTO current-season player statistics",
   "sourceUrl": "https://www.htosports.com/teams/default.asp?p=stats&s=hockey&u=BRAVESHOCKEY",
   "season": "W2026/27",
-  "asOf": "2026-12-04T09:12:10.083Z",
-  "teamGP": 10,
+  "asOf": "2026-12-07T08:27:22.463Z",
+  "teamGP": 11,
   "teamGF": 26,
-  "teamGA": 48,
+  "teamGA": 51,
   "teamGoals": 26,
   "teamAssists": 44,
   "teamPlayerPoints": 70,
@@ -29,7 +29,7 @@
     },
     {
       "name": "Brutto, Adam",
-      "gp": 9,
+      "gp": 10,
       "g": 0,
       "a": 3,
       "pts": 3
@@ -43,14 +43,14 @@
     },
     {
       "name": "Carosi, Justin",
-      "gp": 10,
+      "gp": 11,
       "g": 4,
       "a": 6,
       "pts": 10
     },
     {
       "name": "Congiusti, Marco",
-      "gp": 3,
+      "gp": 4,
       "g": 0,
       "a": 2,
       "pts": 2
@@ -71,7 +71,7 @@
     },
     {
       "name": "Kong, Henry",
-      "gp": 9,
+      "gp": 10,
       "g": 1,
       "a": 1,
       "pts": 2
@@ -85,7 +85,7 @@
     },
     {
       "name": "Pagnotta, Alex",
-      "gp": 8,
+      "gp": 9,
       "g": 0,
       "a": 8,
       "pts": 8
@@ -106,28 +106,28 @@
     },
     {
       "name": "Pearsoll, Keith",
-      "gp": 5,
+      "gp": 6,
       "g": 2,
       "a": 2,
       "pts": 4
     },
     {
       "name": "Povegliano, Adam",
-      "gp": 9,
+      "gp": 10,
       "g": 3,
       "a": 1,
       "pts": 4
     },
     {
       "name": "Provenzano, Mario",
-      "gp": 9,
+      "gp": 10,
       "g": 0,
       "a": 1,
       "pts": 1
     },
     {
       "name": "Provenzano, Michael",
-      "gp": 8,
+      "gp": 9,
       "g": 6,
       "a": 5,
       "pts": 11
@@ -141,28 +141,28 @@
     },
     {
       "name": "Rajkumar, Sanjay",
-      "gp": 9,
+      "gp": 10,
       "g": 0,
       "a": 1,
       "pts": 1
     },
     {
       "name": "Rosenberg, Jamie",
-      "gp": 9,
+      "gp": 10,
       "g": 2,
       "a": 2,
       "pts": 4
     },
     {
       "name": "Saindon, Stephane",
-      "gp": 9,
+      "gp": 10,
       "g": 4,
       "a": 6,
       "pts": 10
     },
     {
       "name": "Triumbari, Francesco",
-      "gp": 10,
+      "gp": 11,
       "g": 0,
       "a": 3,
       "pts": 3
