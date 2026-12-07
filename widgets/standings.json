@@ -3,9 +3,31 @@
   "season": "W2026/27",
   "division": "Cristillo",
   "source": "https://leagues.sportsvillage.ca/Leagues.aspx?leagueid=570&page_type=Adult&sc=HOCKEY",
-  "capturedAt": "2026-12-07T01:31:12.562962+00:00",
+  "capturedAt": "2026-12-07T03:31:12.757698+00:00",
   "team": "Braves HC",
   "teams": [
+    {
+      "name": "Zamboner Crew",
+      "gp": 10,
+      "w": 7,
+      "l": 2,
+      "t": 1,
+      "pts": 15,
+      "gf": 42,
+      "ga": 23,
+      "winPct": 0.75
+    },
+    {
+      "name": "Mid Ice Crisis",
+      "gp": 11,
+      "w": 7,
+      "l": 3,
+      "t": 1,
+      "pts": 15,
+      "gf": 39,
+      "ga": 26,
+      "winPct": 0.682
+    },
     {
       "name": "Other Way",
       "gp": 11,
@@ -18,28 +40,6 @@
       "winPct": 0.682
     },
     {
-      "name": "Zamboner Crew",
-      "gp": 9,
-      "w": 6,
-      "l": 2,
-      "t": 1,
-      "pts": 13,
-      "gf": 36,
-      "ga": 20,
-      "winPct": 0.722
-    },
-    {
-      "name": "Mid Ice Crisis",
-      "gp": 10,
-      "w": 6,
-      "l": 3,
-      "t": 1,
-      "pts": 13,
-      "gf": 36,
-      "ga": 26,
-      "winPct": 0.65
-    },
-    {
       "name": "Mohawks HC",
       "gp": 11,
       "w": 6,
@@ -49,6 +49,17 @@
       "gf": 44,
       "ga": 35,
       "winPct": 0.591
+    },
+    {
+      "name": "Big Bastones",
+      "gp": 11,
+      "w": 5,
+      "l": 6,
+      "t": 0,
+      "pts": 10,
+      "gf": 26,
+      "ga": 34,
+      "winPct": 0.455
     },
     {
       "name": "Sugo Sundays",
@@ -73,51 +84,40 @@
       "winPct": 0.455
     },
     {
-      "name": "Big Bastones",
-      "gp": 10,
-      "w": 4,
-      "l": 6,
-      "t": 0,
-      "pts": 8,
-      "gf": 24,
-      "ga": 33,
-      "winPct": 0.4
-    },
-    {
       "name": "Maplewolves",
-      "gp": 10,
+      "gp": 11,
       "w": 3,
-      "l": 7,
+      "l": 8,
       "t": 0,
       "pts": 6,
-      "gf": 27,
-      "ga": 38,
-      "winPct": 0.3
+      "gf": 30,
+      "ga": 44,
+      "winPct": 0.273
     },
     {
       "name": "Dateline Predators",
-      "gp": 10,
+      "gp": 11,
       "w": 1,
-      "l": 7,
+      "l": 8,
       "t": 2,
       "pts": 4,
-      "gf": 18,
-      "ga": 33,
-      "winPct": 0.2
+      "gf": 19,
+      "ga": 35,
+      "winPct": 0.182
     },
     {
       "name": "Braves HC",
-      "gp": 10,
+      "gp": 11,
       "w": 1,
-      "l": 8,
+      "l": 9,
       "t": 1,
       "pts": 3,
       "gf": 26,
-      "ga": 48,
-      "winPct": 0.15
+      "ga": 51,
+      "winPct": 0.136
     }
   ],
-  "braveGP": 10,
+  "braveGP": 11,
   "sourceType": "SVHL_PUBLIC_LEAGUE_READBACK",
   "sourceNote": "Official current league division table; independent of team-maintained HTO player scoring. Potential renamed teams are shown as SVHL currently reports them."
 }
