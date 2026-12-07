@@ -1,20 +1,8 @@
 {
   "schema": "brave-hc-svhl-schedule/v1",
   "source": "https://leagues.sportsvillage.ca/Leagues.aspx?leagueid=570&page_type=Adult&sc=HOCKEY",
-  "checkedAt": "2026-12-06T17:48:50.760709-05:00",
+  "checkedAt": "2026-12-07T03:28:51.357110-05:00",
   "games": [
-    {
-      "date": "2026-12-06",
-      "time": "19:15",
-      "opponent": "Mid Ice Crisis",
-      "rink": "A Rink",
-      "side": "home",
-      "fixtureSignature": "2026-12-06|19:15|Mid Ice Crisis|A Rink|home",
-      "assignmentKey": "hto:3384268",
-      "htoGameId": "3384268",
-      "htoSyncStatus": "MATCH",
-      "requiresGoalieReconfirmation": true
-    },
     {
       "date": "2026-12-13",
       "time": "21:15",
