@@ -2,91 +2,85 @@
   "schema": "brave-hc-hot-stove-editorial-preview/v1",
   "team": "Brave H.C.",
   "season": {
-    "gp": 10,
+    "gp": 11,
     "wins": 1,
-    "losses": 8,
+    "losses": 9,
     "ties": 1,
     "goalsFor": 26,
-    "goalsAgainst": 48
+    "goalsAgainst": 51
   },
-  "sourceAuthority": "Finalized HTO boxscores and player statistics; verified historical Brave H.C. workbook; official 2026/27 SVHL dated game results; Founder-approved factual goal descriptions; November 8 league-standing result and founder-approved event details pending HTO source publication",
-  "sourceVerifiedAt": "2026-11-30T05:14:11.361599+00:00",
-  "generatedAt": "2026-11-30T05:14:11.361599+00:00",
+  "sourceAuthority": "Finalized HTO box scores and admitted player statistics; recorded historical Brave H.C. games; dated official SVHL results; founder-approved editorial reports. Earlier archive source qualifications preserved in each article.",
+  "sourceVerifiedAt": "2026-12-07T14:31:10.674453+00:00",
+  "generatedAt": "2026-12-07T14:39:00.847547+00:00",
   "editorialState": "FOUNDER_APPROVED",
-  "publicationPolicy": "Nine founder-approved current-season articles retained; Nov 22 Dateline recap approved for public Hot Stove and HTO-linked homepage widgets. Native HTO Recap is not marked published without separate HTO public readback; Game Notes remain blank.",
+  "publicationPolicy": "Founder-approved current-season articles; December 6 Mid Ice Crisis recap approved for public Hot Stove widget. Native HTO recap excluded; no award or historical record changes.",
   "latestArticle": {
-    "id": "recap-3384272",
+    "id": "recap-3384268",
     "articleType": "FOUNDER_APPROVED_GAME_REPORT_HTO_SOURCE_VERIFIED",
-    "gameId": 3384272,
-    "headline": "Maplewolves Second-Period Surge Sinks Braves",
-    "date": "2026-11-29",
-    "displayDate": "Sunday, November 29, 2026 | Vaughan Sports Village",
-    "publicationDate": "2026-11-29",
-    "dek": "Brave H.C. falls 4–1 after taking a first-period lead; Alex Pagnotta extends his assist and point streaks to five appearances.",
+    "gameId": 3384268,
+    "headline": "Greenberg Keeps Braves Close, but Mid Ice Crisis Prevails 3–0",
+    "date": "2026-12-06",
+    "displayDate": "Sunday, December 6, 2026 | Vaughan Sports Village | Game 11",
+    "publicationDate": "2026-12-07",
+    "dek": "Brave H.C. holds its opponent to one goal until late in the third, but a second shutout loss of the season extends its winless run.",
     "paragraphs": [
-      "Brave H.C. renewed a rivalry dating back to June 2014 on Sunday night, meeting the Maplewolves for the 11th time in recorded club history and for the first time since November 2022. The Braves entered the contest with an all-time record of 3–6–1 against the Maplewolves across regular-season and playoff competition.",
-      "Coming off a 2–2 tie against the Dateline Predators last weekend, the Braves were looking to build on that performance and close out November with their second victory of the season.",
-      "The Braves were without full-timers Michael Provenzano, Marco Congiusti, Keith Pearsoll and Anthony Paolucci, while part-timers Adam Kober, Krishnan Rajasooriar and Damien Pavaday rounded out the lineup. Rajasooriar and Pavaday made their fifth and fourth appearances of the season, respectively, while Robbie Galdenzi made his season debut between the pipes.",
-      "Adam Povegliano opened the scoring with 7:54 remaining in the first period, recording his third goal of the season with assists from Alex Pagnotta and Stephane Saindon. The Braves received an opportunity to extend their advantage following a Maplewolves hooking penalty at 5:12 but were unable to capitalize, carrying a 1–0 lead into the first intermission.",
-      "The Maplewolves responded just 35 seconds into the second period before taking their first lead of the night with 4:25 remaining. Two additional goals at 2:54 and 0:47 completed a four-goal second period for the opposition.",
-      "Adam Kober was assessed a two-minute tripping penalty with 34 seconds remaining in the frame. The Braves successfully killed off the penalty and held the Maplewolves scoreless throughout the third period but were unable to find the back of the net themselves, falling 4–1.",
-      "Both clubs finished the night 0-for-1 on the power play.",
-      "Despite the result, veteran defenceman Alex Pagnotta continued his impressive offensive run, extending both his assist and point streaks to five consecutive appearances, with six assists over that stretch. Pagnotta now leads the Braves with eight assists through eight games and is just one assist shy of matching his total from last season, when he appeared in 23 games. Sunday's assist was the 129th of his career, bringing him to 170 career points.",
-      "Stephane Saindon also continued his productive campaign, recording his sixth assist and 10th point of the season through nine appearances, moving within one point of the team scoring lead.",
-      "Povegliano, Saindon and Galdenzi earned Player of the Game honours. Povegliano received his second selection of the season, Saindon earned his team-leading fifth, and Galdenzi received his first in his season debut.",
-      "The result drops the Braves to 1–8–1 through 10 games and extends the Maplewolves' winning streak against Brave H.C. to five consecutive meetings dating back to June 2016.",
-      "The Braves will open their December schedule with a rematch against Mid Ice Crisis, who defeated them 7–2 earlier this month. The two clubs first met in February 2025, when the Braves recorded a 5–2 victory. Since then, the matchup has produced two ties and a pair of playoff encounters.",
-      "Pagnotta recorded assists on both Braves goals in their previous meeting this season and will enter next Sunday's contest looking to extend his current offensive streak.",
-      "With matchups against the Zamboner Crew and Young Guns also ahead in December, the Braves will look to establish greater consistency and build momentum heading into the new year.",
-      "Puck drop against Mid Ice Crisis is scheduled for Sunday, December 6, at 7:15 p.m. at Vaughan Sports Village, Rink A."
+      "Brave H.C. stayed within a goal of Mid Ice Crisis until the final five minutes on Sunday night, but two late goals ended the prospect of a comeback in a 3–0 defeat at Vaughan Sports Village. Call-up goaltender Matthew Greenberg earned Player of the Game honours in his season debut as the Braves were shut out for the second time this season.",
+      "Mid Ice Crisis entered the game third in the Cristillo Division at 6–3–1, with 13 points and 36 goals scored through 10 games. A 6–4 victory over the Mohawks the previous Sunday followed a 5–0 loss to Other Way. Brave H.C. had lost the clubs' November 1 meeting 7–2.",
+      "The Braves dressed 13 of their 14 full-time skaters, with Anthony Paolucci the lone absentee. Michael Provenzano, Marco Congiusti and Keith Pearsoll returned after missing the Maplewolves game. Greenberg became the seventh different goaltender to appear for the Braves this season.",
+      "One goal separates the clubs",
+      "The opening period ended scoreless. At 9:23 of the second, Alex Pagnotta was assessed a two-minute tripping minor. The Braves killed the penalty, but Mid Ice Crisis broke the deadlock at 7:11, just 12 seconds after the minor was due to expire. That goal separated the clubs at the second intermission.",
+      "The deficit remained at one until 4:07 of the third period, when Mid Ice Crisis made it 2–0. A tripping minor to the opposition at 3:39 gave the Braves an opportunity to respond, but Mid Ice Crisis scored shorthanded with 2:38 remaining to seal the 3–0 result.",
+      "The Braves went 0-for-1 on the power play and killed their lone penalty. Greenberg allowed three goals and received the club's only Player of the Game selection.",
+      "A changing season storyline",
+      "The loss leaves the Braves at 1–9–1 through 11 games, with 26 goals for and 51 against. They have now gone six games without a win. The club's recorded all-competition history against Mid Ice Crisis stands at 1–6–2 through nine meetings.",
+      "Over the three games against Mid Ice Crisis, Other Way and Sugo Sundays in early November, the Braves scored 11 goals and conceded 19. In their last three outings, they have conceded just nine, but scored only three. Sunday's result illustrates the challenge of turning tighter scores into points in the standings.",
+      "Pagnotta's five-appearance assist and point streak ended on Sunday after six assists during that span. He still leads the club with eight assists, while Michael Provenzano remains the leading scorer with 11 points, one ahead of Justin Carosi and Stephane Saindon.",
+      "Provenzano and Saindon are each two appearances away from significant career landmarks, having played 48 and 98 games respectively.",
+      "Next Up: Zamboner Crew",
+      "The Braves face the Zamboner Crew next Sunday. The Crew is listed first in the Cristillo Division at 7–2–1, with 15 points and 42 goals for and 23 against through 10 games. Its 6–3 win over the Maplewolves on Sunday was its third consecutive victory; the Maplewolves had beaten Brave H.C. 4–1 a week earlier.",
+      "The Crew won the teams' October 18 meeting 7–1. The rematch presents a test of whether the Braves can build on their recent reduction in goals against while rediscovering their scoring touch. Puck drop is Sunday, December 13, at 9:15 p.m. at Vaughan Sports Village, Rink A."
     ],
-    "sectionHeadings": [],
+    "sectionHeadings": [
+      "One goal separates the clubs",
+      "A changing season storyline",
+      "Next Up: Zamboner Crew"
+    ],
     "boxScore": {
-      "opponent": "Maplewolves",
-      "ourGoals": 1,
-      "theirGoals": 4,
+      "opponent": "Mid Ice Crisis",
+      "ourGoals": 0,
+      "theirGoals": 3,
       "ourPeriods": [
-        1,
+        0,
         0,
         0
       ],
       "theirPeriods": [
         0,
-        4,
-        0
+        1,
+        2
       ]
     },
     "sourceUrls": [
-      "https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=boxscore&sportsHQ=BRAVESHOCKEY&gameID=3384272"
+      "https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&sportsHQ=BRAVESHOCKEY&gameID=3384268&p=boxscore"
     ],
-    "goalEvents": [
-      {
-        "player": "Povegliano, Adam",
-        "no": "22",
-        "period": 1,
-        "clock": "7:54",
-        "strength": "ES",
-        "officialText": "22 Adam Povegliano (44 Alex Pagnotta, 20 Stephane Saindon)",
-        "gameId": 3384272
-      }
-    ],
+    "goalEvents": [],
     "opponentHistory": {
-      "sourceScope": "Exact-name historical workbook contested games",
+      "sourceScope": "Recorded exact-name historical regular season and playoff results through November 1",
       "beforeGame": {
-        "gp": 8,
-        "w": 2,
-        "l": 5,
-        "t": 1,
-        "gf": 28,
-        "ga": 44
+        "gp": 6,
+        "w": 1,
+        "l": 3,
+        "t": 2,
+        "gf": 15,
+        "ga": 26
       },
       "playoffsBeforeGame": {
         "gp": 2,
-        "w": 1,
-        "l": 1,
+        "w": 0,
+        "l": 2,
         "t": 0,
-        "gf": 11,
-        "ga": 12
+        "gf": 2,
+        "ga": 6
       }
     },
     "verification": {
@@ -94,14 +88,14 @@
       "gameBoxscoreMatched": true,
       "officialGoalChronologyPending": false,
       "clockConvention": "TIME_REMAINING_DESCENDING_WITHIN_PERIOD",
-      "sourceScope": "HTO verified Nov 29 box score, current season/career statistics, Pagnotta individual game logs, archived matchup history and HTO schedule. Roster classifications carried from owner-approved draft; no new milestone claims."
+      "sourceScope": "Official December 6 HTO box score and admitted eleven-game season feed; current team roster corroboration; official player career GP profiles and recorded historical appearances; dated SVHL standings/results; verified HTO/SVHL December 13 fixture. Numerical career watch only; no new award claims."
     },
     "publicationApproval": {
       "decision": "APPROVED_FOR_HOT_STOVE_PUBLICATION",
-      "date": "2026-11-29",
+      "date": "2026-12-07",
       "role": "Founder",
-      "articleId": "recap-3384272",
-      "scope": "User explicit instruction to push the exact revised article live to the Hot Stove widget; native HTO recap excluded"
+      "articleId": "recap-3384268",
+      "scope": "Explicit approval of exact corrected Game 11 Golden article, including Greenberg call-up designation, public Hot Stove widget and next-game preview only; no native HTO recap or award changes."
     },
     "editorialState": "FOUNDER_APPROVED"
   },
@@ -144,39 +138,142 @@
     "recordBreakingClaimsVerified": false
   },
   "gamePreview": {
-    "headline": "Next Up: Brave H.C. vs Mid Ice Crisis",
-    "gameId": 3384268,
-    "opponent": "Mid Ice Crisis",
-    "gameDate": "2026-12-06",
-    "gameDateLine": "Sunday, December 6, 2026 | 7:15 p.m. | Vaughan Sports Village, A Rink",
+    "headline": "Next Up: Brave H.C. vs Zamboner Crew",
+    "gameId": 3384269,
+    "opponent": "Zamboner Crew",
+    "gameDate": "2026-12-13",
+    "gameDateLine": "Sunday, December 13, 2026 | 9:15 p.m. | Vaughan Sports Village, Rink A",
     "headToHead": {
       "regularSeason": {
-        "gp": 6,
-        "w": 1,
-        "l": 3,
-        "t": 2,
-        "gf": 15,
-        "ga": 26
+        "gp": 1,
+        "w": 0,
+        "l": 1,
+        "t": 0,
+        "gf": 1,
+        "ga": 7
       },
       "allCompetition": {
-        "gp": 8,
-        "w": 1,
-        "l": 5,
-        "t": 2,
-        "gf": 17,
-        "ga": 32
+        "gp": 1,
+        "w": 0,
+        "l": 1,
+        "t": 0,
+        "gf": 1,
+        "ga": 7
       }
     },
     "paragraphs": [
-      "The Braves will open their December schedule with a rematch against Mid Ice Crisis, who defeated them 7–2 earlier this month. The two clubs first met in February 2025, when the Braves recorded a 5–2 victory. Since then, the matchup has produced two ties and a pair of playoff encounters.",
-      "Pagnotta recorded assists on both Braves goals in their previous meeting this season and will enter next Sunday's contest looking to extend his current offensive streak.",
-      "With matchups against the Zamboner Crew and Young Guns also ahead in December, the Braves will look to establish greater consistency and build momentum heading into the new year.",
-      "Puck drop against Mid Ice Crisis is scheduled for Sunday, December 6, at 7:15 p.m. at Vaughan Sports Village, Rink A."
+      "The Braves face the Zamboner Crew next Sunday. The Crew is listed first in the Cristillo Division at 7–2–1, with 15 points and 42 goals for and 23 against through 10 games. Its 6–3 win over the Maplewolves on Sunday was its third consecutive victory; the Maplewolves had beaten Brave H.C. 4–1 a week earlier.",
+      "The Crew won the teams' October 18 meeting 7–1. The rematch presents a test of whether the Braves can build on their recent reduction in goals against while rediscovering their scoring touch. Puck drop is Sunday, December 13, at 9:15 p.m. at Vaughan Sports Village, Rink A."
     ],
-    "sourceUrl": "https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=schedule",
-    "sourceAuthority": "Official HTO schedule; historical workbook and November 1 HTO box score"
+    "sourceUrl": "https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=preview&sportsHQ=BRAVESHOCKEY&gameID=3384269",
+    "sourceAuthority": "Official HTO and SVHL schedule, dated SVHL results and recorded exact-name matchup history"
   },
   "archive": [
+    {
+      "id": "recap-3384272",
+      "headline": "Maplewolves Second-Period Surge Sinks Braves",
+      "date": "2026-11-29",
+      "gameId": 3384272,
+      "originalPublicationAuthorization": {
+        "decision": "APPROVED_FOR_HOT_STOVE_PUBLICATION",
+        "date": "2026-11-29",
+        "role": "Founder",
+        "articleId": "recap-3384272",
+        "scope": "User explicit instruction to push the exact revised article live to the Hot Stove widget; native HTO recap excluded"
+      },
+      "editorialReview": "Previous approved edition preserved unchanged on publication of December 6 report.",
+      "article": {
+        "id": "recap-3384272",
+        "articleType": "FOUNDER_APPROVED_GAME_REPORT_HTO_SOURCE_VERIFIED",
+        "gameId": 3384272,
+        "headline": "Maplewolves Second-Period Surge Sinks Braves",
+        "date": "2026-11-29",
+        "displayDate": "Sunday, November 29, 2026 | Vaughan Sports Village",
+        "publicationDate": "2026-11-29",
+        "dek": "Brave H.C. falls 4–1 after taking a first-period lead; Alex Pagnotta extends his assist and point streaks to five appearances.",
+        "paragraphs": [
+          "Brave H.C. renewed a rivalry dating back to June 2014 on Sunday night, meeting the Maplewolves for the 11th time in recorded club history and for the first time since November 2022. The Braves entered the contest with an all-time record of 3–6–1 against the Maplewolves across regular-season and playoff competition.",
+          "Coming off a 2–2 tie against the Dateline Predators last weekend, the Braves were looking to build on that performance and close out November with their second victory of the season.",
+          "The Braves were without full-timers Michael Provenzano, Marco Congiusti, Keith Pearsoll and Anthony Paolucci, while part-timers Adam Kober, Krishnan Rajasooriar and Damien Pavaday rounded out the lineup. Rajasooriar and Pavaday made their fifth and fourth appearances of the season, respectively, while Robbie Galdenzi made his season debut between the pipes.",
+          "Adam Povegliano opened the scoring with 7:54 remaining in the first period, recording his third goal of the season with assists from Alex Pagnotta and Stephane Saindon. The Braves received an opportunity to extend their advantage following a Maplewolves hooking penalty at 5:12 but were unable to capitalize, carrying a 1–0 lead into the first intermission.",
+          "The Maplewolves responded just 35 seconds into the second period before taking their first lead of the night with 4:25 remaining. Two additional goals at 2:54 and 0:47 completed a four-goal second period for the opposition.",
+          "Adam Kober was assessed a two-minute tripping penalty with 34 seconds remaining in the frame. The Braves successfully killed off the penalty and held the Maplewolves scoreless throughout the third period but were unable to find the back of the net themselves, falling 4–1.",
+          "Both clubs finished the night 0-for-1 on the power play.",
+          "Despite the result, veteran defenceman Alex Pagnotta continued his impressive offensive run, extending both his assist and point streaks to five consecutive appearances, with six assists over that stretch. Pagnotta now leads the Braves with eight assists through eight games and is just one assist shy of matching his total from last season, when he appeared in 23 games. Sunday's assist was the 129th of his career, bringing him to 170 career points.",
+          "Stephane Saindon also continued his productive campaign, recording his sixth assist and 10th point of the season through nine appearances, moving within one point of the team scoring lead.",
+          "Povegliano, Saindon and Galdenzi earned Player of the Game honours. Povegliano received his second selection of the season, Saindon earned his team-leading fifth, and Galdenzi received his first in his season debut.",
+          "The result drops the Braves to 1–8–1 through 10 games and extends the Maplewolves' winning streak against Brave H.C. to five consecutive meetings dating back to June 2016.",
+          "The Braves will open their December schedule with a rematch against Mid Ice Crisis, who defeated them 7–2 earlier this month. The two clubs first met in February 2025, when the Braves recorded a 5–2 victory. Since then, the matchup has produced two ties and a pair of playoff encounters.",
+          "Pagnotta recorded assists on both Braves goals in their previous meeting this season and will enter next Sunday's contest looking to extend his current offensive streak.",
+          "With matchups against the Zamboner Crew and Young Guns also ahead in December, the Braves will look to establish greater consistency and build momentum heading into the new year.",
+          "Puck drop against Mid Ice Crisis is scheduled for Sunday, December 6, at 7:15 p.m. at Vaughan Sports Village, Rink A."
+        ],
+        "sectionHeadings": [],
+        "boxScore": {
+          "opponent": "Maplewolves",
+          "ourGoals": 1,
+          "theirGoals": 4,
+          "ourPeriods": [
+            1,
+            0,
+            0
+          ],
+          "theirPeriods": [
+            0,
+            4,
+            0
+          ]
+        },
+        "sourceUrls": [
+          "https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=boxscore&sportsHQ=BRAVESHOCKEY&gameID=3384272"
+        ],
+        "goalEvents": [
+          {
+            "player": "Povegliano, Adam",
+            "no": "22",
+            "period": 1,
+            "clock": "7:54",
+            "strength": "ES",
+            "officialText": "22 Adam Povegliano (44 Alex Pagnotta, 20 Stephane Saindon)",
+            "gameId": 3384272
+          }
+        ],
+        "opponentHistory": {
+          "sourceScope": "Exact-name historical workbook contested games",
+          "beforeGame": {
+            "gp": 8,
+            "w": 2,
+            "l": 5,
+            "t": 1,
+            "gf": 28,
+            "ga": 44
+          },
+          "playoffsBeforeGame": {
+            "gp": 2,
+            "w": 1,
+            "l": 1,
+            "t": 0,
+            "gf": 11,
+            "ga": 12
+          }
+        },
+        "verification": {
+          "status": "SOURCE_VERIFIED",
+          "gameBoxscoreMatched": true,
+          "officialGoalChronologyPending": false,
+          "clockConvention": "TIME_REMAINING_DESCENDING_WITHIN_PERIOD",
+          "sourceScope": "HTO verified Nov 29 box score, current season/career statistics, Pagnotta individual game logs, archived matchup history and HTO schedule. Roster classifications carried from owner-approved draft; no new milestone claims."
+        },
+        "publicationApproval": {
+          "decision": "APPROVED_FOR_HOT_STOVE_PUBLICATION",
+          "date": "2026-11-29",
+          "role": "Founder",
+          "articleId": "recap-3384272",
+          "scope": "User explicit instruction to push the exact revised article live to the Hot Stove widget; native HTO recap excluded"
+        },
+        "editorialState": "FOUNDER_APPROVED"
+      }
+    },
     {
       "id": "recap-3375686",
       "headline": "The Braves Battle Back Twice to Earn 2–2 Tie Against Dateline Predators",
@@ -2519,10 +2616,10 @@
   },
   "publicationAuthorization": {
     "decision": "APPROVED_FOR_HOT_STOVE_PUBLICATION",
-    "date": "2026-11-29",
+    "date": "2026-12-07",
     "role": "Founder",
-    "articleId": "recap-3384272",
-    "scope": "User explicit instruction to push the exact revised article live to the Hot Stove widget; native HTO recap excluded"
+    "articleId": "recap-3384268",
+    "scope": "Explicit approval of exact corrected Game 11 Golden article, including Greenberg call-up designation, public Hot Stove widget and next-game preview only; no native HTO recap or award changes."
   },
   "previousPublicationApproval": {
     "date": "2026-10-19",
