@@ -3,19 +3,19 @@
   "season": "W2026/27",
   "division": "Cristillo",
   "source": "https://leagues.sportsvillage.ca/Leagues.aspx?leagueid=570&page_type=Adult&sc=HOCKEY",
-  "capturedAt": "2026-12-06T22:31:14.778607+00:00",
+  "capturedAt": "2026-12-07T01:31:12.562962+00:00",
   "team": "Braves HC",
   "teams": [
     {
       "name": "Other Way",
-      "gp": 10,
+      "gp": 11,
       "w": 6,
       "l": 2,
-      "t": 2,
-      "pts": 14,
-      "gf": 53,
-      "ga": 43,
-      "winPct": 0.7
+      "t": 3,
+      "pts": 15,
+      "gf": 56,
+      "ga": 46,
+      "winPct": 0.682
     },
     {
       "name": "Zamboner Crew",
@@ -41,36 +41,36 @@
     },
     {
       "name": "Mohawks HC",
-      "gp": 10,
+      "gp": 11,
       "w": 6,
       "l": 4,
-      "t": 0,
-      "pts": 12,
-      "gf": 40,
-      "ga": 31,
-      "winPct": 0.6
+      "t": 1,
+      "pts": 13,
+      "gf": 44,
+      "ga": 35,
+      "winPct": 0.591
     },
     {
       "name": "Sugo Sundays",
-      "gp": 10,
+      "gp": 11,
       "w": 4,
       "l": 5,
-      "t": 1,
-      "pts": 9,
-      "gf": 37,
-      "ga": 45,
-      "winPct": 0.45
+      "t": 2,
+      "pts": 10,
+      "gf": 40,
+      "ga": 48,
+      "winPct": 0.455
     },
     {
       "name": "Young Guns",
-      "gp": 10,
+      "gp": 11,
       "w": 4,
       "l": 5,
-      "t": 1,
-      "pts": 9,
-      "gf": 30,
-      "ga": 33,
-      "winPct": 0.45
+      "t": 2,
+      "pts": 10,
+      "gf": 34,
+      "ga": 37,
+      "winPct": 0.455
     },
     {
       "name": "Big Bastones",
