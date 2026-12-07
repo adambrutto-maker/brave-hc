@@ -9,7 +9,7 @@
     "offsetMinutesAfterPuckDrop": 60,
     "condition": "clock threshold, not official final score"
   },
-  "generatedAt": "2026-12-06T22:31:18.561780Z",
+  "generatedAt": "2026-12-07T01:31:17.095565Z",
   "sourcePages": [
     "https://www.htosports.com/teams/default.asp?p=schedule&s=hockey&u=BRAVESHOCKEY&d=20261201",
     "https://www.htosports.com/teams/default.asp?p=schedule&s=hockey&u=BRAVESHOCKEY&d=20270101",
@@ -24,17 +24,6 @@
     "https://www.htosports.com/teams/default.asp?p=schedule&s=hockey&u=BRAVESHOCKEY&d=20271001"
   ],
   "games": [
-    {
-      "id": 3384268,
-      "opponent": "Mid Ice Crisis",
-      "homeAway": "Home",
-      "rink": "Vaughan Sports Village - A Rink",
-      "gameDate": "2026-12-06",
-      "puckDrop": "2026-12-06T19:15:00-05:00",
-      "puckDropUTC": "2026-12-07T00:15:00Z",
-      "rolloverAtUTC": "2026-12-07T01:15:00Z",
-      "eventURL": "https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=preview&sportsHQ=BRAVESHOCKEY&gameID=3384268"
-    },
     {
       "id": 3384269,
       "opponent": "Zamboner Crew",
