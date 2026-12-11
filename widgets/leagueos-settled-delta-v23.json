@@ -1,10 +1,10 @@
 {
   "schema": "bruttech-leagueos-settled-results/v23",
-  "createdAt": "2026-12-09T23:32:16.061007-05:00",
-  "asOfToronto": "2026-12-09",
+  "createdAt": "2026-12-11T01:47:56.279745-05:00",
+  "asOfToronto": "2026-12-11",
   "baseFixtureSha256": "39d38f799c8d8c89c642306181e35c5efbb3f7f5da4d737c5445b7f8ca45c658",
   "discoveryCandidateCountAtAcceptance": 204,
-  "discoverySourceRevisionAtAcceptance": "2026-12-09",
+  "discoverySourceRevisionAtAcceptance": "2026-12-11",
   "status": "RECIPROCAL_SETTLED_GAMES_ONLY",
   "capturePolicy": "Only previously announced future fixtures, after Toronto date, with both reciprocal public source scores and a fully settled date.",
   "officialRecordsEdited": false,
@@ -2592,6 +2592,176 @@
       "sourceURLs": [
         "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13725&page_type=Adult",
         "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=568&teamid=13647&page_type=Adult"
+      ],
+      "sourceOrigin": "DISCOVERY_V24"
+    },
+    {
+      "leagueId": 567,
+      "gameId": 128240,
+      "date": "2026-12-09",
+      "homeTeamId": 13669,
+      "awayTeamId": 13672,
+      "homeGoals": 1,
+      "awayGoals": 3,
+      "homeSourceSha256": "7d13beda32cb8c09dd58c9532a7c4379c8cd60932cc1e4fdb738ed729b1df224",
+      "awaySourceSha256": "4aa58a523fe1f6b7e036d8ea8c97aef352d2c7b6133249f4155bc4fafb850a6f",
+      "recipientCoverage": "RECIPROCAL_TEAM_SCHEDULES_VERIFIED",
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13669&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13672&page_type=Adult"
+      ],
+      "sourceOrigin": "DISCOVERY_V24"
+    },
+    {
+      "leagueId": 567,
+      "gameId": 128241,
+      "date": "2026-12-09",
+      "homeTeamId": 13673,
+      "awayTeamId": 13729,
+      "homeGoals": 1,
+      "awayGoals": 3,
+      "homeSourceSha256": "5b991ca503012900dc73b62a9c96f07527fa57ccde7802afb2002629901c6fd7",
+      "awaySourceSha256": "9d8cc1d21c15dc8059fe4777895e69c101b48e2384dc9d61848c2f184567a117",
+      "recipientCoverage": "RECIPROCAL_TEAM_SCHEDULES_VERIFIED",
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13673&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13729&page_type=Adult"
+      ],
+      "sourceOrigin": "DISCOVERY_V24"
+    },
+    {
+      "leagueId": 567,
+      "gameId": 128242,
+      "date": "2026-12-09",
+      "homeTeamId": 13696,
+      "awayTeamId": 13698,
+      "homeGoals": 1,
+      "awayGoals": 0,
+      "homeSourceSha256": "3e47e618f0ec4da0c14cd1b86f67e192bb9dd7356b7900af97cd17d2f7dc79af",
+      "awaySourceSha256": "ba9a676035f74aebc4d34dcdecd3015ff6ac3e4d08748c907dfd66cf06ee0ec5",
+      "recipientCoverage": "RECIPROCAL_TEAM_SCHEDULES_VERIFIED",
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13696&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13698&page_type=Adult"
+      ],
+      "sourceOrigin": "DISCOVERY_V24"
+    },
+    {
+      "leagueId": 567,
+      "gameId": 128256,
+      "date": "2026-12-09",
+      "homeTeamId": 13695,
+      "awayTeamId": 13697,
+      "homeGoals": 4,
+      "awayGoals": 9,
+      "homeSourceSha256": "b14fe8626d06f429adffa5350651a53d1b48f88df73a3c34da24cc42687506e8",
+      "awaySourceSha256": "e138572a2e81fe5e1196466fbb137663d29acd8de978e386e7cef3f893116c68",
+      "recipientCoverage": "RECIPROCAL_TEAM_SCHEDULES_VERIFIED",
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13695&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13697&page_type=Adult"
+      ],
+      "sourceOrigin": "DISCOVERY_V24"
+    },
+    {
+      "leagueId": 567,
+      "gameId": 128257,
+      "date": "2026-12-09",
+      "homeTeamId": 13665,
+      "awayTeamId": 13733,
+      "homeGoals": 3,
+      "awayGoals": 5,
+      "homeSourceSha256": "5e6e10f637c54118e13d1f689cfd0dbb200d2db3c354d2acc7f7de1b09b1393c",
+      "awaySourceSha256": "3701312c505296a086ad69c633b1577c05dacbf3979dd62c3cb691dce1e6433e",
+      "recipientCoverage": "RECIPROCAL_TEAM_SCHEDULES_VERIFIED",
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13665&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13733&page_type=Adult"
+      ],
+      "sourceOrigin": "DISCOVERY_V24"
+    },
+    {
+      "leagueId": 567,
+      "gameId": 128258,
+      "date": "2026-12-09",
+      "homeTeamId": 13678,
+      "awayTeamId": 13674,
+      "homeGoals": 5,
+      "awayGoals": 2,
+      "homeSourceSha256": "cc609ffc70a37ff278ff120d38c47ab0e59b95bac146bbf9d36c7462265a0de7",
+      "awaySourceSha256": "4386b81c3d4a9b84072626d90d0e2a98ed8d348180257736ce6919e3ceb358d0",
+      "recipientCoverage": "RECIPROCAL_TEAM_SCHEDULES_VERIFIED",
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13678&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13674&page_type=Adult"
+      ],
+      "sourceOrigin": "DISCOVERY_V24"
+    },
+    {
+      "leagueId": 567,
+      "gameId": 128259,
+      "date": "2026-12-09",
+      "homeTeamId": 13683,
+      "awayTeamId": 13699,
+      "homeGoals": 2,
+      "awayGoals": 6,
+      "homeSourceSha256": "55b91ec17141e1b83a4e01469e074e2a7da041d79e2e44da38d754f484e50bd9",
+      "awaySourceSha256": "fa44dab936efcf41a24b06faad71d8a6eb4470e33420a88fed759b962070ea13",
+      "recipientCoverage": "RECIPROCAL_TEAM_SCHEDULES_VERIFIED",
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13683&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13699&page_type=Adult"
+      ],
+      "sourceOrigin": "DISCOVERY_V24"
+    },
+    {
+      "leagueId": 567,
+      "gameId": 128288,
+      "date": "2026-12-09",
+      "homeTeamId": 13726,
+      "awayTeamId": 13641,
+      "homeGoals": 5,
+      "awayGoals": 6,
+      "homeSourceSha256": "e2a05aa5e398b562b12acf96f2aa7f7e7331e7131a958440cd560748cd07d2b2",
+      "awaySourceSha256": "034dfde013156fc088857c10aa8702f2fc765803434f99e8762d33f8fe760897",
+      "recipientCoverage": "RECIPROCAL_TEAM_SCHEDULES_VERIFIED",
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13726&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13641&page_type=Adult"
+      ],
+      "sourceOrigin": "DISCOVERY_V24"
+    },
+    {
+      "leagueId": 567,
+      "gameId": 128289,
+      "date": "2026-12-09",
+      "homeTeamId": 13694,
+      "awayTeamId": 13677,
+      "homeGoals": 5,
+      "awayGoals": 6,
+      "homeSourceSha256": "c5ef8f231604a0b3c744ee10e9607730e56318094dcafad331bd194ca8527625",
+      "awaySourceSha256": "94cc2200aafc28e40b715d41a1e2cd5b09de029fd06ae0427e20b7835d8fbe9b",
+      "recipientCoverage": "RECIPROCAL_TEAM_SCHEDULES_VERIFIED",
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13694&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13677&page_type=Adult"
+      ],
+      "sourceOrigin": "DISCOVERY_V24"
+    },
+    {
+      "leagueId": 567,
+      "gameId": 128290,
+      "date": "2026-12-09",
+      "homeTeamId": 13731,
+      "awayTeamId": 13666,
+      "homeGoals": 1,
+      "awayGoals": 4,
+      "homeSourceSha256": "48ba3e26f0dd17e02002042265b3c534b9710087cd40f360fe914e672e3a0f5f",
+      "awaySourceSha256": "d203d0aa7c40a0ba3a1e2703dafca0a251021511bd5fe49c5a00ec61fcd58a62",
+      "recipientCoverage": "RECIPROCAL_TEAM_SCHEDULES_VERIFIED",
+      "sourceURLs": [
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13731&page_type=Adult",
+        "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=567&teamid=13666&page_type=Adult"
       ],
       "sourceOrigin": "DISCOVERY_V24"
     }
