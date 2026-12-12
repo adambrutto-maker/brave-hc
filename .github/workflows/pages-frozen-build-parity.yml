@@ -1,0 +1,64 @@
+name: Check frozen Pages build parity
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/pages-frozen-build-parity.yml'
+      - '.github/pages-parity/**'
+
+permissions:
+  contents: read
+  pages: read
+
+jobs:
+  compare:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the pull request's comparison files
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Keep the verifier and reference outside the build
+        run: |
+          mkdir "$RUNNER_TEMP/frozen-pages-check"
+          cp .github/pages-parity/{verify.py,legacy-ef82666.sha256} "$RUNNER_TEMP/frozen-pages-check/"
+
+      - name: Check out the exact published source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ef82666a9dc6e498c838cfd2ff39f8aba2a35e62
+          clean: true
+          persist-credentials: false
+
+      - name: Verify the source revision and project site address
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "ef82666a9dc6e498c838cfd2ff39f8aba2a35e62"
+          test -z "$(git status --porcelain)"
+          test "$GITHUB_REPOSITORY" = "adambrutto-maker/brave-hc"
+          url=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq '.html_url')
+          test "${url%/}" = "https://adambrutto-maker.github.io/brave-hc"
+
+      - name: Rebuild the frozen release with the production Jekyll action
+        uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697
+        with:
+          source: .
+          destination: ./_site
+          future: false
+          build_revision: ef82666a9dc6e498c838cfd2ff39f8aba2a35e62
+          verbose: true
+
+      - name: Compare the packaged site with the published reference
+        run: |
+          set -euo pipefail
+          qa="$RUNNER_TEMP/frozen-pages-check"
+          # Apply the same Linux packaging rules as upload-pages-artifact v4.
+          tar --dereference --hard-dereference --directory _site \
+            -cf "$qa/site.tar" --exclude=.git --exclude=.github --exclude=".[^/]*" .
+          python3 "$qa/verify.py" "$qa/legacy-ef82666.sha256" "$qa/site.tar" "$qa/actual.sha256"
