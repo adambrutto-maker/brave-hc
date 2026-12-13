@@ -2,11 +2,11 @@
   "schema": "brave-hc-hto-cross-season-player-appearances/v1",
   "status": "VERIFIED_SEASON_SCOPED_CROSS_SEASON_APPEARANCES",
   "version": "3.6.7",
-  "asOf": "2026-12-07T08:27:22.463Z",
+  "asOf": "2026-12-13T08:42:32.404Z",
   "season": "W2026/27",
   "currentSource": {
     "status": "VERIFIED_COMPLETE_PLAYER_APPEARANCES",
-    "asOf": "2026-12-07T08:27:22.463Z",
+    "asOf": "2026-12-13T08:42:32.404Z",
     "gameIds": [
       3356177,
       3356178,
