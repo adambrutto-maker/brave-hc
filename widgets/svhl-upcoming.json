@@ -1,20 +1,8 @@
 {
   "schema": "brave-hc-svhl-schedule/v1",
   "source": "https://leagues.sportsvillage.ca/Leagues.aspx?leagueid=570&page_type=Adult&sc=HOCKEY",
-  "checkedAt": "2026-12-13T22:50:33.155167-05:00",
+  "checkedAt": "2026-12-14T00:08:16.659039-05:00",
   "games": [
-    {
-      "date": "2026-12-13",
-      "time": "21:15",
-      "opponent": "Zamboner Crew",
-      "rink": "A Rink",
-      "side": "home",
-      "fixtureSignature": "2026-12-13|21:15|Zamboner Crew|A Rink|home",
-      "assignmentKey": "hto:3384269",
-      "htoGameId": "3384269",
-      "htoSyncStatus": "MATCH",
-      "requiresGoalieReconfirmation": false
-    },
     {
       "date": "2026-12-20",
       "time": "21:15",
@@ -40,5 +28,18 @@
       "requiresGoalieReconfirmation": false
     }
   ],
-  "missingFixtureReviews": []
+  "missingFixtureReviews": [
+    {
+      "date": "2026-12-13",
+      "time": "21:15",
+      "opponent": "Zamboner Crew",
+      "rink": "A Rink",
+      "side": "home",
+      "fixtureSignature": "2026-12-13|21:15|Zamboner Crew|A Rink|home",
+      "assignmentKey": "hto:3384269",
+      "htoGameId": "3384269",
+      "htoSyncStatus": "MATCH",
+      "requiresGoalieReconfirmation": false
+    }
+  ]
 }
