@@ -4,13 +4,13 @@
   "source": "Official Brave H.C. HTO current-season player statistics",
   "sourceUrl": "https://www.htosports.com/teams/default.asp?p=stats&s=hockey&u=BRAVESHOCKEY",
   "season": "W2026/27",
-  "asOf": "2026-12-13T08:42:32.404Z",
-  "teamGP": 11,
-  "teamGF": 26,
-  "teamGA": 51,
-  "teamGoals": 26,
-  "teamAssists": 44,
-  "teamPlayerPoints": 70,
+  "asOf": "2026-12-14T05:08:58.099Z",
+  "teamGP": 12,
+  "teamGF": 27,
+  "teamGA": 56,
+  "teamGoals": 27,
+  "teamAssists": 45,
+  "teamPlayerPoints": 72,
   "playerCount": 23,
   "players": [
     {
@@ -29,7 +29,7 @@
     },
     {
       "name": "Brutto, Adam",
-      "gp": 10,
+      "gp": 11,
       "g": 0,
       "a": 3,
       "pts": 3
@@ -43,10 +43,10 @@
     },
     {
       "name": "Carosi, Justin",
-      "gp": 11,
-      "g": 4,
+      "gp": 12,
+      "g": 5,
       "a": 6,
-      "pts": 10
+      "pts": 11
     },
     {
       "name": "Congiusti, Marco",
@@ -64,14 +64,14 @@
     },
     {
       "name": "Kober, Adam",
-      "gp": 8,
+      "gp": 9,
       "g": 1,
       "a": 2,
       "pts": 3
     },
     {
       "name": "Kong, Henry",
-      "gp": 10,
+      "gp": 11,
       "g": 1,
       "a": 1,
       "pts": 2
@@ -85,7 +85,7 @@
     },
     {
       "name": "Pagnotta, Alex",
-      "gp": 9,
+      "gp": 10,
       "g": 0,
       "a": 8,
       "pts": 8
@@ -106,63 +106,63 @@
     },
     {
       "name": "Pearsoll, Keith",
-      "gp": 6,
+      "gp": 7,
       "g": 2,
-      "a": 2,
-      "pts": 4
+      "a": 3,
+      "pts": 5
     },
     {
       "name": "Povegliano, Adam",
-      "gp": 10,
+      "gp": 11,
       "g": 3,
       "a": 1,
       "pts": 4
     },
     {
       "name": "Provenzano, Mario",
-      "gp": 10,
+      "gp": 11,
       "g": 0,
       "a": 1,
       "pts": 1
     },
     {
       "name": "Provenzano, Michael",
-      "gp": 9,
+      "gp": 10,
       "g": 6,
       "a": 5,
       "pts": 11
     },
     {
       "name": "Rajasooriar, Krishnan",
-      "gp": 5,
+      "gp": 6,
       "g": 2,
       "a": 0,
       "pts": 2
     },
     {
       "name": "Rajkumar, Sanjay",
-      "gp": 10,
+      "gp": 11,
       "g": 0,
       "a": 1,
       "pts": 1
     },
     {
       "name": "Rosenberg, Jamie",
-      "gp": 10,
+      "gp": 11,
       "g": 2,
       "a": 2,
       "pts": 4
     },
     {
       "name": "Saindon, Stephane",
-      "gp": 10,
+      "gp": 11,
       "g": 4,
       "a": 6,
       "pts": 10
     },
     {
       "name": "Triumbari, Francesco",
-      "gp": 11,
+      "gp": 12,
       "g": 0,
       "a": 3,
       "pts": 3
