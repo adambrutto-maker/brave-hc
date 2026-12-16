@@ -1,11 +1,11 @@
 {
   "schema": "bruttech-leagueos-night-division-recommendations/v23",
-  "generatedAt": "2026-12-11T06:48:06.165Z",
+  "generatedAt": "2026-12-16T21:55:45.914Z",
   "sourcePublishedAt": "2026-11-16T22:26:36.690023+00:00",
   "status": "SOURCE_QUALIFIED_RESEARCH_NOT_LEAGUE_APPROVED",
   "dailyRefreshStatus": "RECIPROCAL_SETTLED_SOURCE_EVIDENCE_PARTIALLY_APPLIED",
-  "verifiedNewSettledGames": 162,
-  "appliedNewSettledGames": 155,
+  "verifiedNewSettledGames": 170,
+  "appliedNewSettledGames": 163,
   "heldNewSettledGames": 7,
   "settlementReview": {
     "appliedGameKeys": [
@@ -163,7 +163,15 @@
       "567:128259",
       "567:128288",
       "567:128289",
-      "567:128290"
+      "567:128290",
+      "568:128203",
+      "568:128204",
+      "568:128205",
+      "568:128218",
+      "568:128219",
+      "568:128220",
+      "568:128231",
+      "568:128232"
     ],
     "heldGames": [
       {
@@ -245,8 +253,8 @@
     },
     "roster": {
       "file": "leagueos-cross-night-player-bridge-v23.json",
-      "sha256": "9f3d74a5df0cb27987eaad38d4dceb25801acf6d9313477b915838326bfd314d",
-      "capturedAt": "2026-12-11T06:48:05.907997+00:00"
+      "sha256": "833379fd0c5c1ba661627a40fe0148556488a6f2d1d406cf91f07f4d9fd2389b",
+      "capturedAt": "2026-12-16T21:55:45.654779+00:00"
     },
     "historical": {
       "file": "svhl-roster-intelligence.json",
@@ -265,16 +273,16 @@
     },
     "discovery": {
       "file": "leagueos-fixture-discovery-v24.json",
-      "sha256": "56caf116cb4510d4f30d63603070a0028ebcb8f891bbe7682cba13dc9bd0623b",
-      "capturedAt": "2026-12-11",
+      "sha256": "06474218a285cadf2d08515c0cb6cefacb1c31dc536afd1a09eb0a56e99c206a",
+      "capturedAt": "2026-12-16",
       "candidateCount": 204,
       "officialChanges": false
     },
     "settled": {
       "file": "leagueos-settled-delta-v23.json",
-      "sha256": "8bad504db5f5d1ae4846da613d241b6ee713017b9b748908b23d7f1fc90802c9",
-      "verifiedGames": 162,
-      "appliedToPlacement": 155,
+      "sha256": "f68fb04924f52e5a2a8cdfba9cae258ef8ed2b6a2116e888f1eb081abdb1b6ad",
+      "verifiedGames": 170,
+      "appliedToPlacement": 163,
       "heldFromPlacement": 7
     }
   },
@@ -284,7 +292,7 @@
     "rosterQualifiedTeams": 92,
     "heldRosterTeams": 4,
     "crossNightVerifiedPlayerIDs": 74,
-    "playerObservations": 1475,
+    "playerObservations": 1478,
     "crossNightComparisonPairs": 35,
     "sundayTeamPlayerHistoryLinks": 240,
     "sourceModeledDivisionCount": 15,
@@ -301,12 +309,12 @@
     },
     "poolRecommendations": 4,
     "heldPools": 3,
-    "verifiedNewSettledGames": 162,
-    "appliedNewSettledGames": 155,
+    "verifiedNewSettledGames": 170,
+    "appliedNewSettledGames": 163,
     "heldNewSettledGames": 7,
     "expandedPublicTeamDirectory": 102,
     "newlyDiscoveredSourceFixtures": 204,
-    "newlyDiscoveredSourceFuture": 106,
+    "newlyDiscoveredSourceFuture": 86,
     "sourceUnratedTeamCount": 6
   },
   "bridgeEvidence": {
@@ -319,7 +327,7 @@
         "exactSourcePlayerIds": 7,
         "independentSourceClubs": 6,
         "eligibleEvidenceForTierCalibration": true,
-        "smoothedPointsPerGameLogGap": -0.124,
+        "smoothedPointsPerGameLogGap": -0.107,
         "status": "HISTORICAL_ROLE_AND_TIER_VALIDATION_REQUIRED",
         "appliedToPlacementModel": false
       },
@@ -328,7 +336,7 @@
         "exactSourcePlayerIds": 7,
         "independentSourceClubs": 8,
         "eligibleEvidenceForTierCalibration": true,
-        "smoothedPointsPerGameLogGap": -0.207,
+        "smoothedPointsPerGameLogGap": -0.211,
         "status": "HISTORICAL_ROLE_AND_TIER_VALIDATION_REQUIRED",
         "appliedToPlacementModel": false
       },
@@ -337,7 +345,7 @@
         "exactSourcePlayerIds": 6,
         "independentSourceClubs": 6,
         "eligibleEvidenceForTierCalibration": true,
-        "smoothedPointsPerGameLogGap": 0.712,
+        "smoothedPointsPerGameLogGap": 0.756,
         "status": "HISTORICAL_ROLE_AND_TIER_VALIDATION_REQUIRED",
         "appliedToPlacementModel": false
       },
@@ -346,7 +354,7 @@
         "exactSourcePlayerIds": 5,
         "independentSourceClubs": 5,
         "eligibleEvidenceForTierCalibration": true,
-        "smoothedPointsPerGameLogGap": -0.276,
+        "smoothedPointsPerGameLogGap": -0.295,
         "status": "HISTORICAL_ROLE_AND_TIER_VALIDATION_REQUIRED",
         "appliedToPlacementModel": false
       },
@@ -355,7 +363,7 @@
         "exactSourcePlayerIds": 5,
         "independentSourceClubs": 8,
         "eligibleEvidenceForTierCalibration": true,
-        "smoothedPointsPerGameLogGap": -0.12,
+        "smoothedPointsPerGameLogGap": -0.164,
         "status": "HISTORICAL_ROLE_AND_TIER_VALIDATION_REQUIRED",
         "appliedToPlacementModel": false
       },
@@ -364,7 +372,7 @@
         "exactSourcePlayerIds": 5,
         "independentSourceClubs": 2,
         "eligibleEvidenceForTierCalibration": false,
-        "smoothedPointsPerGameLogGap": -0.243,
+        "smoothedPointsPerGameLogGap": -0.171,
         "status": "INSUFFICIENT_BRIDGE_COVERAGE",
         "appliedToPlacementModel": false
       },
@@ -373,7 +381,7 @@
         "exactSourcePlayerIds": 3,
         "independentSourceClubs": 2,
         "eligibleEvidenceForTierCalibration": false,
-        "smoothedPointsPerGameLogGap": -0.586,
+        "smoothedPointsPerGameLogGap": -0.561,
         "status": "INSUFFICIENT_BRIDGE_COVERAGE",
         "appliedToPlacementModel": false
       },
@@ -382,7 +390,7 @@
         "exactSourcePlayerIds": 3,
         "independentSourceClubs": 3,
         "eligibleEvidenceForTierCalibration": false,
-        "smoothedPointsPerGameLogGap": -0.761,
+        "smoothedPointsPerGameLogGap": -0.768,
         "status": "INSUFFICIENT_BRIDGE_COVERAGE",
         "appliedToPlacementModel": false
       },
@@ -391,7 +399,7 @@
         "exactSourcePlayerIds": 3,
         "independentSourceClubs": 4,
         "eligibleEvidenceForTierCalibration": true,
-        "smoothedPointsPerGameLogGap": 0,
+        "smoothedPointsPerGameLogGap": 0.022,
         "status": "HISTORICAL_ROLE_AND_TIER_VALIDATION_REQUIRED",
         "appliedToPlacementModel": false
       },
@@ -400,7 +408,7 @@
         "exactSourcePlayerIds": 3,
         "independentSourceClubs": 6,
         "eligibleEvidenceForTierCalibration": true,
-        "smoothedPointsPerGameLogGap": 0.447,
+        "smoothedPointsPerGameLogGap": 0.468,
         "status": "HISTORICAL_ROLE_AND_TIER_VALIDATION_REQUIRED",
         "appliedToPlacementModel": false
       },
@@ -409,7 +417,7 @@
         "exactSourcePlayerIds": 3,
         "independentSourceClubs": 4,
         "eligibleEvidenceForTierCalibration": true,
-        "smoothedPointsPerGameLogGap": 0.263,
+        "smoothedPointsPerGameLogGap": 0.385,
         "status": "HISTORICAL_ROLE_AND_TIER_VALIDATION_REQUIRED",
         "appliedToPlacementModel": false
       },
@@ -418,7 +426,7 @@
         "exactSourcePlayerIds": 3,
         "independentSourceClubs": 4,
         "eligibleEvidenceForTierCalibration": true,
-        "smoothedPointsPerGameLogGap": -0.249,
+        "smoothedPointsPerGameLogGap": -0.046,
         "status": "HISTORICAL_ROLE_AND_TIER_VALIDATION_REQUIRED",
         "appliedToPlacementModel": false
       },
@@ -445,7 +453,7 @@
         "exactSourcePlayerIds": 3,
         "independentSourceClubs": 2,
         "eligibleEvidenceForTierCalibration": false,
-        "smoothedPointsPerGameLogGap": -0.412,
+        "smoothedPointsPerGameLogGap": -0.329,
         "status": "INSUFFICIENT_BRIDGE_COVERAGE",
         "appliedToPlacementModel": false
       },
@@ -472,7 +480,7 @@
         "exactSourcePlayerIds": 2,
         "independentSourceClubs": 2,
         "eligibleEvidenceForTierCalibration": false,
-        "smoothedPointsPerGameLogGap": 0.144,
+        "smoothedPointsPerGameLogGap": 0.178,
         "status": "INSUFFICIENT_BRIDGE_COVERAGE",
         "appliedToPlacementModel": false
       },
@@ -499,7 +507,7 @@
         "exactSourcePlayerIds": 2,
         "independentSourceClubs": 2,
         "eligibleEvidenceForTierCalibration": false,
-        "smoothedPointsPerGameLogGap": 0.525,
+        "smoothedPointsPerGameLogGap": 0.49,
         "status": "INSUFFICIENT_BRIDGE_COVERAGE",
         "appliedToPlacementModel": false
       },
@@ -517,7 +525,7 @@
         "exactSourcePlayerIds": 1,
         "independentSourceClubs": 2,
         "eligibleEvidenceForTierCalibration": false,
-        "smoothedPointsPerGameLogGap": -0.544,
+        "smoothedPointsPerGameLogGap": -0.539,
         "status": "INSUFFICIENT_BRIDGE_COVERAGE",
         "appliedToPlacementModel": false
       },
@@ -526,7 +534,7 @@
         "exactSourcePlayerIds": 1,
         "independentSourceClubs": 2,
         "eligibleEvidenceForTierCalibration": false,
-        "smoothedPointsPerGameLogGap": 0.318,
+        "smoothedPointsPerGameLogGap": 0.405,
         "status": "INSUFFICIENT_BRIDGE_COVERAGE",
         "appliedToPlacementModel": false
       },
@@ -535,7 +543,7 @@
         "exactSourcePlayerIds": 1,
         "independentSourceClubs": 2,
         "eligibleEvidenceForTierCalibration": false,
-        "smoothedPointsPerGameLogGap": -0.442,
+        "smoothedPointsPerGameLogGap": -0.143,
         "status": "INSUFFICIENT_BRIDGE_COVERAGE",
         "appliedToPlacementModel": false
       },
@@ -562,7 +570,7 @@
         "exactSourcePlayerIds": 1,
         "independentSourceClubs": 2,
         "eligibleEvidenceForTierCalibration": false,
-        "smoothedPointsPerGameLogGap": -0.875,
+        "smoothedPointsPerGameLogGap": -0.78,
         "status": "INSUFFICIENT_BRIDGE_COVERAGE",
         "appliedToPlacementModel": false
       },
@@ -616,7 +624,7 @@
         "exactSourcePlayerIds": 1,
         "independentSourceClubs": 2,
         "eligibleEvidenceForTierCalibration": false,
-        "smoothedPointsPerGameLogGap": -0.254,
+        "smoothedPointsPerGameLogGap": -0.328,
         "status": "INSUFFICIENT_BRIDGE_COVERAGE",
         "appliedToPlacementModel": false
       },
@@ -905,7 +913,7 @@
             8,
             6
           ],
-          "verifiedCurrentPlayerObservations": 353,
+          "verifiedCurrentPlayerObservations": 354,
           "qualifyingRosterHistorySamples": 287,
           "sourceHolds": [],
           "pairingPolicy": "Only this same-night, same-program, exact source-game component; no cross-night team relocations.",
@@ -1040,13 +1048,13 @@
       "proposedDivisions": [
         {
           "name": "Competitive Band A",
-          "count": 10,
+          "count": 8,
           "program": "Open",
           "pool": "Tuesday|Open|1"
         },
         {
           "name": "Competitive Band B",
-          "count": 6,
+          "count": 8,
           "program": "Open",
           "pool": "Tuesday|Open|1"
         }
@@ -1102,7 +1110,7 @@
                 "Mighty Drunks",
                 "Vaughan Rippers"
               ],
-              "ratingMean": 1508.4
+              "ratingMean": 1510.5
             },
             {
               "name": "High 5 Photography",
@@ -1122,7 +1130,7 @@
                 "Mooseheads",
                 "Shockers"
               ],
-              "ratingMean": 1464.8
+              "ratingMean": 1462.7
             }
           ],
           "proposed": [
@@ -1134,38 +1142,34 @@
                 1
               ],
               "sourceCurrentDivisions": [
-                "Franco Canadian Division",
                 "Burrell Overhead",
+                "Franco Canadian Division",
                 "High 5 Photography"
               ],
-              "sourceTeamCount": 10,
-              "averageRelativeRating": 1536.3,
-              "historicalRosterSampleCount": 114,
-              "crossNightPlayerBridgeIDs": 21,
+              "sourceTeamCount": 8,
+              "averageRelativeRating": 1542.1,
+              "historicalRosterSampleCount": 94,
+              "crossNightPlayerBridgeIDs": 20,
               "officialAssignedTier": null,
               "rankingOnlyWithinPool": true,
               "teams": [
-                13643,
                 13719,
-                13691,
-                13623,
-                13667,
+                13643,
                 13722,
-                13647,
+                13691,
+                13667,
                 13721,
-                13687,
+                13623,
                 13692
               ],
               "teamNames": [
-                "Philly Bombers",
                 "SOH",
-                "PHL Demonz",
-                "Rebels",
-                "Shockers",
+                "Philly Bombers",
                 "Mighty Drunks",
-                "Mooseheads",
+                "PHL Demonz",
+                "Shockers",
                 "Henny Kings",
-                "Kraken Beers",
+                "Rebels",
                 "Dirties"
               ],
               "sourceTierState": "LEAGUE_ASSIGNMENT_REQUIRED"
@@ -1178,27 +1182,31 @@
                 1
               ],
               "sourceCurrentDivisions": [
-                "Burrell Overhead",
                 "High 5 Photography",
-                "Franco Canadian Division"
+                "Franco Canadian Division",
+                "Burrell Overhead"
               ],
-              "sourceTeamCount": 6,
-              "averageRelativeRating": 1439.5,
-              "historicalRosterSampleCount": 73,
-              "crossNightPlayerBridgeIDs": 10,
+              "sourceTeamCount": 8,
+              "averageRelativeRating": 1457.9,
+              "historicalRosterSampleCount": 93,
+              "crossNightPlayerBridgeIDs": 11,
               "officialAssignedTier": null,
               "rankingOnlyWithinPool": true,
               "teams": [
-                13676,
+                13647,
+                13687,
                 13693,
+                13676,
                 13718,
                 13675,
                 13723,
                 13725
               ],
               "teamNames": [
-                "UOD Hockey",
+                "Mooseheads",
+                "Kraken Beers",
                 "Hammers",
+                "UOD Hockey",
                 "Jets",
                 "Puckheads",
                 "Vaughan Rippers",
@@ -1207,22 +1215,22 @@
               "sourceTierState": "LEAGUE_ASSIGNMENT_REQUIRED"
             }
           ],
-          "currentMeanPairwiseMismatchPP": 8.38,
-          "proposedMeanPairwiseMismatchPP": 4.04,
-          "currentObjective": 12.88,
-          "proposedObjective": 7.14,
-          "relativeObjectiveGain": 5.74,
-          "optimisticCandidateGain": 5.74,
+          "currentMeanPairwiseMismatchPP": 8.36,
+          "proposedMeanPairwiseMismatchPP": 5.21,
+          "currentObjective": 12.86,
+          "proposedObjective": 7.11,
+          "relativeObjectiveGain": 5.75,
+          "optimisticCandidateGain": 5.75,
           "currentDivisionSizes": [
             6,
             5,
             5
           ],
           "recommendedDivisionSizes": [
-            10,
-            6
+            8,
+            8
           ],
-          "verifiedCurrentPlayerObservations": 256,
+          "verifiedCurrentPlayerObservations": 258,
           "qualifyingRosterHistorySamples": 187,
           "sourceHolds": [],
           "pairingPolicy": "Only this same-night, same-program, exact source-game component; no cross-night team relocations.",
@@ -2478,7 +2486,7 @@
       "rosterPriorRelativeScoring": 0.264,
       "crossNightRosterIDs": 5,
       "qualifiedPlayerGP": 19,
-      "scoringConcentrationTopTwo": 0.304,
+      "scoringConcentrationTopTwo": 0.3,
       "rosterQualified": true,
       "archivedDivisionEvidence": {
         "source": "FOUR_NIGHT_PRIOR_ROSTER_SUMMARY_ONLY",
@@ -2711,9 +2719,9 @@
       "program": "Open",
       "sourceDivision": "Franco Canadian Division",
       "component": 1,
-      "resultAdjustedRating": 1568.1,
+      "resultAdjustedRating": 1557,
       "playedGames": 6,
-      "appliedGamesSinceBaseline": 4,
+      "appliedGamesSinceBaseline": 5,
       "uniqueOpponents": 4,
       "sourceStandingsValid": true,
       "priorRosterSamples": 12,
@@ -2721,7 +2729,7 @@
       "rosterPriorRelativeScoring": -0.058,
       "crossNightRosterIDs": 5,
       "qualifiedPlayerGP": 14,
-      "scoringConcentrationTopTwo": 0.329,
+      "scoringConcentrationTopTwo": 0.322,
       "rosterQualified": true,
       "archivedDivisionEvidence": {
         "source": "FOUR_NIGHT_PRIOR_ROSTER_SUMMARY_ONLY",
@@ -2738,17 +2746,17 @@
       "program": "Open",
       "sourceDivision": "High 5 Photography",
       "component": 1,
-      "resultAdjustedRating": 1383.4,
+      "resultAdjustedRating": 1374.4,
       "playedGames": 6,
-      "appliedGamesSinceBaseline": 4,
+      "appliedGamesSinceBaseline": 5,
       "uniqueOpponents": 5,
       "sourceStandingsValid": true,
       "priorRosterSamples": 8,
       "priorRosterHistoryFraction": 0.8,
       "rosterPriorRelativeScoring": 0.325,
       "crossNightRosterIDs": 0,
-      "qualifiedPlayerGP": 10,
-      "scoringConcentrationTopTwo": 0.571,
+      "qualifiedPlayerGP": 12,
+      "scoringConcentrationTopTwo": 0.543,
       "rosterQualified": true,
       "archivedDivisionEvidence": {
         "source": "FOUR_NIGHT_PRIOR_ROSTER_SUMMARY_ONLY",
@@ -2765,9 +2773,9 @@
       "program": "Open",
       "sourceDivision": "High 5 Photography",
       "component": 1,
-      "resultAdjustedRating": 1422.8,
+      "resultAdjustedRating": 1431.8,
       "playedGames": 6,
-      "appliedGamesSinceBaseline": 4,
+      "appliedGamesSinceBaseline": 5,
       "uniqueOpponents": 4,
       "sourceStandingsValid": true,
       "priorRosterSamples": 13,
@@ -2775,7 +2783,7 @@
       "rosterPriorRelativeScoring": -0.016,
       "crossNightRosterIDs": 0,
       "qualifiedPlayerGP": 19,
-      "scoringConcentrationTopTwo": 0.36,
+      "scoringConcentrationTopTwo": 0.368,
       "rosterQualified": true,
       "archivedDivisionEvidence": {
         "source": "FOUR_NIGHT_PRIOR_ROSTER_SUMMARY_ONLY",
@@ -2792,9 +2800,9 @@
       "program": "Open",
       "sourceDivision": "Burrell Overhead",
       "component": 1,
-      "resultAdjustedRating": 1476.3,
+      "resultAdjustedRating": 1487.7,
       "playedGames": 6,
-      "appliedGamesSinceBaseline": 4,
+      "appliedGamesSinceBaseline": 5,
       "uniqueOpponents": 5,
       "sourceStandingsValid": true,
       "priorRosterSamples": 14,
@@ -2802,7 +2810,7 @@
       "rosterPriorRelativeScoring": 0.119,
       "crossNightRosterIDs": 1,
       "qualifiedPlayerGP": 16,
-      "scoringConcentrationTopTwo": 0.349,
+      "scoringConcentrationTopTwo": 0.407,
       "rosterQualified": true,
       "archivedDivisionEvidence": {
         "source": "FOUR_NIGHT_PRIOR_ROSTER_SUMMARY_ONLY",
@@ -2819,9 +2827,9 @@
       "program": "Open",
       "sourceDivision": "Burrell Overhead",
       "component": 1,
-      "resultAdjustedRating": 1524.3,
+      "resultAdjustedRating": 1536,
       "playedGames": 7,
-      "appliedGamesSinceBaseline": 4,
+      "appliedGamesSinceBaseline": 5,
       "uniqueOpponents": 6,
       "sourceStandingsValid": true,
       "priorRosterSamples": 17,
@@ -2829,7 +2837,7 @@
       "rosterPriorRelativeScoring": 0.014,
       "crossNightRosterIDs": 6,
       "qualifiedPlayerGP": 18,
-      "scoringConcentrationTopTwo": 0.353,
+      "scoringConcentrationTopTwo": 0.31,
       "rosterQualified": true,
       "archivedDivisionEvidence": {
         "source": "FOUR_NIGHT_PRIOR_ROSTER_SUMMARY_ONLY",
@@ -2846,9 +2854,9 @@
       "program": "Open",
       "sourceDivision": "Burrell Overhead",
       "component": 1,
-      "resultAdjustedRating": 1553,
+      "resultAdjustedRating": 1541.4,
       "playedGames": 5,
-      "appliedGamesSinceBaseline": 4,
+      "appliedGamesSinceBaseline": 5,
       "uniqueOpponents": 5,
       "sourceStandingsValid": true,
       "priorRosterSamples": 12,
@@ -2856,7 +2864,7 @@
       "rosterPriorRelativeScoring": 0.067,
       "crossNightRosterIDs": 5,
       "qualifiedPlayerGP": 15,
-      "scoringConcentrationTopTwo": 0.366,
+      "scoringConcentrationTopTwo": 0.357,
       "rosterQualified": true,
       "archivedDivisionEvidence": {
         "source": "FOUR_NIGHT_PRIOR_ROSTER_SUMMARY_ONLY",
@@ -2873,9 +2881,9 @@
       "program": "Open",
       "sourceDivision": "Burrell Overhead",
       "component": 1,
-      "resultAdjustedRating": 1541,
+      "resultAdjustedRating": 1529.3,
       "playedGames": 5,
-      "appliedGamesSinceBaseline": 4,
+      "appliedGamesSinceBaseline": 5,
       "uniqueOpponents": 5,
       "sourceStandingsValid": true,
       "priorRosterSamples": 14,
@@ -2883,7 +2891,7 @@
       "rosterPriorRelativeScoring": 0.032,
       "crossNightRosterIDs": 2,
       "qualifiedPlayerGP": 15,
-      "scoringConcentrationTopTwo": 0.356,
+      "scoringConcentrationTopTwo": 0.347,
       "rosterQualified": true,
       "archivedDivisionEvidence": {
         "source": "FOUR_NIGHT_PRIOR_ROSTER_SUMMARY_ONLY",
@@ -2900,9 +2908,9 @@
       "program": "Open",
       "sourceDivision": "Burrell Overhead",
       "component": 1,
-      "resultAdjustedRating": 1556.6,
+      "resultAdjustedRating": 1568.2,
       "playedGames": 6,
-      "appliedGamesSinceBaseline": 4,
+      "appliedGamesSinceBaseline": 5,
       "uniqueOpponents": 5,
       "sourceStandingsValid": true,
       "priorRosterSamples": 11,
@@ -2910,7 +2918,7 @@
       "rosterPriorRelativeScoring": 0.061,
       "crossNightRosterIDs": 1,
       "qualifiedPlayerGP": 16,
-      "scoringConcentrationTopTwo": 0.343,
+      "scoringConcentrationTopTwo": 0.313,
       "rosterQualified": true,
       "archivedDivisionEvidence": {
         "source": "FOUR_NIGHT_PRIOR_ROSTER_SUMMARY_ONLY",
@@ -2927,9 +2935,9 @@
       "program": "Open",
       "sourceDivision": "Burrell Overhead",
       "component": 1,
-      "resultAdjustedRating": 1482.8,
+      "resultAdjustedRating": 1471.4,
       "playedGames": 7,
-      "appliedGamesSinceBaseline": 4,
+      "appliedGamesSinceBaseline": 5,
       "uniqueOpponents": 6,
       "sourceStandingsValid": true,
       "priorRosterSamples": 9,
@@ -2937,7 +2945,7 @@
       "rosterPriorRelativeScoring": -0.127,
       "crossNightRosterIDs": 3,
       "qualifiedPlayerGP": 16,
-      "scoringConcentrationTopTwo": 0.284,
+      "scoringConcentrationTopTwo": 0.271,
       "rosterQualified": true,
       "archivedDivisionEvidence": {
         "source": "FOUR_NIGHT_PRIOR_ROSTER_SUMMARY_ONLY",
@@ -2954,9 +2962,9 @@
       "program": "Open",
       "sourceDivision": "Franco Canadian Division",
       "component": 1,
-      "resultAdjustedRating": 1510.1,
+      "resultAdjustedRating": 1521.3,
       "playedGames": 7,
-      "appliedGamesSinceBaseline": 4,
+      "appliedGamesSinceBaseline": 5,
       "uniqueOpponents": 7,
       "sourceStandingsValid": true,
       "priorRosterSamples": 4,
@@ -2964,7 +2972,7 @@
       "rosterPriorRelativeScoring": 0.113,
       "crossNightRosterIDs": 1,
       "qualifiedPlayerGP": 16,
-      "scoringConcentrationTopTwo": 0.243,
+      "scoringConcentrationTopTwo": 0.25,
       "rosterQualified": true,
       "archivedDivisionEvidence": {
         "source": "FOUR_NIGHT_PRIOR_ROSTER_SUMMARY_ONLY",
@@ -2981,9 +2989,9 @@
       "program": "Open",
       "sourceDivision": "Franco Canadian Division",
       "component": 1,
-      "resultAdjustedRating": 1515.2,
+      "resultAdjustedRating": 1502.4,
       "playedGames": 5,
-      "appliedGamesSinceBaseline": 4,
+      "appliedGamesSinceBaseline": 5,
       "uniqueOpponents": 5,
       "sourceStandingsValid": true,
       "priorRosterSamples": 10,
@@ -2991,7 +2999,7 @@
       "rosterPriorRelativeScoring": 0.187,
       "crossNightRosterIDs": 0,
       "qualifiedPlayerGP": 19,
-      "scoringConcentrationTopTwo": 0.31,
+      "scoringConcentrationTopTwo": 0.307,
       "rosterQualified": true,
       "archivedDivisionEvidence": {
         "source": "FOUR_NIGHT_PRIOR_ROSTER_SUMMARY_ONLY",
@@ -3008,9 +3016,9 @@
       "program": "Open",
       "sourceDivision": "Franco Canadian Division",
       "component": 1,
-      "resultAdjustedRating": 1531.9,
+      "resultAdjustedRating": 1542.5,
       "playedGames": 7,
-      "appliedGamesSinceBaseline": 4,
+      "appliedGamesSinceBaseline": 5,
       "uniqueOpponents": 6,
       "sourceStandingsValid": true,
       "priorRosterSamples": 11,
@@ -3018,7 +3026,7 @@
       "rosterPriorRelativeScoring": 0.108,
       "crossNightRosterIDs": 0,
       "qualifiedPlayerGP": 16,
-      "scoringConcentrationTopTwo": 0.266,
+      "scoringConcentrationTopTwo": 0.254,
       "rosterQualified": true,
       "archivedDivisionEvidence": {
         "source": "FOUR_NIGHT_PRIOR_ROSTER_SUMMARY_ONLY",
@@ -3035,9 +3043,9 @@
       "program": "Open",
       "sourceDivision": "Franco Canadian Division",
       "component": 1,
-      "resultAdjustedRating": 1416.6,
+      "resultAdjustedRating": 1429.4,
       "playedGames": 7,
-      "appliedGamesSinceBaseline": 4,
+      "appliedGamesSinceBaseline": 5,
       "uniqueOpponents": 6,
       "sourceStandingsValid": true,
       "priorRosterSamples": 15,
@@ -3045,7 +3053,7 @@
       "rosterPriorRelativeScoring": -0.173,
       "crossNightRosterIDs": 0,
       "qualifiedPlayerGP": 19,
-      "scoringConcentrationTopTwo": 0.293,
+      "scoringConcentrationTopTwo": 0.265,
       "rosterQualified": true,
       "archivedDivisionEvidence": {
         "source": "FOUR_NIGHT_PRIOR_ROSTER_SUMMARY_ONLY",
@@ -3062,9 +3070,9 @@
       "program": "Open",
       "sourceDivision": "High 5 Photography",
       "component": 1,
-      "resultAdjustedRating": 1455,
+      "resultAdjustedRating": 1446.7,
       "playedGames": 6,
-      "appliedGamesSinceBaseline": 4,
+      "appliedGamesSinceBaseline": 5,
       "uniqueOpponents": 6,
       "sourceStandingsValid": true,
       "priorRosterSamples": 14,
@@ -3072,7 +3080,7 @@
       "rosterPriorRelativeScoring": -0.22,
       "crossNightRosterIDs": 6,
       "qualifiedPlayerGP": 17,
-      "scoringConcentrationTopTwo": 0.353,
+      "scoringConcentrationTopTwo": 0.371,
       "rosterQualified": true,
       "archivedDivisionEvidence": {
         "source": "FOUR_NIGHT_PRIOR_ROSTER_SUMMARY_ONLY",
@@ -3089,9 +3097,9 @@
       "program": "Open",
       "sourceDivision": "High 5 Photography",
       "component": 1,
-      "resultAdjustedRating": 1530,
+      "resultAdjustedRating": 1519.4,
       "playedGames": 6,
-      "appliedGamesSinceBaseline": 4,
+      "appliedGamesSinceBaseline": 5,
       "uniqueOpponents": 4,
       "sourceStandingsValid": true,
       "priorRosterSamples": 10,
@@ -3099,7 +3107,7 @@
       "rosterPriorRelativeScoring": -0.093,
       "crossNightRosterIDs": 1,
       "qualifiedPlayerGP": 13,
-      "scoringConcentrationTopTwo": 0.396,
+      "scoringConcentrationTopTwo": 0.393,
       "rosterQualified": true,
       "archivedDivisionEvidence": {
         "source": "FOUR_NIGHT_PRIOR_ROSTER_SUMMARY_ONLY",
@@ -3116,9 +3124,9 @@
       "program": "Open",
       "sourceDivision": "High 5 Photography",
       "component": 1,
-      "resultAdjustedRating": 1532.9,
+      "resultAdjustedRating": 1541.2,
       "playedGames": 6,
-      "appliedGamesSinceBaseline": 4,
+      "appliedGamesSinceBaseline": 5,
       "uniqueOpponents": 5,
       "sourceStandingsValid": true,
       "priorRosterSamples": 13,
@@ -3126,7 +3134,7 @@
       "rosterPriorRelativeScoring": 0.092,
       "crossNightRosterIDs": 0,
       "qualifiedPlayerGP": 17,
-      "scoringConcentrationTopTwo": 0.25,
+      "scoringConcentrationTopTwo": 0.265,
       "rosterQualified": true,
       "archivedDivisionEvidence": {
         "source": "FOUR_NIGHT_PRIOR_ROSTER_SUMMARY_ONLY",
@@ -4071,7 +4079,7 @@
       "rosterPriorRelativeScoring": -0.253,
       "crossNightRosterIDs": 0,
       "qualifiedPlayerGP": 14,
-      "scoringConcentrationTopTwo": 0.357,
+      "scoringConcentrationTopTwo": 0.341,
       "rosterQualified": true,
       "archivedDivisionEvidence": {
         "source": "EXACT_CURRENT_SVHL_PLAYER_ID_ARCHIVED_SUNDAY_DIVISION_CONTEXT",
@@ -4100,7 +4108,7 @@
       "rosterPriorRelativeScoring": 0.12,
       "crossNightRosterIDs": 1,
       "qualifiedPlayerGP": 19,
-      "scoringConcentrationTopTwo": 0.339,
+      "scoringConcentrationTopTwo": 0.333,
       "rosterQualified": true,
       "archivedDivisionEvidence": {
         "source": "EXACT_CURRENT_SVHL_PLAYER_ID_ARCHIVED_SUNDAY_DIVISION_CONTEXT",
@@ -4178,7 +4186,7 @@
       "rosterPriorRelativeScoring": -0.087,
       "crossNightRosterIDs": 3,
       "qualifiedPlayerGP": 21,
-      "scoringConcentrationTopTwo": 0.31,
+      "scoringConcentrationTopTwo": 0.295,
       "rosterQualified": true,
       "archivedDivisionEvidence": {
         "source": "EXACT_CURRENT_SVHL_PLAYER_ID_ARCHIVED_SUNDAY_DIVISION_CONTEXT",
@@ -4255,8 +4263,8 @@
       "priorRosterHistoryFraction": 0.75,
       "rosterPriorRelativeScoring": -0.227,
       "crossNightRosterIDs": 0,
-      "qualifiedPlayerGP": 16,
-      "scoringConcentrationTopTwo": 0.321,
+      "qualifiedPlayerGP": 17,
+      "scoringConcentrationTopTwo": 0.355,
       "rosterQualified": true,
       "archivedDivisionEvidence": {
         "source": "EXACT_CURRENT_SVHL_PLAYER_ID_ARCHIVED_SUNDAY_DIVISION_CONTEXT",
@@ -4326,7 +4334,7 @@
       "rosterPriorRelativeScoring": 0.085,
       "crossNightRosterIDs": 4,
       "qualifiedPlayerGP": 15,
-      "scoringConcentrationTopTwo": 0.397,
+      "scoringConcentrationTopTwo": 0.403,
       "rosterQualified": true,
       "archivedDivisionEvidence": {
         "source": "EXACT_CURRENT_SVHL_PLAYER_ID_ARCHIVED_SUNDAY_DIVISION_CONTEXT",
@@ -4404,7 +4412,7 @@
       "rosterPriorRelativeScoring": -0.003,
       "crossNightRosterIDs": 2,
       "qualifiedPlayerGP": 19,
-      "scoringConcentrationTopTwo": 0.232,
+      "scoringConcentrationTopTwo": 0.235,
       "rosterQualified": true,
       "archivedDivisionEvidence": {
         "source": "EXACT_CURRENT_SVHL_PLAYER_ID_ARCHIVED_SUNDAY_DIVISION_CONTEXT",
@@ -4474,7 +4482,7 @@
       "rosterPriorRelativeScoring": 0.302,
       "crossNightRosterIDs": 1,
       "qualifiedPlayerGP": 17,
-      "scoringConcentrationTopTwo": 0.269,
+      "scoringConcentrationTopTwo": 0.273,
       "rosterQualified": true,
       "archivedDivisionEvidence": {
         "source": "EXACT_CURRENT_SVHL_PLAYER_ID_ARCHIVED_SUNDAY_DIVISION_CONTEXT",
@@ -4646,7 +4654,7 @@
       "rosterPriorRelativeScoring": 0.096,
       "crossNightRosterIDs": 5,
       "qualifiedPlayerGP": 20,
-      "scoringConcentrationTopTwo": 0.393,
+      "scoringConcentrationTopTwo": 0.397,
       "rosterQualified": true,
       "archivedDivisionEvidence": {
         "source": "EXACT_CURRENT_SVHL_PLAYER_ID_ARCHIVED_SUNDAY_DIVISION_CONTEXT",
@@ -4740,7 +4748,7 @@
       "rosterPriorRelativeScoring": 0.001,
       "crossNightRosterIDs": 2,
       "qualifiedPlayerGP": 19,
-      "scoringConcentrationTopTwo": 0.271,
+      "scoringConcentrationTopTwo": 0.26,
       "rosterQualified": true,
       "archivedDivisionEvidence": {
         "source": "EXACT_CURRENT_SVHL_PLAYER_ID_ARCHIVED_SUNDAY_DIVISION_CONTEXT",
@@ -4826,7 +4834,7 @@
       "rosterPriorRelativeScoring": 0.02,
       "crossNightRosterIDs": 4,
       "qualifiedPlayerGP": 18,
-      "scoringConcentrationTopTwo": 0.372,
+      "scoringConcentrationTopTwo": 0.396,
       "rosterQualified": true,
       "archivedDivisionEvidence": {
         "source": "EXACT_CURRENT_SVHL_PLAYER_ID_ARCHIVED_SUNDAY_DIVISION_CONTEXT",
@@ -4880,7 +4888,7 @@
       "rosterPriorRelativeScoring": -0.091,
       "crossNightRosterIDs": 5,
       "qualifiedPlayerGP": 16,
-      "scoringConcentrationTopTwo": 0.382,
+      "scoringConcentrationTopTwo": 0.373,
       "rosterQualified": true,
       "archivedDivisionEvidence": {
         "source": "EXACT_CURRENT_SVHL_PLAYER_ID_ARCHIVED_SUNDAY_DIVISION_CONTEXT",
@@ -4950,7 +4958,7 @@
       "rosterPriorRelativeScoring": 0.074,
       "crossNightRosterIDs": 2,
       "qualifiedPlayerGP": 15,
-      "scoringConcentrationTopTwo": 0.306,
+      "scoringConcentrationTopTwo": 0.313,
       "rosterQualified": true,
       "archivedDivisionEvidence": {
         "source": "EXACT_CURRENT_SVHL_PLAYER_ID_ARCHIVED_SUNDAY_DIVISION_CONTEXT",
@@ -5052,7 +5060,7 @@
       "rosterPriorRelativeScoring": 0.045,
       "crossNightRosterIDs": 2,
       "qualifiedPlayerGP": 15,
-      "scoringConcentrationTopTwo": 0.358,
+      "scoringConcentrationTopTwo": 0.342,
       "rosterQualified": true,
       "archivedDivisionEvidence": {
         "source": "EXACT_CURRENT_SVHL_PLAYER_ID_ARCHIVED_SUNDAY_DIVISION_CONTEXT",
@@ -5122,7 +5130,7 @@
       "rosterPriorRelativeScoring": 0.169,
       "crossNightRosterIDs": 2,
       "qualifiedPlayerGP": 15,
-      "scoringConcentrationTopTwo": 0.367,
+      "scoringConcentrationTopTwo": 0.344,
       "rosterQualified": true,
       "archivedDivisionEvidence": {
         "source": "EXACT_CURRENT_SVHL_PLAYER_ID_ARCHIVED_SUNDAY_DIVISION_CONTEXT",
@@ -5192,7 +5200,7 @@
       "rosterPriorRelativeScoring": -0.026,
       "crossNightRosterIDs": 1,
       "qualifiedPlayerGP": 13,
-      "scoringConcentrationTopTwo": 0.403,
+      "scoringConcentrationTopTwo": 0.4,
       "rosterQualified": true,
       "archivedDivisionEvidence": {
         "source": "EXACT_CURRENT_SVHL_PLAYER_ID_ARCHIVED_SUNDAY_DIVISION_CONTEXT",
@@ -5238,7 +5246,7 @@
       "rosterPriorRelativeScoring": 0.033,
       "crossNightRosterIDs": 0,
       "qualifiedPlayerGP": 15,
-      "scoringConcentrationTopTwo": 0.298,
+      "scoringConcentrationTopTwo": 0.28,
       "rosterQualified": true,
       "archivedDivisionEvidence": {
         "source": "EXACT_CURRENT_SVHL_PLAYER_ID_ARCHIVED_SUNDAY_DIVISION_CONTEXT",
@@ -5324,7 +5332,7 @@
       "rosterPriorRelativeScoring": 0.04,
       "crossNightRosterIDs": 0,
       "qualifiedPlayerGP": 17,
-      "scoringConcentrationTopTwo": 0.342,
+      "scoringConcentrationTopTwo": 0.338,
       "rosterQualified": true,
       "archivedDivisionEvidence": {
         "source": "EXACT_CURRENT_SVHL_PLAYER_ID_ARCHIVED_SUNDAY_DIVISION_CONTEXT",
@@ -5418,7 +5426,7 @@
       "rosterPriorRelativeScoring": 0.126,
       "crossNightRosterIDs": 3,
       "qualifiedPlayerGP": 11,
-      "scoringConcentrationTopTwo": 0.4,
+      "scoringConcentrationTopTwo": 0.413,
       "rosterQualified": true,
       "archivedDivisionEvidence": {
         "source": "EXACT_CURRENT_SVHL_PLAYER_ID_ARCHIVED_SUNDAY_DIVISION_CONTEXT",
@@ -5488,7 +5496,7 @@
       "rosterPriorRelativeScoring": -0.018,
       "crossNightRosterIDs": 1,
       "qualifiedPlayerGP": 11,
-      "scoringConcentrationTopTwo": 0.311,
+      "scoringConcentrationTopTwo": 0.313,
       "rosterQualified": true,
       "archivedDivisionEvidence": {
         "source": "EXACT_CURRENT_SVHL_PLAYER_ID_ARCHIVED_SUNDAY_DIVISION_CONTEXT",
@@ -5558,7 +5566,7 @@
       "rosterPriorRelativeScoring": 0.084,
       "crossNightRosterIDs": 1,
       "qualifiedPlayerGP": 18,
-      "scoringConcentrationTopTwo": 0.245,
+      "scoringConcentrationTopTwo": 0.25,
       "rosterQualified": true,
       "archivedDivisionEvidence": {
         "source": "EXACT_CURRENT_SVHL_PLAYER_ID_ARCHIVED_SUNDAY_DIVISION_CONTEXT",
@@ -5596,7 +5604,7 @@
       "rosterPriorRelativeScoring": -0.153,
       "crossNightRosterIDs": 2,
       "qualifiedPlayerGP": 14,
-      "scoringConcentrationTopTwo": 0.329,
+      "scoringConcentrationTopTwo": 0.318,
       "rosterQualified": true,
       "archivedDivisionEvidence": {
         "source": "EXACT_CURRENT_SVHL_PLAYER_ID_ARCHIVED_SUNDAY_DIVISION_CONTEXT",
