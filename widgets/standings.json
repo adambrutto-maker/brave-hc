@@ -3,7 +3,7 @@
   "season": "W2026/27",
   "division": "Cristillo",
   "source": "https://leagues.sportsvillage.ca/Leagues.aspx?leagueid=570&page_type=Adult&sc=HOCKEY",
-  "capturedAt": "2026-12-20T14:31:16.777947+00:00",
+  "capturedAt": "2026-12-21T03:31:15.520701+00:00",
   "team": "Braves HC",
   "teams": [
     {
@@ -51,6 +51,17 @@
       "winPct": 0.583
     },
     {
+      "name": "Sugo Sundays",
+      "gp": 13,
+      "w": 5,
+      "l": 6,
+      "t": 2,
+      "pts": 12,
+      "gf": 48,
+      "ga": 55,
+      "winPct": 0.462
+    },
+    {
       "name": "Big Bastones",
       "gp": 12,
       "w": 5,
@@ -60,17 +71,6 @@
       "gf": 28,
       "ga": 36,
       "winPct": 0.458
-    },
-    {
-      "name": "Sugo Sundays",
-      "gp": 12,
-      "w": 4,
-      "l": 6,
-      "t": 2,
-      "pts": 10,
-      "gf": 42,
-      "ga": 55,
-      "winPct": 0.417
     },
     {
       "name": "Young Guns",
@@ -96,14 +96,14 @@
     },
     {
       "name": "Dateline Predators",
-      "gp": 12,
+      "gp": 13,
       "w": 1,
-      "l": 8,
+      "l": 9,
       "t": 3,
       "pts": 5,
       "gf": 21,
-      "ga": 37,
-      "winPct": 0.208
+      "ga": 43,
+      "winPct": 0.192
     },
     {
       "name": "Braves HC",
