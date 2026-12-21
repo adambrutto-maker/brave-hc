@@ -264,6 +264,12 @@ function feature(section,a,includePreview){
   if(a.sectionHeadings?.includes(paragraph)){
    body.append($("h3","section-header",paragraph));continue;
   }
+  if(a.gameId===3384271 && paragraph==="[Watch the game highlights](https://www.youtube.com/watch?v=QPlVHW_z94o)"){
+   const highlights=$("a",null,"Watch the game highlights");
+   highlights.href="https://www.youtube.com/watch?v=QPlVHW_z94o";
+   highlights.target="_blank";highlights.rel="noopener noreferrer";
+   const row=$("p");row.append(highlights);body.append(row);continue;
+  }
   const line=$("p",null,paragraph);
   // A scorer and listed assists in the verified game event link to that game's
   // boxscore; absence and scouting references remain season-scoped.

@@ -2,114 +2,109 @@
   "schema": "brave-hc-hot-stove-editorial-preview/v1",
   "team": "Brave H.C.",
   "season": {
-    "gp": 12,
+    "gp": 13,
     "wins": 1,
-    "losses": 10,
+    "losses": 11,
     "ties": 1,
-    "goalsFor": 27,
-    "goalsAgainst": 56
+    "goalsFor": 29,
+    "goalsAgainst": 60
   },
   "sourceAuthority": "Finalized HTO box scores and verified game-level player statistics; dated official SVHL results and founder-approved editorial reports. Earlier archive qualifications preserved.",
-  "sourceVerifiedAt": "2026-12-14T07:02:54.162840+00:00",
-  "generatedAt": "2026-12-14T07:02:54.162840+00:00",
+  "sourceVerifiedAt": "2026-12-21T13:25:50.451Z",
+  "generatedAt": "2026-12-21T13:25:50.451Z",
   "editorialState": "FOUNDER_APPROVED",
-  "publicationPolicy": "Founder-approved current-season articles; December 13 Zamboner recap approved for public Hot Stove widget. Native HTO recap, video, awards and historical record changes excluded.",
+  "publicationPolicy": "Founder-approved current-season articles including the December 20 Young Guns recap. Prior archive qualifications preserved.",
   "latestArticle": {
-    "id": "recap-3384269",
+    "id": "recap-3384271",
     "articleType": "FOUNDER_APPROVED_GAME_REPORT_HTO_SOURCE_VERIFIED",
-    "gameId": 3384269,
-    "headline": "Braves Hold Firm Early Before Zamboner's Transition Game Takes Over",
-    "date": "2026-12-13",
-    "displayDate": "Sunday, December 13, 2026 | Vaughan Sports Village | Game 12",
-    "publicationDate": "2026-12-14",
-    "dek": "Carosi moves into a share of the team scoring lead, while Saindon and Greenberg impress against the division leaders.",
+    "gameId": 3384271,
+    "headline": "Braves Rally Twice Before Shorthanded Breakaway Seals It for Young Guns",
+    "date": "2026-12-20",
+    "displayDate": "Sunday, December 20, 2026 | Vaughan Sports Village | Game 13",
+    "publicationDate": "2026-12-21",
+    "dek": "Stephane Saindon scores in his 100th game and Michael Provenzano plays his 50th as the Young Guns beat Brave H.C. 4–2.",
     "paragraphs": [
-      "Brave H.C. frustrated the division-leading Zamboner Crew throughout the opening period and remained within a goal entering the third, but the Crew's superior transition game ultimately proved decisive in a 5–1 victory Sunday night at Vaughan Sports Village.",
-      "Zamboner entered the contest at 7–2–1, having outscored its opponents 13–5 during a three-game winning streak. The Crew had previously defeated the Braves 7–1 on October 18.",
-      "The Braves dressed 12 full-time skaters, with Marco Congiusti and Anthony Paolucci absent. Call-ups Adam Kober and Krishnan Rajasooriar made their ninth and sixth appearances of the season, respectively, while call-up goaltender Matthew Greenberg made his second consecutive start.",
-      "Braves Strike First",
-      "A disciplined opening period paid dividends in its closing seconds. Following sustained pressure deep in the Zamboner zone, Keith Pearsoll tossed the puck across the crease, where Justin Carosi batted it in with just 35.2 seconds remaining to give Brave H.C. a 1–0 lead.",
-      "It was Carosi's fifth goal of the season and 167th of his career, while Pearsoll recorded his 148th career assist, moving within two of the 150-assist milestone.",
-      "Zamboner responded at 8:54 of the second period, working the puck from the perimeter toward a crowded crease before finding the equalizer. Continued offensive-zone pressure produced the go-ahead goal at 5:55.",
-      "The second goal shifted the momentum, while strong opposition goaltending prevented the Braves from drawing level before the intermission.",
-      "Zamboner's Speed Proves Decisive",
-      "Trailing 2–1 entering the third, the Braves conceded again at 8:57 when a rush down the wing developed into a scramble around Greenberg's net.",
-      "The Crew extended its advantage to 4–1 at 4:50, moving quickly through centre ice before spreading the attack across the offensive zone. Another swift transition along the boards produced the final goal at 1:47.",
-      "Despite conceding five goals, Greenberg turned in a strong performance under considerable pressure. Neither club was assessed a penalty.",
-      "Stephane Saindon earned first-star honours with an impressive two-way performance, skating hard at both ends of the ice. It was his team-leading sixth Player of the Game selection this season and 38th of his career. Carosi and Pearsoll rounded out the three stars.",
+      "It took Stephane Saindon 19 seconds to erase the Young Guns’ first lead Sunday night. In the third period, it took the Young Guns just 14 seconds to turn a Braves power play into a two-goal lead.",
+      "Saindon and Justin Carosi each scored a tying goal for Brave H.C. before a shorthanded breakaway sealed a 4–2 win for the Young Guns on Rink D at Vaughan Sports Village.",
+      "The Young Guns came in at 4–6–2 and winless in three, including a 4–3 loss to Other Way a week earlier. The Braves had scored just once in their first two games of December.",
+      "Marco Congiusti returned to the blue line. Full-time forwards Henry Kong, Anthony Paolucci and Jamie Rosenberg were out of the lineup. David Cigana wore No. 23 in his Braves debut alongside fellow call-ups Lorcan Duffy and Krishnan Rajasooriar. With Stephen Logue back in net, Dev Leong rounded out the 15-skater lineup, skating out for the first time after 19 games in goal.",
+      "Two Leads, Two Answers",
+      "The Young Guns opened the scoring at 7:54 of the first period. By 7:35, Saindon had taken the puck up the wing, cut inside a defender and beaten the goaltender in close. Adam Brutto drew the assist on Saindon’s fifth of the season and the 67th goal of his Braves career.",
+      "A Young Guns goal with 1:04 left in the period sent the Braves into the intermission down 2–1.",
+      "At 8:11 of the second, Adam Povegliano sent Carosi in alone through the middle. With two defenders chasing him, Carosi drew the goaltender across the crease and tucked the puck home to make it 2–2.",
+      "The tie lasted 3:29. The Young Guns worked the puck out from down low to the right wing, where a shot beat Logue at 4:42 for what proved to be the winning goal.",
+      "Fourteen Seconds Into the Power Play",
+      "A tripping minor to the Young Guns at 9:35 of the third gave the Braves their first power play. A Young Guns forward broke free through centre and beat Logue at 9:21. For the first time all night, the Braves trailed by two.",
+      "Rajasooriar went off for high-sticking at 4:24. The Braves killed the penalty and got one last power play when the Young Guns were called for tripping with 44 seconds left. Brave H.C. finished 0-for-2 with the man advantage.",
+      "Carosi, Michael Provenzano and Saindon earned Player of the Game honours. Provenzano played his 50th game for the club, while Saindon took home the trophy in his 100th. It was Saindon’s team-leading seventh selection of the season.",
       "The Bigger Picture",
-      "The defeat leaves Brave H.C. at 1–10–1, with 27 goals scored and 56 conceded through 12 games.",
-      "Despite a seven-game winless streak, the Braves have taken first-period leads in two of their last three outings. Sunday's structured performance offered encouragement, although offensive production remains a concern, with just four goals across the last four games.",
-      "Carosi now shares the team scoring lead with Michael Provenzano at 11 points apiece, one ahead of Saindon.",
-      "Next Up — Young Guns",
-      "The Braves face a Young Guns team whose recent performances are more impressive than its 4–5–2 record suggests.",
-      "Through December 6, the Young Guns had earned five of a possible eight points over their previous four games, defeating Big Bastones 6–3 and Sugo Sundays 3–2 before falling 3–1 to Zamboner and drawing 4–4 with the Mohawks.",
-      "Particularly noteworthy is their victory over Big Bastones, the only opponent Brave H.C. has defeated this season. The Young Guns have outscored their opponents 14–12 during that stretch, with Luca Bova and Nicholas Rose sharing the team lead with five goals apiece.",
-      "While the matchup presents a more attainable challenge than Zamboner, the Young Guns' recent form suggests the Braves will need to complement their defensive organization with greater offensive production.",
-      "The evening could also mark two career milestones, with Saindon one appearance away from his 100th game and Provenzano approaching his 50th.",
-      "Puck drop is Sunday, December 20, at 9:15 p.m. at Vaughan Sports Village, Rink D."
+      "The Braves have entered the third period down one goal in each of their three December games. Mid Ice Crisis, Zamboner and the Young Guns have outscored them 6–0 in those final periods.",
+      "The loss leaves Brave H.C. at 1–11–1, with 29 goals for and 60 against. Carosi has scored in consecutive games to move into the team scoring lead with 12 points, one ahead of Provenzano and Saindon. Logue’s next appearance will be his 300th for the club.",
+      "Next Up — Big Bastones",
+      "The Braves scored three times in the third period alone the last time they faced Big Bastones. That matches their entire December output so far. Provenzano struck twice and Rosenberg sealed a 6–4 win with 10 seconds left on October 25. The Braves are 0–7–1 since that night.",
+      "Big Bastones allowed just three goals across their first two December games, a 2–1 win over the Dateline Predators and a 2–2 draw with the Mohawks. That left them at 5–6–1 through December 13.",
+      "The rematch is Sunday, December 27, at 6 p.m. on Rink B at Vaughan Sports Village.",
+      "[Watch the game highlights](https://www.youtube.com/watch?v=QPlVHW_z94o)"
     ],
     "sectionHeadings": [
-      "Braves Strike First",
-      "Zamboner's Speed Proves Decisive",
+      "Two Leads, Two Answers",
+      "Fourteen Seconds Into the Power Play",
       "The Bigger Picture",
-      "Next Up — Young Guns"
+      "Next Up — Big Bastones"
     ],
     "boxScore": {
-      "opponent": "Zamboner Crew",
-      "ourGoals": 1,
-      "theirGoals": 5,
+      "opponent": "Young Guns",
+      "ourGoals": 2,
+      "theirGoals": 4,
       "ourPeriods": [
         1,
-        0,
+        1,
         0
       ],
       "theirPeriods": [
-        0,
         2,
-        3
+        1,
+        1
       ]
     },
     "sourceUrls": [
-      "https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&sportsHQ=BRAVESHOCKEY&gameID=3384269&p=boxscore",
-      "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=570&teamid=13716&page_type=Adult",
+      "https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&sportsHQ=BRAVESHOCKEY&gameID=3384271&p=boxscore",
+      "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=570&teamid=13649&page_type=Adult",
       "https://leagues.sportsvillage.ca/Leagues.aspx?leagueid=570&page_type=Adult&sc=HOCKEY"
     ],
     "goalEvents": [
       {
+        "player": "Saindon, Stephane",
+        "no": "20",
+        "period": 1,
+        "clock": "7:35",
+        "strength": "ES",
+        "officialText": "20 Stephane Saindon (28 Adam Brutto)",
+        "gameId": 3384271
+      },
+      {
         "player": "Carosi, Justin",
         "no": "89",
-        "period": 1,
-        "clock": "0:35",
+        "period": 2,
+        "clock": "8:11",
         "strength": "ES",
-        "officialText": "89 Justin Carosi (39 Keith Pearsoll)",
-        "gameId": 3384269
+        "officialText": "89 Justin Carosi (22 Adam Povegliano)",
+        "gameId": 3384271
       }
     ],
-    "opponentHistory": {
-      "sourceScope": "Current-season verified meeting through October 18, 2026",
-      "beforeGame": {
-        "gp": 1,
-        "w": 0,
-        "l": 1,
-        "t": 0,
-        "gf": 1,
-        "ga": 7
-      }
-    },
     "verification": {
       "status": "SOURCE_VERIFIED",
       "gameBoxscoreMatched": true,
-      "officialGoalChronologyPending": false,
+      "officialGoalChronologyPending": true,
       "clockConvention": "TIME_REMAINING_DESCENDING_WITHIN_PERIOD",
-      "sourceScope": "Official HTO game and current verified twelve-game feed; owner-confirmed lineup and exact goal time; recorded career totals and dated league form. No new award crossing claimed."
+      "sourceScope": "HTO period scores, player credits and penalties. Times from the team game sheet and video review. SVHL results through December 13."
     },
     "publicationApproval": {
       "decision": "APPROVED_FOR_HOT_STOVE_PUBLICATION",
-      "date": "2026-12-14",
+      "date": "2026-12-21",
       "role": "Founder",
-      "articleId": "recap-3384269",
-      "scope": "Owner explicitly requested release of the approved Game 370 article on the Hot Stove widget; widget only, no native HTO recap, video or award changes."
+      "articleId": "recap-3384271",
+      "scope": "Approved December 20 game report for the HTO Hot Stove, including the link to the published game highlights."
     },
     "editorialState": "FOUNDER_APPROVED"
   },
@@ -152,23 +147,133 @@
     "recordBreakingClaimsVerified": false
   },
   "gamePreview": {
-    "headline": "Next Up: Brave H.C. vs Young Guns",
-    "gameId": 3384271,
-    "opponent": "Young Guns",
-    "gameDate": "2026-12-20",
-    "gameDateLine": "Sunday, December 20, 2026 | 9:15 p.m. | Vaughan Sports Village, Rink D",
+    "headline": "Next Up: Big Bastones vs Brave H.C.",
+    "gameId": 3384270,
+    "opponent": "Big Bastones",
+    "gameDate": "2026-12-27",
+    "gameDateLine": "Sunday, December 27, 2026 | 6 p.m. | Vaughan Sports Village, Rink B",
     "paragraphs": [
-      "The Braves face a Young Guns team whose recent performances are more impressive than its 4–5–2 record suggests.",
-      "Through December 6, the Young Guns had earned five of a possible eight points over their previous four games, defeating Big Bastones 6–3 and Sugo Sundays 3–2 before falling 3–1 to Zamboner and drawing 4–4 with the Mohawks.",
-      "Particularly noteworthy is their victory over Big Bastones, the only opponent Brave H.C. has defeated this season. The Young Guns have outscored their opponents 14–12 during that stretch, with Luca Bova and Nicholas Rose sharing the team lead with five goals apiece.",
-      "While the matchup presents a more attainable challenge than Zamboner, the Young Guns' recent form suggests the Braves will need to complement their defensive organization with greater offensive production.",
-      "The evening could also mark two career milestones, with Saindon one appearance away from his 100th game and Provenzano approaching his 50th.",
-      "Puck drop is Sunday, December 20, at 9:15 p.m. at Vaughan Sports Village, Rink D."
+      "The Braves scored three times in the third period alone the last time they faced Big Bastones. That matches their entire December output so far. Provenzano struck twice and Rosenberg sealed a 6–4 win with 10 seconds left on October 25. The Braves are 0–7–1 since that night.",
+      "Big Bastones allowed just three goals across their first two December games, a 2–1 win over the Dateline Predators and a 2–2 draw with the Mohawks. That left them at 5–6–1 through December 13.",
+      "The rematch is Sunday, December 27, at 6 p.m. on Rink B at Vaughan Sports Village."
     ],
-    "sourceUrl": "https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=preview&sportsHQ=BRAVESHOCKEY&gameID=3384271",
-    "sourceAuthority": "Official HTO/SVHL fixture and completed SVHL results through December 6. December 13 result not finalized; no unrelated historical team included."
+    "sourceUrl": "https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=preview&sportsHQ=BRAVESHOCKEY&gameID=3384270",
+    "sourceAuthority": "HTO and SVHL fixture, Big Bastones results through December 13."
   },
   "archive": [
+    {
+      "id": "recap-3384269",
+      "headline": "Braves Hold Firm Early Before Zamboner's Transition Game Takes Over",
+      "date": "2026-12-13",
+      "gameId": 3384269,
+      "originalPublicationAuthorization": {
+        "decision": "APPROVED_FOR_HOT_STOVE_PUBLICATION",
+        "date": "2026-12-14",
+        "role": "Founder",
+        "articleId": "recap-3384269",
+        "scope": "Owner explicitly requested release of the approved Game 370 article on the Hot Stove widget; widget only, no native HTO recap, video or award changes."
+      },
+      "editorialReview": "Previous approved edition preserved unchanged on publication of December 20 report.",
+      "article": {
+        "id": "recap-3384269",
+        "articleType": "FOUNDER_APPROVED_GAME_REPORT_HTO_SOURCE_VERIFIED",
+        "gameId": 3384269,
+        "headline": "Braves Hold Firm Early Before Zamboner's Transition Game Takes Over",
+        "date": "2026-12-13",
+        "displayDate": "Sunday, December 13, 2026 | Vaughan Sports Village | Game 12",
+        "publicationDate": "2026-12-14",
+        "dek": "Carosi moves into a share of the team scoring lead, while Saindon and Greenberg impress against the division leaders.",
+        "paragraphs": [
+          "Brave H.C. frustrated the division-leading Zamboner Crew throughout the opening period and remained within a goal entering the third, but the Crew's superior transition game ultimately proved decisive in a 5–1 victory Sunday night at Vaughan Sports Village.",
+          "Zamboner entered the contest at 7–2–1, having outscored its opponents 13–5 during a three-game winning streak. The Crew had previously defeated the Braves 7–1 on October 18.",
+          "The Braves dressed 12 full-time skaters, with Marco Congiusti and Anthony Paolucci absent. Call-ups Adam Kober and Krishnan Rajasooriar made their ninth and sixth appearances of the season, respectively, while call-up goaltender Matthew Greenberg made his second consecutive start.",
+          "Braves Strike First",
+          "A disciplined opening period paid dividends in its closing seconds. Following sustained pressure deep in the Zamboner zone, Keith Pearsoll tossed the puck across the crease, where Justin Carosi batted it in with just 35.2 seconds remaining to give Brave H.C. a 1–0 lead.",
+          "It was Carosi's fifth goal of the season and 167th of his career, while Pearsoll recorded his 148th career assist, moving within two of the 150-assist milestone.",
+          "Zamboner responded at 8:54 of the second period, working the puck from the perimeter toward a crowded crease before finding the equalizer. Continued offensive-zone pressure produced the go-ahead goal at 5:55.",
+          "The second goal shifted the momentum, while strong opposition goaltending prevented the Braves from drawing level before the intermission.",
+          "Zamboner's Speed Proves Decisive",
+          "Trailing 2–1 entering the third, the Braves conceded again at 8:57 when a rush down the wing developed into a scramble around Greenberg's net.",
+          "The Crew extended its advantage to 4–1 at 4:50, moving quickly through centre ice before spreading the attack across the offensive zone. Another swift transition along the boards produced the final goal at 1:47.",
+          "Despite conceding five goals, Greenberg turned in a strong performance under considerable pressure. Neither club was assessed a penalty.",
+          "Stephane Saindon earned first-star honours with an impressive two-way performance, skating hard at both ends of the ice. It was his team-leading sixth Player of the Game selection this season and 38th of his career. Carosi and Pearsoll rounded out the three stars.",
+          "The Bigger Picture",
+          "The defeat leaves Brave H.C. at 1–10–1, with 27 goals scored and 56 conceded through 12 games.",
+          "Despite a seven-game winless streak, the Braves have taken first-period leads in two of their last three outings. Sunday's structured performance offered encouragement, although offensive production remains a concern, with just four goals across the last four games.",
+          "Carosi now shares the team scoring lead with Michael Provenzano at 11 points apiece, one ahead of Saindon.",
+          "Next Up — Young Guns",
+          "The Braves face a Young Guns team whose recent performances are more impressive than its 4–5–2 record suggests.",
+          "Through December 6, the Young Guns had earned five of a possible eight points over their previous four games, defeating Big Bastones 6–3 and Sugo Sundays 3–2 before falling 3–1 to Zamboner and drawing 4–4 with the Mohawks.",
+          "Particularly noteworthy is their victory over Big Bastones, the only opponent Brave H.C. has defeated this season. The Young Guns have outscored their opponents 14–12 during that stretch, with Luca Bova and Nicholas Rose sharing the team lead with five goals apiece.",
+          "While the matchup presents a more attainable challenge than Zamboner, the Young Guns' recent form suggests the Braves will need to complement their defensive organization with greater offensive production.",
+          "The evening could also mark two career milestones, with Saindon one appearance away from his 100th game and Provenzano approaching his 50th.",
+          "Puck drop is Sunday, December 20, at 9:15 p.m. at Vaughan Sports Village, Rink D."
+        ],
+        "sectionHeadings": [
+          "Braves Strike First",
+          "Zamboner's Speed Proves Decisive",
+          "The Bigger Picture",
+          "Next Up — Young Guns"
+        ],
+        "boxScore": {
+          "opponent": "Zamboner Crew",
+          "ourGoals": 1,
+          "theirGoals": 5,
+          "ourPeriods": [
+            1,
+            0,
+            0
+          ],
+          "theirPeriods": [
+            0,
+            2,
+            3
+          ]
+        },
+        "sourceUrls": [
+          "https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&sportsHQ=BRAVESHOCKEY&gameID=3384269&p=boxscore",
+          "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=570&teamid=13716&page_type=Adult",
+          "https://leagues.sportsvillage.ca/Leagues.aspx?leagueid=570&page_type=Adult&sc=HOCKEY"
+        ],
+        "goalEvents": [
+          {
+            "player": "Carosi, Justin",
+            "no": "89",
+            "period": 1,
+            "clock": "0:35",
+            "strength": "ES",
+            "officialText": "89 Justin Carosi (39 Keith Pearsoll)",
+            "gameId": 3384269
+          }
+        ],
+        "opponentHistory": {
+          "sourceScope": "Current-season verified meeting through October 18, 2026",
+          "beforeGame": {
+            "gp": 1,
+            "w": 0,
+            "l": 1,
+            "t": 0,
+            "gf": 1,
+            "ga": 7
+          }
+        },
+        "verification": {
+          "status": "SOURCE_VERIFIED",
+          "gameBoxscoreMatched": true,
+          "officialGoalChronologyPending": false,
+          "clockConvention": "TIME_REMAINING_DESCENDING_WITHIN_PERIOD",
+          "sourceScope": "Official HTO game and current verified twelve-game feed; owner-confirmed lineup and exact goal time; recorded career totals and dated league form. No new award crossing claimed."
+        },
+        "publicationApproval": {
+          "decision": "APPROVED_FOR_HOT_STOVE_PUBLICATION",
+          "date": "2026-12-14",
+          "role": "Founder",
+          "articleId": "recap-3384269",
+          "scope": "Owner explicitly requested release of the approved Game 370 article on the Hot Stove widget; widget only, no native HTO recap, video or award changes."
+        },
+        "editorialState": "FOUNDER_APPROVED"
+      }
+    },
     {
       "id": "recap-3384268",
       "headline": "Greenberg Keeps Braves Close, but Mid Ice Crisis Prevails 3–0",
@@ -2715,10 +2820,10 @@
   },
   "publicationAuthorization": {
     "decision": "APPROVED_FOR_HOT_STOVE_PUBLICATION",
-    "date": "2026-12-14",
+    "date": "2026-12-21",
     "role": "Founder",
-    "articleId": "recap-3384269",
-    "scope": "Owner explicitly requested release of the approved Game 370 article on the Hot Stove widget; widget only, no native HTO recap, video or award changes."
+    "articleId": "recap-3384271",
+    "scope": "Approved December 20 game report for the HTO Hot Stove, including the link to the published game highlights."
   },
   "previousPublicationApproval": {
     "date": "2026-10-19",
