@@ -2,7 +2,7 @@
   "schema": "brave-hc-individual-verified-appearances/v1",
   "status": "VERIFIED_COMPLETE_PLAYER_APPEARANCES",
   "season": "W2026/27",
-  "asOf": "2026-12-21T05:51:37.744Z",
+  "asOf": "2026-12-21T09:03:33.913Z",
   "players": {
     "354041": {
       "playerId": "354041",
@@ -2028,8 +2028,8 @@
     },
     "zeroGoalGamesWithoutScoringColumns": 2,
     "sourceReadback": {
-      "boxscores": "2026-12-21T05:51:25.250206+00:00",
-      "seasonTotals": "2026-12-21T05:51:37.744Z"
+      "boxscores": "2026-12-21T09:03:26.431145+00:00",
+      "seasonTotals": "2026-12-21T09:03:33.913Z"
     },
     "gameChecks": [
       {
