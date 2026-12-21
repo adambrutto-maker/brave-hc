@@ -2,11 +2,11 @@
   "schema": "brave-hc-hto-cross-season-player-appearances/v1",
   "status": "VERIFIED_SEASON_SCOPED_CROSS_SEASON_APPEARANCES",
   "version": "3.6.7",
-  "asOf": "2026-12-20T05:14:58.691Z",
+  "asOf": "2026-12-21T05:51:37.744Z",
   "season": "W2026/27",
   "currentSource": {
     "status": "VERIFIED_COMPLETE_PLAYER_APPEARANCES",
-    "asOf": "2026-12-20T05:14:58.691Z",
+    "asOf": "2026-12-21T05:51:37.744Z",
     "gameIds": [
       3356177,
       3356178,
@@ -19,10 +19,11 @@
       3375686,
       3384272,
       3384268,
-      3384269
+      3384269,
+      3384271
     ],
-    "players": 23,
-    "verifiedGP": 159
+    "players": 25,
+    "verifiedGP": 174
   },
   "sourceHashSHA256": {
     "docs/hto-highlights-rollout/261020_Game_Level_Readbacks.json": "63adce68b14b1cb38c79b654ffd57a3aeb85e63b79d586af243eec3fb3ed3f86",
@@ -50,7 +51,7 @@
     "docs/hto-highlights-rollout/game-audit-evidence/261020_Continued_Boxscores_21.json": "386ae945e7687c780d3f3a48de6cace1db12379bbd54d32d5295ead61a04b096",
     "docs/hto-highlights-rollout/game-audit-evidence/261020_Continued_Boxscores_22.json": "b735667c3a599e606861243d89bf194985ccecbf30788e6529e40b6ae08721f0",
     "docs/hto-highlights-rollout/game-audit-evidence/261020_Continued_Boxscores_23.json": "99d16ff0f1a4758868bb1d6a336919d1d364b0bbff6c5b5ebd5918467f954075",
-    "docs/hto-highlights-rollout/game-audit-evidence/live_boxscores.json": "a67eb0aafe7139c2d95a8298f43e8413dc8f5380a4ac2e2380331a02410e2055"
+    "docs/hto-highlights-rollout/game-audit-evidence/live_boxscores.json": "01cbd671459cc1f31d63a9154068fdc0e49257740323263a980db675b994441f"
   },
   "scoringBasis": {
     "rawRate": "Raw sum of points divided by actual player appearances.",
@@ -1586,6 +1587,20 @@
       "name": "Marco Congiusti",
       "games": [
         {
+          "gameId": 3384271,
+          "date": "2026-12-20",
+          "time": "21:15",
+          "season": "W2026/27",
+          "phase": "Regular Season",
+          "minutes": 32,
+          "appeared": true,
+          "verification": "OFFICIAL_APPEARANCE_AND_BOX_SCORE_VERIFIED",
+          "sourceUrl": "https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=boxscore&sportsHQ=BRAVESHOCKEY&gameID=3384271",
+          "g": 0,
+          "a": 0,
+          "pts": 0
+        },
+        {
           "gameId": 3384268,
           "date": "2026-12-06",
           "time": "19:15",
@@ -1710,23 +1725,9 @@
           "g": 0,
           "a": 0,
           "pts": 0
-        },
-        {
-          "gameId": 2214999,
-          "date": "2025-11-30",
-          "time": "20:00",
-          "season": "W2025/26",
-          "phase": "Regular Season",
-          "minutes": 32,
-          "appeared": true,
-          "verification": "OFFICIAL_HISTORICAL_BOX_SCORE_ROW_AND_SEASON_GP_PARITY_VERIFIED",
-          "sourceUrl": "https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=boxscore&sportsHQ=BRAVESHOCKEY&gameID=2214999&archTog=1",
-          "g": 0,
-          "a": 0,
-          "pts": 0
         }
       ],
-      "currentVerifiedGP": 4,
+      "currentVerifiedGP": 5,
       "verifiedPriorSeasons": [
         "W2025/26",
         "W2024/25",
@@ -1908,6 +1909,20 @@
       "name": "Mario Provenzano",
       "games": [
         {
+          "gameId": 3384271,
+          "date": "2026-12-20",
+          "time": "21:15",
+          "season": "W2026/27",
+          "phase": "Regular Season",
+          "minutes": 32,
+          "appeared": true,
+          "verification": "OFFICIAL_APPEARANCE_AND_BOX_SCORE_VERIFIED",
+          "sourceUrl": "https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=boxscore&sportsHQ=BRAVESHOCKEY&gameID=3384271",
+          "g": 0,
+          "a": 0,
+          "pts": 0
+        },
+        {
           "gameId": 3384269,
           "date": "2026-12-13",
           "time": "21:15",
@@ -2032,23 +2047,9 @@
           "g": 0,
           "a": 0,
           "pts": 0
-        },
-        {
-          "gameId": 3356178,
-          "date": "2026-09-27",
-          "time": "18:15",
-          "season": "W2026/27",
-          "phase": "Regular Season",
-          "minutes": 32,
-          "appeared": true,
-          "verification": "OFFICIAL_APPEARANCE_AND_BOX_SCORE_VERIFIED",
-          "sourceUrl": "https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=boxscore&sportsHQ=BRAVESHOCKEY&gameID=3356178",
-          "g": 0,
-          "a": 0,
-          "pts": 0
         }
       ],
-      "currentVerifiedGP": 11,
+      "currentVerifiedGP": 12,
       "verifiedPriorSeasons": [
         "W2025/26",
         "W2024/25",
@@ -2473,6 +2474,20 @@
       "name": "Adam Brutto",
       "games": [
         {
+          "gameId": 3384271,
+          "date": "2026-12-20",
+          "time": "21:15",
+          "season": "W2026/27",
+          "phase": "Regular Season",
+          "minutes": 32,
+          "appeared": true,
+          "verification": "OFFICIAL_APPEARANCE_AND_BOX_SCORE_VERIFIED",
+          "sourceUrl": "https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=boxscore&sportsHQ=BRAVESHOCKEY&gameID=3384271",
+          "g": 0,
+          "a": 1,
+          "pts": 1
+        },
+        {
           "gameId": 3384269,
           "date": "2026-12-13",
           "time": "21:15",
@@ -2597,23 +2612,9 @@
           "g": 0,
           "a": 0,
           "pts": 0
-        },
-        {
-          "gameId": 3356178,
-          "date": "2026-09-27",
-          "time": "18:15",
-          "season": "W2026/27",
-          "phase": "Regular Season",
-          "minutes": 32,
-          "appeared": true,
-          "verification": "OFFICIAL_APPEARANCE_AND_BOX_SCORE_VERIFIED",
-          "sourceUrl": "https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=boxscore&sportsHQ=BRAVESHOCKEY&gameID=3356178",
-          "g": 0,
-          "a": 0,
-          "pts": 0
         }
       ],
-      "currentVerifiedGP": 11,
+      "currentVerifiedGP": 12,
       "verifiedPriorSeasons": [
         "W2025/26",
         "W2024/25",
@@ -2630,6 +2631,20 @@
       "playerId": "354056",
       "name": "Keith Pearsoll",
       "games": [
+        {
+          "gameId": 3384271,
+          "date": "2026-12-20",
+          "time": "21:15",
+          "season": "W2026/27",
+          "phase": "Regular Season",
+          "minutes": 32,
+          "appeared": true,
+          "verification": "OFFICIAL_APPEARANCE_AND_BOX_SCORE_VERIFIED",
+          "sourceUrl": "https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=boxscore&sportsHQ=BRAVESHOCKEY&gameID=3384271",
+          "g": 0,
+          "a": 0,
+          "pts": 0
+        },
         {
           "gameId": 3384269,
           "date": "2026-12-13",
@@ -2755,23 +2770,9 @@
           "g": 0,
           "a": 1,
           "pts": 1
-        },
-        {
-          "gameId": 2215010,
-          "date": "2026-02-22",
-          "time": "21:00",
-          "season": "W2025/26",
-          "phase": "Regular Season",
-          "minutes": 32,
-          "appeared": true,
-          "verification": "OFFICIAL_HISTORICAL_BOX_SCORE_ROW_AND_SEASON_GP_PARITY_VERIFIED",
-          "sourceUrl": "https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=boxscore&sportsHQ=BRAVESHOCKEY&gameID=2215010&archTog=1",
-          "g": 0,
-          "a": 1,
-          "pts": 1
         }
       ],
-      "currentVerifiedGP": 7,
+      "currentVerifiedGP": 8,
       "verifiedPriorSeasons": [
         "W2025/26",
         "W2024/25",
@@ -2942,6 +2943,20 @@
       "name": "Alex Pagnotta",
       "games": [
         {
+          "gameId": 3384271,
+          "date": "2026-12-20",
+          "time": "21:15",
+          "season": "W2026/27",
+          "phase": "Regular Season",
+          "minutes": 32,
+          "appeared": true,
+          "verification": "OFFICIAL_APPEARANCE_AND_BOX_SCORE_VERIFIED",
+          "sourceUrl": "https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=boxscore&sportsHQ=BRAVESHOCKEY&gameID=3384271",
+          "g": 0,
+          "a": 0,
+          "pts": 0
+        },
+        {
           "gameId": 3384269,
           "date": "2026-12-13",
           "time": "21:15",
@@ -3066,23 +3081,9 @@
           "g": 0,
           "a": 2,
           "pts": 2
-        },
-        {
-          "gameId": 3356177,
-          "date": "2026-09-20",
-          "time": "20:15",
-          "season": "W2026/27",
-          "phase": "Regular Season",
-          "minutes": 32,
-          "appeared": true,
-          "verification": "OFFICIAL_APPEARANCE_AND_BOX_SCORE_VERIFIED",
-          "sourceUrl": "https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=boxscore&sportsHQ=BRAVESHOCKEY&gameID=3356177",
-          "g": 0,
-          "a": 0,
-          "pts": 0
         }
       ],
-      "currentVerifiedGP": 10,
+      "currentVerifiedGP": 11,
       "verifiedPriorSeasons": [
         "W2025/26",
         "W2024/25",
@@ -3253,6 +3254,20 @@
       "name": "Justin Carosi",
       "games": [
         {
+          "gameId": 3384271,
+          "date": "2026-12-20",
+          "time": "21:15",
+          "season": "W2026/27",
+          "phase": "Regular Season",
+          "minutes": 32,
+          "appeared": true,
+          "verification": "OFFICIAL_APPEARANCE_AND_BOX_SCORE_VERIFIED",
+          "sourceUrl": "https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=boxscore&sportsHQ=BRAVESHOCKEY&gameID=3384271",
+          "g": 1,
+          "a": 0,
+          "pts": 1
+        },
+        {
           "gameId": 3384269,
           "date": "2026-12-13",
           "time": "21:15",
@@ -3377,23 +3392,9 @@
           "g": 0,
           "a": 0,
           "pts": 0
-        },
-        {
-          "gameId": 3369564,
-          "date": "2026-10-04",
-          "time": "20:15",
-          "season": "W2026/27",
-          "phase": "Regular Season",
-          "minutes": 32,
-          "appeared": true,
-          "verification": "OFFICIAL_APPEARANCE_AND_BOX_SCORE_VERIFIED",
-          "sourceUrl": "https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=boxscore&sportsHQ=BRAVESHOCKEY&gameID=3369564",
-          "g": 1,
-          "a": 0,
-          "pts": 1
         }
       ],
-      "currentVerifiedGP": 12,
+      "currentVerifiedGP": 13,
       "verifiedPriorSeasons": [
         "W2025/26",
         "W2024/25",
@@ -5341,6 +5342,20 @@
       "name": "Lorcan Duffy",
       "games": [
         {
+          "gameId": 3384271,
+          "date": "2026-12-20",
+          "time": "21:15",
+          "season": "W2026/27",
+          "phase": "Regular Season",
+          "minutes": 32,
+          "appeared": true,
+          "verification": "OFFICIAL_APPEARANCE_AND_BOX_SCORE_VERIFIED",
+          "sourceUrl": "https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=boxscore&sportsHQ=BRAVESHOCKEY&gameID=3384271",
+          "g": 0,
+          "a": 0,
+          "pts": 0
+        },
+        {
           "gameId": 3356178,
           "date": "2026-09-27",
           "time": "18:15",
@@ -5465,23 +5480,9 @@
           "g": 0,
           "a": 0,
           "pts": 0
-        },
-        {
-          "gameId": 2148146,
-          "date": "2024-12-08",
-          "time": "20:15",
-          "season": "W2024/25",
-          "phase": "Regular Season",
-          "minutes": 32,
-          "appeared": true,
-          "verification": "OFFICIAL_HISTORICAL_BOX_SCORE_ROW_AND_SEASON_GP_PARITY_VERIFIED",
-          "sourceUrl": "https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=boxscore&sportsHQ=BRAVESHOCKEY&gameID=2148146&archTog=1",
-          "g": 0,
-          "a": 0,
-          "pts": 0
         }
       ],
-      "currentVerifiedGP": 1,
+      "currentVerifiedGP": 2,
       "verifiedPriorSeasons": [
         "W2025/26",
         "W2024/25",
@@ -6382,6 +6383,20 @@
       "name": "Michael Provenzano",
       "games": [
         {
+          "gameId": 3384271,
+          "date": "2026-12-20",
+          "time": "21:15",
+          "season": "W2026/27",
+          "phase": "Regular Season",
+          "minutes": 32,
+          "appeared": true,
+          "verification": "OFFICIAL_APPEARANCE_AND_BOX_SCORE_VERIFIED",
+          "sourceUrl": "https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=boxscore&sportsHQ=BRAVESHOCKEY&gameID=3384271",
+          "g": 0,
+          "a": 0,
+          "pts": 0
+        },
+        {
           "gameId": 3384269,
           "date": "2026-12-13",
           "time": "21:15",
@@ -6506,23 +6521,9 @@
           "g": 0,
           "a": 2,
           "pts": 2
-        },
-        {
-          "gameId": 3356177,
-          "date": "2026-09-20",
-          "time": "20:15",
-          "season": "W2026/27",
-          "phase": "Regular Season",
-          "minutes": 32,
-          "appeared": true,
-          "verification": "OFFICIAL_APPEARANCE_AND_BOX_SCORE_VERIFIED",
-          "sourceUrl": "https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=boxscore&sportsHQ=BRAVESHOCKEY&gameID=3356177",
-          "g": 0,
-          "a": 0,
-          "pts": 0
         }
       ],
-      "currentVerifiedGP": 10,
+      "currentVerifiedGP": 11,
       "verifiedPriorSeasons": [
         "W2025/26",
         "W2024/25",
@@ -6754,6 +6755,20 @@
       "name": "Krishnan Rajasooriar",
       "games": [
         {
+          "gameId": 3384271,
+          "date": "2026-12-20",
+          "time": "21:15",
+          "season": "W2026/27",
+          "phase": "Regular Season",
+          "minutes": 32,
+          "appeared": true,
+          "verification": "OFFICIAL_APPEARANCE_AND_BOX_SCORE_VERIFIED",
+          "sourceUrl": "https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=boxscore&sportsHQ=BRAVESHOCKEY&gameID=3384271",
+          "g": 0,
+          "a": 0,
+          "pts": 0
+        },
+        {
           "gameId": 3384269,
           "date": "2026-12-13",
           "time": "21:15",
@@ -6878,23 +6893,9 @@
           "g": 1,
           "a": 0,
           "pts": 1
-        },
-        {
-          "gameId": 2215008,
-          "date": "2026-02-01",
-          "time": "20:00",
-          "season": "W2025/26",
-          "phase": "Regular Season",
-          "minutes": 32,
-          "appeared": true,
-          "verification": "OFFICIAL_HISTORICAL_BOX_SCORE_ROW_AND_SEASON_GP_PARITY_VERIFIED",
-          "sourceUrl": "https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=boxscore&sportsHQ=BRAVESHOCKEY&gameID=2215008&archTog=1",
-          "g": 0,
-          "a": 0,
-          "pts": 0
         }
       ],
-      "currentVerifiedGP": 6,
+      "currentVerifiedGP": 7,
       "verifiedPriorSeasons": [
         "W2025/26",
         "W2024/25",
@@ -7083,6 +7084,20 @@
       "name": "Stephane Saindon",
       "games": [
         {
+          "gameId": 3384271,
+          "date": "2026-12-20",
+          "time": "21:15",
+          "season": "W2026/27",
+          "phase": "Regular Season",
+          "minutes": 32,
+          "appeared": true,
+          "verification": "OFFICIAL_APPEARANCE_AND_BOX_SCORE_VERIFIED",
+          "sourceUrl": "https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=boxscore&sportsHQ=BRAVESHOCKEY&gameID=3384271",
+          "g": 1,
+          "a": 0,
+          "pts": 1
+        },
+        {
           "gameId": 3384269,
           "date": "2026-12-13",
           "time": "21:15",
@@ -7207,23 +7222,9 @@
           "g": 0,
           "a": 1,
           "pts": 1
-        },
-        {
-          "gameId": 3356178,
-          "date": "2026-09-27",
-          "time": "18:15",
-          "season": "W2026/27",
-          "phase": "Regular Season",
-          "minutes": 32,
-          "appeared": true,
-          "verification": "OFFICIAL_APPEARANCE_AND_BOX_SCORE_VERIFIED",
-          "sourceUrl": "https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=boxscore&sportsHQ=BRAVESHOCKEY&gameID=3356178",
-          "g": 0,
-          "a": 0,
-          "pts": 0
         }
       ],
-      "currentVerifiedGP": 11,
+      "currentVerifiedGP": 12,
       "verifiedPriorSeasons": [
         "W2025/26",
         "W2024/25",
@@ -7576,6 +7577,30 @@
       "coverageStatus": "HOLD_BEFORE_EARLIER_SEASONS",
       "firstUnqualifiedOlderSource": "PLAYER_SEASON_PARITY_OR_SOURCE_HELD_W2025/26"
     },
+    "776208": {
+      "playerId": "776208",
+      "name": "Dev Leong",
+      "games": [
+        {
+          "gameId": 3384271,
+          "date": "2026-12-20",
+          "time": "21:15",
+          "season": "W2026/27",
+          "phase": "Regular Season",
+          "minutes": 32,
+          "appeared": true,
+          "verification": "OFFICIAL_APPEARANCE_AND_BOX_SCORE_VERIFIED",
+          "sourceUrl": "https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=boxscore&sportsHQ=BRAVESHOCKEY&gameID=3384271",
+          "g": 0,
+          "a": 0,
+          "pts": 0
+        }
+      ],
+      "currentVerifiedGP": 1,
+      "verifiedPriorSeasons": [],
+      "coverageStatus": "COMPLETE_UP_TO_LAST_VERIFIED",
+      "firstUnqualifiedOlderSource": null
+    },
     "780704": {
       "playerId": "780704",
       "name": "Dino Brancatella",
@@ -7794,6 +7819,20 @@
       "name": "Adam Povegliano",
       "games": [
         {
+          "gameId": 3384271,
+          "date": "2026-12-20",
+          "time": "21:15",
+          "season": "W2026/27",
+          "phase": "Regular Season",
+          "minutes": 32,
+          "appeared": true,
+          "verification": "OFFICIAL_APPEARANCE_AND_BOX_SCORE_VERIFIED",
+          "sourceUrl": "https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=boxscore&sportsHQ=BRAVESHOCKEY&gameID=3384271",
+          "g": 0,
+          "a": 1,
+          "pts": 1
+        },
+        {
           "gameId": 3384269,
           "date": "2026-12-13",
           "time": "21:15",
@@ -7918,23 +7957,9 @@
           "g": 0,
           "a": 0,
           "pts": 0
-        },
-        {
-          "gameId": 3369564,
-          "date": "2026-10-04",
-          "time": "20:15",
-          "season": "W2026/27",
-          "phase": "Regular Season",
-          "minutes": 32,
-          "appeared": true,
-          "verification": "OFFICIAL_APPEARANCE_AND_BOX_SCORE_VERIFIED",
-          "sourceUrl": "https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=boxscore&sportsHQ=BRAVESHOCKEY&gameID=3369564",
-          "g": 0,
-          "a": 0,
-          "pts": 0
         }
       ],
-      "currentVerifiedGP": 11,
+      "currentVerifiedGP": 12,
       "verifiedPriorSeasons": [],
       "coverageStatus": "COMPLETE_UP_TO_LAST_VERIFIED",
       "firstUnqualifiedOlderSource": null
@@ -7943,6 +7968,20 @@
       "playerId": "845364",
       "name": "Francesco Triumbari",
       "games": [
+        {
+          "gameId": 3384271,
+          "date": "2026-12-20",
+          "time": "21:15",
+          "season": "W2026/27",
+          "phase": "Regular Season",
+          "minutes": 32,
+          "appeared": true,
+          "verification": "OFFICIAL_APPEARANCE_AND_BOX_SCORE_VERIFIED",
+          "sourceUrl": "https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=boxscore&sportsHQ=BRAVESHOCKEY&gameID=3384271",
+          "g": 0,
+          "a": 0,
+          "pts": 0
+        },
         {
           "gameId": 3384269,
           "date": "2026-12-13",
@@ -8068,23 +8107,9 @@
           "g": 0,
           "a": 0,
           "pts": 0
-        },
-        {
-          "gameId": 3369564,
-          "date": "2026-10-04",
-          "time": "20:15",
-          "season": "W2026/27",
-          "phase": "Regular Season",
-          "minutes": 32,
-          "appeared": true,
-          "verification": "OFFICIAL_APPEARANCE_AND_BOX_SCORE_VERIFIED",
-          "sourceUrl": "https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=boxscore&sportsHQ=BRAVESHOCKEY&gameID=3369564",
-          "g": 0,
-          "a": 0,
-          "pts": 0
         }
       ],
-      "currentVerifiedGP": 12,
+      "currentVerifiedGP": 13,
       "verifiedPriorSeasons": [],
       "coverageStatus": "COMPLETE_UP_TO_LAST_VERIFIED",
       "firstUnqualifiedOlderSource": null
@@ -8093,6 +8118,20 @@
       "playerId": "845365",
       "name": "Sanjay Rajkumar",
       "games": [
+        {
+          "gameId": 3384271,
+          "date": "2026-12-20",
+          "time": "21:15",
+          "season": "W2026/27",
+          "phase": "Regular Season",
+          "minutes": 32,
+          "appeared": true,
+          "verification": "OFFICIAL_APPEARANCE_AND_BOX_SCORE_VERIFIED",
+          "sourceUrl": "https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=boxscore&sportsHQ=BRAVESHOCKEY&gameID=3384271",
+          "g": 0,
+          "a": 0,
+          "pts": 0
+        },
         {
           "gameId": 3384269,
           "date": "2026-12-13",
@@ -8218,23 +8257,9 @@
           "g": 0,
           "a": 0,
           "pts": 0
-        },
-        {
-          "gameId": 3356178,
-          "date": "2026-09-27",
-          "time": "18:15",
-          "season": "W2026/27",
-          "phase": "Regular Season",
-          "minutes": 32,
-          "appeared": true,
-          "verification": "OFFICIAL_APPEARANCE_AND_BOX_SCORE_VERIFIED",
-          "sourceUrl": "https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=boxscore&sportsHQ=BRAVESHOCKEY&gameID=3356178",
-          "g": 0,
-          "a": 0,
-          "pts": 0
         }
       ],
-      "currentVerifiedGP": 11,
+      "currentVerifiedGP": 12,
       "verifiedPriorSeasons": [],
       "coverageStatus": "COMPLETE_UP_TO_LAST_VERIFIED",
       "firstUnqualifiedOlderSource": null
@@ -8478,6 +8503,30 @@
       "verifiedPriorSeasons": [],
       "coverageStatus": "COMPLETE_UP_TO_LAST_VERIFIED",
       "firstUnqualifiedOlderSource": null
+    },
+    "855096": {
+      "playerId": "855096",
+      "name": "Cigana, David",
+      "games": [
+        {
+          "gameId": 3384271,
+          "date": "2026-12-20",
+          "time": "21:15",
+          "season": "W2026/27",
+          "phase": "Regular Season",
+          "minutes": 32,
+          "appeared": true,
+          "verification": "OFFICIAL_APPEARANCE_AND_BOX_SCORE_VERIFIED",
+          "sourceUrl": "https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=boxscore&sportsHQ=BRAVESHOCKEY&gameID=3384271",
+          "g": 0,
+          "a": 0,
+          "pts": 0
+        }
+      ],
+      "currentVerifiedGP": 1,
+      "verifiedPriorSeasons": [],
+      "coverageStatus": "HOLD_BEFORE_EARLIER_SEASONS",
+      "firstUnqualifiedOlderSource": "HISTORICAL_PROFILE_UNVERIFIED"
     }
   },
   "qualification": {
@@ -8485,8 +8534,8 @@
     "playerTimelinesWithAtLeast5": 40,
     "playerTimelinesWithAtLeast3": 47,
     "verifiedCurrentPlayersWithAtLeast10": 19,
-    "verifiedPlayerTimelines": 88,
-    "currentPlayers": 23
+    "verifiedPlayerTimelines": 90,
+    "currentPlayers": 25
   },
   "governance": {
     "noInferredAppearances": true,
