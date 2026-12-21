@@ -3,7 +3,7 @@
   "season": "W2026/27",
   "division": "Cristillo",
   "source": "https://leagues.sportsvillage.ca/Leagues.aspx?leagueid=570&page_type=Adult&sc=HOCKEY",
-  "capturedAt": "2026-12-21T03:31:15.520701+00:00",
+  "capturedAt": "2026-12-21T04:31:16.919858+00:00",
   "team": "Braves HC",
   "teams": [
     {
@@ -19,14 +19,14 @@
     },
     {
       "name": "Mid Ice Crisis",
-      "gp": 12,
+      "gp": 13,
       "w": 8,
-      "l": 3,
+      "l": 4,
       "t": 1,
       "pts": 17,
-      "gf": 46,
-      "ga": 28,
-      "winPct": 0.708
+      "gf": 47,
+      "ga": 33,
+      "winPct": 0.654
     },
     {
       "name": "Other Way",
@@ -85,14 +85,14 @@
     },
     {
       "name": "Maplewolves",
-      "gp": 12,
-      "w": 3,
+      "gp": 13,
+      "w": 4,
       "l": 8,
       "t": 1,
-      "pts": 7,
-      "gf": 32,
-      "ga": 46,
-      "winPct": 0.292
+      "pts": 9,
+      "gf": 37,
+      "ga": 47,
+      "winPct": 0.346
     },
     {
       "name": "Dateline Predators",
