@@ -74,3 +74,12 @@ body{font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5}
 .video-library-toggle{padding:10px 12px;cursor:pointer;color:#f1d3a0;font-size:13px;font-weight:750;border-bottom:1px solid #395971}
 .video-library-toggle:focus-visible{outline:2px solid #eed09c;outline-offset:-3px}
 .card-actions .full-article{white-space:normal;max-width:100%}
+
+.christmas-cover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(3px,1.3vw,12px);text-align:center;color:#f6f9fd;background:radial-gradient(ellipse at top,#264c68,#071526 85%);border-block:3px solid #c8213d;font:600 clamp(11px,3vw,16px)/1.25 Arial,sans-serif}
+.christmas-cover h2{margin:0;color:white;font:italic bold clamp(19px,7.5vw,46px)/1.1 Georgia,serif}
+.christmas-kicker,.christmas-date{color:#eed09c;font-size:clamp(10px,2.7vw,15px)}
+.christmas-kicker{letter-spacing:.2em}
+.christmas-clock{font:bold clamp(20px,8vw,52px)/1.2 monospace;color:#ffe5b4;border-block:1px solid #647887;padding:.12em .35em}
+.christmas-links{flex-wrap:wrap;justify-content:center}
+.christmas-links button{background:transparent;color:white;cursor:pointer;border:1px solid #7991a4;border-radius:5px;padding:9px;min-height:40px;font:600 12px Arial}
+@media(max-width:255px){.christmas-kicker{display:none}.christmas-cover{gap:2px;font-size:9px}}
