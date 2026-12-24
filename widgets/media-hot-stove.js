@@ -79,7 +79,59 @@ function card(label,title,summary,excerpt,date,actionLabel,url){
  if(excerpt)card.append(text("p","excerpt",excerpt));
  return card;
 }
+// Seasonal feature expires when the weekly feed advances beyond Game 371.
+function christmasFeature(config){
+ const id=config.christmas2026?.videoId;
+ if(config.christmas2026?.state!=="SCHEDULED_VERIFIED"||typeof id!=="string")return false;
+ const release=Date.parse("2026-12-25T10:00:00-05:00");
+ if(config.season!=="W2026/27"||config.publishedVideo?.gameId!==3384271||
+    config.videoPublicationState!=="PUBLIC_VERIFIED"||!/^[\w-]{11}$/.test(id))return false;
+ const section=videoContainer.closest(".video-panel");
+ section.setAttribute("aria-label","Brave H.C. Christmas midseason highlights");
+ const cover=text("div","christmas-cover");
+ const clock=text("div","christmas-clock");
+ clock.setAttribute("role","timer");
+ clock.setAttribute("aria-label","Hours, minutes and seconds remaining");
+ cover.append(text("div","christmas-kicker","BRAVE H.C.   /   2026–27"),
+   text("h2",null,"A Braves Christmas"),text("div",null,"Midseason highlights  ·  29 goals  ·  7 saves"),
+   clock,text("div","christmas-date","December 25  ·  10 a.m. Toronto time"));
+ let timer,shown=false;
+ function tick(){
+  if(shown)return;
+  clearTimeout(timer);
+  const ms=release-Date.now();
+  if(ms>0){
+   const s=Math.ceil(ms/1000);
+   clock.textContent=[Math.floor(s/3600),Math.floor(s/60)%60,s%60]
+    .map(x=>String(x).padStart(2,"0")).join(" : ");
+   if(!cover.isConnected)videoContainer.replaceChildren(cover);
+   timer=setTimeout(tick,ms%1000||1000);
+   return;
+  }
+  shown=true;
+  document.removeEventListener("visibilitychange",tick);
+  window.removeEventListener("pageshow",tick);
+  const player=text("iframe");
+  player.title="A Braves Christmas | 2026–27 Midseason Highlights";
+  player.referrerPolicy="strict-origin-when-cross-origin";
+  player.allow="encrypted-media; picture-in-picture; web-share";
+  player.allowFullscreen=true;
+  player.src="https://www.youtube.com/embed/"+id;
+  videoContainer.replaceChildren(player);
+  const caption=text("div","video-caption christmas-links");
+  const retry=text("button",null,"Reload player");
+  retry.type="button";
+  retry.addEventListener("click",()=>{player.src=player.src;});
+  caption.append(link("Watch on YouTube","https://www.youtube.com/watch?v="+id),retry);
+  videoContainer.after(caption);
+ }
+ document.addEventListener("visibilitychange",tick);
+ window.addEventListener("pageshow",tick);
+ tick();
+ return true;
+}
 function renderVideo(config){
+ if(christmasFeature(config))return;
  const video=config?.publishedVideo;
  const valid=video&&config.videoPublicationState==="PUBLIC_VERIFIED"&&
  video.status==="PUBLIC_VIDEO_VERIFIED_BY_FOUNDER"&&
