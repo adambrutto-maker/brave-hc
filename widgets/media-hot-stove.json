@@ -2,6 +2,12 @@
   "schema": "brave-hc-media-home/v1",
   "season": "W2026/27",
   "team": "Brave H.C.",
+  "christmas2026": {
+    "videoId": "o09wjMHULFE",
+    "state": "SCHEDULED_VERIFIED",
+    "scheduledFor": "2026-12-25T10:00:00-05:00",
+    "title": "A Braves Christmas | Brave H.C. 2026–27 Midseason Highlights (4K)"
+  },
   "publishedVideo": {
     "gameId": 3384271,
     "date": "2026-12-20",
