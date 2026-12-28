@@ -37,6 +37,16 @@ SPECS={
 def projected_items(pid,name,rows):
  """Return independent expected UI items. Fail test if source fixture drifts."""
  key=str(pid)
+ if key=="354061":
+  assert name=="Mark Pastore"
+  label="Art Ross Award (23 Points) - Summer 2016"
+  assert all(x["sourceText"]!=label for x in rows)
+  return [{"category":"award","sourceText":label,"displayText":label,"presentationOnly":True}]+list(rows)
+ if key=="612364":
+  assert name=="Mark Arruda"
+  original=[x for x in rows if x["id"]=="hto-legacy-612364-03"]
+  assert len(original)==1 and original[0]["sourceText"]=="Lady Byng Award for Sportsmanship - Winter 2025/25"
+  return [dict(x,displayText="Lady Byng Award for Sportsmanship - Winter 2024/25") if x is original[0] else x for x in rows]
  spec=SPECS.get(key)
  if spec is None:return list(rows)
  assert name==spec["name"],(pid,name)

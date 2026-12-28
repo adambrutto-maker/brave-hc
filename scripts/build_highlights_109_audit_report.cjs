@@ -10,11 +10,11 @@ const resolved=awards.filter(x=>x.pointsByScope).sort(byPeriod);
 const unresolved=r.rows.flatMap(row=>row.conflictingAwardMetrics).sort(byPeriod);
 const escapeCell=s=>String(s).replaceAll('|','\\|');
 add('# Brave H.C. Highlights audit for '+c.officialHTOIdentities+' players','',
-'The audit compares public HTO awards, club memberships and individual records with the team’s player profiles. It keeps the original values from each source. Two historical award entries still need a decision about how to display them.','',
+'This audit compares public HTO awards, club memberships and individual records with the team’s player profiles. It preserves the original values from each source and tracks approved display changes separately.','',
 '## Audit results','',
 '| Check | Result |','|:--|:--|',
 '| Player identities | All '+c.officialHTOIdentities+' IDs match the names on file. |',
-'| Awards | '+c.awardEventsMatchedNative+' of '+c.officialHistoricalAwardWinnerRows+' winner entries match the original Highlights. '+c.awardEventsMissingNative+' is missing and '+c.awardNativePeriodConflicts+' has a conflicting season. The count excludes '+c.officialNoRookieRows+' seasons with no rookies. |',
+'| Awards | '+c.awardEventsMatchedNative+' winner entries match the original Highlights. '+c.approvedAwardDisplays+' approved display changes bring coverage to '+(c.awardEventsMatchedNative+c.approvedAwardDisplays)+' of '+c.officialHistoricalAwardWinnerRows+'. '+c.awardDisplayHolds+' entries await display review. |',
 '| Milestones | '+c.clubMemberships+' dated memberships match across '+c.clubCategories+' clubs. Each is counted separately from seasonal awards. |',
 '| Art Ross points | '+c.awardMetricsReconciledByScope+' differences explained by playoff points. '+c.awardMetricDisagreements+' unexplained. |',
 '| Individual records | '+c.recordRowsSourceMatched+' of '+c.publishedRecordRows+' player records match by name, category, scope, value and date. HTO lists '+c.individualSourceRows+' individual records in total. |',
@@ -31,9 +31,15 @@ if(unresolved.length){
  add('','### Unexplained figures','');
  for(const x of unresolved)add('- '+x.playerName+' ('+x.period+') has '+x.publishedMetric+' on Awards and '+x.nativeMetric+' in Highlights. Review the sources before making a change.');
 }
-add('','## Historical award entries awaiting a display decision','',
-'- **Mark Pastore, Summer 2016 Art Ross.** HTO lists Pastore with 10 goals and 13 assists for 23 points. His archived Highlights omit the award. Adding a separate display entry requires approval.',
-'- **Mark Arruda, Winter 2024/25 Lady Byng.** HTO lists the season starting in 2024. The original Highlights say “Winter 2025/25”. A display correction requires approval. Preserve the original wording in the archive.','',
+add('','## Approved award displays','');
+for(const x of awards.filter(x=>x.approvedDisplay)){
+ const d=x.approvedDisplay;
+ const detail=d.action==='SUPPLEMENT_FROM_HTO_AWARDS'?
+  'The archive omits this award. The profile includes one entry from the official winner list.':
+  'The original entry reads “'+x.possiblePeriodConflict[0].ledgerSourceText+'”. Only the displayed season changes.';
+ add('- **'+x.playerName+' — '+d.displayText+'.** '+detail+' Approved '+d.approvedOn+'.');
+}
+add('',
 '## Records without an individual player ID','',
 'These entries identify a rental goalie. They remain in the full record book without credit to a named player.','');
 for(const x of r.sourceOnlyRecords)add('- '+x.category+' ('+x.scope+') — '+x.sourceText);
@@ -45,11 +51,11 @@ add('','## Sources and limits','',
 '- An October 29, 2026 check found the correct player ID in both Bio and Highlights on all 109 public profiles. This was an identity check only.',
 '- The [audit register](261028_Highlights_109_Profile_Parity_Register.json) records the source hashes, individual results and links to each profile. It uses [season statistics]('+r.splitEvidence[0].file.slice(5)+') and [game comparisons]('+r.splitEvidence[1].file.slice(5)+') to verify the scoring totals.','',
 '## Results by player','',
-'**Award history** shows awards matched to the original Highlights divided by the number of published winner entries. **Highlights** counts archived items, including supplements. A zero means the source had no entry.','',
+'**Award history** shows original matches and approved displays divided by the number of published winner entries. **Highlights** counts archived items, including supplements. A zero means the source had no entry.','',
 '| Player | HTO ID | Highlights | Award history | Leadership terms | Player records | Open holds |',
 '|:--|--:|--:|:--|--:|--:|:--|');
 for(const row of [...r.rows].sort((a,b)=>a.playerName.localeCompare(b.playerName))){
- const matched=row.publicAwardHistoryEvents.filter(x=>x.matchStatus==='NATIVE_LEDGER_MATCH').length;
+ const matched=row.publicAwardHistoryEvents.filter(x=>x.matchStatus==='NATIVE_LEDGER_MATCH'||x.approvedDisplay).length;
  const all=row.publicAwardHistoryEvents.length;
  const holds=[
   ...row.openAwardSourceHolds.map(x=>'MISSING '+x.type+' '+x.period),

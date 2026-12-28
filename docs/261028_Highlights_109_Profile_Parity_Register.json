@@ -42,6 +42,10 @@
       "file": "player-native-milestones.json",
       "sha256": "d13d9ac7710c39a9f89b79709375da838add682d6cf117cfce6a2e5db5ccfb49",
       "capturedAt": "2026-12-28T05:04:13.744557+00:00"
+    },
+    {
+      "file": "player-highlights-award-parity.js",
+      "sha256": "44d741d05d6cb8d05a1074523406c778ec66583d83b3a0efc7b0cbbc00261234"
     }
   ],
   "splitEvidence": [
@@ -62,6 +66,8 @@
     "profilesWithoutNativeHighlights": 66,
     "officialHistoricalAwardWinnerRows": 145,
     "awardEventsMatchedNative": 143,
+    "approvedAwardDisplays": 2,
+    "awardDisplayHolds": 0,
     "awardEventsMissingNative": 1,
     "awardEventsDuplicateNative": 0,
     "awardNativePeriodConflicts": 1,
@@ -2579,7 +2585,16 @@
           "publishedMetric": 23,
           "nativeMetric": null,
           "metricComparison": "NOT_COMPARABLE_NO_EXPLICIT_COUNT",
-          "scope": "OFFICIAL_AWARD_WINNER_HISTORY_NOT_STATISTICALLY_INFERRED"
+          "scope": "OFFICIAL_AWARD_WINNER_HISTORY_NOT_STATISTICALLY_INFERRED",
+          "approvedDisplay": {
+            "key": "354061|art_ross|Summer 2016",
+            "action": "SUPPLEMENT_FROM_HTO_AWARDS",
+            "approvedOn": "2026-12-28",
+            "officialRow": "2016 - Mark Pastore - Summer | 10G, 13A, 23PTS, 0PIM",
+            "sourceURL": "https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=awards",
+            "displayText": "Art Ross Award (23 Points) - Summer 2016",
+            "itemID": "hto-awards-354061-summer-2016-art-ross"
+          }
         },
         {
           "key": "354061|art_ross|Winter 2015/16",
@@ -2870,14 +2885,7 @@
           "scope": "OFFICIAL_AWARD_WINNER_HISTORY_NOT_STATISTICALLY_INFERRED"
         }
       ],
-      "openAwardSourceHolds": [
-        {
-          "type": "art_ross",
-          "period": "Summer 2016",
-          "source": "2016 - Mark Pastore - Summer | 10G, 13A, 23PTS, 0PIM",
-          "status": "HOLD_PENDING_SOURCE_SCOPE_AND_PUBLICATION_REVIEW"
-        }
-      ],
+      "openAwardSourceHolds": [],
       "duplicateAwardSourceHolds": [],
       "conflictingAwardMetrics": [],
       "nativeRecordRows": 38,
@@ -5157,7 +5165,16 @@
           "publishedMetric": null,
           "nativeMetric": null,
           "metricComparison": "NOT_COMPARABLE_NO_EXPLICIT_COUNT",
-          "scope": "OFFICIAL_AWARD_WINNER_HISTORY_NOT_STATISTICALLY_INFERRED"
+          "scope": "OFFICIAL_AWARD_WINNER_HISTORY_NOT_STATISTICALLY_INFERRED",
+          "approvedDisplay": {
+            "key": "612364|lady_byng|Winter 2024/25",
+            "action": "CORRECT_SEASON_FOR_DISPLAY",
+            "approvedOn": "2026-12-28",
+            "officialRow": "2024 - Mark Arruda - Winter | 5G, 10A, 15PTS, 4PIM",
+            "sourceURL": "https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=awards",
+            "displayText": "Lady Byng Award for Sportsmanship - Winter 2024/25",
+            "itemID": "hto-legacy-612364-03"
+          }
         },
         {
           "key": "612364|rookie_year|Winter 2023/24",
@@ -5188,33 +5205,7 @@
         }
       ],
       "openAwardSourceHolds": [],
-      "duplicateAwardSourceHolds": [
-        {
-          "key": "612364|lady_byng|Winter 2024/25",
-          "playerId": "612364",
-          "playerName": "Mark Arruda",
-          "category": "Lady Byng Award for Sportsmanship",
-          "type": "lady_byng",
-          "period": "Winter 2024/25",
-          "winner": "Mark Arruda",
-          "officialHistorySourceText": "2024 - Mark Arruda - Winter | 5G, 10A, 15PTS, 4PIM",
-          "officialSource": "https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=awards",
-          "historicalSnapshot": "2026-12-28T05:04:13.744557+00:00",
-          "matchStatus": "NATIVE_SOURCE_PERIOD_CONFLICT_HOLD",
-          "matchedNative": [],
-          "possiblePeriodConflict": [
-            {
-              "ledgerId": "hto-legacy-612364-03",
-              "ledgerSourceText": "Lady Byng Award for Sportsmanship - Winter 2025/25",
-              "reason": "MALFORMED_NATIVE_YEAR_SAME_END_YEAR"
-            }
-          ],
-          "publishedMetric": null,
-          "nativeMetric": null,
-          "metricComparison": "NOT_COMPARABLE_NO_EXPLICIT_COUNT",
-          "scope": "OFFICIAL_AWARD_WINNER_HISTORY_NOT_STATISTICALLY_INFERRED"
-        }
-      ],
+      "duplicateAwardSourceHolds": [],
       "conflictingAwardMetrics": [],
       "nativeRecordRows": 0,
       "unmatchedRecordSourceRows": [],
@@ -7106,6 +7097,6 @@
       "sourceCompleteness": "SOURCE_RECONCILED_ACROSS_AVAILABLE_SNAPSHOTS_NOT_VERIFIED_FULL_HISTORICAL_COMPLETENESS"
     }
   ],
-  "scopeWarning": "Evidence covers the available snapshots. Missing Highlights do not establish entitlement to an award. Review the two publication holds separately.",
-  "outcome": "OPEN_HOLDS_REQUIRE_REVIEW_NO_NEW_AWARDS_AUTOMATICALLY_PUBLISHED"
+  "scopeWarning": "Original Highlights and approved display changes are counted separately. Missing records do not establish entitlement to an award.",
+  "outcome": "SOURCE_MATCHES_AND_APPROVED_DISPLAYS_RECONCILED"
 }

@@ -7,7 +7,8 @@ const read=n=>fs.readFileSync(path.join(widgets,n),'utf8');
 const load=n=>JSON.parse(read(n));
 const sourceFiles=['player-links.js','player-career-insights.json','player-highlights-ledger.json',
  'player-bio-leadership.json','history-awards.json','history-records.json','player-record-book.json',
- 'history-player-seasons.json','player-native-milestones.json'];
+ 'history-player-seasons.json','player-native-milestones.json','player-highlights-award-parity.js'];
+const displayAwards=require('../widgets/player-highlights-award-parity.js');
 const statsFile='docs/hto-highlights-rollout/261020_Historical_Record_Book_Audit.json';
 const checksFile='docs/hto-highlights-rollout/261020_Game_Record_Reconciliation.json';
 const evidence=file=>fs.readFileSync(path.join(root,file),'utf8');
@@ -241,6 +242,20 @@ function getAwardCandidates(ids){
      event.metricComparison='RECONCILED_REGULAR_VS_ALL_GAMES';
      event.pointsByScope=split;
     }
+    if(matchStatus!=='NATIVE_LEDGER_MATCH'&&record&&displayAwards.appliesTo(id)){
+     const presented=displayAwards.project(id,record,awards);
+     const adjusted=presented.items.filter(x=>x.awardDisplay?.key===key&&
+       x.awardDisplay.officialRow===sourceText&&x.awardDisplay.sourceURL===event.officialSource&&
+       x.category==='award'&&awardType(x.displayText)===type&&itemPeriods(x.displayText).includes(period));
+     if(adjusted.length===1){
+      const item=adjusted[0],action=item.awardDisplay.action;
+      if((matchStatus==='OFFICIAL_HISTORY_NOT_IN_NATIVE_LEDGER'&&action==='SUPPLEMENT_FROM_HTO_AWARDS'&&
+          reportedMetric(type,item.displayText,false)===officialMetric)||
+         (matchStatus==='NATIVE_SOURCE_PERIOD_CONFLICT_HOLD'&&action==='CORRECT_SEASON_FOR_DISPLAY'&&
+          conflictingPeriod.length===1&&conflictingPeriod[0].ledgerId===item.id))
+       event.approvedDisplay={...item.awardDisplay,itemID:item.id};
+     }
+    }
     events.push(event);
    }
   }
@@ -296,8 +311,9 @@ function build(){
  for(const r of records)recordMap.get(r.playerId).push(r);
  const rows=ids.map(id=>{
   const p=career.players[id],lg=ledger.players[id],lead=roles.items.filter(x=>String(x.htoPlayerID)===id);
-  const a=per.get(id),r=recordMap.get(id),missing=a.filter(x=>x.matchStatus==='OFFICIAL_HISTORY_NOT_IN_NATIVE_LEDGER');
-  const conflicts=a.filter(x=>['REVIEW_DUPLICATE_NATIVE_ENTRY','NATIVE_SOURCE_PERIOD_CONFLICT_HOLD'].includes(x.matchStatus));
+  const a=per.get(id),r=recordMap.get(id),pending=a.filter(x=>!x.approvedDisplay);
+  const missing=pending.filter(x=>x.matchStatus==='OFFICIAL_HISTORY_NOT_IN_NATIVE_LEDGER');
+  const conflicts=pending.filter(x=>['REVIEW_DUPLICATE_NATIVE_ENTRY','NATIVE_SOURCE_PERIOD_CONFLICT_HOLD'].includes(x.matchStatus));
   const careerSeasons=seasons.players.find(x=>Number(x.playerID)===Number(id));
   return {htoPlayerID:id,playerName:p.name,publicHTOProfile:links.profileUrl(p.name),
    sourceSnapshotStatuses:{
@@ -328,6 +344,8 @@ function build(){
   profilesWithoutNativeHighlights:rows.filter(x=>x.nativeHighlights.count===0).length,
   officialHistoricalAwardWinnerRows:events.length,
   awardEventsMatchedNative:events.filter(x=>x.matchStatus==='NATIVE_LEDGER_MATCH').length,
+  approvedAwardDisplays:events.filter(x=>x.approvedDisplay).length,
+  awardDisplayHolds:rows.reduce((n,x)=>n+x.openAwardSourceHolds.length+x.duplicateAwardSourceHolds.length,0),
   awardEventsMissingNative:events.filter(x=>x.matchStatus==='OFFICIAL_HISTORY_NOT_IN_NATIVE_LEDGER').length,
   awardEventsDuplicateNative:events.filter(x=>x.matchStatus==='REVIEW_DUPLICATE_NATIVE_ENTRY').length,
   awardNativePeriodConflicts:events.filter(x=>x.matchStatus==='NATIVE_SOURCE_PERIOD_CONFLICT_HOLD').length,
@@ -356,8 +374,9 @@ function build(){
   counts,sourceOnlyRecords:sourceOnly,
   officialAwardProvenance:{source:awards.source.url,capturedAt:awards.capturedAt,
     nonAwards,unresolved:held},
-  rows,scopeWarning:'Evidence covers the available snapshots. Missing Highlights do not establish entitlement to an award. Review the two publication holds separately.',
-  outcome:'OPEN_HOLDS_REQUIRE_REVIEW_NO_NEW_AWARDS_AUTOMATICALLY_PUBLISHED'};
+  rows,scopeWarning:'Original Highlights and approved display changes are counted separately. Missing records do not establish entitlement to an award.',
+  outcome:counts.awardDisplayHolds||counts.awardsUnresolvedSourceRows||counts.awardMetricDisagreements||counts.recordRowsHeld?
+   'OPEN_HOLDS_REQUIRE_REVIEW_NO_NEW_AWARDS_AUTOMATICALLY_PUBLISHED':'SOURCE_MATCHES_AND_APPROVED_DISPLAYS_RECONCILED'};
 }
 module.exports={build,awardType,parsePeriod,itemPeriods,norm,matchesAwardPeriod,reportedMetric,verifyClubs,reconcilePoints,recordCrosswalk};
 if(require.main===module){

@@ -20,7 +20,7 @@ ROOT=Path(__file__).resolve().parents[1]
 LEDGER=json.loads((ROOT/"widgets/player-highlights-ledger.json").read_text(encoding="utf-8"))
 PLAYERS={pid:p for pid,p in LEDGER["players"].items() if p["items"]}
 HAS_APPROVED=(ROOT/"widgets/assets/approved/source-manifest.json").is_file()
-EXPECTED={"approved":209} if HAS_APPROVED else {"award":105,"special":58,"heritage":46}
+EXPECTED={"approved":209+1} if HAS_APPROVED else {"award":105,"special":58,"heritage":46+1}
 ICON_GROUPS={"award":"awards","club":"full-crest-clubs","special":"special","heritage":"heritage","approved":"approved"}
 
 class QuietHandler(http.server.SimpleHTTPRequestHandler):
@@ -114,7 +114,12 @@ def run():
                   };
                 """,48 if width==355 else 58)
                 assert data["name"]==player["name"],(pid,"identity")
-                assert data["rows"]==len(player["items"]),(pid,"missing highlight")
+                assert data["rows"]==len(player["items"])+int(pid=="354061"),(pid,"missing highlight")
+                if pid=="354061":
+                    assert data["titles"].count("Art Ross Award (23 Points)")==1
+                if pid=="612364":
+                    assert data["titles"].count("Lady Byng Award for Sportsmanship - Winter 2024/25")==1
+                    assert not any("Winter 2025/25" in x for x in data["titles"])
                 assert data["viewport"]==width,(pid,"viewport",data["viewport"])
                 assert not data["wrongSize"],(pid,width,"inconsistent icon sizes",data["wrongSize"])
                 assert not data["broken"],(pid,width,"missing assets",data["broken"])
@@ -141,7 +146,7 @@ def run():
                     result["rolaids"]+=len(data["rolaids"])
                     result["discipline"]+=len(data["discipline"])
         assert result["sessions"]==86,result
-        assert result["highlights"]==343,result
+        assert result["highlights"]==343+1,result
         assert dict(result["categories"])==EXPECTED,result
         assert result["rolaids"]==2,result
         assert result["discipline"]==3,result

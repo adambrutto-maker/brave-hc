@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'widgets/player-highlights-v2.js'
+      - 'widgets/player-highlights-award-parity.js'
       - 'widgets/player-highlights-leadership-parity.js'
       - 'widgets/player-bio-leadership.json'
       - 'tests/test_highlights_leadership_parity.cjs'

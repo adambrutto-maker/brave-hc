@@ -13,6 +13,7 @@ on:
       - 'widgets/player-links.js'
       - 'widgets/player-career-insights.json'
       - 'widgets/player-highlights-ledger.json'
+      - 'widgets/player-highlights-award-parity.js'
       - 'widgets/player-bio-leadership.json'
       - 'widgets/history-awards.json'
       - 'widgets/player-native-milestones.json'
