@@ -21,8 +21,8 @@
     },
     {
       "file": "history-awards.json",
-      "sha256": "9124c71eb0b84e83151162dd7d13ed59fa1bfba4a0a668b917ed248570912165",
-      "capturedAt": "2026-11-26T14:51:57.179096+00:00"
+      "sha256": "bc1f9865d5a1c3666deb8d1b86bbe81a01c75053ea61db26b9bd83f5328f8ee8",
+      "capturedAt": "2026-12-28T05:04:13.744557+00:00"
     },
     {
       "file": "history-records.json",
@@ -62,7 +62,7 @@
   },
   "officialAwardProvenance": {
     "source": "https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=awards",
-    "capturedAt": "2026-11-26T14:51:57.179096+00:00",
+    "capturedAt": "2026-12-28T05:04:13.744557+00:00",
     "nonAwards": [],
     "unresolved": [
       {
@@ -1155,7 +1155,7 @@
           "winner": "Cameron Buchanan",
           "officialHistorySourceText": "2024 - Cameron Buchanan - Career at Induction: 226 GP, 105G, 112A, 217PTS, 26 PIM | 2nd Ballot",
           "officialSource": "https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=awards",
-          "historicalSnapshot": "2026-11-26T14:51:57.179096+00:00",
+          "historicalSnapshot": "2026-12-28T05:04:13.744557+00:00",
           "matchStatus": "NATIVE_LEDGER_MATCH",
           "matchedNative": [
             {
@@ -1377,7 +1377,7 @@
           "winner": "Stephen Logue",
           "officialHistorySourceText": "2024 - Stephen Logue - Career at Induction: 257 GP, 124-100-33 (W-L-T), 18 SHO, 3.25 GAA | 2nd Ballot",
           "officialSource": "https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=awards",
-          "historicalSnapshot": "2026-11-26T14:51:57.179096+00:00",
+          "historicalSnapshot": "2026-12-28T05:04:13.744557+00:00",
           "matchStatus": "NATIVE_LEDGER_MATCH",
           "matchedNative": [
             {
@@ -1605,7 +1605,7 @@
           "winner": "Mark Pastore",
           "officialHistorySourceText": "2023 - Mark Pastore - Career at Induction: 126 GP, 110G, 81A, 191PTS, 22 PIM | 1st Ballot",
           "officialSource": "https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=awards",
-          "historicalSnapshot": "2026-11-26T14:51:57.179096+00:00",
+          "historicalSnapshot": "2026-12-28T05:04:13.744557+00:00",
           "matchStatus": "NATIVE_LEDGER_MATCH",
           "matchedNative": [
             {
@@ -1733,7 +1733,7 @@
           "winner": "Ben Sherritt",
           "officialHistorySourceText": "2023 - Ben Sherritt - Career at Induction: 108 GP, 146G, 70A, 216PTS, 34 PIM | 1st Ballot",
           "officialSource": "https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=awards",
-          "historicalSnapshot": "2026-11-26T14:51:57.179096+00:00",
+          "historicalSnapshot": "2026-12-28T05:04:13.744557+00:00",
           "matchStatus": "NATIVE_LEDGER_MATCH",
           "matchedNative": [
             {
@@ -2815,7 +2815,7 @@
           "winner": "Andrew Cristillo",
           "officialHistorySourceText": "2025 - Andrew Cristillo - Career at Induction: 66 GP, 4G, 14A, 18PTS, 4 PIM | 3rd Ballot",
           "officialSource": "https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=awards",
-          "historicalSnapshot": "2026-11-26T14:51:57.179096+00:00",
+          "historicalSnapshot": "2026-12-28T05:04:13.744557+00:00",
           "matchStatus": "NATIVE_LEDGER_MATCH",
           "matchedNative": [
             {
