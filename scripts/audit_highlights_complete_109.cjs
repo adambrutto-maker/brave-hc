@@ -7,7 +7,13 @@ const read=n=>fs.readFileSync(path.join(widgets,n),'utf8');
 const load=n=>JSON.parse(read(n));
 const sourceFiles=['player-links.js','player-career-insights.json','player-highlights-ledger.json',
  'player-bio-leadership.json','history-awards.json','history-records.json','player-record-book.json',
- 'history-player-seasons.json'];
+ 'history-player-seasons.json','player-native-milestones.json'];
+const statsFile='docs/hto-highlights-rollout/261020_Historical_Record_Book_Audit.json';
+const checksFile='docs/hto-highlights-rollout/261020_Game_Record_Reconciliation.json';
+const evidence=file=>fs.readFileSync(path.join(root,file),'utf8');
+const stats=JSON.parse(evidence(statsFile)).validatedReadbacks;
+const checks=JSON.parse(evidence(checksFile)).seasonLedgerChecks;
+const clubs=load('player-native-milestones.json');
 // Audit hashes are cross-platform canonical: normalize CRLF/CR to LF first.
 const SHA=x=>crypto.createHash('sha256').update(String(x).replace(/\r\n?/g,'\n'),'utf8').digest('hex');
 const norm=x=>String(x??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
@@ -54,13 +60,95 @@ function awardType(label){
  const r=patterns.filter(([id,regex])=>regex.test(text));
  return r.length===1?r[0][0]:null;
 }
-function parsePeriod(category,year){
+function parsePeriod(category,year,sourceStats=''){
  const y=Number(year);
- if(!valid(y)||y<2012||y>2026)return null;
- if(/Brave H\.C\. Hall of Fame/.test(category))return String(year);
- if(/ - Summer(?:\b|$)/i.test(category))return 'Summer '+year;
- if(/ - Winter(?:\b|$)/i.test(category))return 'Winter '+year+'/'+String((y+1)%100).padStart(2,'0');
+ if(!awardType(category)||!/^\d{4}$/.test(year)||!valid(y)||y<2012||y>2026)return null;
+ // Older exports put the season in the heading. A single current group can
+ // contain two winners from the same year, so resolve each row separately.
+ const heading=/ - (Summer|Winter)(?: Team MVP)?$/i.exec(category)?.[1].toLowerCase();
+ const row=/^(Summer|Winter)(?:\s*\||$)/i.exec(sourceStats.trim())?.[1].toLowerCase();
+ if(heading&&row&&row!==heading||(!row&&/^(Summer|Winter)\b/i.test(sourceStats.trim())))return null;
+ if(awardType(category)==='hall_of_fame')return !row&&/^Brave H\.C\. Hall of Fame$/i.test(category)?String(year):null;
+ const season=row||heading;
+ if(season==='summer')return 'Summer '+year;
+ if(season==='winter')return 'Winter '+year+'/'+String((y+1)%100).padStart(2,'0');
  return null;
+}
+function verifySnapshot(source,type){
+ if(source.type!==type||source.source.authority!=='OFFICIAL_HTO_PUBLIC_READBACK'||
+    source.source.url!=='https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p='+type||
+    source.entryCount!==source.groups.reduce((n,g)=>n+g.items.length,0))
+  throw Error('INCONSISTENT_HTO_SNAPSHOT '+type);
+}
+// Club memberships have their own source ledger and must never be counted as
+// season trophies. Match every name, category and earned date exactly once.
+function verifyClubs(source,native,players){
+ verifySnapshot(source,'awards');
+ if(native.schema!=='brave-hc-native-milestones/v1'||native.sourceURL!==source.source.url||
+    native.capturedAt!==source.capturedAt||native.sourceAuthority!==source.source.authority)
+  throw Error('CLUB_SOURCE_MISMATCH');
+ const remaining=new Set();
+ for(const [id,p] of Object.entries(native.players)){
+  if(players[id]?.name!==p.name)throw Error('CLUB_IDENTITY_MISMATCH '+id);
+  for(const m of p.memberships){
+   const key=JSON.stringify([m.category,m.date.slice(0,4)+' - '+p.name+' - Earned '+m.nativeDateLabel]);
+   if(remaining.has(key)||new Date(m.nativeDateLabel+' UTC').toISOString().slice(0,10)!==m.date)
+    throw Error('DUPLICATE_OR_INCONSISTENT_MEMBERSHIP '+key);
+   remaining.add(key);
+  }
+ }
+ if(remaining.size!==native.membershipCount)throw Error('CLUB_COUNT_MISMATCH');
+ const categories=new Set();
+ for(const g of source.groups){
+  if(!/^[1-9]\d* (?:Game|Goal|Assist|Point|Win|POTG|Shutout) Club$/.test(g.category))continue;
+  if(!g.items.length)throw Error('EMPTY_CLUB_GROUP');
+  for(const line of g.items){
+   if(!remaining.delete(JSON.stringify([g.category,line])))throw Error('UNMATCHED_CLUB_ROW '+line);
+  }
+  categories.add(g.category);
+ }
+ if(remaining.size)throw Error('CLUB_MEMBERSHIP_MISSING_FROM_AWARDS');
+ return categories;
+}
+// Only an existing Art Ross event can be explained here. Never award a title
+// from a scoring table. Both splits must agree with the game-level checks.
+function reconcilePoints(event,readbacks=stats,ledgerChecks=checks){
+ const {playerId,playerName,period,publishedMetric,nativeMetric}=event;
+ if(event.type!=='art_ross'||event.matchStatus!=='NATIVE_LEDGER_MATCH'||
+    event.metricComparison!=='REVIEW_SOURCE_SCOPE_COUNT_DISAGREEMENT'||career.gameTypes!=='ALL')return null;
+ const season=period.replace(' ','_');
+ function split(code,label){
+  const matches=readbacks.filter(x=>x.season.label===period&&x.type.value===code);
+  const verified=ledgerChecks.filter(x=>x.season===period&&x.gameType===label&&
+   x.playerID===playerId&&x.role==='skater');
+  if(matches.length!==1||verified.length!==1||verified[0].status!=='MATCH'||
+     Object.keys(verified[0].differences).length)return null;
+  const {tables,selected,url}=matches[0],table=tables[0];
+  const params=new URL(url);
+  if(params.origin!=='https://www.htosports.com'||params.pathname!=='/teams/default.asp'||
+    params.searchParams.get('u')!=='BRAVESHOCKEY'||params.searchParams.get('s')!=='hockey'||
+    params.searchParams.get('p')!=='stats'||params.searchParams.get('viewseas')!==season||
+    params.searchParams.get('gametype')!==code||!selected.some(s=>s.value===season&&s.text===period)||
+    !selected.some(s=>s.value===code&&s.text===(code==='0'?'Regular Season: all':label))||
+    table.headers[0].slice(4,8).join('|')!=='GP|G|A|Pts')return null;
+  const rows=table.rows.filter(r=>r.profile&&new URL(r.profile).searchParams.get('playerID')===playerId);
+  if(rows.length!==1)return null;
+  const profile=new URL(rows[0].profile);
+  if(profile.origin!==params.origin||profile.pathname!==params.pathname||
+    profile.searchParams.get('u')!=='BRAVESHOCKEY'||profile.searchParams.get('s')!=='hockey'||
+    profile.searchParams.get('p')!=='profile'||profile.searchParams.getAll('playerID').length!==1)return null;
+  const cells=rows[0].cells,values=cells.slice(4,8);
+  if(norm(cells[1].split(', ').reverse().join(' '))!==norm(playerName)||
+    values.length!==4||!values.every(x=>/^\d+$/.test(x)))return null;
+  const [GP,G,A,Pts]=values.map(Number);
+  return G+A===Pts?{GP,G,A,Pts,url}:null;
+ }
+ const regular=split('0','Regular Season'),playoffs=split('12','Playoffs');
+ const all=career.players[playerId].segments.filter(s=>s.kind==='skater')
+   .flatMap(s=>s.seasons).filter(s=>s.Season===period);
+ if(!regular||!playoffs||all.length!==1||regular.Pts!==publishedMetric||all[0].Pts!==nativeMetric||
+    !['GP','G','A','Pts'].every(k=>regular[k]+playoffs[k]===all[0][k]))return null;
+ return {regular,playoffs,combined:all[0].Pts,gameChecks:'MATCH'};
 }
 function itemPeriods(text){
  const lines=String(text).replace(/\u00a0/g,' ').split('\n');
@@ -94,19 +182,21 @@ function reportedMetric(type,sourceText,historical){
 }
 
 function getAwardCandidates(ids){
+ const clubCategories=verifyClubs(awards,clubs,career.players);
  const byName=new Map();
  for(const id of ids){const name=norm(career.players[id].name);if(byName.has(name))throw Error('DUPLICATE_PLAYER_NAME '+name);byName.set(name,id);}
  const events=[],held=[],nonAwards=[];
  for(const group of awards.groups||[]){
+  if(clubCategories.has(group.category))continue;
   const category=group.category,type=awardType(category);
   if(!type){held.push({reason:'UNRECOGNIZED_HISTORICAL_AWARD_CATEGORY',category});continue;}
   for(const sourceText of group.items||[]){
    const match=/^(\d{4}) - (.+?)(?: - (.+))?$/.exec(sourceText);
    if(!match){held.push({reason:'UNPARSEABLE_SOURCE_AWARD_ROW',category,sourceText});continue;}
    const [,year,reportedName,sourceStats]=match;
-   const period=parsePeriod(category,year);
+   const period=parsePeriod(category,year,sourceStats);
    if(!period){held.push({reason:'UNVERIFIED_AWARD_PERIOD',category,sourceText});continue;}
-   if(norm(reportedName)==='no rookies'){
+   if(type==='rookie_year'&&norm(reportedName)==='no rookies'){
     nonAwards.push({reason:'EXPLICIT_NO_ROOKIE_AWARDED',category,period,sourceText});continue;
    }
    const winnerNames=reportedName.split(/\s+&\s+/).map(n=>n.trim());
@@ -138,24 +228,36 @@ function getAwardCandidates(ids){
       unique.length===1?'NATIVE_LEDGER_MATCH':
       conflictingPeriod.length?'NATIVE_SOURCE_PERIOD_CONFLICT_HOLD':
       'OFFICIAL_HISTORY_NOT_IN_NATIVE_LEDGER';
-    events.push({key,playerId:id,playerName:player.name,category,type,period,winner,
+    const event={key,playerId:id,playerName:player.name,category,type,period,winner,
       officialHistorySourceText:sourceText,officialSource:awards.source.url,
       historicalSnapshot:awards.capturedAt,matchStatus,matchedNative:unique,
       possiblePeriodConflict:conflictingPeriod,
       publishedMetric:officialMetric,nativeMetric:conflictingMetric,
       metricComparison:officialMetric===null||conflictingMetric===null?'NOT_COMPARABLE_NO_EXPLICIT_COUNT':
         officialMetric===conflictingMetric?'COUNTS_AGREE':'REVIEW_SOURCE_SCOPE_COUNT_DISAGREEMENT',
-      scope:'OFFICIAL_AWARD_WINNER_HISTORY_NOT_STATISTICALLY_INFERRED'});
+      scope:'OFFICIAL_AWARD_WINNER_HISTORY_NOT_STATISTICALLY_INFERRED'};
+    const split=reconcilePoints(event);
+    if(split){
+     event.metricComparison='RECONCILED_REGULAR_VS_ALL_GAMES';
+     event.pointsByScope=split;
+    }
+    events.push(event);
    }
   }
  }
  const keys=new Set();
  for(const e of events){if(keys.has(e.key))held.push({reason:'DUPLICATE_HISTORICAL_AWARD_REFERENCE',key:e.key});keys.add(e.key);}
- return {events,held,nonAwards};
+ return {events,held,nonAwards,clubCategories};
 }
-function recordCrosswalk(ids){
+function recordCrosswalk(ids,book=rec,source=history){
+ verifySnapshot(source,'records');
  const allHistory=new Map();
- for(const group of history.groups||[]){
+ // The scheduled refresh can reorder HTO groups or add team records without
+ // changing the individual book. Validate each row against the newer page.
+ if(book.sourceURL!==source.source.url||book.sourceAuthority!=='NATIVE_HTO_RECORDS_PUBLIC_READBACK'||
+   !(Date.parse(book.capturedAt)<=Date.parse(source.capturedAt))||
+   Object.keys(book.players).some(id=>!ids.includes(id)))throw Error('RECORD_SOURCE_MISMATCH');
+ for(const group of source.groups||[]){
    if(group.section!=='Individual Records')continue;
    for(const text of group.items||[]){
      const k=JSON.stringify([group.category,group.period,text]);
@@ -163,19 +265,31 @@ function recordCrosswalk(ids){
    }
  }
  const results=[];
- for(const id of ids)for(const entry of rec.players[id]?.entries||[]){
+ for(const id of ids)for(const entry of book.players[id]?.entries||[]){
    const k=JSON.stringify([entry.category,entry.scope,entry.sourceText]);
    const matches=allHistory.get(k)||0;
+   const player=career.players[id].name;
+   if(book.players[id].name!==player||entry.sourceText!==entry.value+' - '+player+' ('+entry.dateLabel+')')
+    throw Error('RECORD_IDENTITY_OR_VALUE_MISMATCH '+id);
+   if(matches===1)allHistory.delete(k);
    results.push({playerId:id,playerName:career.players[id].name,
      category:entry.category,scope:entry.scope,sourceText:entry.sourceText,
-     snapshot:rec.capturedAt,status:matches?'HTO_RECORD_HISTORY_SOURCE_MATCH':'HTO_RECORD_HISTORY_SOURCE_HOLD',
+     snapshot:book.capturedAt,status:matches===1?'HTO_RECORD_HISTORY_SOURCE_MATCH':'HTO_RECORD_HISTORY_SOURCE_HOLD',
      sourceOccurrences:matches});
  }
- return results;
+ // Preserve source-only entries for review. Never assign an unknown goalie
+ // just to make the historical total equal the profile total.
+ const sourceOnly=Array.from(allHistory,([key,occurrences])=>{
+  const [category,scope,sourceText]=JSON.parse(key);
+   return {category,scope,sourceText,occurrences};
+ }).sort((a,b)=>a.category.localeCompare(b.category)||a.scope.localeCompare(b.scope)||
+    a.sourceText.localeCompare(b.sourceText));
+ return {records:results,sourceOnly};
 }
 function build(){
  const ids=assertSources();
- const {events,held,nonAwards}=getAwardCandidates(ids),records=recordCrosswalk(ids);
+ const {events,held,nonAwards,clubCategories}=getAwardCandidates(ids);
+ const {records,sourceOnly}=recordCrosswalk(ids);
  const per=new Map(ids.map(id=>[id,[]]));
  const recordMap=new Map(ids.map(id=>[id,[]]));
  for(const e of events)per.get(e.playerId).push(e);
@@ -218,11 +332,14 @@ function build(){
   awardEventsDuplicateNative:events.filter(x=>x.matchStatus==='REVIEW_DUPLICATE_NATIVE_ENTRY').length,
   awardNativePeriodConflicts:events.filter(x=>x.matchStatus==='NATIVE_SOURCE_PERIOD_CONFLICT_HOLD').length,
   awardMetricDisagreements:events.filter(x=>x.metricComparison==='REVIEW_SOURCE_SCOPE_COUNT_DISAGREEMENT').length,
+  awardMetricsReconciledByScope:events.filter(x=>x.pointsByScope).length,
+  clubCategories:clubCategories.size,clubMemberships:clubs.membershipCount,
   awardsUnresolvedSourceRows:held.length,
   officialNoRookieRows:nonAwards.length,
   leadershipServiceRows:rows.reduce((n,x)=>n+x.teamServiceTenures.length,0),
   leadershipPlayers:rows.filter(x=>x.teamServiceTenures.length>0).length,
   publishedRecordRows:records.length,
+  individualSourceRows:history.groups.filter(g=>g.section==='Individual Records').reduce((n,g)=>n+g.items.length,0),
   recordRowsSourceMatched:records.filter(x=>x.status==='HTO_RECORD_HISTORY_SOURCE_MATCH').length,
   recordRowsHeld:records.filter(x=>x.status!=='HTO_RECORD_HISTORY_SOURCE_MATCH').length,
   partialSeasonEvidencePlayers:rows.filter(x=>x.sourceSnapshotStatuses.historicalPlayerSeason==='SEASON_MEMBERSHIP_EVIDENCE_CAPTURED').length
@@ -233,14 +350,16 @@ function build(){
     capturedAt:file==='player-highlights-ledger.json'?ledger.capturedAt:
      file==='history-awards.json'?awards.capturedAt:
      file==='history-records.json'?history.capturedAt:
-     file==='player-record-book.json'?rec.capturedAt:undefined})),
-  counts,
+     file==='player-record-book.json'?rec.capturedAt:
+     file==='player-native-milestones.json'?clubs.capturedAt:undefined})),
+  splitEvidence:[statsFile,checksFile].map(file=>({file,sha256:SHA(evidence(file))})),
+  counts,sourceOnlyRecords:sourceOnly,
   officialAwardProvenance:{source:awards.source.url,capturedAt:awards.capturedAt,
     nonAwards,unresolved:held},
-  rows,scopeWarning:'43 captured native-highlight profiles do not imply only 43 eligible people; missing entries are not automatically missed earned awards. Historical HTO award discrepancies remain pending human source reconciliation.',
+  rows,scopeWarning:'Evidence covers the available snapshots. Missing Highlights do not establish entitlement to an award. Review the two publication holds separately.',
   outcome:'OPEN_HOLDS_REQUIRE_REVIEW_NO_NEW_AWARDS_AUTOMATICALLY_PUBLISHED'};
 }
-module.exports={build,awardType,parsePeriod,itemPeriods,norm,matchesAwardPeriod,reportedMetric};
+module.exports={build,awardType,parsePeriod,itemPeriods,norm,matchesAwardPeriod,reportedMetric,verifyClubs,reconcilePoints,recordCrosswalk};
 if(require.main===module){
  const result=build(),text=JSON.stringify(result,null,2)+'\n',destination=path.join(root,'docs/261028_Highlights_109_Profile_Parity_Register.json');
  if(process.argv.includes('--check')){
@@ -251,8 +370,10 @@ if(require.main===module){
  }
  fs.writeFileSync(destination,text,'utf8');
  console.log('HIGHLIGHTS_AUDIT_109_REGISTER_GENERATED',JSON.stringify(result.counts,null,2));
- const issues=result.rows.filter(x=>x.openAwardSourceHolds.length||x.unmatchedRecordSourceRows.length)
- .map(x=>({name:x.playerName,awards:x.openAwardSourceHolds.map(y=>y.type+' '+y.period),
+ const issues=result.rows.filter(x=>x.openAwardSourceHolds.length||x.duplicateAwardSourceHolds.length||
+  x.conflictingAwardMetrics.length||x.unmatchedRecordSourceRows.length)
+ .map(x=>({name:x.playerName,awards:[...x.openAwardSourceHolds,...x.duplicateAwardSourceHolds,
+    ...x.conflictingAwardMetrics].map(y=>y.type+' '+y.period),
    records:x.unmatchedRecordSourceRows.map(y=>y.category+' '+y.scope)}));
  console.log('SOURCE_GAPS',JSON.stringify(issues,null,2));
  console.log('GENERAL_HOLDS',JSON.stringify(result.officialAwardProvenance.unresolved.slice(0,15)));

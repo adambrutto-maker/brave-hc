@@ -3,7 +3,7 @@
   "sourceAuthority": "NATIVE_HTO_RECORDS_PUBLIC_READBACK",
   "sourceURL": "https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=records",
   "capturedAt": "2026-11-26T14:51:57.179096+00:00",
-  "interpretation": "230 verified source-mapped individual statistical records for 109 players. Summer GTG Ben Sherritt is HTO-ID-sourced. The two historical rental-goalie records remain in complete Records without speculative player attribution.",
+  "interpretation": "Individual statistical records are mapped to verified HTO profiles. Ben Sherritt’s summer game-tying goals record uses his HTO ID. The two historical rental-goalie records remain in the complete Records list without individual attribution.",
   "players": {
     "354041": {
       "name": "Marco Congiusti",

@@ -3,37 +3,50 @@ const fs=require('node:fs'),path=require('node:path'),root=path.resolve(__dirnam
 const r=require('../docs/261028_Highlights_109_Profile_Parity_Register.json'),c=r.counts;
 const lines=[];
 function add(...items){lines.push(...items);}
-add('# Brave H.C. — 109-player Highlights source-parity audit','',
-'**Audit baseline:** October 28, 2026. **Lead:** BruTTech Engineering. **Current assessment:** source-reconciled across available public HTO snapshots, with open publication holds. This is not proof that every achievement across every season has been recovered.','',
-'## Verified source coverage','',
-'- **109/109** HTO player identities crossmatch their official player profiles and career source names.',
-'- **43** players have captured native Highlights; **306** native source rows and **37** separately source-qualified supplemental club entries give **343** recorded Highlights items. **66** player profiles have no native Highlights captures; lack of a capture is not evidence that a trophy was earned or missed.',
-'- The public historical Awards & Honors source has **'+c.officialHistoricalAwardWinnerRows+' explicit award-winner rows** (excluding '+c.officialNoRookieRows+' no-rookie seasons). **'+c.awardEventsMatchedNative+'** crossmatch their native Highlight entries, **'+c.awardEventsMissingNative+'** is absent, **'+c.awardNativePeriodConflicts+'** has inconsistent season wording, and **'+c.awardMetricDisagreements+'** crossmatched entries have discrepant reported point totals.',
-'- The captured historical Individual Records source matches **'+c.recordRowsSourceMatched+'/'+c.publishedRecordRows+'** player record entries exactly.',
-'- Leadership audit: **'+c.leadershipServiceRows+'** source-qualified service periods across **'+c.leadershipPlayers+'** players, including Dylan Brennan Team Captain 2018–2019, displayed as service history rather than new awards.',
-'- The separate season-membership source covers '+c.partialSeasonEvidencePlayers+' players and is explicitly incomplete relative to the 109-profile archive. It cannot be used to infer attendance, eligibility or missing milestones.',
-'- Independent live read-only HTO profile HTML readback completed October 29, 2026 at 02:51 UTC: **109/109** pages returned HTTP 200 and each contained the correct playerID in both the official Bio and Highlights embedded widget URLs. Bio embeds use embed=1; Highlights embeds do not. The detailed receipt is preserved locally on BRUTTECH 1 and is not an award-evidence source.','',
-'## Review holds: public award rows that must not be silently rewritten','',
-'**1. Mark Pastore — Art Ross Summer 2016.** The official public HTO Awards page lists: “2016 - Mark Pastore - 10G, 13A, 23PTS, 0PIM”. The captured native Highlights ledger does not contain an Art Ross entry for Summer 2016. Reconfirmed against the live public Awards webpage. **Hold** for exact source scope and manager authorization before adding a supplementary historical award display. Preserve the native ledger.','',
-'**2. Mark Arruda — Lady Byng Winter 2024/25.** The official historical Awards listing says 2024 and identifies Mark Arruda, corresponding to Winter 2024/25. The captured native Highlights text says “Lady Byng Award for Sportsmanship - Winter 2025/25”, an invalid span. **Hold** for approval of a display-only date correction, preserving original sourceText.','',
-'## Source-specific Art Ross point disagreements','',
-'| Player | Season | Public HTO historical Awards | Native Highlights source |','|:--|:--|--:|--:|');
-for(const row of r.rows)for(const x of row.conflictingAwardMetrics){
- add('| '+row.playerName+' | '+x.period+' | '+x.publishedMetric+' points | '+x.nativeMetric+' points |');
+const captured=file=>r.sourceInputs.find(x=>x.file===file).capturedAt;
+const byPeriod=(a,b)=>a.period.localeCompare(b.period);
+const awards=r.rows.flatMap(x=>x.publicAwardHistoryEvents);
+const resolved=awards.filter(x=>x.pointsByScope).sort(byPeriod);
+const unresolved=r.rows.flatMap(row=>row.conflictingAwardMetrics).sort(byPeriod);
+const escapeCell=s=>String(s).replaceAll('|','\\|');
+add('# Brave H.C. Highlights audit for '+c.officialHTOIdentities+' players','',
+'The audit compares public HTO awards, club memberships and individual records with the team’s player profiles. It keeps the original values from each source. Two historical award entries still need a decision about how to display them.','',
+'## Audit results','',
+'| Check | Result |','|:--|:--|',
+'| Player identities | All '+c.officialHTOIdentities+' IDs match the names on file. |',
+'| Awards | '+c.awardEventsMatchedNative+' of '+c.officialHistoricalAwardWinnerRows+' winner entries match the original Highlights. '+c.awardEventsMissingNative+' is missing and '+c.awardNativePeriodConflicts+' has a conflicting season. The count excludes '+c.officialNoRookieRows+' seasons with no rookies. |',
+'| Milestones | '+c.clubMemberships+' dated memberships match across '+c.clubCategories+' clubs. Each is counted separately from seasonal awards. |',
+'| Art Ross points | '+c.awardMetricsReconciledByScope+' differences explained by playoff points. '+c.awardMetricDisagreements+' unexplained. |',
+'| Individual records | '+c.recordRowsSourceMatched+' of '+c.publishedRecordRows+' player records match by name, category, scope, value and date. HTO lists '+c.individualSourceRows+' individual records in total. |',
+'| Team leadership | '+c.leadershipServiceRows+' terms across '+c.leadershipPlayers+' players, including Dylan Brennan’s 2018–19 captaincy. |','',
+'## Why the Art Ross totals differ','',
+'The Awards page gives regular-season points for these winners. The original Highlights totals include the playoffs. Each split below links to the HTO stats for that season. Games played, goals, assists and points add up to the corresponding career archive row. Each split also passed the game-by-game comparison.','',
+'| Player | Season | Regular season (Awards) | Playoffs | Total (Highlights) |',
+'|:--|:--|--:|--:|--:|');
+for(const x of resolved){
+ const {regular,playoffs,combined}=x.pointsByScope;
+ add('| '+x.playerName+' | '+x.period+' | ['+regular.Pts+']('+regular.url+') | ['+playoffs.Pts+']('+playoffs.url+') | '+combined+' |');
 }
-add('',
-'These are verified discrepancies between two published source strings, not proof that a particular total is wrong. Regular-season versus playoffs scope, historical transcription and recording differences are plausible but not verified. Do not replace either count until source game evidence reconciles the distinction.','',
-'## Source provenance, definitions and repeatable validation','',
-'- Official Awards: '+r.officialAwardProvenance.source+'; saved source snapshot '+r.officialAwardProvenance.capturedAt+'.',
-'- Official Records: https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=records; captured source from October 28, 2026.',
-'- Original HTO Highlights ledger: captured '+r.sourceInputs.find(x=>x.file==='player-highlights-ledger.json').capturedAt+'. Original source counts, awards, milestone dates and formatting remain untouched.',
-'- Standing leadership presentation from live PR #159 is separate from awarded trophies and native achievement counts.',
-'- See the accompanying JSON register (261028_Highlights_109_Profile_Parity_Register.json) for all 109 ID/name pairs, source hashes, per-player award match statuses, team-service observations, record parity and explicit holds.',
-'- Reproduce offline: node scripts/audit_highlights_complete_109.cjs --check and node --test tests/test_highlights_109_source_parity.cjs.',
-'- On-demand live public iframe identity readback: node scripts/audit_hto_109_profile_iframes.cjs RECEIPT_PATH. Unlike the deterministic 109 JSON register, this check must not be used to modify the source or automatically grant award status.','',
-'## Per-player public source reconciliation','',
-'The Award History field is “official winner rows matched to native Highlights / all known official winner rows”. It is NOT a complete awarded trophy count. Native Highlights includes more categories than the historical awards list. “None captured” does not mean no real achievement.','',
-'| Player | HTO ID | Native Highlights | Award History | Leadership periods | Player records | Open holds |',
+if(unresolved.length){
+ add('','### Unexplained figures','');
+ for(const x of unresolved)add('- '+x.playerName+' ('+x.period+') has '+x.publishedMetric+' on Awards and '+x.nativeMetric+' in Highlights. Review the sources before making a change.');
+}
+add('','## Historical award entries awaiting a display decision','',
+'- **Mark Pastore, Summer 2016 Art Ross.** HTO lists Pastore with 10 goals and 13 assists for 23 points. His archived Highlights omit the award. Adding a separate display entry requires approval.',
+'- **Mark Arruda, Winter 2024/25 Lady Byng.** HTO lists the season starting in 2024. The original Highlights say “Winter 2025/25”. A display correction requires approval. Preserve the original wording in the archive.','',
+'## Records without an individual player ID','',
+'These entries identify a rental goalie. They remain in the full record book without credit to a named player.','');
+for(const x of r.sourceOnlyRecords)add('- '+x.category+' ('+x.scope+') — '+x.sourceText);
+add('','## Sources and limits','',
+'- [HTO Awards & Honors]('+r.officialAwardProvenance.source+') captured '+r.officialAwardProvenance.capturedAt+'.',
+'- [HTO Records](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=records) captured '+captured('history-records.json')+'.',
+'- The [original Highlights archive](../widgets/player-highlights-ledger.json) captured '+captured('player-highlights-ledger.json')+' contains '+c.nativeHighlightsOriginalRows+' original items across '+c.nativeHighlightsProfiles+' profiles. Another '+(c.allCapturedHighlightsRows-c.nativeHighlightsOriginalRows)+' supplemental items bring the archive to '+c.allCapturedHighlightsRows+'. The archive and the current club list overlap. Their counts cannot be added together.',
+'- The archive has no Highlights capture for '+c.profilesWithoutNativeHighlights+' players. The separate season list covers '+c.partialSeasonEvidencePlayers+' players. Neither gap establishes a player’s attendance, eligibility or entitlement to an award.',
+'- An October 29, 2026 check found the correct player ID in both Bio and Highlights on all 109 public profiles. This was an identity check only.',
+'- The [audit register](261028_Highlights_109_Profile_Parity_Register.json) records the source hashes, individual results and links to each profile. It uses [season statistics]('+r.splitEvidence[0].file.slice(5)+') and [game comparisons]('+r.splitEvidence[1].file.slice(5)+') to verify the scoring totals.','',
+'## Results by player','',
+'**Award history** shows awards matched to the original Highlights divided by the number of published winner entries. **Highlights** counts archived items, including supplements. A zero means the source had no entry.','',
+'| Player | HTO ID | Highlights | Award history | Leadership terms | Player records | Open holds |',
 '|:--|--:|--:|:--|--:|--:|:--|');
 for(const row of [...r.rows].sort((a,b)=>a.playerName.localeCompare(b.playerName))){
  const matched=row.publicAwardHistoryEvents.filter(x=>x.matchStatus==='NATIVE_LEDGER_MATCH').length;
@@ -41,21 +54,21 @@ for(const row of [...r.rows].sort((a,b)=>a.playerName.localeCompare(b.playerName
  const holds=[
   ...row.openAwardSourceHolds.map(x=>'MISSING '+x.type+' '+x.period),
   ...row.duplicateAwardSourceHolds.map(x=>'CONFLICT '+x.type+' '+x.period),
+  ...row.conflictingAwardMetrics.map(x=>'POINTS '+x.type+' '+x.period),
   ...row.unmatchedRecordSourceRows.map(x=>'RECORD '+x.category)
  ];
- const clean=s=>String(s).replace(/\|/g,'\\|');
- add('| ['+clean(row.playerName)+']('+row.publicHTOProfile+') | '+row.htoPlayerID+' | '+
+ add('| ['+escapeCell(row.playerName)+']('+row.publicHTOProfile+') | '+row.htoPlayerID+' | '+
   row.nativeHighlights.count+' | '+matched+'/'+all+' | '+row.teamServiceTenures.length+
-  ' | '+row.nativeRecordRows+' | '+(holds.join('; ')||'—')+' |');
+  ' | '+row.nativeRecordRows+' | '+(holds.map(escapeCell).join(', ')||'—')+' |');
 }
-add('','## Release decision and remaining requirements','',
-'- [x] 109 official identities and exact profile URL joins reviewed.',
-'- [x] 145 public historical winner rows matched or explicitly flagged; no unstated winner inferred.',
-'- [x] All 230 captured individual Records crossmatch source; all 13 documented service periods included.',
-'- [x] 3 HTO historic-vs-native point-count discrepancies remain visible as separate source values.',
-'- [ ] The missing Mark Pastore Summer 2016 award and malformed Mark Arruda season label require publication approval and a separate source-qualified correction.',
-'- [ ] Evidence from every actual game/snapshot across all seasons is not yet proven complete. Do not claim universal lifetime award completeness from the available source snapshot.','',
-'**No native HTO CMS editor changes, unapproved new awards, source-workbook mutations, emails, private video uploads or projections were performed by this audit.**','');
+add('','## Reproduce this audit','',
+'Run these checks from the repository root. They read the saved evidence without changing HTO.','',
+'```sh',
+'node scripts/audit_highlights_complete_109.cjs --check',
+'node scripts/build_highlights_109_audit_report.cjs --check',
+'node --test tests/test_highlights_109_source_parity.cjs',
+'node scripts/test-player-highlights-v2.cjs',
+'```','');
 const output=lines.join('\n'),file=path.join(root,'docs/261028_Highlights_109_Profile_Source_Parity_Audit.md');
 if(process.argv.includes('--check')){
  if(!fs.existsSync(file)||fs.readFileSync(file,'utf8')!==output){console.error('HIGHLIGHTS_REPORT_STALE');process.exit(2);}
