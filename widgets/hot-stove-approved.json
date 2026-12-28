@@ -2,109 +2,101 @@
   "schema": "brave-hc-hot-stove-editorial-preview/v1",
   "team": "Brave H.C.",
   "season": {
-    "gp": 13,
+    "gp": 14,
     "wins": 1,
-    "losses": 11,
+    "losses": 12,
     "ties": 1,
-    "goalsFor": 29,
-    "goalsAgainst": 60
+    "goalsFor": 30,
+    "goalsAgainst": 62
   },
   "sourceAuthority": "Finalized HTO box scores and verified game-level player statistics; dated official SVHL results and founder-approved editorial reports. Earlier archive qualifications preserved.",
-  "sourceVerifiedAt": "2026-12-21T13:25:50.451Z",
-  "generatedAt": "2026-12-21T13:25:50.451Z",
+  "sourceVerifiedAt": "2026-12-28T03:34:56.979Z",
+  "generatedAt": "2026-12-28T03:36:15.540Z",
   "editorialState": "FOUNDER_APPROVED",
-  "publicationPolicy": "Founder-approved current-season articles including the December 20 Young Guns recap. Prior archive qualifications preserved.",
+  "publicationPolicy": "Founder-approved current-season articles including the December 27 Big Bastones recap. Prior archive qualifications preserved.",
   "latestArticle": {
-    "id": "recap-3384271",
+    "id": "recap-3384270",
     "articleType": "FOUNDER_APPROVED_GAME_REPORT_HTO_SOURCE_VERIFIED",
-    "gameId": 3384271,
-    "headline": "Braves Rally Twice Before Shorthanded Breakaway Seals It for Young Guns",
-    "date": "2026-12-20",
-    "displayDate": "Sunday, December 20, 2026 | Vaughan Sports Village | Game 13",
-    "publicationDate": "2026-12-21",
-    "dek": "Stephane Saindon scores in his 100th game and Michael Provenzano plays his 50th as the Young Guns beat Brave H.C. 4–2.",
+    "gameId": 3384270,
+    "headline": "Big Bastones Hold Off Braves in Stephen Logue’s 300th Game",
+    "date": "2026-12-27",
+    "displayDate": "Sunday, December 27, 2026 | Vaughan Sports Village | Game 14",
+    "publicationDate": "2026-12-27",
+    "dek": "Justin Carosi scores for a third straight game and Dev Leong picks up his first point as a skater in a 2–1 loss.",
     "paragraphs": [
-      "It took Stephane Saindon 19 seconds to erase the Young Guns’ first lead Sunday night. In the third period, it took the Young Guns just 14 seconds to turn a Braves power play into a two-goal lead.",
-      "Saindon and Justin Carosi each scored a tying goal for Brave H.C. before a shorthanded breakaway sealed a 4–2 win for the Young Guns on Rink D at Vaughan Sports Village.",
-      "The Young Guns came in at 4–6–2 and winless in three, including a 4–3 loss to Other Way a week earlier. The Braves had scored just once in their first two games of December.",
-      "Marco Congiusti returned to the blue line. Full-time forwards Henry Kong, Anthony Paolucci and Jamie Rosenberg were out of the lineup. David Cigana wore No. 23 in his Braves debut alongside fellow call-ups Lorcan Duffy and Krishnan Rajasooriar. With Stephen Logue back in net, Dev Leong rounded out the 15-skater lineup, skating out for the first time after 19 games in goal.",
-      "Two Leads, Two Answers",
-      "The Young Guns opened the scoring at 7:54 of the first period. By 7:35, Saindon had taken the puck up the wing, cut inside a defender and beaten the goaltender in close. Adam Brutto drew the assist on Saindon’s fifth of the season and the 67th goal of his Braves career.",
-      "A Young Guns goal with 1:04 left in the period sent the Braves into the intermission down 2–1.",
-      "At 8:11 of the second, Adam Povegliano sent Carosi in alone through the middle. With two defenders chasing him, Carosi drew the goaltender across the crease and tucked the puck home to make it 2–2.",
-      "The tie lasted 3:29. The Young Guns worked the puck out from down low to the right wing, where a shot beat Logue at 4:42 for what proved to be the winning goal.",
-      "Fourteen Seconds Into the Power Play",
-      "A tripping minor to the Young Guns at 9:35 of the third gave the Braves their first power play. A Young Guns forward broke free through centre and beat Logue at 9:21. For the first time all night, the Braves trailed by two.",
-      "Rajasooriar went off for high-sticking at 4:24. The Braves killed the penalty and got one last power play when the Young Guns were called for tripping with 44 seconds left. Brave H.C. finished 0-for-2 with the man advantage.",
-      "Carosi, Michael Provenzano and Saindon earned Player of the Game honours. Provenzano played his 50th game for the club, while Saindon took home the trophy in his 100th. It was Saindon’s team-leading seventh selection of the season.",
-      "The Bigger Picture",
-      "The Braves have entered the third period down one goal in each of their three December games. Mid Ice Crisis, Zamboner and the Young Guns have outscored them 6–0 in those final periods.",
-      "The loss leaves Brave H.C. at 1–11–1, with 29 goals for and 60 against. Carosi has scored in consecutive games to move into the team scoring lead with 12 points, one ahead of Provenzano and Saindon. Logue’s next appearance will be his 300th for the club.",
-      "Next Up — Big Bastones",
-      "The Braves scored three times in the third period alone the last time they faced Big Bastones. That matches their entire December output so far. Provenzano struck twice and Rosenberg sealed a 6–4 win with 10 seconds left on October 25. The Braves are 0–7–1 since that night.",
-      "Big Bastones allowed just three goals across their first two December games, a 2–1 win over the Dateline Predators and a 2–2 draw with the Mohawks. That left them at 5–6–1 through December 13.",
-      "The rematch is Sunday, December 27, at 6 p.m. on Rink B at Vaughan Sports Village.",
-      "[Watch the game highlights](https://www.youtube.com/watch?v=QPlVHW_z94o)"
+      "Nine weeks ago, Jamie Rosenberg scored into an empty net with 10 seconds left to seal a 6–4 Braves win over Big Bastones. On Sunday night, with 5.6 seconds left and the teams lining up for one last faceoff in the Big Bastones end, the empty net belonged to Stephen Logue.",
+      "Big Bastones held on for a 2–1 win on Rink B in Logue’s 300th game for Brave H.C. A finish at the far post with 9:10 left in the third period made the difference.",
+      "A week after giving up 10 goals to Other Way, Big Bastones held the Braves off the scoresheet over the final two periods.",
+      "The Braves were without Henry Kong, Anthony Paolucci, Adam Povegliano, Jamie Rosenberg and Alex Pagnotta. Ryan Logue and Anthony DiPardo were called up, and regular goaltender Dev Leong skated out.",
+      "Carosi Makes It Three Straight",
+      "At 10:48 of the first period, Ryan Logue went off for hooking and a Big Bastones skater was assessed four minutes for cross-checking. That gave the Braves their only power play of the night. They needed 50 seconds.",
+      "With two defenders closing on him at the faceoff circle, Keith Pearsoll slid the puck across the slot to Carosi, who put the Braves ahead 1–0 at 9:58. Carosi leads the Braves with seven goals and 13 points. He scored three of the club’s four goals in December.",
+      "For Pearsoll, it was career assist No. 149. For Dev Leong, it was his first as a skater. Leong had played 19 games in goal for the Braves before taking a turn on the wing a week earlier against the Young Guns.",
+      "The Braves killed off a hooking minor to Carosi at 4:43 and took the lead into the second period.",
+      "Two Rushes Turn the Game",
+      "A pass through centre sent a Big Bastones forward over the Braves’ blue line with a defenceman between him and Logue. The forward pulled the puck past the defender’s outstretched stick, cut inside and beat Logue in close to tie it at 8:16 of the second.",
+      "For the first time in December, the Braves went into the third period on even terms. In each of their previous three games, they had trailed by one.",
+      "On the winning play, one Big Bastones forward carried the puck between the circles while another waited just outside the crease. Logue slid across to follow the pass, but the waiting forward tucked it in at 9:10 for a 2–1 lead.",
+      "Two Draws With the Net Empty",
+      "When Congiusti went off for hooking with 2:08 left, the Braves faced a two-minute penalty kill with just eight seconds to spare.",
+      "Stephen Logue headed for the bench with about 40 seconds to go. Pulling him gave the Braves a fifth skater for an offensive-zone draw with 14.5 seconds left. By the time the teams switched circles for the final draw, the penalty had expired and the Braves had six skaters on the ice. The puck skipped back over the blue line as time ran out.",
+      "Carosi, Stephen Logue and Pearsoll earned Player of the Game honours. It was the goaltender’s fifth selection in six appearances this season.",
+      "The Braves matched their season low of two goals against, but went a fourth straight game without scoring in the third period. Over four Sundays in December, opponents outscored them 7–0 in the final frame.",
+      "Brave H.C. is 0–8–1 since the October 25 win over Big Bastones and heads into the new year at 1–12–1, with 30 goals for and 62 against.",
+      "Next Up — Sugo Sundays",
+      "The last time the Braves scored twice in a third period, Michael Provenzano did it in 67 seconds. His power-play goal against Sugo Sundays on November 15 completed a hat trick and tied the game 4–4. Sugo regained the lead 46 seconds later and went on to win 6–4.",
+      "The Braves open 2027 against Sugo on Sunday, January 3, at 8 p.m. on Rink B at Vaughan Sports Village.",
+      "[Watch the game highlights](https://www.youtube.com/watch?v=-9pztgWHxIk)"
     ],
     "sectionHeadings": [
-      "Two Leads, Two Answers",
-      "Fourteen Seconds Into the Power Play",
-      "The Bigger Picture",
-      "Next Up — Big Bastones"
+      "Carosi Makes It Three Straight",
+      "Two Rushes Turn the Game",
+      "Two Draws With the Net Empty",
+      "Next Up — Sugo Sundays"
     ],
     "boxScore": {
-      "opponent": "Young Guns",
-      "ourGoals": 2,
-      "theirGoals": 4,
+      "opponent": "Big Bastones",
+      "ourGoals": 1,
+      "theirGoals": 2,
       "ourPeriods": [
         1,
-        1,
+        0,
         0
       ],
       "theirPeriods": [
-        2,
+        0,
         1,
         1
       ]
     },
     "sourceUrls": [
-      "https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&sportsHQ=BRAVESHOCKEY&gameID=3384271&p=boxscore",
-      "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=570&teamid=13649&page_type=Adult",
+      "https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=boxscore&sportsHQ=BRAVESHOCKEY&gameID=3384270",
       "https://leagues.sportsvillage.ca/Leagues.aspx?leagueid=570&page_type=Adult&sc=HOCKEY"
     ],
     "goalEvents": [
       {
-        "player": "Saindon, Stephane",
-        "no": "20",
-        "period": 1,
-        "clock": "7:35",
-        "strength": "ES",
-        "officialText": "20 Stephane Saindon (28 Adam Brutto)",
-        "gameId": 3384271
-      },
-      {
         "player": "Carosi, Justin",
         "no": "89",
-        "period": 2,
-        "clock": "8:11",
-        "strength": "ES",
-        "officialText": "89 Justin Carosi (22 Adam Povegliano)",
-        "gameId": 3384271
+        "period": 1,
+        "clock": "9:58",
+        "strength": "PP",
+        "officialText": "89 Justin Carosi (39 Keith Pearsoll, 31 Dev Leong)",
+        "gameId": 3384270
       }
     ],
     "verification": {
       "status": "SOURCE_VERIFIED",
       "gameBoxscoreMatched": true,
-      "officialGoalChronologyPending": true,
+      "officialGoalChronologyPending": false,
       "clockConvention": "TIME_REMAINING_DESCENDING_WITHIN_PERIOD",
-      "sourceScope": "HTO period scores, player credits and penalties. Times from the team game sheet and video review. SVHL results through December 13."
+      "sourceScope": "HTO period scores, scoring credits, play-by-play and penalties verified against the game report. Next fixture from the official Sports Village schedule."
     },
     "publicationApproval": {
       "decision": "APPROVED_FOR_HOT_STOVE_PUBLICATION",
-      "date": "2026-12-21",
+      "date": "2026-12-27",
       "role": "Founder",
-      "articleId": "recap-3384271",
-      "scope": "Approved December 20 game report for the HTO Hot Stove, including the link to the published game highlights."
+      "articleId": "recap-3384270",
+      "scope": "Approved December 27 game report for the HTO Hot Stove, including the link to the published game highlights."
     },
     "editorialState": "FOUNDER_APPROVED"
   },
@@ -147,20 +139,127 @@
     "recordBreakingClaimsVerified": false
   },
   "gamePreview": {
-    "headline": "Next Up: Big Bastones vs Brave H.C.",
-    "gameId": 3384270,
-    "opponent": "Big Bastones",
-    "gameDate": "2026-12-27",
-    "gameDateLine": "Sunday, December 27, 2026 | 6 p.m. | Vaughan Sports Village, Rink B",
+    "headline": "Next Up — Sugo Sundays",
+    "gameId": null,
+    "opponent": "Sugo Sundays",
+    "gameDate": "2027-01-03",
+    "gameDateLine": "Sunday, January 3, 2027 | 8 p.m. | Vaughan Sports Village, Rink B",
     "paragraphs": [
-      "The Braves scored three times in the third period alone the last time they faced Big Bastones. That matches their entire December output so far. Provenzano struck twice and Rosenberg sealed a 6–4 win with 10 seconds left on October 25. The Braves are 0–7–1 since that night.",
-      "Big Bastones allowed just three goals across their first two December games, a 2–1 win over the Dateline Predators and a 2–2 draw with the Mohawks. That left them at 5–6–1 through December 13.",
-      "The rematch is Sunday, December 27, at 6 p.m. on Rink B at Vaughan Sports Village."
+      "The last time the Braves scored twice in a third period, Michael Provenzano did it in 67 seconds. His power-play goal against Sugo Sundays on November 15 completed a hat trick and tied the game 4–4. Sugo regained the lead 46 seconds later and went on to win 6–4.",
+      "The Braves open 2027 against Sugo on Sunday, January 3, at 8 p.m. on Rink B at Vaughan Sports Village."
     ],
-    "sourceUrl": "https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=preview&sportsHQ=BRAVESHOCKEY&gameID=3384270",
-    "sourceAuthority": "HTO and SVHL fixture, Big Bastones results through December 13."
+    "sourceUrl": "https://leagues.sportsvillage.ca/Leagues.aspx?leagueid=570&page_type=Adult&sc=HOCKEY",
+    "sourceAuthority": "SVHL league schedule for January 3. HTO game ID pending."
   },
   "archive": [
+    {
+      "id": "recap-3384271",
+      "headline": "Braves Rally Twice Before Shorthanded Breakaway Seals It for Young Guns",
+      "date": "2026-12-20",
+      "gameId": 3384271,
+      "originalPublicationAuthorization": {
+        "decision": "APPROVED_FOR_HOT_STOVE_PUBLICATION",
+        "date": "2026-12-21",
+        "role": "Founder",
+        "articleId": "recap-3384271",
+        "scope": "Approved December 20 game report for the HTO Hot Stove, including the link to the published game highlights."
+      },
+      "editorialReview": "Previous approved edition preserved unchanged on publication of December 27 report.",
+      "article": {
+        "id": "recap-3384271",
+        "articleType": "FOUNDER_APPROVED_GAME_REPORT_HTO_SOURCE_VERIFIED",
+        "gameId": 3384271,
+        "headline": "Braves Rally Twice Before Shorthanded Breakaway Seals It for Young Guns",
+        "date": "2026-12-20",
+        "displayDate": "Sunday, December 20, 2026 | Vaughan Sports Village | Game 13",
+        "publicationDate": "2026-12-21",
+        "dek": "Stephane Saindon scores in his 100th game and Michael Provenzano plays his 50th as the Young Guns beat Brave H.C. 4–2.",
+        "paragraphs": [
+          "It took Stephane Saindon 19 seconds to erase the Young Guns’ first lead Sunday night. In the third period, it took the Young Guns just 14 seconds to turn a Braves power play into a two-goal lead.",
+          "Saindon and Justin Carosi each scored a tying goal for Brave H.C. before a shorthanded breakaway sealed a 4–2 win for the Young Guns on Rink D at Vaughan Sports Village.",
+          "The Young Guns came in at 4–6–2 and winless in three, including a 4–3 loss to Other Way a week earlier. The Braves had scored just once in their first two games of December.",
+          "Marco Congiusti returned to the blue line. Full-time forwards Henry Kong, Anthony Paolucci and Jamie Rosenberg were out of the lineup. David Cigana wore No. 23 in his Braves debut alongside fellow call-ups Lorcan Duffy and Krishnan Rajasooriar. With Stephen Logue back in net, Dev Leong rounded out the 15-skater lineup, skating out for the first time after 19 games in goal.",
+          "Two Leads, Two Answers",
+          "The Young Guns opened the scoring at 7:54 of the first period. By 7:35, Saindon had taken the puck up the wing, cut inside a defender and beaten the goaltender in close. Adam Brutto drew the assist on Saindon’s fifth of the season and the 67th goal of his Braves career.",
+          "A Young Guns goal with 1:04 left in the period sent the Braves into the intermission down 2–1.",
+          "At 8:11 of the second, Adam Povegliano sent Carosi in alone through the middle. With two defenders chasing him, Carosi drew the goaltender across the crease and tucked the puck home to make it 2–2.",
+          "The tie lasted 3:29. The Young Guns worked the puck out from down low to the right wing, where a shot beat Logue at 4:42 for what proved to be the winning goal.",
+          "Fourteen Seconds Into the Power Play",
+          "A tripping minor to the Young Guns at 9:35 of the third gave the Braves their first power play. A Young Guns forward broke free through centre and beat Logue at 9:21. For the first time all night, the Braves trailed by two.",
+          "Rajasooriar went off for high-sticking at 4:24. The Braves killed the penalty and got one last power play when the Young Guns were called for tripping with 44 seconds left. Brave H.C. finished 0-for-2 with the man advantage.",
+          "Carosi, Michael Provenzano and Saindon earned Player of the Game honours. Provenzano played his 50th game for the club, while Saindon took home the trophy in his 100th. It was Saindon’s team-leading seventh selection of the season.",
+          "The Bigger Picture",
+          "The Braves have entered the third period down one goal in each of their three December games. Mid Ice Crisis, Zamboner and the Young Guns have outscored them 6–0 in those final periods.",
+          "The loss leaves Brave H.C. at 1–11–1, with 29 goals for and 60 against. Carosi has scored in consecutive games to move into the team scoring lead with 12 points, one ahead of Provenzano and Saindon. Logue’s next appearance will be his 300th for the club.",
+          "Next Up — Big Bastones",
+          "The Braves scored three times in the third period alone the last time they faced Big Bastones. That matches their entire December output so far. Provenzano struck twice and Rosenberg sealed a 6–4 win with 10 seconds left on October 25. The Braves are 0–7–1 since that night.",
+          "Big Bastones allowed just three goals across their first two December games, a 2–1 win over the Dateline Predators and a 2–2 draw with the Mohawks. That left them at 5–6–1 through December 13.",
+          "The rematch is Sunday, December 27, at 6 p.m. on Rink B at Vaughan Sports Village.",
+          "[Watch the game highlights](https://www.youtube.com/watch?v=QPlVHW_z94o)"
+        ],
+        "sectionHeadings": [
+          "Two Leads, Two Answers",
+          "Fourteen Seconds Into the Power Play",
+          "The Bigger Picture",
+          "Next Up — Big Bastones"
+        ],
+        "boxScore": {
+          "opponent": "Young Guns",
+          "ourGoals": 2,
+          "theirGoals": 4,
+          "ourPeriods": [
+            1,
+            1,
+            0
+          ],
+          "theirPeriods": [
+            2,
+            1,
+            1
+          ]
+        },
+        "sourceUrls": [
+          "https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&sportsHQ=BRAVESHOCKEY&gameID=3384271&p=boxscore",
+          "https://leagues.sportsvillage.ca/TeamInfo.aspx?leagueid=570&teamid=13649&page_type=Adult",
+          "https://leagues.sportsvillage.ca/Leagues.aspx?leagueid=570&page_type=Adult&sc=HOCKEY"
+        ],
+        "goalEvents": [
+          {
+            "player": "Saindon, Stephane",
+            "no": "20",
+            "period": 1,
+            "clock": "7:35",
+            "strength": "ES",
+            "officialText": "20 Stephane Saindon (28 Adam Brutto)",
+            "gameId": 3384271
+          },
+          {
+            "player": "Carosi, Justin",
+            "no": "89",
+            "period": 2,
+            "clock": "8:11",
+            "strength": "ES",
+            "officialText": "89 Justin Carosi (22 Adam Povegliano)",
+            "gameId": 3384271
+          }
+        ],
+        "verification": {
+          "status": "SOURCE_VERIFIED",
+          "gameBoxscoreMatched": true,
+          "officialGoalChronologyPending": true,
+          "clockConvention": "TIME_REMAINING_DESCENDING_WITHIN_PERIOD",
+          "sourceScope": "HTO period scores, player credits and penalties. Times from the team game sheet and video review. SVHL results through December 13."
+        },
+        "publicationApproval": {
+          "decision": "APPROVED_FOR_HOT_STOVE_PUBLICATION",
+          "date": "2026-12-21",
+          "role": "Founder",
+          "articleId": "recap-3384271",
+          "scope": "Approved December 20 game report for the HTO Hot Stove, including the link to the published game highlights."
+        },
+        "editorialState": "FOUNDER_APPROVED"
+      }
+    },
     {
       "id": "recap-3384269",
       "headline": "Braves Hold Firm Early Before Zamboner's Transition Game Takes Over",
@@ -2820,10 +2919,10 @@
   },
   "publicationAuthorization": {
     "decision": "APPROVED_FOR_HOT_STOVE_PUBLICATION",
-    "date": "2026-12-21",
+    "date": "2026-12-27",
     "role": "Founder",
-    "articleId": "recap-3384271",
-    "scope": "Approved December 20 game report for the HTO Hot Stove, including the link to the published game highlights."
+    "articleId": "recap-3384270",
+    "scope": "Approved December 27 game report for the HTO Hot Stove, including the link to the published game highlights."
   },
   "previousPublicationApproval": {
     "date": "2026-10-19",
