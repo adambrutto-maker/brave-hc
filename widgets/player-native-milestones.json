@@ -2,8 +2,8 @@
   "schema": "brave-hc-native-milestones/v1",
   "sourceAuthority": "OFFICIAL_HTO_PUBLIC_READBACK",
   "sourceURL": "https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=awards",
-  "capturedAt": "2026-11-26T14:51:57.179096+00:00",
-  "membershipCount": 218,
+  "capturedAt": "2026-12-28T05:04:13.744557+00:00",
+  "membershipCount": 219,
   "players": {
     "354041": {
       "name": "Marco Congiusti",
@@ -486,6 +486,12 @@
           "date": "2013-11-10",
           "nativeDateLabel": "November 10, 2013",
           "tier": "Bronze"
+        },
+        {
+          "category": "300 Game Club",
+          "date": "2026-12-27",
+          "nativeDateLabel": "December 27, 2026",
+          "tier": "Platinum"
         },
         {
           "category": "5 Shutout Club",
