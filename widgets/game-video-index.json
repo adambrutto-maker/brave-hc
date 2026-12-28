@@ -923,7 +923,7 @@
       {"id":"G03","type":"goal","period":3,"clock":"8:27","team":"Bears","scorer":null,"assists":[],"strength":"ES","bravesScore":1,"opponentScore":2,"startSeconds":188},
       {"id":"G04","type":"goal","period":3,"clock":"6:10","team":"Bears","scorer":null,"assists":[],"strength":"ES","bravesScore":1,"opponentScore":3,"startSeconds":219},
       {"id":"G05","type":"goal","period":3,"clock":"4:53","team":"Brave H.C.","scorer":{"name":"Stefano Ardizzi","playerID":356089,"number":90},"assists":[{"name":"Neil Baghel","playerID":355501,"number":2},{"name":"Justin Carosi","playerID":354060,"number":89}],"strength":"ES","bravesScore":2,"opponentScore":3,"startSeconds":236},
-      {"id":"P01","type":"penalty","period":3,"clock":"0:05","team":"Brave H.C.","player":null,"infraction":"Roughing","minutes":2,"bravesScore":2,"opponentScore":3,"additionalPenalties":[{"type":"penalty","period":3,"clock":"0:05","team":"Bears","player":null,"infraction":"Slashing","minutes":2}],"startSeconds":269}
+      {"id":"P01","type":"penalty","period":3,"clock":"0:05","team":"Brave H.C.","player":{"name":"Stefano Mazzei","playerID":595514,"number":88},"infraction":"Roughing","minutes":2,"bravesScore":2,"opponentScore":3,"additionalPenalties":[{"type":"penalty","period":3,"clock":"0:05","team":"Bears","player":null,"infraction":"Slashing","minutes":2}],"startSeconds":269}
     ]},
     {"gameId":2148148,"videoId":"p5RuGDVulTk","date":"2024-12-22","season":"Winter 2024/25","opponent":"Whalers","durationSeconds":295,"chapters":[],"segments":[
       {"id":"G01","type":"goal","period":1,"clock":"8:11","team":"Whalers","scorer":null,"assists":[],"strength":"ES","bravesScore":0,"opponentScore":1,"startSeconds":36},
