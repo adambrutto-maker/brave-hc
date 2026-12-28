@@ -140,7 +140,7 @@
   },
   "gamePreview": {
     "headline": "Next Up — Sugo Sundays",
-    "gameId": null,
+    "gameId": 3388205,
     "opponent": "Sugo Sundays",
     "gameDate": "2027-01-03",
     "gameDateLine": "Sunday, January 3, 2027 | 8 p.m. | Vaughan Sports Village, Rink B",
@@ -148,8 +148,8 @@
       "The last time the Braves scored twice in a third period, Michael Provenzano did it in 67 seconds. His power-play goal against Sugo Sundays on November 15 completed a hat trick and tied the game 4–4. Sugo regained the lead 46 seconds later and went on to win 6–4.",
       "The Braves open 2027 against Sugo on Sunday, January 3, at 8 p.m. on Rink B at Vaughan Sports Village."
     ],
-    "sourceUrl": "https://leagues.sportsvillage.ca/Leagues.aspx?leagueid=570&page_type=Adult&sc=HOCKEY",
-    "sourceAuthority": "SVHL league schedule for January 3. HTO game ID pending."
+    "sourceUrl": "https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=preview&sportsHQ=BRAVESHOCKEY&gameID=3388205",
+    "sourceAuthority": "HTO and SVHL schedules agree on the January 3 fixture."
   },
   "archive": [
     {
