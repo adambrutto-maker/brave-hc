@@ -1,7 +1,7 @@
 {
   "schema": "brave-hc-svhl-schedule/v1",
   "source": "https://leagues.sportsvillage.ca/Leagues.aspx?leagueid=570&page_type=Adult&sc=HOCKEY",
-  "checkedAt": "2026-12-27T21:54:40.246614-05:00",
+  "checkedAt": "2026-12-28T00:02:29.328982-05:00",
   "games": [
     {
       "date": "2027-01-03",
@@ -10,9 +10,9 @@
       "rink": "B Rink",
       "side": "away",
       "fixtureSignature": "2027-01-03|20:00|Sugo Sundays|B Rink|away",
-      "assignmentKey": "svhl:2027-01-03:sugosundays",
-      "htoGameId": null,
-      "htoSyncStatus": "ADD_HTO",
+      "assignmentKey": "hto:3388205",
+      "htoGameId": "3388205",
+      "htoSyncStatus": "MATCH",
       "requiresGoalieReconfirmation": false
     },
     {
@@ -22,9 +22,9 @@
       "rink": "B Rink",
       "side": "home",
       "fixtureSignature": "2027-01-10|21:00|Maplewolves|B Rink|home",
-      "assignmentKey": "hto:3384272",
-      "htoGameId": "3384272",
-      "htoSyncStatus": "REVIEW_RESCHEDULE",
+      "assignmentKey": "hto:3388206",
+      "htoGameId": "3388206",
+      "htoSyncStatus": "MATCH",
       "requiresGoalieReconfirmation": true
     },
     {
@@ -34,9 +34,9 @@
       "rink": "C Rink",
       "side": "home",
       "fixtureSignature": "2027-01-17|21:00|Young Guns|C Rink|home",
-      "assignmentKey": "hto:3384271",
-      "htoGameId": "3384271",
-      "htoSyncStatus": "REVIEW_RESCHEDULE",
+      "assignmentKey": "hto:3388207",
+      "htoGameId": "3388207",
+      "htoSyncStatus": "MATCH",
       "requiresGoalieReconfirmation": true
     },
     {
@@ -46,9 +46,9 @@
       "rink": "D Rink",
       "side": "home",
       "fixtureSignature": "2027-01-24|18:15|Dateline Predators|D Rink|home",
-      "assignmentKey": "svhl:2027-01-24:datelinepredators",
-      "htoGameId": null,
-      "htoSyncStatus": "ADD_HTO",
+      "assignmentKey": "hto:3388208",
+      "htoGameId": "3388208",
+      "htoSyncStatus": "MATCH",
       "requiresGoalieReconfirmation": false
     },
     {
@@ -58,9 +58,9 @@
       "rink": "D Rink",
       "side": "home",
       "fixtureSignature": "2027-01-31|19:15|Big Bastones|D Rink|home",
-      "assignmentKey": "hto:3384270",
-      "htoGameId": "3384270",
-      "htoSyncStatus": "REVIEW_RESCHEDULE",
+      "assignmentKey": "hto:3388209",
+      "htoGameId": "3388209",
+      "htoSyncStatus": "MATCH",
       "requiresGoalieReconfirmation": true
     }
   ],
