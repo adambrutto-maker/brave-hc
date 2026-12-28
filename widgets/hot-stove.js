@@ -6,6 +6,8 @@ const params=new URLSearchParams(location.search);
 if(params.has("embed"))document.body.classList.add("embedded");
 const pathname=document.documentElement.dataset.feed;
 const initialTab=["feature","preview","archive"].includes(params.get("tab"))?params.get("tab"):"feature";
+const videos=window.BraveHighlightVideos;
+let videoGames=[];
 let publication=null,activeId=initialTab==="archive"?params.get("article"):null,mode=initialTab;
 const $=(tag,cls,text)=>{
  const n=document.createElement(tag);if(cls)n.className=cls;
@@ -73,6 +75,7 @@ function header(){
  if(!isReview){
   const view=$("a","expand-article","Open full article in a new tab ↗");
   view.href=location.origin+location.pathname;
+  if(mode==="archive"&&activeId)view.href+="?tab=archive&article="+encodeURIComponent(activeId);
   view.target="_blank";view.rel="noopener noreferrer";
   view.setAttribute("aria-label","Open the complete Brave H.C. Hot Stove article without the HTO frame");
   panel.append(view);
@@ -229,6 +232,107 @@ const approvedHighlights = new Map([
  [3384271,"https://www.youtube.com/watch?v=QPlVHW_z94o"],
  [3384270,"https://www.youtube.com/watch?v=-9pztgWHxIk"]
 ]);
+// Keep the article and original links usable if the optional video index is missing.
+async function loadVideos(){
+ if(isReview||!videos)return;
+ let timeout;
+ try{
+  videoGames=await Promise.race([videos.load(),new Promise(resolve=>{
+   timeout=setTimeout(()=>resolve([]),3500);
+  })]);
+ }catch(_err){videoGames=[]}
+ finally{clearTimeout(timeout)}
+}
+function videoTime(seconds){
+ const t=Math.floor(seconds);
+ return Math.floor(t/60)+":"+String(t%60).padStart(2,"0");
+}
+function recapVideo(section,a){
+ const game=videos?.gameFor(videoGames,a.gameId);
+ if(!game||game.date!==a.date)return null;
+ const approved=approvedHighlights.get(a.gameId);
+ if(approved&&approved!=="https://www.youtube.com/watch?v="+game.videoId)return null;
+ const box=$("section","recap-video"),bar=$("div","recap-video-bar");
+ const title=$("h3",null,"Game highlights");
+ const external=$("a","recap-video-external","YouTube ↗");
+ external.target="_blank";external.rel="noopener noreferrer";
+ const screen=$("div","recap-video-screen");
+ screen.id="recap-video-"+game.gameId;
+ const status=$("div","recap-video-now");
+ status.setAttribute("aria-live","polite");
+ const restart=$("button","recap-video-restart","Play from start");
+ restart.type="button";
+ const controls=$("div","recap-video-controls");
+ controls.append(status,restart);
+ bar.append(title,external);
+ box.append(bar,screen,controls);
+ function show(segment,autoplay){
+  const frame=videos.makePlayer(game,segment);
+  if(!frame)return false;
+  if(!autoplay){
+   const url=new URL(frame.src);
+   url.searchParams.set("autoplay","0");
+   frame.src=url.href;
+   frame.loading="lazy";
+  }
+  const start=segment?.startSeconds||0;
+  external.href=videos.youtubeUrl(videos.videoIdFor(game,segment),start);
+  external.setAttribute("aria-label","Watch on YouTube at "+videoTime(start)+" (new tab)");
+  controls.hidden=!segment;
+  status.textContent=segment?videoTime(start)+" · "+(segment.type==="penalty"?"Penalty":"Goal")+
+   " · P"+segment.period+" "+(segment.approximate?"≈":"")+segment.clock:"";
+  screen.replaceChildren(frame);
+  if(autoplay){
+   box.scrollIntoView({block:"center",behavior:"instant"});
+   frame.focus({preventScroll:true});
+  }
+  return true;
+ }
+ restart.addEventListener("click",()=>show(null,true));
+ if(!show(null,false))return null;
+ section.append(box);
+ return {game,screen,show};
+}
+// Only decorate the exact occurrence selected for this game and paragraph.
+// Ambiguous or stale selections retain the ordinary HTO player-link behaviour.
+function videoMentions(line,paragraph,index,video){
+ if(!Array.isArray(video?.game.articleLinks))return;
+ const matches=[];
+ for(const ref of video.game.articleLinks){
+  if(!ref||ref.p!==index||typeof ref.text!=="string"||!ref.text.trim()||ref.text.length>120||
+     !Number.isInteger(ref.occurrence)||ref.occurrence<0||ref.occurrence>=paragraph.length)continue;
+  const segment=video.game.segments.find(s=>s.id===ref.segment);
+  if(!segment||segment.finishVerified===false)continue;
+  let start=-1;
+  for(let n=0;n<=ref.occurrence;n++){
+   start=paragraph.indexOf(ref.text,n?start+ref.text.length:0);
+   if(start<0)break;
+  }
+  const end=start+ref.text.length;
+  if(start<0||/[\p{L}\p{N}]/u.test(paragraph[start-1]||"")||/[\p{L}\p{N}]/u.test(paragraph[end]||""))continue;
+  matches.push({start,end,segment});
+ }
+ const ranges=matches.filter(m=>!matches.some(x=>x!==m&&x.start<m.end&&x.end>m.start));
+ if(!ranges.length)return;
+ line.replaceChildren();
+ let cursor=0;
+ for(const {start,end,segment} of ranges.sort((x,y)=>x.start-y.start)){
+  const name=paragraph.slice(start,end);
+  const anchor=$("a","recap-video-mention",name);
+  anchor.href=videos.youtubeUrl(videos.videoIdFor(video.game,segment),segment.startSeconds);
+  anchor.target="_blank";anchor.rel="noopener noreferrer";
+  anchor.title="Watch at "+videoTime(segment.startSeconds)+" · P"+segment.period+" "+(segment.approximate?"≈":"")+segment.clock;
+  anchor.setAttribute("aria-label",name+" · "+anchor.title);
+  anchor.setAttribute("aria-controls",video.screen.id);
+  anchor.addEventListener("click",event=>{
+   if(event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+   if(video.show(segment,true))event.preventDefault();
+  });
+  line.append(document.createTextNode(paragraph.slice(cursor,start)),anchor);
+  cursor=end;
+ }
+ line.append(document.createTextNode(paragraph.slice(cursor)));
+}
 function feature(section,a,includePreview){
  articleFacts(a);
  section.append($("span","tag",includePreview?"Latest game recap":"From the season archive"));
@@ -256,6 +360,7 @@ function feature(section,a,includePreview){
  const nums=$("div","numbers");nums.append($("span",null,String(b.ourGoals)));
  nums.append($("b",null," : "));nums.append($("span",null,String(b.theirGoals)));
  score.append(nums,$("span","team-name",b.opponent));section.append(score);
+ const video=recapVideo(section,a);
  const h=a.opponentHistory?.beforeGame;
  if(h&&Number.isInteger(h.gp)&&h.gp>0){
   section.append($("h3","section-header","Head-to-head · Before puck drop"));
@@ -264,11 +369,14 @@ function feature(section,a,includePreview){
  }
  const body=$("div","article-body");
  const highlightUrl=approvedHighlights.get(a.gameId);
- for(const paragraph of a.paragraphs){
+ for(const [index,paragraph] of a.paragraphs.entries()){
   if(typeof paragraph!=="string"||paragraph.length>900)throw Error("Invalid article paragraph");
   if(a.sectionHeadings?.includes(paragraph)){
-   body.append($("h3","section-header",paragraph));continue;
+   const heading=$("h3","section-header",paragraph);
+   videoMentions(heading,paragraph,index,video);
+   body.append(heading);continue;
   }
+  if(video&&paragraph==="[Watch the game highlights](https://www.youtube.com/watch?v="+video.game.videoId+")")continue;
   if(highlightUrl && paragraph==="[Watch the game highlights]("+highlightUrl+")"){
    const highlights=$("a",null,"Watch the game highlights");
    highlights.href=highlightUrl;
@@ -276,6 +384,7 @@ function feature(section,a,includePreview){
    const row=$("p");row.append(highlights);body.append(row);continue;
   }
   const line=$("p",null,paragraph);
+  videoMentions(line,paragraph,index,video);
   // A scorer and listed assists in the verified game event link to that game's
   // boxscore; absence and scouting references remain season-scoped.
   if(gameGoalParagraph(paragraph,a))contextForGame(line,a.sourceUrls?.[0]);
@@ -433,7 +542,7 @@ async function boot(){
   if(!isReview&&data.editorialState!=="FOUNDER_APPROVED")throw Error("Unapproved article cannot publish");
   articleFacts(data.latestArticle);
   await applyArchiveEditorial(data);
-  await applyVerifiedRosterContext(data);
+  await Promise.all([applyVerifiedRosterContext(data),loadVideos()]);
   publication=data;render();
  }catch(e){
   root.replaceChildren();

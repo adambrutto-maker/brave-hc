@@ -12,6 +12,12 @@ on:
       - 'scripts/test-player-highlights-v2.cjs'
       - 'tests/test_highlights_leadership_browser.cjs'
       - 'tests/test_transparent_badge_background.py'
+      - 'widgets/player-highlight-videos.*'
+      - 'widgets/game-video-index.json'
+      - 'widgets/hot-stove.*'
+      - 'widgets/hot-stove-approved.json'
+      - 'tests/test_player_highlight_videos.cjs'
+      - 'tests/test_hot_stove_videos.cjs'
       - 'widgets/player-highlights.html'
       - 'widgets/player-highlights-v2-preview.html'
       - 'widgets/player-highlights-ledger.json'
@@ -84,6 +90,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Check game video links, player credits and Hot Stove articles
+        run: |
+          node --check widgets/player-highlight-videos.js
+          node --check widgets/hot-stove.js
+          node --test tests/test_player_highlight_videos.cjs tests/test_hot_stove_videos.cjs
       - name: Validate browser source syntax
         run: node --check widgets/player-highlights-v2.js
       - name: Check source-verified public HTO Bio leadership history with no native Highlight mutations

@@ -590,10 +590,12 @@ a{color:#f4cb83}
 @media(max-width:640px){.ph-service-history .ph-honors-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:375px){.ph-service-history .ph-honors-grid{grid-template-columns:repeat(1,minmax(0,1fr))}}
 </style>
+<link rel="stylesheet" href="./player-highlight-videos.css?v=20261228">
 <script defer src="./player-links.js?v=5"></script>
 <script defer src="./player-highlights-leadership-parity.js?v=1"></script>
 <script defer src="./player-highlights-award-parity.js?v=20261228"></script>
 <script defer src="./player-highlights-v2.js?v=20261228-awards"></script>
+<script defer src="./player-highlight-videos.js?v=20261228"></script>
 </head>
 <body>
 <main class="ph-shell">
@@ -605,6 +607,10 @@ a{color:#f4cb83}
 <div><div class="ph-kicker">BRAVE H.C. · PLAYER LEGACY</div><h1 class="ph-player" id="playerName" data-brave-no-link>Player Highlights</h1><p id="playerSub" class="ph-sub">Career highlights · Personal highs · Club record book</p></div>
 </header>
 <div id="notice" class="ph-notice" role="status" hidden></div>
+<details id="playerHighlightVideos" class="ph-videos" hidden>
+ <summary><strong>Video highlights</strong><span id="playerVideoCount"></span></summary>
+ <div id="playerVideoPlays"></div>
+</details>
 <section id="lockerSection" class="ph-locker ph-trophy-room" aria-label="Player trophy room" hidden>
  <div class="ph-locker-head">
   <div><div class="ph-locker-label">BRAVE H.C. // PLAYER COLLECTION</div>
