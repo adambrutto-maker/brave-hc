@@ -252,7 +252,7 @@
       {"id":"G01","type":"goal","period":1,"clock":"2:45","team":"Spartans","scorer":null,"assists":[],"strength":"ES","startSeconds":518,"bravesScore":0,"opponentScore":1},
       {"id":"G02","type":"goal","period":2,"clock":"0:01","team":"Brave H.C.","scorer":{"name":"Adam Brutto","number":28,"playerID":354054},"assists":[{"name":"Dylan Brennan","number":77,"playerID":525407},{"name":"Justin Carosi","number":89,"playerID":354060}],"strength":"ES","startSeconds":1353,"bravesScore":1,"opponentScore":1},
       {"id":"G03","type":"goal","period":3,"clock":"5:36","team":"Spartans","scorer":null,"assists":[],"strength":"ES","startSeconds":1706,"bravesScore":1,"opponentScore":2},
-      {"id":"G04","type":"goal","period":3,"clock":"5:29","team":"Brave H.C.","scorer":{"name":"Dylan Brennan","number":77,"playerID":525407},"assists":[],"strength":"ES","startSeconds":1720,"bravesScore":2,"opponentScore":2},
+      {"id":"G04","type":"goal","period":3,"clock":"5:29","team":"Brave H.C.","scorer":{"name":"Dylan Brennan","number":77,"playerID":525407},"assists":[{"name":"Andrew Cristillo","playerID":634098,"number":32}],"strength":"ES","startSeconds":1720,"bravesScore":2,"opponentScore":2},
       {"id":"P01","type":"penalty","period":3,"clock":"1:29","team":"Spartans","player":null,"infraction":"Body Checking","minutes":2,"startSeconds":1992,"bravesScore":2,"opponentScore":2},
       {"id":"G05","type":"goal","period":3,"clock":"0:14","team":"Spartans","scorer":null,"assists":[],"strength":"SH","startSeconds":2086,"bravesScore":2,"opponentScore":3}
     ]},
@@ -573,7 +573,7 @@
       {"id":"G03","type":"goal","period":1,"clock":"0:59","team":"Brave H.C.","scorer":{"name":"Keith Pearsoll","number":39,"playerID":354056},"assists":[{"name":"Daniel Buzzelli","number":92,"playerID":354062},{"name":"Cameron Buchanan","number":13,"playerID":354049}],"strength":"ES","startSeconds":684,"bravesScore":3,"opponentScore":0},
       {"id":"G04","type":"goal","period":2,"clock":"9:17","team":"Blackhawks","scorer":null,"assists":[],"strength":"ES","startSeconds":840,"bravesScore":3,"opponentScore":1},
       {"id":"G05","type":"goal","period":2,"clock":"4:56","team":"Brave H.C.","scorer":{"name":"David Corasaniti","number":5,"playerID":652571},"assists":[{"name":"Alex Pagnotta","number":44,"playerID":354058}],"strength":"ES","startSeconds":1119,"bravesScore":4,"opponentScore":1},
-      {"id":"G06","type":"goal","period":3,"clock":"8:48","team":"Brave H.C.","scorer":null,"assists":[{"name":"Keith Pearsoll","number":39,"playerID":354056},{"name":"Daniel Buzzelli","number":92,"playerID":354062}],"strength":"ES","startSeconds":1593,"bravesScore":5,"opponentScore":1},
+      {"id":"G06","type":"goal","period":3,"clock":"8:48","team":"Brave H.C.","scorer":{"name":"Quenton Hunt","playerID":388298,"number":6},"assists":[{"name":"Keith Pearsoll","number":39,"playerID":354056},{"name":"Daniel Buzzelli","number":92,"playerID":354062}],"strength":"ES","startSeconds":1593,"bravesScore":5,"opponentScore":1},
       {"id":"G07","type":"goal","period":3,"clock":"2:26","team":"Brave H.C.","scorer":null,"assists":[{"name":"Lorcan Duffy","number":10,"playerID":586425},{"name":"Ryan Logue","number":9,"playerID":354046}],"strength":"ES","startSeconds":2025,"bravesScore":6,"opponentScore":1}
     ]},
     {"gameId":1835535,"videoId":"zuDYCGP77BY","date":"2020-01-12","season":"Winter 2019/20","opponent":"Men With Wood","durationSeconds":2235,"chapters":[{"seconds":12,"label":"1st Period"},{"seconds":805,"label":"2nd Period"},{"seconds":1518,"label":"3rd Period"}],"segments":[
@@ -641,11 +641,11 @@
       {"id":"G02","type":"goal","period":1,"clock":"4:58","team":"Brave H.C.","scorer":{"name":"Cameron Buchanan","number":13,"playerID":354049},"assists":[],"strength":"ES","startSeconds":435,"bravesScore":2,"opponentScore":0},
       {"id":"P02","type":"penalty","period":1,"clock":"2:24","team":"Blackhawks","player":null,"infraction":"Roughing","minutes":2,"startSeconds":616,"bravesScore":2,"opponentScore":0},
       {"id":"P03","type":"penalty","period":1,"clock":"2:24","team":"Brave H.C.","player":{"name":"Ryan Logue","number":9,"playerID":354046},"infraction":"Roughing","minutes":2,"startSeconds":616,"bravesScore":2,"opponentScore":0},
-      {"id":"G03","type":"goal","period":2,"clock":"4:44","team":"Brave H.C.","scorer":{"name":"David Corasaniti","number":5,"playerID":652571},"assists":[{"name":"Ryan Logue","number":9,"playerID":354046}],"strength":"ES","startSeconds":1158,"bravesScore":3,"opponentScore":0},
+      {"id":"G03","type":"goal","period":2,"clock":"4:44","team":"Brave H.C.","scorer":{"name":"David Corasaniti","number":5,"playerID":652571},"assists":[{"name":"Ryan Logue","number":9,"playerID":354046},{"name":"Quenton Hunt","playerID":388298,"number":94}],"strength":"ES","startSeconds":1158,"bravesScore":3,"opponentScore":0},
       {"id":"G04","type":"goal","period":2,"clock":"2:11","team":"Blackhawks","scorer":null,"assists":[],"strength":"ES","startSeconds":1362,"bravesScore":3,"opponentScore":1},
-      {"id":"G05","type":"goal","period":2,"clock":"1:32","team":"Brave H.C.","scorer":{"name":"Justin Carosi","number":89,"playerID":354060},"assists":[{"name":"Adam Brutto","number":28,"playerID":354054}],"strength":"ES","startSeconds":1417,"bravesScore":4,"opponentScore":1},
+      {"id":"G05","type":"goal","period":2,"clock":"1:32","team":"Brave H.C.","scorer":{"name":"Justin Carosi","number":89,"playerID":354060},"assists":[{"name":"Quenton Hunt","playerID":388298,"number":94},{"name":"Adam Brutto","number":28,"playerID":354054}],"strength":"ES","startSeconds":1417,"bravesScore":4,"opponentScore":1},
       {"id":"G06","type":"goal","period":3,"clock":"6:43","team":"Brave H.C.","scorer":{"name":"Mario Provenzano","number":8,"playerID":354045},"assists":[{"name":"Marco Congiusti","number":3,"playerID":354041}],"strength":"ES","startSeconds":1753,"bravesScore":5,"opponentScore":1},
-      {"id":"G07","type":"goal","period":3,"clock":"2:54","team":"Brave H.C.","scorer":{"name":"Keith Pearsoll","number":39,"playerID":354056},"assists":[{"name":"Cameron Buchanan","number":13,"playerID":354049}],"strength":"ES","startSeconds":2027,"bravesScore":6,"opponentScore":1}
+      {"id":"G07","type":"goal","period":3,"clock":"2:54","team":"Brave H.C.","scorer":{"name":"Keith Pearsoll","number":39,"playerID":354056},"assists":[{"name":"David Corasaniti","playerID":652571,"number":5},{"name":"Cameron Buchanan","number":13,"playerID":354049}],"strength":"ES","startSeconds":2027,"bravesScore":6,"opponentScore":1}
     ]},
     {"gameId":1835542,"videoId":"VyvQ_pUt-o8","date":"2020-02-23","season":"Winter 2019/20","opponent":"Men With Wood","durationSeconds":2173,"chapters":[{"seconds":12,"label":"1st Period"},{"seconds":754,"label":"2nd Period"},{"seconds":1420,"label":"3rd Period"}],"segments":[
       {"id":"G01","type":"goal","period":1,"clock":"9:18","team":"Men With Wood","scorer":null,"assists":[],"strength":"ES","startSeconds":158,"bravesScore":0,"opponentScore":1},
@@ -783,7 +783,10 @@
       {"id":"G04","type":"goal","period":2,"clock":"1:37","team":"Mighty Munch","scorer":null,"assists":[],"strength":"ES","bravesScore":0,"opponentScore":4,"startSeconds":91},
       {"id":"G05","type":"goal","period":3,"clock":"4:27","team":"Mighty Munch","scorer":null,"assists":[],"strength":"ES","bravesScore":0,"opponentScore":5,"startSeconds":99},
       {"id":"G06","type":"goal","period":3,"clock":"3:40","team":"Mighty Munch","scorer":null,"assists":[],"strength":"ES","bravesScore":0,"opponentScore":6,"startSeconds":104},
-      {"id":"G07","type":"goal","period":3,"clock":"2:27","team":"Mighty Munch","scorer":null,"assists":[],"strength":"ES","bravesScore":0,"opponentScore":7,"startSeconds":110}
+      {"id":"G07","type":"goal","period":3,"clock":"2:27","team":"Mighty Munch","scorer":null,"assists":[],"strength":"ES","bravesScore":0,"opponentScore":7,"startSeconds":110},
+      {"id":"P01","type":"penalty","period":1,"clock":"5:28","team":"Brave H.C.","player":null,"infraction":"Tripping","minutes":2,"videoId":"eorr-IgGP_E","bravesScore":0,"opponentScore":1,"startSeconds":355},
+      {"id":"P02","type":"penalty","period":1,"clock":"1:37","team":"Brave H.C.","player":null,"infraction":"Tripping","minutes":2,"videoId":"eorr-IgGP_E","bravesScore":0,"opponentScore":2,"startSeconds":624},
+      {"id":"P03","type":"penalty","period":2,"clock":"9:26","team":"Mighty Munch","player":null,"infraction":"Holding","minutes":2,"videoId":"eorr-IgGP_E","bravesScore":0,"opponentScore":2,"startSeconds":771}
     ]},
     {"gameId":2071762,"videoId":"nJ_wob_0KTk","date":"2024-04-07","season":"Winter 2023/24","opponent":"Dateline Predators","durationSeconds":2098,"chapters":[],"segments":[
       {"id":"G01","type":"goal","period":1,"clock":"7:20","team":"Dateline Predators","scorer":null,"assists":[],"strength":"ES","bravesScore":0,"opponentScore":1,"startSeconds":152},
@@ -799,16 +802,22 @@
       {"id":"G11","type":"goal","period":3,"clock":"2:37","team":"Brave H.C.","scorer":{"name":"Justin Carosi","playerID":354060,"number":89},"assists":[{"name":"Stefano Ardizzi","playerID":356089,"number":90},{"name":"Stephane Saindon","playerID":738846,"number":20}],"strength":"ES","bravesScore":5,"opponentScore":6,"startSeconds":1826}
     ]},
     {"gameId":2071758,"videoId":"c96MSBqzowU","date":"2024-04-14","season":"Winter 2023/24","opponent":"Dateline Predators","durationSeconds":203,"chapters":[],"otherVideos":[{"title":"Braves in 30 - Semi-Final Game 2 - April 14, 2024 - Brave H.C. @ Dateline  Predators","videoId":"TYVLqIfu-6A","durationSeconds":2429}],"segments":[
-      {"id":"G01","type":"goal","period":1,"clock":"5:41","team":"Brave H.C.","scorer":{"name":"Stephane Saindon","playerID":738846,"number":20},"assists":[],"strength":"ES","bravesScore":1,"opponentScore":0,"startSeconds":31},
       {"id":"G02","type":"goal","period":3,"clock":"8:29","team":"Dateline Predators","scorer":null,"assists":[],"strength":"ES","bravesScore":1,"opponentScore":1,"startSeconds":88},
       {"id":"G03","type":"goal","period":3,"clock":"6:07","team":"Dateline Predators","scorer":null,"assists":[],"strength":"PP","bravesScore":1,"opponentScore":2,"startSeconds":115},
       {"id":"G04","type":"goal","period":3,"clock":"1:32","team":"Dateline Predators","scorer":null,"assists":[],"strength":"PP","bravesScore":1,"opponentScore":3,"startSeconds":173},
-      {"id":"G05","type":"goal","period":3,"clock":"1:13","team":"Dateline Predators","scorer":null,"assists":[],"bravesScore":1,"opponentScore":4,"startSeconds":182}
+      {"id":"G05","type":"goal","period":3,"clock":"1:13","team":"Dateline Predators","scorer":null,"assists":[],"bravesScore":1,"opponentScore":4,"startSeconds":182},
+      {"id":"G01","type":"goal","period":1,"clock":"5:41","team":"Brave H.C.","scorer":{"name":"Stephane Saindon","playerID":738846,"number":20},"assists":[{"name":"Keith Pearsoll","playerID":354056,"number":39},{"name":"Stefano Ardizzi","playerID":356089,"number":90}],"strength":"ES","bravesScore":1,"opponentScore":0,"startSeconds":421,"videoId":"TYVLqIfu-6A"},
+      {"id":"P01","type":"penalty","period":1,"clock":"2:38","team":"Brave H.C.","player":{"name":"Adam Kober","playerID":736317,"number":10},"infraction":"Unsportsmanlike","minutes":2,"videoId":"TYVLqIfu-6A","bravesScore":1,"opponentScore":0,"startSeconds":640},
+      {"id":"P02","type":"penalty","period":3,"clock":"6:20","team":"Brave H.C.","player":{"name":"Krishnan Rajasooriar","playerID":700877,"number":6},"infraction":"Tripping","minutes":2,"videoId":"TYVLqIfu-6A","bravesScore":1,"opponentScore":1,"startSeconds":1724},
+      {"id":"P03","type":"penalty","period":3,"clock":"2:59","team":"Brave H.C.","player":{"name":"Stefano Mazzei","playerID":595514,"number":88},"infraction":"Roughing","minutes":2,"videoId":"TYVLqIfu-6A","bravesScore":1,"opponentScore":2,"additionalPenalties":[{"type":"penalty","period":3,"clock":"2:59","team":"Dateline Predators","player":null,"infraction":"Roughing","minutes":2}],"startSeconds":2055},
+      {"id":"P04","type":"penalty","period":3,"clock":"2:59","team":"Brave H.C.","player":{"name":"Stephen Logue","playerID":354055,"number":70},"infraction":"Left Bench","minutes":2,"videoId":"TYVLqIfu-6A","bravesScore":1,"opponentScore":2,"startSeconds":2071},
+      {"id":"P05","type":"penalty","period":3,"clock":"2:59","team":"Brave H.C.","player":{"name":"Ryan Logue","playerID":354046,"number":9},"infraction":"Misconduct","minutes":10,"videoId":"TYVLqIfu-6A","bravesScore":1,"opponentScore":2,"startSeconds":2112}
     ]},
     {"gameId":2148133,"videoId":"0CTKdOslMAI","date":"2024-09-22","season":"Winter 2024/25","opponent":"Mohawks H.C.","durationSeconds":154,"chapters":[],"segments":[
       {"id":"G01","type":"goal","period":1,"clock":"4:15","team":"Mohawks H.C.","scorer":null,"assists":[],"strength":"ES","bravesScore":0,"opponentScore":1,"startSeconds":35},
       {"id":"P02","type":"penalty","period":2,"clock":"0:57","team":"Brave H.C.","player":{"name":"Ryan Logue","playerID":354046,"number":9},"infraction":"Tripping","minutes":2,"additionalPenalties":[{"type":"penalty","period":2,"clock":"0:57","team":"Mohawks H.C.","player":null,"infraction":"Tripping","minutes":2}],"startSeconds":43,"bravesScore":0,"opponentScore":1},
       {"id":"G02","type":"goal","period":3,"clock":"9:00","team":"Brave H.C.","scorer":{"name":"Ryan Finlay","playerID":399966,"number":69},"assists":[{"name":"Justin Carosi","playerID":354060,"number":89}],"strength":"ES","bravesScore":1,"opponentScore":1,"startSeconds":60},
+      {"id":"G03","type":"goal","period":3,"clock":"8:39","team":"Brave H.C.","strength":"ES","bravesScore":2,"opponentScore":1,"startSeconds":78,"scorer":null,"assists":[{"name":"Ryan Finlay","playerID":399966,"number":69},{"name":"Stephane Saindon","playerID":738846,"number":20}]},
       {"id":"P04","type":"penalty","period":3,"clock":"5:18","team":"Brave H.C.","player":{"name":"Mark Arruda","playerID":612364,"number":76},"infraction":"Tripping","minutes":2,"startSeconds":88,"bravesScore":2,"opponentScore":1},
       {"id":"G04","type":"goal","period":3,"clock":null,"team":"Brave H.C.","scorer":{"name":"Stephane Saindon","playerID":738846,"number":20},"strength":"ES","assists":[],"startSeconds":99,"endSeconds":111.344,"clockUnavailable":true,"bravesScore":3,"opponentScore":1},
       {"id":"G05","type":"goal","period":3,"clock":"0:46","team":"Mohawks H.C.","scorer":null,"assists":[],"strength":"PP","bravesScore":3,"opponentScore":2,"startSeconds":120},
@@ -817,21 +826,24 @@
     {"gameId":2148134,"videoId":"JjKiauB5HmA","date":"2024-09-29","season":"Winter 2024/25","opponent":"Schmelts","durationSeconds":210,"chapters":[],"segments":[
       {"id":"G01","type":"goal","period":1,"clock":"2:07","team":"Schmelts","scorer":null,"assists":[],"strength":"ES","bravesScore":0,"opponentScore":1,"startSeconds":38},
       {"id":"G02","type":"goal","period":2,"clock":"6:40","team":"Schmelts","scorer":null,"assists":[],"strength":"ES","bravesScore":0,"opponentScore":2,"startSeconds":71},
-      {"id":"G03","type":"goal","period":3,"clock":"9:24","team":"Brave H.C.","scorer":{"name":"Justin Carosi","playerID":354060,"number":89},"assists":[],"strength":"ES","bravesScore":1,"opponentScore":2,"startSeconds":120},
+      {"id":"G03","type":"goal","period":3,"clock":"9:24","team":"Brave H.C.","scorer":{"name":"Justin Carosi","playerID":354060,"number":89},"assists":[{"name":"Mark Arruda","playerID":612364,"number":76}],"strength":"ES","bravesScore":1,"opponentScore":2,"startSeconds":120},
       {"id":"G04","type":"goal","period":3,"clock":"6:55","team":"Schmelts","scorer":null,"assists":[],"strength":"ES","bravesScore":1,"opponentScore":3,"startSeconds":147},
       {"id":"G05","type":"goal","period":3,"clock":"4:39","team":"Schmelts","scorer":null,"assists":[],"strength":"ES","bravesScore":1,"opponentScore":4,"startSeconds":166},
       {"id":"G06","type":"goal","period":3,"clock":"4:28","team":"Schmelts","scorer":null,"assists":[],"strength":"ES","bravesScore":1,"opponentScore":5,"startSeconds":175},
       {"id":"G07","type":"goal","period":3,"clock":"0:26","team":"Schmelts","scorer":null,"assists":[],"strength":"ES","bravesScore":1,"opponentScore":6,"startSeconds":188}
     ]},
     {"gameId":2148137,"videoId":"01jwwgblUfU","date":"2024-10-06","season":"Winter 2024/25","opponent":"Dateline Predators","durationSeconds":211,"chapters":[],"segments":[
+      {"id":"P01","type":"penalty","period":1,"clock":"9:06","team":"Brave H.C.","player":{"name":"Andrew Cristillo","playerID":634098,"number":73},"infraction":"Tripping","minutes":2,"startSeconds":33},
       {"id":"G01","type":"goal","period":1,"clock":"6:18","team":"Brave H.C.","scorer":{"name":"Ryan Logue","playerID":354046,"number":9},"assists":[{"name":"Lorcan Duffy","playerID":586425,"number":10},{"name":"Stephane Saindon","playerID":738846,"number":20}],"strength":"ES","bravesScore":1,"opponentScore":0,"startSeconds":50},
       {"id":"G02","type":"goal","period":1,"clock":"5:09","team":"Brave H.C.","scorer":{"name":"Justin Carosi","playerID":354060,"number":89},"assists":[{"name":"Adam Brutto","playerID":354054,"number":28}],"strength":"ES","bravesScore":2,"opponentScore":0,"startSeconds":68},
       {"id":"G03","type":"goal","period":2,"clock":"7:52","team":"Brave H.C.","scorer":{"name":"Stephane Saindon","playerID":738846,"number":20},"assists":[{"name":"Medi Brancatella","playerID":763309,"number":14},{"name":"Andrew Cristillo","playerID":634098,"number":73}],"strength":"ES","bravesScore":3,"opponentScore":0,"startSeconds":83},
       {"id":"G04","type":"goal","period":2,"clock":"5:17","team":"Brave H.C.","scorer":{"name":"Ryan Finlay","playerID":399966,"number":69},"assists":[{"name":"Ryan Logue","playerID":354046,"number":9},{"name":"Stephane Saindon","playerID":738846,"number":20}],"strength":"ES","bravesScore":4,"opponentScore":0,"startSeconds":114},
       {"id":"G05","type":"goal","period":2,"clock":"4:38","team":"Brave H.C.","scorer":{"name":"Marco Congiusti","playerID":354041,"number":3},"assists":[{"name":"Medi Brancatella","playerID":763309,"number":14},{"name":"Stephane Saindon","playerID":738846,"number":20}],"strength":"ES","bravesScore":5,"opponentScore":0,"startSeconds":131},
+      {"id":"P02","type":"penalty","period":2,"clock":"4:17","team":"Brave H.C.","player":{"name":"Alex Pagnotta","playerID":354058,"number":44},"infraction":"Slashing","minutes":2,"startSeconds":142},
       {"id":"G06","type":"goal","period":2,"clock":"1:22","team":"Brave H.C.","scorer":{"name":"Ryan Finlay","playerID":399966,"number":69},"assists":[{"name":"Stephane Saindon","playerID":738846,"number":20}],"strength":"ES","bravesScore":6,"opponentScore":0,"startSeconds":154}
     ]},
     {"gameId":2148138,"videoId":"v3xmuYBG4IE","date":"2024-10-20","season":"Winter 2024/25","opponent":"Fang","durationSeconds":147,"chapters":[],"segments":[
+      {"id":"P01","type":"penalty","period":1,"clock":"8:03","team":"Brave H.C.","player":null,"infraction":"Interference","minutes":2,"bravesScore":0,"opponentScore":0,"startSeconds":30},
       {"id":"G01","type":"goal","period":1,"clock":"6:19","team":"Fang","scorer":null,"assists":[],"strength":"PP","bravesScore":0,"opponentScore":1,"startSeconds":37},
       {"id":"G02","type":"goal","period":1,"clock":"5:37","team":"Fang","scorer":null,"assists":[],"strength":"ES","bravesScore":0,"opponentScore":2,"startSeconds":46},
       {"id":"G03","type":"goal","period":1,"clock":"4:31","team":"Brave H.C.","scorer":{"name":"Michael Provenzano","playerID":686216,"number":25},"assists":[],"strength":"ES","bravesScore":1,"opponentScore":2,"startSeconds":56},
@@ -849,6 +861,7 @@
       {"id":"G03","type":"goal","period":1,"clock":"2:16","team":"Brave H.C.","scorer":{"name":"Ryan Finlay","playerID":399966,"number":69},"assists":[],"strength":"ES","bravesScore":2,"opponentScore":1,"startSeconds":81},
       {"id":"G04","type":"goal","period":2,"clock":"9:29","team":"Bears","scorer":null,"assists":[],"strength":"ES","bravesScore":2,"opponentScore":2,"startSeconds":92},
       {"id":"G05","type":"goal","period":2,"clock":"5:04","team":"Bears","scorer":null,"assists":[],"strength":"ES","bravesScore":2,"opponentScore":3,"startSeconds":113},
+      {"id":"P03","type":"penalty","period":2,"clock":"1:31","team":"Bears","player":null,"infraction":"Tripping","minutes":2,"bravesScore":2,"opponentScore":3,"startSeconds":146},
       {"id":"G06","type":"goal","period":2,"clock":"1:15","team":"Bears","scorer":null,"assists":[],"strength":"SH","bravesScore":2,"opponentScore":4,"startSeconds":162},
       {"id":"G08","type":"goal","period":3,"clock":"9:13","team":"Brave H.C.","scorer":{"name":"Stephane Saindon","playerID":738846,"number":20},"assists":[{"name":"Michael Provenzano","playerID":686216,"number":25}],"strength":"ES","bravesScore":4,"opponentScore":4,"startSeconds":198},
       {"id":"P04","type":"penalty","period":3,"clock":"7:28","team":"Brave H.C.","player":{"name":"Ryan Logue","playerID":354046,"number":9},"infraction":"Tripping","minutes":2,"startSeconds":210,"bravesScore":4,"opponentScore":4},
@@ -859,7 +872,7 @@
       {"id":"G01","type":"goal","period":1,"clock":"3:40","team":"Brave H.C.","scorer":{"name":"Justin Carosi","playerID":354060,"number":89},"assists":[],"strength":"ES","bravesScore":1,"opponentScore":0,"startSeconds":36},
       {"id":"G03","type":"goal","period":2,"clock":"4:51","team":"Brave H.C.","scorer":{"name":"Justin Carosi","playerID":354060,"number":89},"assists":[],"strength":"ES","bravesScore":2,"opponentScore":1,"startSeconds":70},
       {"id":"G04","type":"goal","period":3,"clock":"7:20","team":"Milkmen","scorer":null,"assists":[],"strength":"ES","bravesScore":2,"opponentScore":2,"startSeconds":85},
-      {"id":"P01","type":"penalty","period":3,"clock":"4:13","team":"Brave H.C.","player":{"name":"Marco Congiusti","playerID":354041,"number":3},"infraction":"Roughing","minutes":2,"startSeconds":102,"bravesScore":2,"opponentScore":2},
+      {"id":"P01","type":"penalty","period":3,"clock":"4:13","team":"Brave H.C.","player":{"name":"Marco Congiusti","playerID":354041,"number":3},"infraction":"Roughing","minutes":2,"startSeconds":102,"bravesScore":2,"opponentScore":2,"additionalPenalties":[{"type":"penalty","period":3,"clock":"4:13","team":"Milkmen","player":null,"infraction":"Roughing","minutes":2},{"type":"penalty","period":3,"clock":"4:13","team":"Milkmen","player":null,"infraction":"Roughing","minutes":2}]},
       {"id":"G05","type":"goal","period":3,"clock":"2:52","team":"Milkmen","scorer":null,"assists":[],"strength":"SH","bravesScore":2,"opponentScore":3,"startSeconds":135},
       {"id":"G06","type":"goal","period":3,"clock":"2:16","team":"Milkmen","scorer":null,"assists":[],"strength":"SH","bravesScore":2,"opponentScore":4,"startSeconds":145},
       {"id":"G07","type":"goal","period":3,"clock":"1:40","team":"Milkmen","scorer":null,"assists":[],"strength":"EN","bravesScore":2,"opponentScore":5,"startSeconds":156},
@@ -869,14 +882,17 @@
       {"id":"G01","type":"goal","period":1,"clock":"5:58","team":"Brave H.C.","scorer":{"name":"Ryan Finlay","playerID":399966,"number":69},"assists":[{"name":"Adam Brutto","playerID":354054,"number":28},{"name":"Lorcan Duffy","playerID":586425,"number":10}],"strength":"ES","bravesScore":1,"opponentScore":0,"startSeconds":34},
       {"id":"G02","type":"goal","period":1,"clock":"2:12","team":"Brave H.C.","scorer":{"name":"Justin Carosi","playerID":354060,"number":89},"assists":[],"strength":"ES","bravesScore":2,"opponentScore":0,"startSeconds":51},
       {"id":"G03","type":"goal","period":2,"clock":"3:50","team":"Brave H.C.","scorer":{"name":"Justin Carosi","playerID":354060,"number":89},"assists":[{"name":"Keith Pearsoll","playerID":354056,"number":39},{"name":"Adam Brutto","playerID":354054,"number":28}],"strength":"ES","bravesScore":3,"opponentScore":0,"startSeconds":72},
+      {"id":"P01","type":"penalty","period":3,"clock":"9:16","team":"Dateline Predators","player":null,"infraction":"Hooking","minutes":2,"bravesScore":3,"opponentScore":0,"startSeconds":87},
       {"id":"G04","type":"goal","period":3,"clock":"2:42","team":"Dateline Predators","scorer":null,"assists":[],"strength":"ES","bravesScore":3,"opponentScore":1,"startSeconds":100}
     ]},
     {"gameId":2148144,"videoId":"0G1cfEGDe3Q","date":"2024-11-24","season":"Winter 2024/25","opponent":"Don's Cherries","durationSeconds":202,"chapters":[],"segments":[
+      {"id":"P01","type":"penalty","period":1,"clock":"7:40","team":"Brave H.C.","player":null,"infraction":"Interference","minutes":2,"bravesScore":0,"opponentScore":0,"startSeconds":30},
       {"id":"G01","type":"goal","period":1,"clock":"4:43","team":"Brave H.C.","scorer":{"name":"Michael Provenzano","playerID":686216,"number":25},"assists":[{"name":"Stephane Saindon","playerID":738846,"number":20}],"strength":"ES","bravesScore":1,"opponentScore":0,"startSeconds":53},
       {"id":"G02","type":"goal","period":1,"clock":"4:26","team":"Brave H.C.","scorer":{"name":"Michael Provenzano","playerID":686216,"number":25},"assists":[],"strength":"ES","bravesScore":2,"opponentScore":0,"startSeconds":69},
       {"id":"G04","type":"goal","period":2,"clock":"9:31","team":"Don's Cherries","scorer":null,"assists":[],"strength":"ES","bravesScore":3,"opponentScore":1,"startSeconds":101},
       {"id":"G05","type":"goal","period":2,"clock":"8:01","team":"Don's Cherries","scorer":null,"assists":[],"strength":"ES","bravesScore":3,"opponentScore":2,"startSeconds":116},
       {"id":"G06","type":"goal","period":2,"clock":"5:35","team":"Brave H.C.","scorer":{"name":"Mark Arruda","playerID":612364,"number":76},"assists":[],"strength":"ES","bravesScore":4,"opponentScore":2,"startSeconds":129},
+      {"id":"P02","type":"penalty","period":3,"clock":"7:17","team":"Brave H.C.","player":{"name":"Medi Brancatella","playerID":763309,"number":14},"infraction":"Interference","minutes":2,"bravesScore":4,"opponentScore":2,"startSeconds":142},
       {"id":"G07","type":"goal","period":3,"clock":"3:51","team":"Brave H.C.","scorer":{"name":"Ryan Logue","playerID":354046,"number":9},"assists":[{"name":"Stephane Saindon","playerID":738846,"number":20}],"strength":"ES","bravesScore":5,"opponentScore":2,"startSeconds":159},
       {"id":"G08","type":"goal","period":3,"clock":"0:48","team":"Don's Cherries","scorer":null,"assists":[],"strength":"ES","bravesScore":5,"opponentScore":3,"startSeconds":180}
     ]},
@@ -887,7 +903,7 @@
       {"id":"G04","type":"goal","period":2,"clock":"5:05","team":"Call Ups","scorer":null,"assists":[],"strength":"ES","bravesScore":0,"opponentScore":4,"startSeconds":63},
       {"id":"G05","type":"goal","period":2,"clock":"3:33","team":"Call Ups","scorer":null,"assists":[],"strength":"ES","bravesScore":0,"opponentScore":5,"startSeconds":72},
       {"id":"G06","type":"goal","period":2,"clock":"1:29","team":"Call Ups","scorer":null,"assists":[],"strength":"ES","bravesScore":0,"opponentScore":6,"startSeconds":83},
-      {"id":"G07","type":"goal","period":2,"clock":"0:47","team":"Brave H.C.","scorer":{"name":"Stefano Ardizzi","playerID":356089,"number":90},"assists":[{"name":"Stephane Saindon","playerID":738846,"number":20}],"strength":"ES","bravesScore":1,"opponentScore":6,"startSeconds":96},
+      {"id":"G07","type":"goal","period":2,"clock":"0:47","team":"Brave H.C.","scorer":{"name":"Stefano Ardizzi","playerID":356089,"number":90},"assists":[{"name":"Medi Brancatella","playerID":763309,"number":14},{"name":"Stephane Saindon","playerID":738846,"number":20}],"strength":"ES","bravesScore":1,"opponentScore":6,"startSeconds":96},
       {"id":"G08","type":"goal","period":3,"clock":"9:30","team":"Call Ups","scorer":null,"assists":[],"strength":"ES","bravesScore":1,"opponentScore":7,"startSeconds":109},
       {"id":"G09","type":"goal","period":3,"clock":"8:04","team":"Call Ups","scorer":null,"assists":[],"strength":"ES","bravesScore":1,"opponentScore":8,"startSeconds":118},
       {"id":"G10","type":"goal","period":3,"clock":"4:49","team":"Call Ups","scorer":null,"assists":[],"strength":"ES","bravesScore":1,"opponentScore":9,"startSeconds":127},
@@ -905,7 +921,8 @@
       {"id":"G02","type":"goal","period":1,"clock":"2:51","team":"Bears","scorer":null,"assists":[],"strength":"ES","bravesScore":1,"opponentScore":1,"startSeconds":85},
       {"id":"G03","type":"goal","period":3,"clock":"8:27","team":"Bears","scorer":null,"assists":[],"strength":"ES","bravesScore":1,"opponentScore":2,"startSeconds":188},
       {"id":"G04","type":"goal","period":3,"clock":"6:10","team":"Bears","scorer":null,"assists":[],"strength":"ES","bravesScore":1,"opponentScore":3,"startSeconds":219},
-      {"id":"G05","type":"goal","period":3,"clock":"4:53","team":"Brave H.C.","scorer":{"name":"Stefano Ardizzi","playerID":356089,"number":90},"assists":[{"name":"Neil Baghel","playerID":355501,"number":2},{"name":"Justin Carosi","playerID":354060,"number":89}],"strength":"ES","bravesScore":2,"opponentScore":3,"startSeconds":236}
+      {"id":"G05","type":"goal","period":3,"clock":"4:53","team":"Brave H.C.","scorer":{"name":"Stefano Ardizzi","playerID":356089,"number":90},"assists":[{"name":"Neil Baghel","playerID":355501,"number":2},{"name":"Justin Carosi","playerID":354060,"number":89}],"strength":"ES","bravesScore":2,"opponentScore":3,"startSeconds":236},
+      {"id":"P01","type":"penalty","period":3,"clock":"0:05","team":"Brave H.C.","player":null,"infraction":"Roughing","minutes":2,"bravesScore":2,"opponentScore":3,"additionalPenalties":[{"type":"penalty","period":3,"clock":"0:05","team":"Bears","player":null,"infraction":"Slashing","minutes":2}],"startSeconds":269}
     ]},
     {"gameId":2148148,"videoId":"p5RuGDVulTk","date":"2024-12-22","season":"Winter 2024/25","opponent":"Whalers","durationSeconds":295,"chapters":[],"segments":[
       {"id":"G01","type":"goal","period":1,"clock":"8:11","team":"Whalers","scorer":null,"assists":[],"strength":"ES","bravesScore":0,"opponentScore":1,"startSeconds":36},
@@ -927,6 +944,7 @@
       {"id":"G01","type":"goal","period":1,"clock":"9:10","team":"Goodfellas","scorer":null,"assists":[],"strength":"ES","bravesScore":0,"opponentScore":1,"startSeconds":30},
       {"id":"G02","type":"goal","period":1,"clock":"0:01","team":"Goodfellas","scorer":null,"assists":[],"strength":"ES","bravesScore":0,"opponentScore":2,"startSeconds":127},
       {"id":"G03","type":"goal","period":2,"clock":"9:37","team":"Brave H.C.","scorer":{"name":"Keith Pearsoll","playerID":354056,"number":39},"assists":[{"name":"Mark Arruda","playerID":612364,"number":76}],"strength":"ES","bravesScore":1,"opponentScore":2,"startSeconds":143},
+      {"id":"P01","type":"penalty","period":2,"clock":"6:09","team":"Brave H.C.","player":{"name":"Alex Pagnotta","playerID":354058,"number":44},"infraction":"High Sticking","minutes":2,"bravesScore":1,"opponentScore":2,"startSeconds":165},
       {"id":"G04","type":"goal","period":3,"clock":"7:24","team":"Goodfellas","scorer":null,"assists":[],"strength":"ES","bravesScore":1,"opponentScore":3,"startSeconds":237},
       {"id":"G05","type":"goal","period":3,"clock":"4:26","team":"Goodfellas","scorer":null,"assists":[],"strength":"ES","bravesScore":1,"opponentScore":4,"startSeconds":263}
     ]},
@@ -942,6 +960,8 @@
     {"gameId":2148151,"videoId":"GTD4VMdxAD4","date":"2025-01-12","season":"Winter 2024/25","opponent":"Mohawks H.C.","durationSeconds":222,"chapters":[],"segments":[
       {"id":"P01","type":"penalty","period":1,"clock":"8:57","team":"Brave H.C.","player":{"name":"Michael Provenzano","playerID":686216,"number":25},"infraction":"Tripping","minutes":2,"startSeconds":31,"bravesScore":0,"opponentScore":0},
       {"id":"G01","type":"goal","period":1,"clock":"2:26","team":"Brave H.C.","scorer":{"name":"Ryan Finlay","playerID":399966,"number":69},"assists":[{"name":"Adam Brutto","playerID":354054,"number":28}],"strength":"ES","bravesScore":1,"opponentScore":0,"startSeconds":68},
+      {"id":"P04","type":"penalty","period":2,"clock":"9:01","team":"Mohawks H.C.","player":null,"infraction":"Tripping","minutes":2,"bravesScore":1,"opponentScore":0,"startSeconds":82},
+      {"id":"P05","type":"penalty","period":2,"clock":"5:44","team":"Brave H.C.","player":null,"infraction":"Tripping","minutes":2,"bravesScore":1,"opponentScore":0,"startSeconds":102},
       {"id":"G03","type":"goal","period":3,"clock":"9:43","team":"Mohawks H.C.","scorer":null,"assists":[],"strength":"ES","bravesScore":1,"opponentScore":2,"startSeconds":147},
       {"id":"G04","type":"goal","period":3,"clock":"8:48","team":"Brave H.C.","scorer":{"name":"Michael Provenzano","playerID":686216,"number":25},"assists":[],"strength":"ES","bravesScore":2,"opponentScore":2,"startSeconds":169},
       {"id":"G05","type":"goal","period":3,"clock":"0:05","team":"Mohawks H.C.","scorer":null,"assists":[],"strength":"ES","bravesScore":2,"opponentScore":3,"startSeconds":194}
@@ -951,6 +971,7 @@
       {"id":"G02","type":"goal","period":1,"clock":"1:22","team":"Mighty Drunks","scorer":null,"assists":[],"strength":"ES","bravesScore":0,"opponentScore":2,"startSeconds":81},
       {"id":"G03","type":"goal","period":2,"clock":"7:28","team":"Mighty Drunks","scorer":null,"assists":[],"strength":"ES","bravesScore":0,"opponentScore":3,"startSeconds":98},
       {"id":"G04","type":"goal","period":2,"clock":"0:10","team":"Mighty Drunks","scorer":null,"assists":[],"strength":"ES","bravesScore":0,"opponentScore":4,"startSeconds":134},
+      {"id":"P01","type":"penalty","period":3,"clock":"3:45","team":"Mighty Drunks","player":null,"infraction":"Bodychecking","bravesScore":0,"opponentScore":4,"startSeconds":162},
       {"id":"G05","type":"goal","period":3,"clock":"0:39","team":"Brave H.C.","scorer":{"name":"Stefano Mazzei","playerID":595514,"number":88},"assists":[{"name":"Stephane Saindon","playerID":738846,"number":20}],"strength":"ES","bravesScore":1,"opponentScore":4,"startSeconds":177}
     ]},
     {"gameId":2148154,"videoId":"jhS1PuJ3CoY","date":"2025-02-02","season":"Winter 2024/25","opponent":"Fang","durationSeconds":300,"chapters":[],"segments":[
@@ -961,17 +982,23 @@
       {"id":"G05","type":"goal","period":2,"clock":"6:02","team":"Fang","scorer":null,"assists":[],"strength":"ES","bravesScore":1,"opponentScore":4,"startSeconds":140},
       {"id":"G07","type":"goal","period":2,"clock":"3:43","team":"Fang","scorer":null,"assists":[],"strength":"ES","bravesScore":2,"opponentScore":5,"startSeconds":178},
       {"id":"G09","type":"goal","period":2,"clock":"0:44","team":"Brave H.C.","scorer":{"name":"Michael Provenzano","playerID":686216,"number":25},"assists":[{"name":"Alex Pagnotta","playerID":354058,"number":44}],"strength":"ES","bravesScore":4,"opponentScore":5,"startSeconds":210},
+      {"id":"P01","type":"penalty","period":3,"clock":"8:52","team":"Brave H.C.","player":null,"infraction":"Interference","minutes":2,"bravesScore":4,"opponentScore":5,"startSeconds":224},
       {"id":"G10","type":"goal","period":3,"clock":"7:20","team":"Fang","scorer":null,"assists":[],"strength":"PP","bravesScore":4,"opponentScore":6,"startSeconds":235},
+      {"id":"P02","type":"penalty","period":3,"clock":"6:56","team":"Fang","player":null,"infraction":"Tripping","minutes":2,"bravesScore":4,"opponentScore":6,"startSeconds":246},
       {"id":"G11","type":"goal","period":3,"clock":"6:24","team":"Fang","scorer":null,"assists":[],"strength":"SH","bravesScore":4,"opponentScore":7,"startSeconds":252},
       {"id":"G12","type":"goal","period":3,"clock":"2:41","team":"Fang","scorer":null,"assists":[],"strength":"ES","bravesScore":4,"opponentScore":8,"startSeconds":277}
     ]},
     {"gameId":2148156,"videoId":"1JOXFHf4-ps","date":"2025-02-23","season":"Winter 2024/25","opponent":"Mid Ice Crisis","durationSeconds":317,"chapters":[],"segments":[
       {"id":"G01","type":"goal","period":1,"clock":"6:28","team":"Brave H.C.","scorer":{"name":"Justin Carosi","playerID":354060,"number":89},"assists":[{"name":"Stefano Ardizzi","playerID":356089,"number":90}],"strength":"ES","bravesScore":1,"opponentScore":0,"startSeconds":52},
       {"id":"G02","type":"goal","period":1,"clock":"0:53","team":"Brave H.C.","scorer":{"name":"Stephane Saindon","playerID":738846,"number":20},"assists":[{"name":"Stefano Ardizzi","playerID":356089,"number":90}],"strength":"ES","bravesScore":2,"opponentScore":0,"startSeconds":114},
+      {"id":"P01","type":"penalty","period":2,"clock":"5:30","team":"Mid Ice Crisis","player":null,"infraction":"Slashing","minutes":2,"bravesScore":2,"opponentScore":0,"startSeconds":141},
+      {"id":"P02","type":"penalty","period":2,"clock":"2:13","team":"Mid Ice Crisis","player":null,"infraction":"Interference","minutes":2,"bravesScore":2,"opponentScore":0,"startSeconds":150},
+      {"id":"P03","type":"penalty","period":2,"clock":"1:28","team":"Mid Ice Crisis","player":null,"infraction":"Interference","minutes":2,"bravesScore":3,"opponentScore":0,"startSeconds":178},
       {"id":"G04","type":"goal","period":2,"clock":"1:21","team":"Brave H.C.","scorer":{"name":"Stephane Saindon","playerID":738846,"number":20},"assists":[{"name":"Stefano Mazzei","playerID":595514,"number":88}],"strength":"PP","bravesScore":4,"opponentScore":0,"startSeconds":195},
       {"id":"G05","type":"goal","period":2,"clock":"1:06","team":"Mid Ice Crisis","scorer":null,"assists":[],"strength":"ES","bravesScore":4,"opponentScore":1,"startSeconds":205},
       {"id":"G06","type":"goal","period":2,"clock":"0:31","team":"Mid Ice Crisis","scorer":null,"assists":[],"strength":"ES","bravesScore":4,"opponentScore":2,"startSeconds":214},
-      {"id":"G07","type":"goal","period":3,"clock":"6:04","team":"Brave H.C.","scorer":{"name":"Michael Provenzano","playerID":686216,"number":25},"assists":[],"strength":"PP","bravesScore":5,"opponentScore":2,"startSeconds":280}
+      {"id":"P04","type":"penalty","period":3,"clock":"7:48","team":"Mid Ice Crisis","player":null,"infraction":"Tripping","minutes":2,"bravesScore":4,"opponentScore":2,"startSeconds":245},
+      {"id":"G07","type":"goal","period":3,"clock":"6:04","team":"Brave H.C.","scorer":{"name":"Michael Provenzano","playerID":686216,"number":25},"assists":[{"name":"Mario Provenzano","playerID":354045,"number":8},{"name":"Mark Arruda","playerID":612364,"number":76}],"strength":"PP","bravesScore":5,"opponentScore":2,"startSeconds":274}
     ]},
     {"gameId":2148157,"videoId":"HNXEaqNu78o","date":"2025-03-02","season":"Winter 2024/25","opponent":"Mid Ice Crisis","durationSeconds":391,"chapters":[],"segments":[
       {"id":"P01","type":"penalty","period":1,"clock":"4:45","team":"Brave H.C.","player":{"name":"Adam Brutto","playerID":354054,"number":28},"infraction":"Slashing","minutes":2,"startSeconds":57,"bravesScore":0,"opponentScore":0},
@@ -990,6 +1017,7 @@
       {"id":"G04","type":"goal","period":2,"clock":"5:47","team":"Don's Cherries","scorer":null,"assists":[],"strength":"ES","bravesScore":0,"opponentScore":4,"startSeconds":142},
       {"id":"G05","type":"goal","period":2,"clock":"2:35","team":"Don's Cherries","scorer":null,"assists":[],"strength":"ES","bravesScore":0,"opponentScore":5,"startSeconds":166},
       {"id":"G07","type":"goal","period":2,"clock":"1:33","team":"Brave H.C.","scorer":{"name":"Justin Carosi","playerID":354060,"number":89},"assists":[{"name":"Stefano Ardizzi","playerID":356089,"number":90}],"strength":"ES","bravesScore":2,"opponentScore":5,"startSeconds":201},
+      {"id":"P01","type":"penalty","period":2,"clock":"0:48","team":"Don's Cherries","player":null,"infraction":"Bodychecking","minutes":2,"bravesScore":3,"opponentScore":5,"startSeconds":230},
       {"id":"G10","type":"goal","period":3,"clock":"6:17","team":"Don's Cherries","scorer":null,"assists":[],"strength":"ES","bravesScore":4,"opponentScore":6,"startSeconds":260},
       {"id":"G11","type":"goal","period":3,"clock":"3:13","team":"Brave H.C.","scorer":{"name":"Mark Arruda","playerID":612364,"number":76},"assists":[{"name":"Mario Provenzano","playerID":354045,"number":8}],"strength":"ES","bravesScore":5,"opponentScore":6,"startSeconds":284}
     ]},
@@ -1001,12 +1029,14 @@
       {"id":"G04","type":"goal","period":3,"clock":"6:21","team":"Brave H.C.","scorer":{"name":"Justin Carosi","playerID":354060,"number":89},"assists":[{"name":"Medi Brancatella","playerID":763309,"number":14},{"name":"Alex Pagnotta","playerID":354058,"number":44}],"strength":"ES","bravesScore":2,"opponentScore":2,"startSeconds":198}
     ]},
     {"gameId":2148160,"videoId":"O_XoatgNSwk","date":"2025-03-23","season":"Winter 2024/25","opponent":"Mohawks H.C.","durationSeconds":296,"chapters":[],"segments":[
-      {"id":"G01","type":"goal","period":1,"clock":"2:41","team":"Brave H.C.","scorer":{"name":"Justin Carosi","playerID":354060,"number":89},"assists":[{"name":"Stefano Mazzei","playerID":595514,"number":88}],"strength":"ES","bravesScore":1,"opponentScore":0,"startSeconds":67},
+      {"id":"G01","type":"goal","period":1,"clock":"2:41","team":"Brave H.C.","scorer":{"name":"Justin Carosi","playerID":354060,"number":89},"assists":[{"name":"Stefano Mazzei","playerID":595514,"number":88},{"name":"Mark Arruda","playerID":612364,"number":76}],"strength":"ES","bravesScore":1,"opponentScore":0,"startSeconds":58},
+      {"id":"P01","type":"penalty","period":1,"clock":"0:12","team":"Brave H.C.","player":{"name":"Stefano Ardizzi","playerID":356089,"number":90},"infraction":"Holding","minutes":2,"bravesScore":1,"opponentScore":0,"startSeconds":101},
       {"id":"G02","type":"goal","period":1,"clock":"0:01","team":"Brave H.C.","scorer":{"name":"Mark Arruda","playerID":612364,"number":76},"assists":[{"name":"Stephane Saindon","playerID":738846,"number":20}],"strength":"SH","bravesScore":2,"opponentScore":0,"startSeconds":117},
+      {"id":"P02","type":"penalty","period":2,"clock":"4:45","team":"Brave H.C.","player":{"name":"Marco Congiusti","playerID":354041,"number":3},"infraction":"Interference","minutes":2,"bravesScore":2,"opponentScore":0,"startSeconds":185},
       {"id":"G03","type":"goal","period":3,"clock":"7:02","team":"Brave H.C.","scorer":{"name":"Stefano Mazzei","playerID":595514,"number":88},"assists":[],"strength":"ES","bravesScore":3,"opponentScore":0,"startSeconds":220},
       {"id":"G04","type":"goal","period":3,"clock":"6:37","team":"Mohawks H.C.","scorer":null,"assists":[],"strength":"ES","bravesScore":3,"opponentScore":1,"startSeconds":237},
       {"id":"G05","type":"goal","period":3,"clock":"1:00","team":"Mohawks H.C.","scorer":null,"assists":[],"strength":"ES","bravesScore":3,"opponentScore":2,"startSeconds":256},
-      {"id":"G06","type":"goal","period":3,"clock":"0:27","team":"Brave H.C.","scorer":{"name":"Justin Carosi","playerID":354060,"number":89},"assists":[{"name":"Stefano Ardizzi","playerID":356089,"number":90}],"strength":"ES","bravesScore":4,"opponentScore":2,"startSeconds":271}
+      {"id":"G06","type":"goal","period":3,"clock":"0:27","team":"Brave H.C.","scorer":{"name":"Justin Carosi","playerID":354060,"number":89},"assists":[{"name":"Mario Provenzano","playerID":354045,"number":8},{"name":"Stefano Ardizzi","playerID":356089,"number":90}],"strength":"ES","bravesScore":4,"opponentScore":2,"startSeconds":271}
     ]},
     {"gameId":2214988,"videoId":"N_TTOfqf8Qc","date":"2025-09-14","season":"Winter 2025/26","opponent":"Mohawks H.C.","durationSeconds":788,"chapters":[{"seconds":0,"label":"Opening tribute"},{"seconds":13,"label":"Andrew in the historical archive"},{"seconds":57,"label":"Historical Mohawks footage"},{"seconds":98,"label":"Memorial patch"},{"seconds":124,"label":"Andrew historical highlights"},{"seconds":185,"label":"Hall of Fame"},{"seconds":283,"label":"Ceremony and anthem"},{"seconds":391,"label":"Ceremonial puck drop"},{"seconds":439,"label":"Remembrance"},{"seconds":536,"label":"Game highlights"},{"seconds":639,"label":"Mohawks power-play goal"},{"seconds":714,"label":"Final horn and postgame"},{"seconds":742,"label":"Handshakes"},{"seconds":765,"label":"Helmet-camera handshake close-ups"},{"seconds":779,"label":"Final recap"}],"otherVideos":[{"title":"Brave H.C. Tribute to Andrew Cristillo","videoId":"hJ0mNCGkw7w","durationSeconds":533}],"segments":[
       {"id":"G01","type":"goal","period":2,"clock":"07:00","team":"Brave H.C.","scorer":{"number":25,"name":"Michael Provenzano","playerID":686216},"assists":[],"startSeconds":536.4667,"endSeconds":559.0667,"bravesScore":1,"opponentScore":0},
