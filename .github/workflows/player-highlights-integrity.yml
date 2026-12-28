@@ -14,6 +14,8 @@ on:
       - 'tests/test_transparent_badge_background.py'
       - 'widgets/player-highlight-videos.*'
       - 'widgets/game-video-index.json'
+      - 'widgets/game-replay.*'
+      - 'tests/test_game_replay.cjs'
       - 'widgets/hot-stove.*'
       - 'widgets/hot-stove-approved.json'
       - 'tests/test_player_highlight_videos.cjs'
@@ -94,7 +96,7 @@ jobs:
         run: |
           node --check widgets/player-highlight-videos.js
           node --check widgets/hot-stove.js
-          node --test tests/test_player_highlight_videos.cjs tests/test_hot_stove_videos.cjs
+          node --test tests/test_player_highlight_videos.cjs tests/test_hot_stove_videos.cjs tests/test_game_replay.cjs
       - name: Validate browser source syntax
         run: node --check widgets/player-highlights-v2.js
       - name: Check source-verified public HTO Bio leadership history with no native Highlight mutations

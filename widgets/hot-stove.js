@@ -258,40 +258,21 @@ function recapVideo(section,a){
  external.target="_blank";external.rel="noopener noreferrer";
  const screen=$("div","recap-video-screen");
  screen.id="recap-video-"+game.gameId;
- const status=$("div","recap-video-now");
- status.setAttribute("aria-live","polite");
- const restart=$("button","recap-video-restart","Play from start");
- restart.type="button";
- const controls=$("div","recap-video-controls");
- controls.append(status,restart);
+ const frame=videos.makePlayer(game);
+ if(!frame)return null;
+ const url=new URL(frame.src);
+ url.searchParams.set("autoplay","0");
+ url.searchParams.set("enablejsapi","1");
+ url.searchParams.set("origin",location.origin);
+ frame.src=url.href;
+ frame.loading="lazy";
+ external.href=videos.youtubeUrl(game.videoId);
+ external.setAttribute("aria-label","Watch game highlights on YouTube (new tab)");
  bar.append(title,external);
- box.append(bar,screen,controls);
- function show(segment,autoplay){
-  const frame=videos.makePlayer(game,segment);
-  if(!frame)return false;
-  if(!autoplay){
-   const url=new URL(frame.src);
-   url.searchParams.set("autoplay","0");
-   frame.src=url.href;
-   frame.loading="lazy";
-  }
-  const start=segment?.startSeconds||0;
-  external.href=videos.youtubeUrl(videos.videoIdFor(game,segment),start);
-  external.setAttribute("aria-label","Watch on YouTube at "+videoTime(start)+" (new tab)");
-  controls.hidden=!segment;
-  status.textContent=segment?videoTime(start)+" · "+(segment.type==="penalty"?"Penalty":"Goal")+
-   " · P"+segment.period+" "+(segment.approximate?"≈":"")+segment.clock:"";
-  screen.replaceChildren(frame);
-  if(autoplay){
-   box.scrollIntoView({block:"center",behavior:"instant"});
-   frame.focus({preventScroll:true});
-  }
-  return true;
- }
- restart.addEventListener("click",()=>show(null,true));
- if(!show(null,false))return null;
+ screen.append(frame);
+ box.append(bar,screen);
  section.append(box);
- return {game,screen,show};
+ return {game,frame};
 }
 // Only decorate the exact occurrence selected for this game and paragraph.
 // Ambiguous or stale selections retain the ordinary HTO player-link behaviour.
@@ -321,12 +302,12 @@ function videoMentions(line,paragraph,index,video){
   const anchor=$("a","recap-video-mention",name);
   anchor.href=videos.youtubeUrl(videos.videoIdFor(video.game,segment),segment.startSeconds);
   anchor.target="_blank";anchor.rel="noopener noreferrer";
-  anchor.title="Watch at "+videoTime(segment.startSeconds)+" · P"+segment.period+" "+(segment.approximate?"≈":"")+segment.clock;
+  anchor.title="Open replay at "+videoTime(segment.startSeconds)+" · P"+segment.period+" "+(segment.approximate?"≈":"")+segment.clock;
   anchor.setAttribute("aria-label",name+" · "+anchor.title);
-  anchor.setAttribute("aria-controls",video.screen.id);
+  anchor.setAttribute("aria-haspopup","dialog");
   anchor.addEventListener("click",event=>{
    if(event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
-   if(video.show(segment,true))event.preventDefault();
+   if(videos.openReplay(video.game,segment,{trigger:anchor,name,mainFrame:video.frame}))event.preventDefault();
   });
   line.append(document.createTextNode(paragraph.slice(cursor,start)),anchor);
   cursor=end;
@@ -466,6 +447,7 @@ function archive(section){
  section.append(list);
 }
 function render(){
+ videos?.closeReplay();
  root.replaceChildren();
  const {shell,panel}=header();
  tabs(panel);

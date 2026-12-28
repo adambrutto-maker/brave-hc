@@ -92,7 +92,12 @@ async function widget(search,ok=true,records=current) {
       this.attrs={};
       elements.push(this);
     }
-    append(...nodes) { this.children.push(...nodes); }
+    append(...nodes) { this.children.push(...nodes); for (const n of nodes) n.parent=this; }
+    showModal() { this.open=true; }
+    close() { this.open=false; this.events.close?.(); }
+    remove() { this.parent.children=this.parent.children.filter(n=>n!==this); }
+    focus() { document.activeElement=this; }
+    click() { this.clicked=true; }
     replaceChildren() { this.children=[]; }
     addEventListener(event,fn) { this.events[event]=fn; }
     setAttribute(k,v) { this.attrs[k]=v; }
@@ -100,34 +105,63 @@ async function widget(search,ok=true,records=current) {
   const panel = new Element('details'), plays = new Element('div'), count = new Element('span');
   panel.hidden=true;
   panel.querySelector=id=>id==='#playerVideoPlays'?plays:count;
-  const document = {getElementById:()=>panel,createElement:tag=>new Element(tag)};
-  const window = {location:{search},document,BravePlayerLinks,fetch:async()=>({ok,json:async()=>fixture(records)})};
+  const document = {body:new Element('body'),documentElement:new Element('html'),getElementById:()=>panel,createElement:tag=>new Element(tag)};
+  document.documentElement.style.overflow='auto';
+  const window = {location:{search},scrollX:0,scrollY:180,scrollTo({left,top}){this.scrollX=left;this.scrollY=top;},document,BravePlayerLinks,fetch:async()=>({ok,json:async()=>fixture(records)})};
   vm.runInNewContext(read('player-highlight-videos.js'),{window,URLSearchParams});
   await new Promise(resolve=>setImmediate(resolve));
-  return {panel,count,all:tag=>elements.filter(e=>e.tag===tag)};
+  return {panel,count,document,window,all:tag=>elements.filter(e=>e.tag===tag)};
 }
 
-test('Profile loads YouTube only on demand and stops it when switching clips or collapsing',async () => {
+test('Profile dialog loads on demand and restores user focus and position on dismissal',async () => {
   const html = read('player-highlights.html');
   assert.match(html,/<details id="playerHighlightVideos" class="ph-videos" hidden>/);
   assert.match(html,/player-highlight-videos\.css/);
   assert.match(html,/player-highlight-videos\.js/);
-  const {panel,count,all}=await widget('?playerID=354060');
+  const {panel,count,all,document,window}=await widget('?playerID=354060');
   assert.equal(panel.hidden,false);
   assert.equal(count.textContent,'14 plays');
   assert.equal(all('iframe').length,0);
   assert.equal(all('a')[0].href,'https://www.youtube.com/watch?v=-9pztgWHxIk&t=31s');
   const [first,second] = all('button');
-  const [slot,next] = all('div').filter(e=>e.className==='ph-video-screen');
+  assert.equal(first.attrs['aria-haspopup'],'dialog');
   first.events.click();
-  assert.match(slot.children[0].src,/start=31&end=46&/);
-  assert.equal(first.attrs['aria-expanded'],'true');
+  const dialog=all('dialog')[0];
+  const screen=all('div').find(e=>e.className==='brave-replay-screen');
+  const close=all('button').find(e=>e.className==='brave-replay-close');
+  assert.ok(dialog.open);
+  assert.equal(document.activeElement,close);
+  assert.equal(document.documentElement.style.overflow,'hidden');
+  assert.equal(dialog.attrs['aria-labelledby'],all('h2').at(-1).id);
+  assert.equal(all('h2').at(-1).textContent,'Justin Carosi · Goal');
+  assert.match(screen.children[0].src,/start=31&end=46&/);
+  assert.equal(all('a').at(-1).href,all('a')[0].href);
+  dialog.events.click({target:screen});
+  assert.ok(dialog.open);
+  window.scrollY=0;
+  close.events.click();
+  assert.equal(screen.children.length,0);
+  assert.equal(document.body.children.length,0);
+  assert.equal(document.documentElement.style.overflow,'auto');
+  assert.equal(document.activeElement,first);
+  assert.equal(window.scrollY,180);
   second.events.click();
-  assert.equal(slot.children.length,0);
-  assert.equal(first.attrs['aria-expanded'],'false');
-  assert.equal(next.children.length,1);
+  assert.equal(all('h2').at(-1).textContent,'Justin Carosi · Penalty');
+  const secondDialog=all('dialog').at(-1);
+  secondDialog.events.cancel({preventDefault(){}});
+  assert.equal(document.activeElement,second);
+  assert.equal(secondDialog.open,false);
+  first.events.click();
+  const third=all('dialog').at(-1);
+  third.events.click({target:third});
+  assert.equal(document.body.children.length,0);
+  first.events.click();
   panel.events.toggle();
-  assert.equal(next.children.length,0);
+  assert.equal(document.body.children.length,0);
+  const create=document.createElement;
+  document.createElement=tag=>Object.assign(create(tag),{showModal:undefined});
+  first.events.click();
+  assert.equal(all('a')[0].clicked,true);
   for (const query of ['','?playerID=1','?playerID=354060&playerID=354046']) assert.equal((await widget(query)).panel.hidden,true);
   assert.equal((await widget('?playerID=354060',false)).panel.hidden,true);
 });
@@ -142,7 +176,7 @@ test('Historical starts can repeat or arrive out of order, with no invented stop
   assert.deepEqual(plays.map(p=>[p.segment.id,p.segment.startSeconds]),[['P01',10],['G02',95],['G03',95]]);
   const {all,count} = await widget('?playerID=354060',true,[sample]);
   assert.equal(count.textContent,'3 plays');
-  assert.equal(new Set(all('button').map(b=>b.attrs['aria-controls'])).size,3);
+  assert.equal(new Set(all('button').map(b=>b.id)).size,3);
   all('button')[1].events.click();
   const url = new URL(all('iframe')[0].src);
   assert.equal(url.searchParams.get('start'),'95');

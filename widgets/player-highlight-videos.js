@@ -153,26 +153,108 @@
     return frame;
   }
 
+  function el(tag,cls,text) {
+    const item = root.document.createElement(tag);
+    item.className = cls;
+    if (text) item.textContent = text;
+    return item;
+  }
+
+  const format = new Intl.DateTimeFormat('en-CA',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
+  const labels = {goal:'Goal',assist:'Assist',penalty:'Penalty'};
+  function timestamp(start) {
+    const seconds = Math.floor(start);
+    return Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
+  }
+
+  // Match only credits on this particular play. An article may also mention
+  // the opposing goalie, who must not be described as a scorer or assistant.
+  function replayTitle(action,name) {
+    const tag = validText(name) ? name : '';
+    const clean = tag.replace(/ "[^"]+" /g,' ');
+    const credits = action.type === 'penalty' ? [[action.player,'penalty']] :
+      [[action.scorer,'goal'],...action.assists.map(a=>[a,'assist'])];
+    const matches = credits.filter(([p])=>p?.name && (p.name === clean || p.name.endsWith(' '+clean)));
+    if (matches.length === 1) return matches[0][0].name+' · '+labels[matches[0][1]];
+    return [tag,action.team,labels[action.type]].filter(Boolean).join(' · ');
+  }
+
+  let activeReplay;
+  function closeReplay() { activeReplay?.(); }
+
+  function openReplay(game,segment,{trigger,name,mainFrame,action=segment}={}) {
+    const document = root.document;
+    if (!document?.body || !game?.segments?.includes(segment) || segment.finishVerified === false ||
+        !(action === segment || segment.additionalPenalties?.includes(action))) return false;
+    const dialog = el('dialog','brave-replay');
+    if (!dialog.showModal) return false; // Ordinary timestamped YouTube link remains available.
+    const frame = makePlayer(game,segment);
+    if (!frame) return false;
+    closeReplay();
+    const opener = trigger || document.activeElement;
+    const {documentElement:html,body} = document;
+    const overflow = [html.style.overflow,body.style.overflow];
+    const {scrollX,scrollY} = root;
+    const card = el('div','brave-replay-card');
+    const header = el('div','brave-replay-header');
+    const heading = el('h2','brave-replay-title',replayTitle(action,name));
+    const context = el('p','brave-replay-context',
+      format.format(new Date(game.date))+' · vs '+game.opponent+' · P'+action.period+
+      ' '+(action.approximate?'≈':'')+action.clock);
+    const caption = el('div','brave-replay-caption');
+    const close = el('button','brave-replay-close','Close');
+    close.type = 'button';
+    close.autofocus = true;
+    const screen = el('div','brave-replay-screen');
+    const link = el('a','brave-replay-external','Watch on YouTube at '+timestamp(segment.startSeconds)+' ↗');
+    link.href = youtubeUrl(videoIdFor(game,segment),segment.startSeconds);
+    link.rel = 'noopener noreferrer';
+    link.target = '_blank';
+    heading.id = 'brave-replay-title';
+    context.id = 'brave-replay-context';
+    dialog.setAttribute('aria-labelledby',heading.id);
+    dialog.setAttribute('aria-describedby',context.id);
+    dialog.setAttribute('data-brave-no-link','');
+    frame.title = heading.textContent+' · '+context.textContent;
+    caption.append(heading,context);
+    header.append(caption,close);
+    card.append(header,screen,link);
+    dialog.append(card);
+
+    function dismiss() {
+      if (activeReplay !== dismiss) return;
+      activeReplay = null;
+      screen.replaceChildren(); // Destroy the embedded player and stop playback immediately.
+      if (dialog.open) dialog.close();
+      dialog.remove();
+      html.style.overflow = overflow[0];
+      body.style.overflow = overflow[1];
+      if (opener?.isConnected !== false) opener?.focus?.({preventScroll:true});
+      if (root.scrollX !== scrollX || root.scrollY !== scrollY) {
+        root.scrollTo({left:scrollX,top:scrollY,behavior:'instant'});
+      }
+    }
+    close.addEventListener('click',dismiss);
+    dialog.addEventListener('cancel',event=>{ event.preventDefault(); dismiss(); });
+    dialog.addEventListener('close',dismiss);
+    dialog.addEventListener('click',event=>{ if (event.target === dialog) dismiss(); });
+    body.append(dialog);
+    try { dialog.showModal(); } catch { dialog.remove(); return false; }
+    activeReplay = dismiss;
+    html.style.overflow = body.style.overflow = 'hidden';
+    close.focus({preventScroll:true});
+    // Pause the existing article player in place, preserving its position.
+    mainFrame?.contentWindow?.postMessage(JSON.stringify({event:'command',func:'pauseVideo',args:[]}),
+      'https://www.youtube-nocookie.com');
+    screen.append(frame);
+    return true;
+  }
+
   function render(panel,plays) {
-    const el = (tag,cls,text) => {
-      const item = root.document.createElement(tag);
-      item.className = cls;
-      if (text) item.textContent = text;
-      return item;
-    };
-    const format = new Intl.DateTimeFormat('en-CA',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
     const content = panel.querySelector('#playerVideoPlays');
     const seasons = new Map();
-    let active;
-    function close() {
-      if (!active) return;
-      active.slot.replaceChildren();
-      active.slot.hidden = true;
-      active.button.setAttribute('aria-expanded','false');
-      active = null;
-    }
-    panel.addEventListener('toggle',() => { if (!panel.open) close(); });
-    for (const {game,segment,role,action} of plays) {
+    panel.addEventListener('toggle',() => { if (!panel.open) closeReplay(); });
+    for (const {game,segment,role,action,player} of plays) {
       if (!seasons.has(game.season)) {
         const section = el('section','ph-video-season');
         section.append(el('h2','',game.season));
@@ -188,15 +270,11 @@
       }
       const row = el('li','ph-video-row');
       const button = el('button','ph-video-button');
-      const slot = el('div','ph-video-screen');
-      slot.id = 'video-'+game.gameId+'-'+segment.id;
-      slot.hidden = true;
       button.type = 'button';
-      button.setAttribute('aria-controls',slot.id);
-      button.setAttribute('aria-expanded','false');
-      const seconds = Math.floor(segment.startSeconds);
-      const stamp = Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
-      const label = {goal:'Goal',assist:'Assist',penalty:'Penalty'}[role];
+      button.id = 'video-'+game.gameId+'-'+segment.id;
+      button.setAttribute('aria-haspopup','dialog');
+      const stamp = timestamp(segment.startSeconds);
+      const label = labels[role];
       const detail = role === 'assist' && action.scorer?.name ? 'on '+action.scorer.name+'’s goal' :
         role === 'penalty' ? [action.infraction,action.minutes && action.minutes+' min'].filter(Boolean).join(' · ') :
         ({PP:'Power play',SH:'Short-handed',EN:'Empty net'}[action.strength] || '');
@@ -206,23 +284,15 @@
       if (detail) description.append(el('small','',detail));
       button.append(description,el('span','ph-video-time',stamp));
       button.setAttribute('aria-label', [label,detail,clock,match,'video at '+stamp].filter(Boolean).join(', '));
-      button.addEventListener('click',() => {
-        const same = active?.button === button;
-        close();
-        if (same) return;
-        const frame = makePlayer(game,segment);
-        if (!frame) return;
-        slot.append(frame);
-        slot.hidden = false;
-        button.setAttribute('aria-expanded','true');
-        active = {slot,button};
-      });
       const link = el('a','ph-video-link','YouTube ↗');
       link.href = youtubeUrl(videoIdFor(game,segment),segment.startSeconds);
       link.rel = 'noopener noreferrer';
       link.target = '_blank';
       link.setAttribute('aria-label','Watch '+label+' on YouTube at '+stamp+' · '+match+' (new tab)');
-      row.append(button,link,slot);
+      button.addEventListener('click',() => {
+        if (!openReplay(game,segment,{trigger:button,name:player.name,action})) link.click();
+      });
+      row.append(button,link);
       dates.get(game.gameId).append(row);
     }
     panel.querySelector('#playerVideoCount').textContent = plays.length+(plays.length === 1 ? ' play' : ' plays');
@@ -238,10 +308,11 @@
     if (plays.length) render(panel,plays);
   }
 
-  const api = Object.freeze({load,validate,gameFor,playsFor,videoIdFor,youtubeUrl,embedUrl,makePlayer});
+  const api = Object.freeze({load,validate,gameFor,playsFor,videoIdFor,youtubeUrl,embedUrl,makePlayer,openReplay,closeReplay});
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else {
     root.BraveHighlightVideos = api;
+    root.addEventListener?.('pagehide',closeReplay);
     const panel = root.document?.getElementById('playerHighlightVideos');
     if (panel) mount(panel).catch(() => { panel.hidden = true; });
   }
