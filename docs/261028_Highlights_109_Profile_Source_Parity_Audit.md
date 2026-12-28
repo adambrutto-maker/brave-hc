@@ -27,7 +27,7 @@ These are verified discrepancies between two published source strings, not proof
 
 ## Source provenance, definitions and repeatable validation
 
-- Official Awards: https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=awards; saved source snapshot 2026-11-26T14:51:57.179096+00:00.
+- Official Awards: https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=awards; saved source snapshot 2026-12-28T05:04:13.744557+00:00.
 - Official Records: https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=records; captured source from October 28, 2026.
 - Original HTO Highlights ledger: captured 2026-10-20T15:17:15.374Z. Original source counts, awards, milestone dates and formatting remain untouched.
 - Standing leadership presentation from live PR #159 is separate from awarded trophies and native achievement counts.
