@@ -225,6 +225,10 @@ function rosterDepthNotes(section,a){
  block.append($("p","roster-caveat","Full-time, call-up and drop-in labels reflect the October 19 season roster classification, which may differ from a particular game-day designation. “Not listed” does not establish why someone missed a game. Player statistics come from official HTO sheets; opponent histories are drawn from recorded workbook game logs."));
  section.append(block);
 }
+const approvedHighlights = new Map([
+ [3384271,"https://www.youtube.com/watch?v=QPlVHW_z94o"],
+ [3384270,"https://www.youtube.com/watch?v=-9pztgWHxIk"]
+]);
 function feature(section,a,includePreview){
  articleFacts(a);
  section.append($("span","tag",includePreview?"Latest game recap":"From the season archive"));
@@ -259,14 +263,15 @@ function feature(section,a,includePreview){
   if(metrics)section.append(metrics);
  }
  const body=$("div","article-body");
+ const highlightUrl=approvedHighlights.get(a.gameId);
  for(const paragraph of a.paragraphs){
   if(typeof paragraph!=="string"||paragraph.length>900)throw Error("Invalid article paragraph");
   if(a.sectionHeadings?.includes(paragraph)){
    body.append($("h3","section-header",paragraph));continue;
   }
-  if(a.gameId===3384271 && paragraph==="[Watch the game highlights](https://www.youtube.com/watch?v=QPlVHW_z94o)"){
+  if(highlightUrl && paragraph==="[Watch the game highlights]("+highlightUrl+")"){
    const highlights=$("a",null,"Watch the game highlights");
-   highlights.href="https://www.youtube.com/watch?v=QPlVHW_z94o";
+   highlights.href=highlightUrl;
    highlights.target="_blank";highlights.rel="noopener noreferrer";
    const row=$("p");row.append(highlights);body.append(row);continue;
   }
@@ -305,7 +310,8 @@ function preview(section){
  section.dataset.htoSeason="Winter_2026/2027";
  const p=publication.gamePreview;
  if(!p){section.append($("p","loading","Next-game opponent and time are being reconciled between league and HTO schedules."));return}
- section.append($("span","tag","Pregame preview · HTO schedule"));
+ const scheduleName=p.sourceUrl?.startsWith("https://leagues.sportsvillage.ca/")?"SVHL":"HTO";
+ section.append($("span","tag","Pregame preview · "+scheduleName+" schedule"));
  section.append($("h2",null,p.headline));
  if(typeof p.gameDateLine==="string"&&p.gameDateLine.length<=160)
   section.append($("p","meta",p.gameDateLine));
@@ -326,7 +332,7 @@ function preview(section){
  summary.append(link("View official schedule ↗",p.sourceUrl));section.append(summary);
  playerSpotlight(section,p,false);
  verifiedUpcomingWatch(section,p);
- section.append($("p","note","Based on the latest published HTO schedule; projected lineups and player availability are not verified."));
+ section.append($("p","note","Based on the latest published "+scheduleName+" schedule. Projected lineups and player availability are unverified."));
 }
 function archive(section){
  const items=[publication.latestArticle,...publication.archive.map(x=>x.article)];
