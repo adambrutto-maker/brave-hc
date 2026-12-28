@@ -217,3 +217,21 @@ test('The video section stays hidden for an empty archive or no matched player c
     assert.equal(all('a').length,0);
   }
 });
+
+test('A bounded historical replay may omit an unknown rink clock without showing a false time',async()=>{
+  const goal = {...latest.segments[1],clock:null,clockUnavailable:true,startSeconds:7,endSeconds:16};
+  const sample = {...latest,segments:[goal]};
+  for(const patch of [{clockUnavailable:undefined},{clock:'0:00'},{endSeconds:undefined},
+                      {startSeconds:16},{approximate:true}]) {
+    const [g]=api.validate(fixture([{...sample,segments:[{...goal,...patch}]}]));
+    assert.equal(g.segments.length,0);
+  }
+  const {all}=await widget('?playerID=354060',true,[sample]);
+  const trigger=all('button')[0];
+  assert.doesNotMatch(trigger.attrs['aria-label'],/null|undefined|0:00/);
+  assert.match(trigger.attrs['aria-label'],/P[123]/);
+  trigger.events.click();
+  const frame=all('iframe')[0];
+  assert.match(frame.src,/start=7&end=16&/);
+  assert.doesNotMatch(frame.title,/null|undefined|0:00/);
+});

@@ -22,7 +22,13 @@
 
   function validAction(s, game) {
     if (!s || ![club,game.opponent,null].includes(s.team) || !Number.isInteger(s.period) ||
-        s.period < 1 || s.period > 9 || typeof s.clock !== 'string' || !/^\d{1,2}:[0-5]\d(?:\.\d+)?$/.test(s.clock)) return false;
+        s.period < 1 || s.period > 9) return false;
+    // Some historical edits identify the play and period without a rink clock.
+    // Require an explicit marker and a bounded clip, never a guessed game time.
+    if (s.clockUnavailable === true) {
+      if (s.clock !== null || s.approximate || !validTime(s.startSeconds) ||
+          !validTime(s.endSeconds) || s.endSeconds <= s.startSeconds) return false;
+    } else if (typeof s.clock !== 'string' || !/^\d{1,2}:[0-5]\d(?:\.\d+)?$/.test(s.clock)) return false;
     if (s.type === 'penalty') return validCredit(s.player,s.team) &&
       (s.infraction == null || validText(s.infraction)) && (s.minutes == null || (Number.isInteger(s.minutes) && s.minutes > 0));
     if (s.type !== 'goal' || !Array.isArray(s.assists) || s.assists.length > 2 ||
@@ -140,11 +146,17 @@
       (endSeconds != null ? '&end='+Math.ceil(endSeconds) : '')+'&autoplay=1&playsinline=1&rel=0';
   }
 
+  function periodLabel(action, separator = ' ') {
+    const period = 'P' + action.period;
+    return action.clockUnavailable === true ? period :
+      period + separator + (action.approximate ? '≈' : '') + action.clock;
+  }
+
   function makePlayer(game,segment) {
     const src = embedUrl(videoIdFor(game,segment),segment?.startSeconds,segment?.endSeconds);
     if (!src || !root.document) return null;
     const frame = root.document.createElement('iframe');
-    frame.title = club+' vs '+game.opponent+' · '+game.date+(segment ? ' · P'+segment.period+' '+segment.clock : '');
+    frame.title = club+' vs '+game.opponent+' · '+game.date+(segment ? ' · '+periodLabel(segment) : '');
     frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     frame.allowFullscreen = true;
     frame.referrerPolicy = 'strict-origin-when-cross-origin';
@@ -199,8 +211,7 @@
     const header = el('div','brave-replay-header');
     const heading = el('h2','brave-replay-title',replayTitle(action,name));
     const context = el('p','brave-replay-context',
-      format.format(new Date(game.date))+' · vs '+game.opponent+' · P'+action.period+
-      ' '+(action.approximate?'≈':'')+action.clock);
+      format.format(new Date(game.date))+' · vs '+game.opponent+' · '+periodLabel(action));
     const caption = el('div','brave-replay-caption');
     const close = el('button','brave-replay-close','Close');
     close.type = 'button';
@@ -278,7 +289,7 @@
       const detail = role === 'assist' && action.scorer?.name ? 'on '+action.scorer.name+'’s goal' :
         role === 'penalty' ? [action.infraction,action.minutes && action.minutes+' min'].filter(Boolean).join(' · ') :
         ({PP:'Power play',SH:'Short-handed',EN:'Empty net'}[action.strength] || '');
-      const clock = 'P'+action.period+' · '+(action.approximate ? '≈' : '')+action.clock;
+      const clock = periodLabel(action,' · ');
       const description = el('span','ph-video-description');
       description.append(el('strong','ph-video-'+role,label),el('span','',clock));
       if (detail) description.append(el('small','',detail));
