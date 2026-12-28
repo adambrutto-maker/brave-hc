@@ -32,8 +32,8 @@ The Awards page gives regular-season points for these winners. The original High
 
 These entries identify a rental goalie. They remain in the full record book without credit to a named player.
 
-- Summer - Wins (Playoffs) — 2 - Rènt Goaliê (2016)
 - Summer - Goals Against Average (Playoffs) — 3.50 - Rènt Goaliê (2016)
+- Summer - Wins (Playoffs) — 2 - Rènt Goaliê (2016)
 
 ## Sources and limits
 

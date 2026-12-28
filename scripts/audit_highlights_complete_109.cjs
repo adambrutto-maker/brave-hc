@@ -252,7 +252,10 @@ function getAwardCandidates(ids){
 function recordCrosswalk(ids,book=rec,source=history){
  verifySnapshot(source,'records');
  const allHistory=new Map();
- if(book.sourceURL!==source.source.url||book.capturedAt!==source.capturedAt||
+ // The scheduled refresh can reorder HTO groups or add team records without
+ // changing the individual book. Validate each row against the newer page.
+ if(book.sourceURL!==source.source.url||book.sourceAuthority!=='NATIVE_HTO_RECORDS_PUBLIC_READBACK'||
+   !(Date.parse(book.capturedAt)<=Date.parse(source.capturedAt))||
    Object.keys(book.players).some(id=>!ids.includes(id)))throw Error('RECORD_SOURCE_MISMATCH');
  for(const group of source.groups||[]){
    if(group.section!=='Individual Records')continue;
@@ -278,8 +281,9 @@ function recordCrosswalk(ids,book=rec,source=history){
  // just to make the historical total equal the profile total.
  const sourceOnly=Array.from(allHistory,([key,occurrences])=>{
   const [category,scope,sourceText]=JSON.parse(key);
-  return {category,scope,sourceText,occurrences};
- });
+   return {category,scope,sourceText,occurrences};
+ }).sort((a,b)=>a.category.localeCompare(b.category)||a.scope.localeCompare(b.scope)||
+    a.sourceText.localeCompare(b.sourceText));
  return {records:results,sourceOnly};
 }
 function build(){

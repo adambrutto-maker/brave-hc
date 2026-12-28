@@ -81,15 +81,15 @@
   },
   "sourceOnlyRecords": [
     {
-      "category": "Summer - Wins",
-      "scope": "Playoffs",
-      "sourceText": "2 - Rènt Goaliê (2016)",
-      "occurrences": 1
-    },
-    {
       "category": "Summer - Goals Against Average",
       "scope": "Playoffs",
       "sourceText": "3.50 - Rènt Goaliê (2016)",
+      "occurrences": 1
+    },
+    {
+      "category": "Summer - Wins",
+      "scope": "Playoffs",
+      "sourceText": "2 - Rènt Goaliê (2016)",
       "occurrences": 1
     }
   ],

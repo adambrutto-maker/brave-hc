@@ -69,9 +69,10 @@ test('current and legacy seasons must be explicit and consistent',()=>{
 test('all 219 club entries match dated HTO memberships separately from awards',()=>{
  const awards=JSON.parse(raw('history-awards.json')),native=JSON.parse(raw('player-native-milestones.json'));
  const {players}=JSON.parse(raw('player-career-insights.json'));
- assert.equal(saved.counts.clubMemberships,219);
- assert.equal(saved.counts.clubCategories,28);
- assert.equal(audit.verifyClubs(awards,native,players).size,28);
+ assert.ok(saved.counts.clubMemberships>=219);
+ assert.ok(saved.counts.clubCategories>=28);
+ assert.equal(saved.counts.clubMemberships,native.membershipCount);
+ assert.equal(audit.verifyClubs(awards,native,players).size,saved.counts.clubCategories);
  const steve=native.players['354055'];
  assert.equal(steve.name,'Stephen Logue');
  assert.deepEqual(steve.memberships.filter(m=>m.category==='300 Game Club'),
@@ -126,8 +127,8 @@ test('all published personal records match official dated HTO records source, no
  const history=JSON.parse(raw('history-records.json'));
  const sourceRows=history.groups.filter(g=>g.section==='Individual Records').flatMap(g=>g.items);
  assert.deepEqual(saved.sourceOnlyRecords,[
-  {category:'Summer - Wins',scope:'Playoffs',sourceText:'2 - Rènt Goaliê (2016)',occurrences:1},
-  {category:'Summer - Goals Against Average',scope:'Playoffs',sourceText:'3.50 - Rènt Goaliê (2016)',occurrences:1}
+  {category:'Summer - Goals Against Average',scope:'Playoffs',sourceText:'3.50 - Rènt Goaliê (2016)',occurrences:1},
+  {category:'Summer - Wins',scope:'Playoffs',sourceText:'2 - Rènt Goaliê (2016)',occurrences:1}
  ]);
  assert.ok(total>=233);
  assert.equal(total+saved.sourceOnlyRecords.length,sourceRows.length);
@@ -135,6 +136,20 @@ test('all published personal records match official dated HTO records source, no
  assert.equal(saved.counts.recordRowsSourceMatched,total);
  assert.deepEqual(mismatches,[]);
  assert.equal(saved.counts.recordRowsHeld,0);
+});
+test('newer HTO page order is harmless but a changed source value is held',()=>{
+ const ids=saved.rows.map(r=>r.htoPlayerID);
+ const book=JSON.parse(raw('player-record-book.json')),history=JSON.parse(raw('history-records.json'));
+ const before=audit.recordCrosswalk(ids,book,history);
+ history.capturedAt=new Date(Date.parse(history.capturedAt)+60000).toISOString();
+ history.groups.reverse();
+ assert.deepEqual(audit.recordCrosswalk(ids,book,history),before);
+ const row='12 - Stephen Logue (2012/13)';
+ const group=history.groups.find(g=>g.items.includes(row));
+ group.items[group.items.indexOf(row)]='11 - Stephen Logue (2012/13)';
+ const after=audit.recordCrosswalk(ids,book,history);
+ assert.deepEqual(after.records.filter(x=>x.status==='HTO_RECORD_HISTORY_SOURCE_HOLD').map(x=>x.sourceText),[row]);
+ assert.equal(after.sourceOnly.length,before.sourceOnly.length+1);
 });
 test('record additions and the revised POTG entry each match once for the right player',()=>{
  const book=JSON.parse(raw('player-record-book.json'));
