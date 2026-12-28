@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-21T09:03:26.431145+00:00",
+  "capturedAt": "2026-12-28T02:55:10.709492+00:00",
   "sourceAuthority": "PUBLIC_HTO_HTTP_READBACK",
   "games": [
     {
@@ -78,7 +78,7 @@
               "cells": [
                 "34",
                 "Kong, Henry",
-                "F/D",
+                "LW/D",
                 "",
                 "1",
                 "-3",
@@ -146,7 +146,7 @@
               "cells": [
                 "22",
                 "Povegliano, Adam",
-                "F",
+                "LW",
                 "",
                 "1",
                 "-3",
@@ -231,7 +231,7 @@
               "cells": [
                 "67",
                 "Triumbari, Francesco",
-                "LD",
+                "LD/LW",
                 "",
                 "1",
                 "-3",
@@ -613,7 +613,7 @@
               "cells": [
                 "34",
                 "Kong, Henry",
-                "F/D",
+                "LW/D",
                 "",
                 "1",
                 "0",
@@ -802,7 +802,7 @@
               "cells": [
                 "67",
                 "Triumbari, Francesco",
-                "LD",
+                "LD/LW",
                 "",
                 "1",
                 "0",
@@ -1097,7 +1097,7 @@
               "cells": [
                 "34",
                 "Kong, Henry",
-                "F/D",
+                "LW/D",
                 "",
                 "1",
                 "1",
@@ -1160,7 +1160,7 @@
               "cells": [
                 "22",
                 "Povegliano, Adam",
-                "F",
+                "LW",
                 "",
                 "1",
                 "0",
@@ -1265,7 +1265,7 @@
               "cells": [
                 "67",
                 "Triumbari, Francesco",
-                "LD",
+                "LD/LW",
                 "",
                 "1",
                 "0",
@@ -1602,7 +1602,7 @@
               "cells": [
                 "34",
                 "Kong, Henry",
-                "F/D",
+                "LW/D",
                 "",
                 "1",
                 "0",
@@ -1668,7 +1668,7 @@
               "cells": [
                 "22",
                 "Povegliano, Adam",
-                "F",
+                "LW",
                 "",
                 "1",
                 "0",
@@ -1778,7 +1778,7 @@
               "cells": [
                 "67",
                 "Triumbari, Francesco",
-                "LD",
+                "LD/LW",
                 "",
                 "1",
                 "0",
@@ -2236,7 +2236,7 @@
               "cells": [
                 "34",
                 "Kong, Henry",
-                "F/D",
+                "LW/D",
                 "",
                 "1",
                 "0",
@@ -2305,7 +2305,7 @@
               "cells": [
                 "22",
                 "Povegliano, Adam",
-                "F",
+                "LW",
                 "",
                 "1",
                 "1",
@@ -2443,7 +2443,7 @@
               "cells": [
                 "67",
                 "Triumbari, Francesco",
-                "LD",
+                "LD/LW",
                 "",
                 "1",
                 "0",
@@ -2768,7 +2768,7 @@
               "cells": [
                 "34",
                 "Kong, Henry",
-                "F/D",
+                "LW/D",
                 "",
                 "1",
                 "0",
@@ -2831,7 +2831,7 @@
               "cells": [
                 "22",
                 "Povegliano, Adam",
-                "F",
+                "LW",
                 "",
                 "1",
                 "1",
@@ -2957,7 +2957,7 @@
               "cells": [
                 "67",
                 "Triumbari, Francesco",
-                "LD",
+                "LD/LW",
                 "",
                 "1",
                 "0",
@@ -3157,7 +3157,7 @@
               "cells": [
                 "34",
                 "Kong, Henry",
-                "F/D",
+                "LW/D",
                 "",
                 "1",
                 "0",
@@ -3178,7 +3178,7 @@
               "cells": [
                 "22",
                 "Povegliano, Adam",
-                "F",
+                "LW",
                 "",
                 "1",
                 "0",
@@ -3325,7 +3325,7 @@
               "cells": [
                 "67",
                 "Triumbari, Francesco",
-                "LD",
+                "LD/LW",
                 "",
                 "1",
                 "0",
@@ -3540,7 +3540,7 @@
               "cells": [
                 "34",
                 "Kong, Henry",
-                "F/D",
+                "LW/D",
                 "",
                 "1",
                 "0",
@@ -3588,7 +3588,7 @@
               "cells": [
                 "22",
                 "Povegliano, Adam",
-                "F",
+                "LW",
                 "",
                 "1",
                 "0",
@@ -3732,7 +3732,7 @@
               "cells": [
                 "67",
                 "Triumbari, Francesco",
-                "LD",
+                "LD/LW",
                 "",
                 "1",
                 "0",
@@ -3990,7 +3990,7 @@
               "cells": [
                 "22",
                 "Povegliano, Adam",
-                "F",
+                "LW",
                 "",
                 "1",
                 "0",
@@ -4122,7 +4122,7 @@
               "cells": [
                 "67",
                 "Triumbari, Francesco",
-                "LD",
+                "LD/LW",
                 "",
                 "1",
                 "0",
@@ -4290,7 +4290,7 @@
               "cells": [
                 "34",
                 "Kong, Henry",
-                "F/D",
+                "LW/D",
                 "",
                 "1",
                 "0",
@@ -4341,7 +4341,7 @@
               "cells": [
                 "22",
                 "Povegliano, Adam",
-                "F",
+                "LW",
                 "",
                 "1",
                 "0",
@@ -4443,7 +4443,7 @@
               "cells": [
                 "67",
                 "Triumbari, Francesco",
-                "LD",
+                "LD/LW",
                 "",
                 "1",
                 "0",
@@ -4617,7 +4617,7 @@
               "cells": [
                 "34",
                 "Kong, Henry",
-                "F/D",
+                "LW/D",
                 "",
                 "1",
                 "0",
@@ -4680,7 +4680,7 @@
               "cells": [
                 "22",
                 "Povegliano, Adam",
-                "F",
+                "LW",
                 "",
                 "1",
                 "0",
@@ -4827,7 +4827,7 @@
               "cells": [
                 "67",
                 "Triumbari, Francesco",
-                "LD",
+                "LD/LW",
                 "",
                 "1",
                 "0",
@@ -4916,6 +4916,407 @@
     },
     {
       "schedule": {
+        "href": "https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=boxscore&sportsHQ=BRAVESHOCKEY&gameID=3384270",
+        "text": "Box Score\n\t\nSun, 12/27/26\n\t\n6:00 pm\n\t\n@ Big Bastones\n\t\nL 1 - 2\n\t\nVaughan Sports Village - B Rink",
+        "season": "Winter 2026/2027"
+      },
+      "tables": [
+        {
+          "rows": [
+            {
+              "cells": [
+                "No",
+                "Name",
+                "POS",
+                "",
+                "GP",
+                "G",
+                "A",
+                "Pts",
+                "Pts/G",
+                "PPG",
+                "PIM",
+                "+/-",
+                "POTG"
+              ],
+              "players": []
+            },
+            {
+              "cells": [
+                "28",
+                "Brutto, Adam",
+                "LD",
+                "",
+                "1",
+                "0",
+                "0",
+                "0",
+                ".00",
+                "0",
+                "0",
+                "-1",
+                "0"
+              ],
+              "players": [
+                {
+                  "href": "https://www.htosports.com/teams/default.asp?t=&s=hockey&u=BRAVESHOCKEY&p=profile&sportsHQ=BRAVESHOCKEY&playerID=354054",
+                  "name": "Brutto, Adam"
+                }
+              ]
+            },
+            {
+              "cells": [
+                "89",
+                "Carosi, Justin",
+                "C",
+                "",
+                "1",
+                "1",
+                "0",
+                "1",
+                "1.00",
+                "1",
+                "2",
+                "-1",
+                "1"
+              ],
+              "players": [
+                {
+                  "href": "https://www.htosports.com/teams/default.asp?t=&s=hockey&u=BRAVESHOCKEY&p=profile&sportsHQ=BRAVESHOCKEY&playerID=354060",
+                  "name": "Carosi, Justin"
+                }
+              ]
+            },
+            {
+              "cells": [
+                "92",
+                "Cigana, David",
+                "LW/LD",
+                "",
+                "1",
+                "0",
+                "0",
+                "0",
+                ".00",
+                "0",
+                "0",
+                "-1",
+                "0"
+              ],
+              "players": [
+                {
+                  "href": "https://www.htosports.com/teams/default.asp?t=&s=hockey&u=BRAVESHOCKEY&p=profile&sportsHQ=BRAVESHOCKEY&playerID=855096",
+                  "name": "Cigana, David"
+                }
+              ]
+            },
+            {
+              "cells": [
+                "3",
+                "Congiusti, Marco",
+                "RD",
+                "",
+                "1",
+                "0",
+                "0",
+                "0",
+                ".00",
+                "0",
+                "2",
+                "-1",
+                "0"
+              ],
+              "players": [
+                {
+                  "href": "https://www.htosports.com/teams/default.asp?t=&s=hockey&u=BRAVESHOCKEY&p=profile&sportsHQ=BRAVESHOCKEY&playerID=354041",
+                  "name": "Congiusti, Marco"
+                }
+              ]
+            },
+            {
+              "cells": [
+                "0",
+                "DiPardo, Anthony",
+                "LD",
+                "",
+                "1",
+                "0",
+                "0",
+                "0",
+                ".00",
+                "0",
+                "0",
+                "-1",
+                "0"
+              ],
+              "players": [
+                {
+                  "href": "https://www.htosports.com/teams/default.asp?t=&s=hockey&u=BRAVESHOCKEY&p=profile&sportsHQ=BRAVESHOCKEY&playerID=618955",
+                  "name": "DiPardo, Anthony"
+                }
+              ]
+            },
+            {
+              "cells": [
+                "31",
+                "Leong, Dev",
+                "G/LW",
+                "",
+                "1",
+                "0",
+                "1",
+                "1",
+                "1.00",
+                "0",
+                "0",
+                "-1",
+                "0"
+              ],
+              "players": [
+                {
+                  "href": "https://www.htosports.com/teams/default.asp?t=&s=hockey&u=BRAVESHOCKEY&p=profile&sportsHQ=BRAVESHOCKEY&playerID=776208",
+                  "name": "Leong, Dev"
+                }
+              ]
+            },
+            {
+              "cells": [
+                "9",
+                "Logue, Ryan",
+                "LW",
+                "",
+                "1",
+                "0",
+                "0",
+                "0",
+                ".00",
+                "0",
+                "2",
+                "-1",
+                "0"
+              ],
+              "players": [
+                {
+                  "href": "https://www.htosports.com/teams/default.asp?t=&s=hockey&u=BRAVESHOCKEY&p=profile&sportsHQ=BRAVESHOCKEY&playerID=354046",
+                  "name": "Logue, Ryan"
+                }
+              ]
+            },
+            {
+              "cells": [
+                "39",
+                "Pearsoll, Keith",
+                "RW",
+                "",
+                "1",
+                "0",
+                "1",
+                "1",
+                "1.00",
+                "0",
+                "0",
+                "-1",
+                "1"
+              ],
+              "players": [
+                {
+                  "href": "https://www.htosports.com/teams/default.asp?t=&s=hockey&u=BRAVESHOCKEY&p=profile&sportsHQ=BRAVESHOCKEY&playerID=354056",
+                  "name": "Pearsoll, Keith"
+                }
+              ]
+            },
+            {
+              "cells": [
+                "8",
+                "Provenzano, Mario",
+                "C",
+                "",
+                "1",
+                "0",
+                "0",
+                "0",
+                ".00",
+                "0",
+                "0",
+                "-1",
+                "0"
+              ],
+              "players": [
+                {
+                  "href": "https://www.htosports.com/teams/default.asp?t=&s=hockey&u=BRAVESHOCKEY&p=profile&sportsHQ=BRAVESHOCKEY&playerID=354045",
+                  "name": "Provenzano, Mario"
+                }
+              ]
+            },
+            {
+              "cells": [
+                "25",
+                "Provenzano, Michael",
+                "C/LW",
+                "",
+                "1",
+                "0",
+                "0",
+                "0",
+                ".00",
+                "0",
+                "0",
+                "-1",
+                "0"
+              ],
+              "players": [
+                {
+                  "href": "https://www.htosports.com/teams/default.asp?t=&s=hockey&u=BRAVESHOCKEY&p=profile&sportsHQ=BRAVESHOCKEY&playerID=686216",
+                  "name": "Provenzano, Michael"
+                }
+              ]
+            },
+            {
+              "cells": [
+                "49",
+                "Rajkumar, Sanjay",
+                "D/LD",
+                "",
+                "1",
+                "0",
+                "0",
+                "0",
+                ".00",
+                "0",
+                "0",
+                "-1",
+                "0"
+              ],
+              "players": [
+                {
+                  "href": "https://www.htosports.com/teams/default.asp?t=&s=hockey&u=BRAVESHOCKEY&p=profile&sportsHQ=BRAVESHOCKEY&playerID=845365",
+                  "name": "Rajkumar, Sanjay"
+                }
+              ]
+            },
+            {
+              "cells": [
+                "20",
+                "Saindon, Stephane",
+                "C",
+                "",
+                "1",
+                "0",
+                "0",
+                "0",
+                ".00",
+                "0",
+                "0",
+                "-1",
+                "0"
+              ],
+              "players": [
+                {
+                  "href": "https://www.htosports.com/teams/default.asp?t=&s=hockey&u=BRAVESHOCKEY&p=profile&sportsHQ=BRAVESHOCKEY&playerID=738846",
+                  "name": "Saindon, Stephane"
+                }
+              ]
+            },
+            {
+              "cells": [
+                "67",
+                "Triumbari, Francesco",
+                "LD/LW",
+                "",
+                "1",
+                "0",
+                "0",
+                "0",
+                ".00",
+                "0",
+                "0",
+                "-1",
+                "0"
+              ],
+              "players": [
+                {
+                  "href": "https://www.htosports.com/teams/default.asp?t=&s=hockey&u=BRAVESHOCKEY&p=profile&sportsHQ=BRAVESHOCKEY&playerID=845364",
+                  "name": "Triumbari, Francesco"
+                }
+              ]
+            },
+            {
+              "cells": [
+                "",
+                "Team Stats",
+                "",
+                "",
+                "13",
+                "1",
+                "2",
+                "3",
+                ".23",
+                "1",
+                "6",
+                "-13",
+                "2"
+              ],
+              "players": []
+            }
+          ]
+        },
+        {
+          "rows": [
+            {
+              "cells": [
+                "No",
+                "Name",
+                "",
+                "GP",
+                "L",
+                "GA",
+                "GAA",
+                "POTG",
+                "+/-"
+              ],
+              "players": []
+            },
+            {
+              "cells": [
+                "70",
+                "Logue, Stephen",
+                "",
+                "1",
+                "1",
+                "2",
+                "2.00",
+                "1",
+                "-1"
+              ],
+              "players": [
+                {
+                  "href": "https://www.htosports.com/teams/default.asp?t=&s=hockey&u=BRAVESHOCKEY&p=profile&sportsHQ=BRAVESHOCKEY&playerID=354055",
+                  "name": "Logue, Stephen"
+                }
+              ]
+            },
+            {
+              "cells": [
+                "",
+                "Team Stats",
+                "",
+                "1",
+                "1",
+                "2",
+                "2.00",
+                "1",
+                "-1"
+              ],
+              "players": []
+            }
+          ]
+        }
+      ],
+      "url": "https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=boxscore&sportsHQ=BRAVESHOCKEY&gameID=3384270",
+      "heading": "SCORE BOARD\nREGULAR SEASON\n\t1\t2\t3\tF\n\nBrave H.C.\n1\t0\t0\t1\n\nBig Bastones\n0\t1\t1\t2\n"
+    },
+    {
+      "schedule": {
         "href": "https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=boxscore&sportsHQ=BRAVESHOCKEY&gameID=3384271",
         "text": "Box Score\n\t\nSun, 12/20/26\n\t\n9:15 pm\n\t\nYoung Guns\n\t\nL 4 - 2\n\t\nVaughan Sports Village - D Rink",
         "season": "Winter 2026/2027"
@@ -4986,7 +5387,7 @@
             },
             {
               "cells": [
-                "23",
+                "92",
                 "Cigana, David",
                 "LW/LD",
                 "",
@@ -5054,7 +5455,7 @@
               "cells": [
                 "31",
                 "Leong, Dev",
-                "G",
+                "G/LW",
                 "",
                 "1",
                 "0",
@@ -5120,7 +5521,7 @@
               "cells": [
                 "22",
                 "Povegliano, Adam",
-                "F",
+                "LW",
                 "",
                 "1",
                 "0",
@@ -5252,7 +5653,7 @@
               "cells": [
                 "67",
                 "Triumbari, Francesco",
-                "LD",
+                "LD/LW",
                 "",
                 "1",
                 "0",
@@ -5437,7 +5838,7 @@
               "cells": [
                 "34",
                 "Kong, Henry",
-                "F/D",
+                "LW/D",
                 "",
                 "1",
                 "0",
@@ -5503,7 +5904,7 @@
               "cells": [
                 "22",
                 "Povegliano, Adam",
-                "F",
+                "LW",
                 "",
                 "1",
                 "1",
@@ -5635,7 +6036,7 @@
               "cells": [
                 "67",
                 "Triumbari, Francesco",
-                "LD",
+                "LD/LW",
                 "",
                 "1",
                 "0",
