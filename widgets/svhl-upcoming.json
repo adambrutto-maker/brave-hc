@@ -1,20 +1,8 @@
 {
   "schema": "brave-hc-svhl-schedule/v1",
   "source": "https://leagues.sportsvillage.ca/Leagues.aspx?leagueid=570&page_type=Adult&sc=HOCKEY",
-  "checkedAt": "2026-12-27T13:58:31.857075-05:00",
+  "checkedAt": "2026-12-27T21:54:40.246614-05:00",
   "games": [
-    {
-      "date": "2026-12-27",
-      "time": "18:00",
-      "opponent": "Big Bastones",
-      "rink": "B Rink",
-      "side": "away",
-      "fixtureSignature": "2026-12-27|18:00|Big Bastones|B Rink|away",
-      "assignmentKey": "hto:3384270",
-      "htoGameId": "3384270",
-      "htoSyncStatus": "MATCH",
-      "requiresGoalieReconfirmation": true
-    },
     {
       "date": "2027-01-03",
       "time": "20:00",
@@ -70,10 +58,10 @@
       "rink": "D Rink",
       "side": "home",
       "fixtureSignature": "2027-01-31|19:15|Big Bastones|D Rink|home",
-      "assignmentKey": "svhl:2027-01-31:bigbastones",
-      "htoGameId": null,
-      "htoSyncStatus": "ADD_HTO",
-      "requiresGoalieReconfirmation": false
+      "assignmentKey": "hto:3384270",
+      "htoGameId": "3384270",
+      "htoSyncStatus": "REVIEW_RESCHEDULE",
+      "requiresGoalieReconfirmation": true
     }
   ],
   "missingFixtureReviews": []
