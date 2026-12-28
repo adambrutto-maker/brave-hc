@@ -945,6 +945,8 @@ function renderLegacy(record,ledgerTime,leadershipRecord=null){
    }
    if(item.recordType==='SERVICE_TENURE_NOT_ELECTION')
     info.append(text('div',item.sourceNote,'ph-event-source'));
+   if(item.awardDisplay?.action==='SUPPLEMENT_FROM_HTO_AWARDS')
+    info.append(text('div','HTO Awards & Honors','ph-event-source'));
    row.append(icon,info);container.append(row);
   }
   const button=$('expand');
@@ -1133,6 +1135,9 @@ function renderCurrent(feed,career) {
   if(!r.ok)throw Error(file+' HTTP '+r.status);return validate(await r.json());
  })));
  const [legacyResult,feedResult,careerResult,recordsResult,historyResult,correctionsResult,actualResult,hourlyResult,leadershipResult,nativeResult,awardsHistoryResult]=results;
+ const parity=window.BraveHighlightsAwardParity;
+ const projectAwards=(record,source)=>parity?.project(playerId,record,source)??record;
+ const initialAwards=awardsHistoryResult.status==='fulfilled'?awardsHistoryResult.value:null;
  nativeMilestoneRows=nativeResult.status==="fulfilled"&&awardsHistoryResult.status==="fulfilled"?admitNativeMemberships(nativeResult.value,awardsHistoryResult.value):null;
  let leadershipSnapshot=legacyResult.status==='fulfilled'&&leadershipResult.status==='fulfilled'&&
    window.BraveHighlightsLeadershipParity?.validateSource(leadershipResult.value,legacyResult.value).status==='VERIFIED'
@@ -1152,7 +1157,7 @@ function renderCurrent(feed,career) {
   const ledger=legacyResult.value,record=ledger.players[String(playerId)];
   if(record&&(record.name!==identity.name||!record.profileUrl.endsWith('playerID='+playerId)))warnings.push('Career highlights unavailable');
   else if(!record?.items.length||!correctedPlayerIds.has(String(playerId)))
-   renderLegacy(record,ledger.capturedAt,withLeadership(record,ledger));
+   renderLegacy(projectAwards(record,initialAwards),ledger.capturedAt,withLeadership(record,ledger));
   else if(correctionsResult.status==='fulfilled'){
    try{renderLegacy(correctedLegacyDisplay(record,correctionsResult.value),
       ledger.capturedAt,withLeadership(record,ledger));}
@@ -1223,18 +1228,20 @@ function renderCurrent(feed,career) {
  // Auto-refresh existing player iframe when the authoritative verified ledger
  // gets a new readback. Never create a winner from derived/stale stats.
  if(legacyResult.status==='fulfilled' && typeof window.setInterval==='function'){
-  let fingerprint=JSON.stringify(withLeadership(legacyResult.value.players[String(playerId)],
-    legacyResult.value)?.items||[]);
+  const fingerprintOf=(record,ledger,source)=>JSON.stringify(projectAwards(withLeadership(record,ledger),source)?.items||[]);
+  let fingerprint=fingerprintOf(legacyResult.value.players[String(playerId)],legacyResult.value,initialAwards);
   let inflight=false;
   window.setInterval(async()=>{
    if(inflight||document.hidden)return;
    inflight=true;
    try{
-    const [response,leadResponse]=await Promise.all([
+    const [response,leadResponse,awardResponse]=await Promise.all([
       fetch(root+'player-highlights-ledger.json',{cache:'no-store'}),
-      fetch(root+'player-bio-leadership.json',{cache:'no-store'}).catch(()=>null)
+      fetch(root+'player-bio-leadership.json',{cache:'no-store'}).catch(()=>null),
+      parity?.appliesTo(playerId)?fetch(root+'history-awards.json',{cache:'no-store'}):null
     ]);
-    if(!response.ok)return;
+    if(!response.ok||(awardResponse&&!awardResponse.ok))return;
+    const awardSource=awardResponse?await awardResponse.json():null;
     const fresh=validLedger(await response.json());
     if(leadResponse?.ok){
       const candidate=await leadResponse.json();
@@ -1245,13 +1252,13 @@ function renderCurrent(feed,career) {
     if(!next||next.name!==identity.name||
        !next.profileUrl.endsWith('playerID='+playerId))return;
     const presented=withLeadership(next,fresh);
-    const value=JSON.stringify(presented.items);
+    const value=fingerprintOf(next,fresh,awardSource);
     if(value===fingerprint)return;
     if(correctedPlayerIds.has(String(playerId))){
       if(correctionsResult.status!=='fulfilled')return;
       renderLegacy(correctedLegacyDisplay(next,correctionsResult.value),
         fresh.capturedAt,presented);
-    }else renderLegacy(next,fresh.capturedAt,presented);
+    }else renderLegacy(projectAwards(next,awardSource),fresh.capturedAt,presented);
     fingerprint=value;
    }catch(e){console.warn('Verified highlight refresh skipped',e);}
    finally{inflight=false;}

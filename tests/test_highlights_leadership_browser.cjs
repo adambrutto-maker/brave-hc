@@ -41,7 +41,7 @@ const server=http.createServer((req,res)=>{
         id+' missing '+row.text);
     }
     const expectedHonors=legacy.players[id].items.filter(x=>x.category!=='milestone'&&x.category!=='discipline').length+
-      (id==='354058'?1:0); // Alex's original native multi-line award projects to two cards.
+      (id==='354058'||id==='354061'?1:0); // Split composite or Pastore's HTO Awards supplement.
     assert.equal(Number(await page.locator('#lockerHonorsCount').innerText()),expectedHonors,
       id+' native Honors count must not include supplementary service');
     assert.equal(Number(await page.locator('#lockerAllCount').innerText())>=legacy.players[id].items.length,true,

@@ -39,19 +39,62 @@ test('published historical award winner evidence counts, source coverage and hon
  assert.deepEqual(winners.filter(x=>x.officialHistorySourceText.includes(' & ')).map(x=>x.playerName).sort(),
   ['Justin Carosi','Michael Provenzano']);
  assert.ok(winners.every(x=>!x.officialHistorySourceText.includes('No Rookies')));
- const missing=rows.flatMap(x=>x.openAwardSourceHolds.map(h=>({name:x.playerName,...h})));
- assert.deepEqual(missing,[{
-   name:'Mark Pastore',type:'art_ross',period:'Summer 2016',
-   source:'2016 - Mark Pastore - Summer | 10G, 13A, 23PTS, 0PIM',
-   status:'HOLD_PENDING_SOURCE_SCOPE_AND_PUBLICATION_REVIEW'
- }]);
- const conflicting=rows.flatMap(x=>x.duplicateAwardSourceHolds.map(e=>({player:x.playerName,...e})));
+ assert.equal(counts.approvedAwardDisplays,2);
+ assert.equal(counts.awardDisplayHolds,0);
+ assert.deepEqual(rows.flatMap(x=>[...x.openAwardSourceHolds,...x.duplicateAwardSourceHolds]),[]);
+ assert.deepEqual(winners.filter(x=>x.approvedDisplay).map(x=>[x.key,x.approvedDisplay.action,x.approvedDisplay.displayText]),[
+  ['354061|art_ross|Summer 2016','SUPPLEMENT_FROM_HTO_AWARDS','Art Ross Award (23 Points) - Summer 2016'],
+  ['612364|lady_byng|Winter 2024/25','CORRECT_SEASON_FOR_DISPLAY','Lady Byng Award for Sportsmanship - Winter 2024/25']
+ ]);
+ const missing=winners.filter(x=>x.matchStatus==='OFFICIAL_HISTORY_NOT_IN_NATIVE_LEDGER');
+ assert.equal(missing.length,1);
+ assert.equal(missing[0].officialHistorySourceText,'2016 - Mark Pastore - Summer | 10G, 13A, 23PTS, 0PIM');
+ const conflicting=winners.filter(x=>x.matchStatus==='NATIVE_SOURCE_PERIOD_CONFLICT_HOLD');
  assert.equal(conflicting.length,1);
- assert.equal(conflicting[0].player,'Mark Arruda');
+ assert.equal(conflicting[0].playerName,'Mark Arruda');
  assert.equal(conflicting[0].type,'lady_byng');
  assert.equal(conflicting[0].period,'Winter 2024/25');
  assert.equal(conflicting[0].possiblePeriodConflict[0].ledgerSourceText,
   'Lady Byng Award for Sportsmanship - Winter 2025/25');
+});
+test('two source-gated displays preserve the archive and cannot double count or cross profiles',()=>{
+ const api=require('../widgets/player-highlights-award-parity.js');
+ const archive=JSON.parse(raw('player-highlights-ledger.json')),history=JSON.parse(raw('history-awards.json'));
+ const changed=[];
+ for(const row of saved.rows){
+  const id=row.htoPlayerID,record=archive.players[id];
+  const after=api.project(id,record,history);
+  if(after===record)continue;
+  changed.push(id);
+  const supplement=id==='354061';
+  assert.equal(after.items.length,record.items.length+Number(supplement));
+  assert.equal(after.items.filter(x=>x.awardDisplay).length,1);
+  assert.equal(api.project(id,after,history),after);
+  const adjusted=after.items.find(x=>x.awardDisplay);
+  if(!supplement){
+   assert.equal(adjusted.id,'hto-legacy-612364-03');
+   assert.deepEqual(adjusted.sourceRuns,record.items[2].sourceRuns);
+   assert.equal(adjusted.displayRuns[0].text,adjusted.displayText);
+   const wrong=structuredClone(record);wrong.items[2].id='hto-legacy-612364-22';
+   assert.equal(api.project(id,wrong,history),wrong);
+  }
+  const imported={...record,items:[...record.items,{category:'award',sourceText:adjusted.displayText.replaceAll(' ','\u00a0')}]};
+  assert.equal(api.project(id,imported,history),imported);
+  const wrongPlayer=archive.players[supplement?'612364':'354061'];
+  assert.equal(api.project(id,wrongPlayer,history),wrongPlayer);
+  assert.equal(api.project(id,record,null),record);
+  const altered=structuredClone(history);
+  const group=altered.groups.find(g=>g.items.includes(adjusted.awardDisplay.officialRow));
+  const i=group.items.indexOf(adjusted.awardDisplay.officialRow);
+  group.items.push(group.items[i]);altered.entryCount++;
+  assert.equal(api.project(id,record,altered),record);
+  group.items.pop();altered.entryCount--;
+  group.items[i]=group.items[i].replace(row.playerName,'Someone Else');
+  assert.equal(api.project(id,record,altered),record);
+ }
+ assert.deepEqual(changed,['354061','612364']);
+ assert.deepEqual(archive,JSON.parse(raw('player-highlights-ledger.json')));
+ assert.deepEqual(history,JSON.parse(raw('history-awards.json')));
 });
 test('current and legacy seasons must be explicit and consistent',()=>{
  const parse=audit.parsePeriod;
@@ -193,9 +236,9 @@ test('nonbreaking spaces, Hall-of-Fame season/year and multiline HTO records mat
 });
 test('official historical source winner rows only: no automatic record promotion or invented stats',()=>{
  assert.equal(saved.evidencePolicy,'PUBLIC_HTO_SNAPSHOT_JOINS_ONLY_NO_NEW_AWARD_PUBLICATION');
- assert.equal(saved.outcome,'OPEN_HOLDS_REQUIRE_REVIEW_NO_NEW_AWARDS_AUTOMATICALLY_PUBLISHED');
+ assert.equal(saved.outcome,'SOURCE_MATCHES_AND_APPROVED_DISPLAYS_RECONCILED');
  const sourceFiles=saved.sourceInputs;
- assert.equal(sourceFiles.length,9);
+ assert.equal(sourceFiles.length,10);
  assert.equal(saved.splitEvidence.length,2);
  for(const file of saved.splitEvidence){
   const contents=fs.readFileSync(path.join(root,file.file),'utf8').replace(/\r\n?/g,'\n');

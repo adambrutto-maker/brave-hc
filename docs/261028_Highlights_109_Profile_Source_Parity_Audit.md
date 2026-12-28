@@ -1,13 +1,13 @@
 # Brave H.C. Highlights audit for 109 players
 
-The audit compares public HTO awards, club memberships and individual records with the team’s player profiles. It keeps the original values from each source. Two historical award entries still need a decision about how to display them.
+This audit compares public HTO awards, club memberships and individual records with the team’s player profiles. It preserves the original values from each source and tracks approved display changes separately.
 
 ## Audit results
 
 | Check | Result |
 |:--|:--|
 | Player identities | All 109 IDs match the names on file. |
-| Awards | 143 of 145 winner entries match the original Highlights. 1 is missing and 1 has a conflicting season. The count excludes 2 seasons with no rookies. |
+| Awards | 143 winner entries match the original Highlights. 2 approved display changes bring coverage to 145 of 145. 0 entries await display review. |
 | Milestones | 219 dated memberships match across 28 clubs. Each is counted separately from seasonal awards. |
 | Art Ross points | 3 differences explained by playoff points. 0 unexplained. |
 | Individual records | 233 of 233 player records match by name, category, scope, value and date. HTO lists 235 individual records in total. |
@@ -23,10 +23,10 @@ The Awards page gives regular-season points for these winners. The original High
 | Mark Pastore | Summer 2015 | [25](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=stats&viewseas=Summer_2015&gametype=0) | [9](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=stats&viewseas=Summer_2015&gametype=12) | 34 |
 | Ben Sherritt | Summer 2017 | [32](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=stats&viewseas=Summer_2017&gametype=0) | [5](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=stats&viewseas=Summer_2017&gametype=12) | 37 |
 
-## Historical award entries awaiting a display decision
+## Approved award displays
 
-- **Mark Pastore, Summer 2016 Art Ross.** HTO lists Pastore with 10 goals and 13 assists for 23 points. His archived Highlights omit the award. Adding a separate display entry requires approval.
-- **Mark Arruda, Winter 2024/25 Lady Byng.** HTO lists the season starting in 2024. The original Highlights say “Winter 2025/25”. A display correction requires approval. Preserve the original wording in the archive.
+- **Mark Pastore — Art Ross Award (23 Points) - Summer 2016.** The archive omits this award. The profile includes one entry from the official winner list. Approved 2026-12-28.
+- **Mark Arruda — Lady Byng Award for Sportsmanship - Winter 2024/25.** The original entry reads “Lady Byng Award for Sportsmanship - Winter 2025/25”. Only the displayed season changes. Approved 2026-12-28.
 
 ## Records without an individual player ID
 
@@ -46,7 +46,7 @@ These entries identify a rental goalie. They remain in the full record book with
 
 ## Results by player
 
-**Award history** shows awards matched to the original Highlights divided by the number of published winner entries. **Highlights** counts archived items, including supplements. A zero means the source had no entry.
+**Award history** shows original matches and approved displays divided by the number of published winner entries. **Highlights** counts archived items, including supplements. A zero means the source had no entry.
 
 | Player | HTO ID | Highlights | Award history | Leadership terms | Player records | Open holds |
 |:--|--:|--:|:--|--:|--:|:--|
@@ -116,8 +116,8 @@ These entries identify a rental goalie. They remain in the full record book with
 | [Marco Lamanna](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=401342) | 401342 | 0 | 0/0 | 0 | 0 | — |
 | [Marcus Helmer](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=481161) | 481161 | 0 | 0/0 | 0 | 0 | — |
 | [Mario Provenzano](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=354045) | 354045 | 10 | 2/2 | 0 | 3 | — |
-| [Mark Arruda](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=612364) | 612364 | 9 | 5/6 | 0 | 0 | CONFLICT lady_byng Winter 2024/25 |
-| [Mark Pastore](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=354061) | 354061 | 27 | 15/16 | 1 | 38 | MISSING art_ross Summer 2016 |
+| [Mark Arruda](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=612364) | 612364 | 9 | 6/6 | 0 | 0 | — |
+| [Mark Pastore](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=354061) | 354061 | 27 | 16/16 | 1 | 38 | — |
 | [Matt Babiak](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=458461) | 458461 | 0 | 0/0 | 0 | 0 | — |
 | [Matt Cesario](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=488205) | 488205 | 0 | 0/0 | 0 | 0 | — |
 | [Matt Svec](https://www.htosports.com/teams/default.asp?u=BRAVESHOCKEY&s=hockey&p=profile&playerID=798413) | 798413 | 0 | 0/0 | 0 | 0 | — |

@@ -81,7 +81,9 @@ async function render(id,overrides={}){
  const nodes=Object.fromEntries(ids.map(id=>[id,new Element()]));
  for(const id of ['notice','legacySection','milestoneSection','honorsSection','lockerSection','historyDetails','disciplineGroup','leadershipHistoryGroup','highsSection','recordsSection','currentSection'])nodes[id].hidden=true;
  const context=vm.createContext({window:{},URL,URLSearchParams,Date,Number,String,Object,Array,Map,Promise,Error,console,location:{search:'?playerID='+id},document:{getElementById:id=>{if(id==='nativeUnranked')return nodes.milestoneSection.children.find(el=>el.id===id)||null;assert(nodes[id],'missing element '+id);return nodes[id]},createElement:tag=>new Element(tag),createTextNode:s=>String(s)},fetch:async url=>({ok:true,json:async()=>freeze(structuredClone(Object.hasOwn(overrides,url.slice(2))?overrides[url.slice(2)]:feeds[url.slice(2)]))})});
- vm.runInContext(links,context);vm.runInContext(code,context);await new Promise(setImmediate);return nodes;
+ vm.runInContext(links,context);
+ vm.runInContext(read('widgets/player-highlights-award-parity.js'),context);
+ vm.runInContext(code,context);await new Promise(setImmediate);return nodes;
 }
 // Independent exact-source test oracle: three published HTO multiline
 // records comprise 7 source-qualified individual achievement lines.
@@ -121,7 +123,9 @@ function sourceDisplayItems(pid,items){
  for(const [id,p] of Object.entries(career.players)){
  const n=await render(id);assert.equal(n.playerName.textContent,p.name);assert(n.notice.hidden,id+' unexpected warning');
  const items=ledger.players[id]?.items||[]; // immutable HTO history
- const displayItems=sourceDisplayItems(id,items); // card-only badge projections
+ const displayItems=sourceDisplayItems(id,items).slice();
+ const supplement=id==='354061'?1:0;
+ if(supplement)displayItems.push({category:'award',displayText:'Art Ross Award (23 Points) - Summer 2016'});
  assert.equal(n.legacySection.hidden,items.length===0);
  const nativeRows=native.players[id]?.memberships||[];
  const sourceMilestones=nativeRows.filter(x=>x.tier!=='unranked');
@@ -183,7 +187,22 @@ function sourceDisplayItems(pid,items){
  }
  assert.equal(n.legacy.children.length,Math.min(3,items.length));
  if(items.length>3)n.expand.onclick();
- assert.equal(n.legacy.children.length,items.length);
+ assert.equal(n.legacy.children.length,items.length+supplement);
+ if(supplement||id==='612364'){
+  const title=supplement?'Art Ross Award (23 Points)':'Lady Byng Award for Sportsmanship';
+  const season=supplement?'Summer 2016':'Winter 2024/25';
+  const collections=await render(id);
+  collections.lockerHonors.onclick();
+  if(!collections.honorsMore.hidden)collections.honorsMore.onclick();
+  collections.lockerAll.onclick();
+  for(let page=0;!collections.allMore.hidden&&page<10;page++)collections.allMore.onclick();
+  assert(collections.allMore.hidden);
+  for(const view of [n.legacy,collections.honorsGrid,collections.allGrid]){
+   const matching=view.children.filter(x=>x.textContent.includes(title)&&x.textContent.includes(season));
+   assert.equal(matching.length,1,id+' award must appear once per collection');
+   assert(!view.textContent.includes('Winter 2025/25'));
+  }
+ }
  awardLogoDisplays+=n.legacy.children.filter(row=>row.children[0].children.some(child=>child.tagName==='img'&&child.src.includes('assets/awards/'))).length;
  milestoneLogoDisplays+=n.legacy.children.filter(row=>row.children[0].children.some(child=>child.tagName==='img'&&child.src.includes('assets/full-crest-clubs/'))).length;
  specialLogoDisplays+=n.legacy.children.filter(row=>row.children[0].children.some(child=>child.tagName==='img'&&child.src.includes('assets/special/'))).length;
@@ -191,7 +210,8 @@ function sourceDisplayItems(pid,items){
 
  for(let i=0;i<items.length;i++){
   const item=items[i],isHistoricDedication=item.category==='award'&&/^Bill Masterton Award for (?:Dedication|Decidation)\b/i.test(item.sourceText);
-  const expectedText=(expectedCorrections[item.id]?.text||item.displayText).replace(isHistoricDedication?/^Bill Masterton Award for (?:Dedication|Decidation)\b/i:/^$/,'Andrew Cristillo Award for Dedication');
+  const label=item.id==='hto-legacy-612364-03'?'Lady Byng Award for Sportsmanship - Winter 2024/25':item.displayText;
+  const expectedText=(expectedCorrections[item.id]?.text||label).replace(isHistoricDedication?/^Bill Masterton Award for (?:Dedication|Decidation)\b/i:/^$/,'Andrew Cristillo Award for Dedication');
   if(isHistoricDedication)retitledDedications++;
   const row=n.legacy.children.find(row=>{const parts=expectedText.split(' - ');const title=item.sourceRuns||item.preserveLines?expectedText:parts.length>1?parts.slice(0,-1).join(' - '):expectedText;return row.children[1].children[0].textContent===title&&(item.sourceRuns||item.preserveLines||parts.length===1||row.children[1].children[1].textContent.endsWith(parts.at(-1)))});assert(row,'Source highlight lost after sorting: '+item.id);const info=row.children[1];
   if(item.category==='milestone')assert(!row.className.includes('ph-tier-'),'Timeline entry is not a native badge: '+item.id);
@@ -275,7 +295,7 @@ function sourceDisplayItems(pid,items){
   'Unranked memberships must not earn a trophy');
  assert.equal(awardLogoDisplays,105,'James Norris composite winner must display existing artwork');
  assert.equal(specialLogoDisplays,58,'All 51 championship rows, 1 composite Cup and 6 All-Star rows must show specials');
- assert.equal(heritageLogoDisplays,46,'Every remaining historical badge has unique emblem');
+ assert.equal(heritageLogoDisplays,46+1,'Archived heritage emblems plus one verified Summer 2016 Art Ross');
  assert.equal(highlights,343,'All published archival Highlights remain available');
  assert.equal(ledger.players['354054'].items[0].sourceText,'Bill Masterton Award for Dedication - Winter 2024/25',
    'Native original historical wording must be preserved for audit');
