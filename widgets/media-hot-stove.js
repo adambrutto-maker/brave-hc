@@ -135,7 +135,7 @@ function renderVideo(config){
  const video=config?.publishedVideo;
  const valid=video&&config.videoPublicationState==="PUBLIC_VERIFIED"&&
  video.status==="PUBLIC_VIDEO_VERIFIED_BY_FOUNDER"&&
- /^\w[\w-]{10}$/.test(video.videoId)&&/^https:\/\/www\.youtube\.com\/watch\?v=[A-Za-z0-9_-]{11}$/.test(video.videoUrl);
+ /^[A-Za-z0-9_-]{11}$/.test(video.videoId)&&/^https:\/\/www\.youtube\.com\/watch\?v=[A-Za-z0-9_-]{11}$/.test(video.videoUrl);
  videoContainer.replaceChildren();
  if(valid){
    const iframe=document.createElement("iframe");
