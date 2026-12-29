@@ -872,6 +872,7 @@
       {"id":"P04","type":"penalty","period":3,"clock":"7:28","team":"Brave H.C.","player":{"name":"Ryan Logue","playerID":354046,"number":9},"infraction":"Tripping","minutes":2,"startSeconds":210,"bravesScore":4,"opponentScore":4},
       {"id":"G09","type":"goal","period":3,"clock":"4:56","team":"Brave H.C.","scorer":{"name":"Michael Provenzano","playerID":686216,"number":25},"assists":[{"name":"Adam Kober","playerID":736317,"number":12}],"strength":"ES","bravesScore":5,"opponentScore":4,"startSeconds":229},
       {"id":"P05","type":"penalty","period":3,"clock":"3:52","team":"Brave H.C.","player":{"name":"Stephane Saindon","playerID":738846,"number":20},"infraction":"Tripping","minutes":2,"startSeconds":240,"bravesScore":5,"opponentScore":4},
+      {"id":"P06","type":"penalty","period":3,"clock":"1:59","team":"Bears","player":null,"infraction":"Slashing","minutes":2,"bravesScore":5,"opponentScore":4,"startSeconds":248,"endSeconds":254},
       {"id":"P07","type":"penalty","period":3,"clock":"0:45","team":"Brave H.C.","player":{"name":"Keith Pearsoll","playerID":354056,"number":39},"infraction":"Roughing","minutes":2,"bravesScore":5,"opponentScore":4,"startSeconds":260,"endSeconds":268},
       {"id":"P08","type":"penalty","period":3,"clock":"0:45","team":"Bears","player":null,"infraction":"Roughing","minutes":2,"bravesScore":5,"opponentScore":4,"startSeconds":260,"endSeconds":268}
     ]},
