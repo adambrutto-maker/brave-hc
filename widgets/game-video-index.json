@@ -722,7 +722,7 @@
     {"gameId":2071752,"videoId":"VH4q89iqCAQ","date":"2024-02-18","season":"Winter 2023/24","opponent":"Bears","durationSeconds":2240,"chapters":[],"segments":[
       {"id":"G01","type":"goal","period":1,"clock":"10:27","team":"Bears","scorer":null,"assists":[],"strength":"ES","startSeconds":85,"bravesScore":0,"opponentScore":1},
       {"id":"G02","type":"goal","period":1,"clock":"8:09","team":"Bears","scorer":null,"assists":[],"strength":"ES","startSeconds":240,"bravesScore":0,"opponentScore":2},
-      {"id":"G03","type":"goal","period":1,"clock":"6:52","team":"Brave H.C.","scorer":{"name":"Stephane Saindon","number":20,"playerID":738846},"assists":[{"name":"Adam Brutto","number":28,"playerID":354054}],"strength":"ES","startSeconds":310,"bravesScore":1,"opponentScore":2},
+      {"id":"G03","type":"goal","period":1,"clock":"6:52","team":"Brave H.C.","scorer":{"name":"Stephane Saindon","number":20,"playerID":738846},"assists":[{"name":"Mark Pastore","number":91,"playerID":354061},{"name":"Adam Brutto","number":28,"playerID":354054}],"strength":"ES","startSeconds":310,"bravesScore":1,"opponentScore":2},
       {"id":"G04","type":"goal","period":1,"clock":"6:08","team":"Brave H.C.","scorer":{"name":"Stephane Saindon","number":20,"playerID":738846},"assists":[],"strength":"ES","startSeconds":399,"bravesScore":2,"opponentScore":2},
       {"id":"P01","type":"penalty","period":1,"clock":"2:50","team":"Brave H.C.","player":{"name":"Marco Congiusti","number":3,"playerID":354041},"infraction":"Tripping","minutes":2,"startSeconds":622,"bravesScore":2,"opponentScore":2},
       {"id":"G05","type":"goal","period":2,"clock":"8:35","team":"Bears","scorer":null,"assists":[],"strength":"ES","startSeconds":890,"bravesScore":2,"opponentScore":3},
