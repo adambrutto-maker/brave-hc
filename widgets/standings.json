@@ -3,53 +3,9 @@
   "season": "W2026/27",
   "division": "Cristillo",
   "source": "https://leagues.sportsvillage.ca/Leagues.aspx?leagueid=570&page_type=Adult&sc=HOCKEY",
-  "capturedAt": "2026-12-29T08:31:11.869793+00:00",
+  "capturedAt": "2026-12-29T17:31:14.377389+00:00",
   "team": "Braves HC",
   "teams": [
-    {
-      "name": "Other Way",
-      "gp": 14,
-      "w": 9,
-      "l": 2,
-      "t": 3,
-      "pts": 21,
-      "gf": 78,
-      "ga": 55,
-      "winPct": 0.75
-    },
-    {
-      "name": "Zamboner Crew",
-      "gp": 13,
-      "w": 9,
-      "l": 3,
-      "t": 1,
-      "pts": 19,
-      "gf": 57,
-      "ga": 36,
-      "winPct": 0.731
-    },
-    {
-      "name": "Mid Ice Crisis",
-      "gp": 14,
-      "w": 8,
-      "l": 5,
-      "t": 1,
-      "pts": 17,
-      "gf": 47,
-      "ga": 34,
-      "winPct": 0.607
-    },
-    {
-      "name": "Mohawks HC",
-      "gp": 14,
-      "w": 6,
-      "l": 5,
-      "t": 3,
-      "pts": 15,
-      "gf": 55,
-      "ga": 48,
-      "winPct": 0.536
-    },
     {
       "name": "Sugo Sundays",
       "gp": 14,
