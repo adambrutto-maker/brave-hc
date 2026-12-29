@@ -171,7 +171,7 @@
       {"id":"G01","type":"goal","period":1,"clock":"9:36","team":"Brave H.C.","scorer":{"name":"Dylan Brennan","number":77,"playerID":525407},"assists":[{"name":"Jesse Coote","number":16,"playerID":567150},{"name":"Stefano Mazzei","playerID":595514,"number":61}],"strength":"ES","startSeconds":53,"bravesScore":1,"opponentScore":0},
       {"id":"P01","type":"penalty","period":1,"clock":"6:13","team":"Mohawks Hockey","player":null,"infraction":"Tripping","minutes":2,"startSeconds":304,"bravesScore":1,"opponentScore":0},
       {"id":"P02","type":"penalty","period":1,"clock":"0:47","team":"Brave H.C.","player":{"name":"Andrew Buchanan","number":17,"playerID":453662},"infraction":"Tripping","minutes":2,"startSeconds":669,"bravesScore":1,"opponentScore":0},
-      {"id":"P03","type":"penalty","period":2,"clock":"6:34","team":"Brave H.C.","player":null,"infraction":"Tripping","minutes":2,"startSeconds":956,"bravesScore":1,"opponentScore":0},
+      {"id":"P03","type":"penalty","period":2,"clock":"6:34","team":"Brave H.C.","player":{"name":"Dylan Brennan","number":77,"playerID":525407},"infraction":"Tripping","minutes":2,"startSeconds":956,"bravesScore":1,"opponentScore":0},
       {"id":"G02","type":"goal","period":2,"clock":"0:09","team":"Mohawks Hockey","scorer":null,"assists":[],"strength":"ES","startSeconds":1356,"bravesScore":1,"opponentScore":1},
       {"id":"G03","type":"goal","period":3,"clock":"2:42","team":"Brave H.C.","scorer":{"name":"Stefano Mazzei","playerID":595514,"number":61},"assists":[{"name":"Dylan Brennan","number":77,"playerID":525407},{"name":"Keith Pearsoll","number":39,"playerID":354056}],"strength":"ES","startSeconds":1841,"bravesScore":2,"opponentScore":1}
     ]},
