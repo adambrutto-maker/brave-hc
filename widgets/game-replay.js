@@ -9,10 +9,12 @@
   let requested = 0;
   let visible = false;
   let data;
+  let disposeR5;
   async function setVisible(next) {
     if (next === visible) return;
     visible = next;
     const ticket = ++requested;
+    disposeR5?.(); disposeR5=null;
     stage.replaceChildren();
     if (!visible) return;
     stage.textContent = 'Loading replay…';
@@ -22,9 +24,20 @@
       const game = media.gameFor(await data,params.get('game'));
       if (ticket !== requested) return;
       const segment = game?.segments.find(s=>s.id === params.get('play'));
+      if(segment && game.gameId===1835544 && media.mountR5) {disposeR5=media.mountR5(stage,game,segment,{bounded:true});return;}
       const frame = segment && media.makePlayer(game,segment);
       if (!frame) throw Error('Unknown play');
-      stage.replaceChildren(frame);
+      const screen=document.createElement('div');
+      const picker=media.editionPicker?.(game,segment,screen,null,frame);
+      if (!picker) stage.replaceChildren(frame);
+      else {
+        screen.style.cssText='width:100%;height:100%;min-height:0';
+        screen.append(frame);
+        const shell=document.createElement('div');
+        shell.style.cssText='display:grid;grid-template-rows:auto minmax(0,1fr);width:100%;height:100%';
+        shell.append(picker,screen);
+        stage.replaceChildren(shell);
+      }
     } catch {
       if (ticket === requested) {
         data = null;
