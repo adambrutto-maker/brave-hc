@@ -70,6 +70,82 @@
     return source.videoId;
   }
 
+  // Only the reviewed edition and windows may appear in this pilot.
+  const windows = {"G01": [47, 10, 28], "G02": [274, 29, 44], "P01": [359, 46, 71], "G03": [393, 72, 88], "P02": [567, 89, 114], "G04": [688, 116, 131], "G05": [812, 132, 148], "G06": [1216, 151, 167], "G07": [1353, 169, 184], "P03": [1385, 185, 211], "G08": [2075, 214, 230], "G09": [2148, 231, 247]};
+  function goldenFor(game,segment) {
+    if (game?.r5 !== 'PIN04-A/1' || game.segments?.length !== 12 ||
+        new Set(game.segments.map(s=>s.id)).size !== 12 ||
+        !game.segments.every(s=>{ const w=windows[s.id], a=s.editions?.golden; return w && s.startSeconds===w[0] && a?.videoId==='usVdc5sP7XQ' && a.startSeconds===w[1] && a.endSeconds===w[2]; }) ||
+        game?.gameId !== 1835544 || game.videoId !== '6BasWShBP8U' ||
+        !game.segments?.includes(segment) || segment.videoId != null) return null;
+    const alt = segment.editions?.golden, times = windows[segment.id];
+    if (!alt || !times || alt.videoId !== 'usVdc5sP7XQ' ||
+        !Number.isSafeInteger(alt.startSeconds) || !Number.isSafeInteger(alt.endSeconds) ||
+        alt.startSeconds < 0 || alt.startSeconds >= alt.endSeconds || alt.endSeconds > 253 ||
+        segment.startSeconds !== times[0] || alt.startSeconds !== times[1] || alt.endSeconds !== times[2] ||
+        videoSource(game,alt)?.durationSeconds !== 253 || !videoIdFor(game,alt)) return null;
+    return {...segment,videoId:alt.videoId,startSeconds:alt.startSeconds,endSeconds:alt.endSeconds};
+  }
+
+  function editionPicker(game,segment,screen,link,initial) {
+    if (!goldenFor(game,segment)) return null;
+    const bar=el('div','brave-editions');
+    bar.setAttribute('role','group');
+    bar.setAttribute('aria-label','Replay edition');
+    bar.style.cssText='display:flex;justify-content:center;background:#112a42;gap:4px;padding:3px';
+    const buttons=['Original','Golden Highlights'].map(label=>el('button','',label));
+    function paint(active) {
+      buttons.forEach((button,i)=>{
+        button.setAttribute('aria-pressed',String(i===active));
+        button.style.cssText='font:600 13px Arial;border:1px solid #95aabd;border-radius:5px;min-height:38px;padding:4px 10px;cursor:pointer;'+
+          (i===active?'color:#112a42;background:#ffda9f':'color:white;background:#18384f');
+      });
+    }
+    buttons.forEach((button,i)=>{
+      button.type='button';
+      button.addEventListener('click',()=>{
+        if(button.getAttribute('aria-pressed')==='true') return;
+        const chosen=(i && goldenFor(game,segment)) || segment;
+        const replacement=makePlayer(game,chosen);
+        if(!replacement) return;
+        replacement.title=initial.title;
+        screen.replaceChildren(replacement);
+        if(link) {
+          link.href=youtubeUrl(videoIdFor(game,chosen),chosen.startSeconds);
+          link.textContent='Watch on YouTube at '+timestamp(chosen.startSeconds)+' ↗';
+        }
+        paint(chosen===segment?0:1);
+      });
+      bar.append(button);
+    });
+    paint(0);
+    return bar;
+  }
+
+  // Pilot-only viewport owner. Links remain available even when the player cannot fit.
+  function mountR5(host,game,segment) {
+    if(game?.gameId!==1835544) return null;
+    const box=el('div','r5-links');
+    box.style.cssText='display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:8px;box-sizing:border-box;width:100%;max-height:100%;overflow:auto;background:#081828;color:white;font:15px/1.35 Arial';
+    const alt=goldenFor(game,segment);
+    for(const [title,item] of [['Golden Highlights',alt],['Original condensed game',segment]]) {
+      if(!item) continue;
+      const url=youtubeUrl(videoIdFor(game,item),item.startSeconds);
+      if(!url) continue;
+      const a=el('a','',title+' at '+timestamp(item.startSeconds));
+      a.href=url;
+      a.target='_blank';
+      a.rel='noopener noreferrer';
+      a.style.cssText='display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 10px;box-sizing:border-box;max-width:100%;text-align:center;color:#fff;background:#19496b;border-radius:5px;text-decoration:underline';
+      box.append(a);
+    }
+    const note=el('span','', 'Opens YouTube in a new tab. Playback continues after the play.');
+    note.style.cssText='width:100%;text-align:center;font-size:13px';
+    box.append(note);
+    host.replaceChildren(box);
+    return ()=>box.remove();
+  }
+
   function validate(data) {
     if (data?.schema !== 'brave-hc-game-video-index/v1' || !Array.isArray(data.games)) return [];
     const byGame = unique(data.games.map(g => g?.gameId)), byVideo = unique(data.games.map(g => g?.videoId));
@@ -194,14 +270,49 @@
   let activeReplay;
   function closeReplay() { activeReplay?.(); }
 
+  // The HTO profile frame can be taller than the window displaying it.
+  // Use only child coordinates. A cross-origin parent need not grant DOM access.
+  function positionProfileReplay(dialog, opener) {
+    const html = root.document.documentElement;
+    const style = dialog.style;
+    style.position = 'fixed';
+    style.marginBlock = '0';
+    style.bottom = 'auto';
+    style.boxSizing = 'border-box';
+    function place(top, bottom) {
+      const height = dialog.getBoundingClientRect().height;
+      const trigger = opener.getBoundingClientRect();
+      const anchor = trigger.top + trigger.height / 2;
+      const y = Math.max(top + 6, Math.min(anchor - height / 2, bottom - height - 6));
+      style.top = Math.round(Math.min(y, Math.max(0, root.innerHeight - height))) + 'px';
+    }
+    const visible = root.IntersectionObserver && new root.IntersectionObserver(([entry]) => {
+      if (!dialog.open) return;
+      const r = entry.intersectionRect;
+      if (r.height > 0) place(Math.max(0, r.top), Math.min(root.innerHeight, r.bottom));
+    });
+    function refresh() {
+      place(0, root.innerHeight);
+      // A new observation samples the current visible slice, even at the same ratio.
+      visible?.disconnect();
+      visible?.observe(html);
+    }
+    refresh();
+    root.addEventListener('resize', refresh);
+    return () => {
+      visible?.disconnect();
+      root.removeEventListener('resize', refresh);
+    };
+  }
+
   function openReplay(game,segment,{trigger,name,mainFrame,action=segment}={}) {
     const document = root.document;
     if (!document?.body || !game?.segments?.includes(segment) || segment.finishVerified === false ||
         !(action === segment || segment.additionalPenalties?.includes(action))) return false;
     const dialog = el('dialog','brave-replay');
     if (!dialog.showModal) return false; // Ordinary timestamped YouTube link remains available.
-    const frame = makePlayer(game,segment);
-    if (!frame) return false;
+    const frame = game.gameId===1835544 ? null : makePlayer(game,segment);
+    if (!frame && game.gameId!==1835544) return false;
     closeReplay();
     const opener = trigger || document.activeElement;
     const {documentElement:html,body} = document;
@@ -226,15 +337,22 @@
     dialog.setAttribute('aria-labelledby',heading.id);
     dialog.setAttribute('aria-describedby',context.id);
     dialog.setAttribute('data-brave-no-link','');
-    frame.title = heading.textContent+' · '+context.textContent;
+    if(frame) frame.title = heading.textContent+' · '+context.textContent;
     caption.append(heading,context);
     header.append(caption,close);
-    card.append(header,screen,link);
+    card.append(header);
+    const pick=frame && editionPicker(game,segment,screen,link,frame);
+    if(pick && game.gameId!==1835544) card.append(pick);
+    card.append(screen,link);
     dialog.append(card);
 
+    let disposeR5, stopPositioning;
+    const profilePilot = game.gameId===1835544 && trigger && !mainFrame;
     function dismiss() {
       if (activeReplay !== dismiss) return;
       activeReplay = null;
+      stopPositioning?.();
+      disposeR5?.();
       screen.replaceChildren(); // Destroy the embedded player and stop playback immediately.
       if (dialog.open) dialog.close();
       dialog.remove();
@@ -250,6 +368,12 @@
     dialog.addEventListener('close',dismiss);
     dialog.addEventListener('click',event=>{ if (event.target === dialog) dismiss(); });
     body.append(dialog);
+    if (profilePilot) {
+      // Seed the browser's initial autofocus near the selected row.
+      dialog.style.top = Math.max(0, trigger.getBoundingClientRect().top - 50) + 'px';
+      dialog.style.bottom = 'auto';
+      dialog.style.marginBlock = '0';
+    }
     try { dialog.showModal(); } catch { dialog.remove(); return false; }
     activeReplay = dismiss;
     html.style.overflow = body.style.overflow = 'hidden';
@@ -257,7 +381,9 @@
     // Pause the existing article player in place, preserving its position.
     mainFrame?.contentWindow?.postMessage(JSON.stringify({event:'command',func:'pauseVideo',args:[]}),
       'https://www.youtube-nocookie.com');
-    screen.append(frame);
+    if(game.gameId===1835544) {screen.style.aspectRatio='auto';link.style.display='none';disposeR5=mountR5(screen,game,segment);}
+    else screen.append(frame);
+    if (profilePilot) stopPositioning = positionProfileReplay(dialog, trigger);
     return true;
   }
 
@@ -319,7 +445,7 @@
     if (plays.length) render(panel,plays);
   }
 
-  const api = Object.freeze({load,validate,gameFor,playsFor,videoIdFor,youtubeUrl,embedUrl,makePlayer,openReplay,closeReplay});
+  const api = Object.freeze({mountR5,goldenFor,editionPicker,load,validate,gameFor,playsFor,videoIdFor,youtubeUrl,embedUrl,makePlayer,openReplay,closeReplay});
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else {
     root.BraveHighlightVideos = api;
