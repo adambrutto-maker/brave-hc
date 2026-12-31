@@ -1,7 +1,7 @@
 {
   "schema": "brave-hc-svhl-schedule/v1",
   "source": "https://leagues.sportsvillage.ca/Leagues.aspx?leagueid=570&page_type=Adult&sc=HOCKEY",
-  "checkedAt": "2026-12-30T17:13:58.047718-05:00",
+  "checkedAt": "2026-12-31T01:42:10.095638-05:00",
   "games": [
     {
       "date": "2027-01-03",
