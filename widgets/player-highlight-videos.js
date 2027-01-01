@@ -74,6 +74,8 @@
   const march8 = {"G01": [47, 10, 28], "G02": [274, 29, 44], "P01": [359, 46, 71], "G03": [393, 72, 88], "P02": [567, 89, 114], "G04": [688, 116, 131], "G05": [812, 132, 148], "G06": [1216, 151, 167], "G07": [1353, 169, 184], "P03": [1385, 185, 211], "G08": [2075, 214, 230], "G09": [2148, 231, 247]};
   const releases = new Map([
     [1835544, ['PIN04-A/1','6BasWShBP8U','usVdc5sP7XQ',253,march8]],
+    [1835541,["PIN04-C/1","usxHb7i04P8","SSz4EFSpukM",192,{"P01":[315,9,24],"G01":[358,24,42],"G02":[435,42,66],"P02":[616,66,93],"P03":[616,66,93],"G03":[1158,93,110],"G04":[1362,110,124],"G05":[1417,124,145],"G06":[1753,145,167],"G07":[2027,167,192]}]],
+    [1835538,["PIN04-D/1","BNWgwNj1E4E","Zs6TJNjSeDY",261,{"G01":[210,9,20],"G02":[418,20,34],"G03":[585,34,50],"P01":[669,50,68],"P02":[720,68,80],"P03":[808,80,98],"G04":[1107,98,113],"G05":[1299,113,129],"G06":[1406,129,148],"G07":[1485,148,157],"P04":[1590,157,170],"G08":[1687,170,188],"G09":[1862,188,213],"P05":[1947,213,225],"P06":[2152,225,244],"G10":[2193,244,261]}]],
     [1835543, ['PIN04-B/1','ta7hrP-aHlM','jOup2-Upcdw',228,{"P01":[84,9,30],"P02":[84,9,30],"P03":[429,30,43],"P04":[454,43,62],"G01":[479,62,85],"P05":[688,85,102],"G02":[717,102,122],"G03":[1816,162,181],"G04":[2023,181,202]}]]
   ]);
   const directLinks = game => releases.has(game?.gameId);
@@ -131,11 +133,11 @@
   }
 
   // Pilot-only viewport owner. Links remain available even when the player cannot fit.
-  function mountR5(host,game,segment) {
+  function mountR5(host,game,segment,{originalOnly=false}={}) {
     if(!directLinks(game)) return null;
     const box=el('div','r5-links');
     box.style.cssText='display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:8px;box-sizing:border-box;width:100%;max-height:100%;overflow:auto;background:#081828;color:white;font:15px/1.35 Arial';
-    const alt=goldenFor(game,segment);
+    const alt=originalOnly ? null : goldenFor(game,segment);
     for(const [title,item] of [['Golden Highlights',alt],['Original condensed game',segment]]) {
       if(!item) continue;
       const url=youtubeUrl(videoIdFor(game,item),item.startSeconds);
@@ -319,7 +321,7 @@
     };
   }
 
-  function openReplay(game,segment,{trigger,name,mainFrame,action=segment}={}) {
+  function openReplay(game,segment,{trigger,name,mainFrame,action=segment,held=false}={}) {
     const document = root.document;
     if (!document?.body || !game?.segments?.includes(segment) || segment.finishVerified === false ||
         !(action === segment || segment.additionalPenalties?.includes(action))) return false;
@@ -334,7 +336,7 @@
     const {scrollX,scrollY} = root;
     const card = el('div','brave-replay-card');
     const header = el('div','brave-replay-header');
-    const heading = el('h2','brave-replay-title',replayTitle(action,name));
+    const heading = el('h2','brave-replay-title',held ? 'Play under review' : replayTitle(action,name));
     const context = el('p','brave-replay-context',
       format.format(new Date(game.date))+' · vs '+game.opponent+' · '+periodLabel(action));
     const caption = el('div','brave-replay-caption');
@@ -395,7 +397,7 @@
     // Pause the existing article player in place, preserving its position.
     mainFrame?.contentWindow?.postMessage(JSON.stringify({event:'command',func:'pauseVideo',args:[]}),
       'https://www.youtube-nocookie.com');
-    if(directLinks(game)) {screen.style.aspectRatio='auto';link.style.display='none';disposeR5=mountR5(screen,game,segment);}
+    if(directLinks(game)) {screen.style.aspectRatio='auto';link.style.display='none';disposeR5=mountR5(screen,game,segment,{originalOnly:held});}
     else screen.append(frame);
     if (profilePilot) stopPositioning = positionProfileReplay(dialog, trigger);
     return true;
@@ -425,8 +427,10 @@
       button.id = 'video-'+game.gameId+'-'+segment.id;
       button.setAttribute('aria-haspopup','dialog');
       const stamp = timestamp(segment.startSeconds);
-      const label = labels[role];
-      const detail = role === 'assist' && action.scorer?.name ? 'on '+action.scorer.name+'’s goal' :
+      // PIN06: retain the existing Original link while G01 assist attribution is unresolved.
+      const held = game.gameId===1835541 && segment.id==='G01' && role==='assist';
+      const label = held ? 'Play under review' : labels[role];
+      const detail = held ? 'Original only' : role === 'assist' && action.scorer?.name ? 'on '+action.scorer.name+'’s goal' :
         role === 'penalty' ? [action.infraction,action.minutes && action.minutes+' min'].filter(Boolean).join(' · ') :
         ({PP:'Power play',SH:'Short-handed',EN:'Empty net'}[action.strength] || '');
       const clock = periodLabel(action,' · ');
@@ -441,7 +445,7 @@
       link.target = '_blank';
       link.setAttribute('aria-label','Watch '+label+' on YouTube at '+stamp+' · '+match+' (new tab)');
       button.addEventListener('click',() => {
-        if (!openReplay(game,segment,{trigger:button,name:player.name,action})) link.click();
+        if (!openReplay(game,segment,{trigger:button,name:player.name,action,held})) link.click();
       });
       row.append(button,link);
       dates.get(game.gameId).append(row);
