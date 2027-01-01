@@ -24,7 +24,7 @@
       const game = media.gameFor(await data,params.get('game'));
       if (ticket !== requested) return;
       const segment = game?.segments.find(s=>s.id === params.get('play'));
-      if(segment && game.gameId===1835544 && media.mountR5) {disposeR5=media.mountR5(stage,game,segment,{bounded:true});return;}
+      if(segment && (game.gameId===1835544 || media.directLinks?.(game)) && media.mountR5) {disposeR5=media.mountR5(stage,game,segment,{bounded:true});return;}
       const frame = segment && media.makePlayer(game,segment);
       if (!frame) throw Error('Unknown play');
       const screen=document.createElement('div');

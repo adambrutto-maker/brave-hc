@@ -70,20 +70,28 @@
     return source.videoId;
   }
 
-  // Only the reviewed edition and windows may appear in this pilot.
-  const windows = {"G01": [47, 10, 28], "G02": [274, 29, 44], "P01": [359, 46, 71], "G03": [393, 72, 88], "P02": [567, 89, 114], "G04": [688, 116, 131], "G05": [812, 132, 148], "G06": [1216, 151, 167], "G07": [1353, 169, 184], "P03": [1385, 185, 211], "G08": [2075, 214, 230], "G09": [2148, 231, 247]};
+  // Original and Golden seek windows are pinned independently for each release.
+  const march8 = {"G01": [47, 10, 28], "G02": [274, 29, 44], "P01": [359, 46, 71], "G03": [393, 72, 88], "P02": [567, 89, 114], "G04": [688, 116, 131], "G05": [812, 132, 148], "G06": [1216, 151, 167], "G07": [1353, 169, 184], "P03": [1385, 185, 211], "G08": [2075, 214, 230], "G09": [2148, 231, 247]};
+  const releases = new Map([
+    [1835544, ['PIN04-A/1','6BasWShBP8U','usVdc5sP7XQ',253,march8]],
+    [1835543, ['PIN04-B/1','ta7hrP-aHlM','jOup2-Upcdw',228,{"P01":[84,9,30],"P02":[84,9,30],"P03":[429,30,43],"P04":[454,43,62],"G01":[479,62,85],"P05":[688,85,102],"G02":[717,102,122],"G03":[1816,162,181],"G04":[2023,181,202]}]]
+  ]);
+  const directLinks = game => releases.has(game?.gameId);
   function goldenFor(game,segment) {
-    if (game?.r5 !== 'PIN04-A/1' || game.segments?.length !== 12 ||
-        new Set(game.segments.map(s=>s.id)).size !== 12 ||
-        !game.segments.every(s=>{ const w=windows[s.id], a=s.editions?.golden; return w && s.startSeconds===w[0] && a?.videoId==='usVdc5sP7XQ' && a.startSeconds===w[1] && a.endSeconds===w[2]; }) ||
-        game?.gameId !== 1835544 || game.videoId !== '6BasWShBP8U' ||
+    if (!directLinks(game)) return null;
+    const [revision,original,golden,duration,windows] = releases.get(game.gameId);
+    const count = Object.keys(windows).length;
+    if (game?.r5 !== revision || game.segments?.length !== count ||
+        new Set(game.segments.map(s=>s.id)).size !== count ||
+        !game.segments.every(s=>{ const w=windows[s.id], a=s.editions?.golden; return w && s.videoId == null && s.startSeconds===w[0] && a?.videoId===golden && a.startSeconds===w[1] && a.endSeconds===w[2]; }) ||
+        game.videoId !== original ||
         !game.segments?.includes(segment) || segment.videoId != null) return null;
     const alt = segment.editions?.golden, times = windows[segment.id];
-    if (!alt || !times || alt.videoId !== 'usVdc5sP7XQ' ||
+    if (!alt || !times || alt.videoId !== golden ||
         !Number.isSafeInteger(alt.startSeconds) || !Number.isSafeInteger(alt.endSeconds) ||
-        alt.startSeconds < 0 || alt.startSeconds >= alt.endSeconds || alt.endSeconds > 253 ||
+        alt.startSeconds < 0 || alt.startSeconds >= alt.endSeconds || alt.endSeconds > duration ||
         segment.startSeconds !== times[0] || alt.startSeconds !== times[1] || alt.endSeconds !== times[2] ||
-        videoSource(game,alt)?.durationSeconds !== 253 || !videoIdFor(game,alt)) return null;
+        videoSource(game,alt)?.durationSeconds !== duration || !videoIdFor(game,alt)) return null;
     return {...segment,videoId:alt.videoId,startSeconds:alt.startSeconds,endSeconds:alt.endSeconds};
   }
 
@@ -124,7 +132,7 @@
 
   // Pilot-only viewport owner. Links remain available even when the player cannot fit.
   function mountR5(host,game,segment) {
-    if(game?.gameId!==1835544) return null;
+    if(!directLinks(game)) return null;
     const box=el('div','r5-links');
     box.style.cssText='display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:8px;box-sizing:border-box;width:100%;max-height:100%;overflow:auto;background:#081828;color:white;font:15px/1.35 Arial';
     const alt=goldenFor(game,segment);
@@ -158,6 +166,12 @@
           !validText(g.season) || !validText(g.opponent) || !Array.isArray(g.segments) ||
           !validDuration(g.durationSeconds)) continue;
       const game = {...g};
+      if (directLinks(game)) {
+        const [,original,,,windows] = releases.get(game.gameId);
+        if (game.videoId !== original || game.segments.some(s =>
+            !s || s.videoId != null || !Object.prototype.hasOwnProperty.call(windows,s.id) ||
+            s.startSeconds !== windows[s.id][0])) continue;
+      }
       if (game.otherVideos != null) game.otherVideos = Array.isArray(g.otherVideos) ?
         g.otherVideos.map(asEdition).filter(v => validVideo(v?.videoId) && byEdition(v.videoId) && validDuration(v.durationSeconds)) : [];
       const bySegment = unique(g.segments.map(s => s?.id));
@@ -311,8 +325,8 @@
         !(action === segment || segment.additionalPenalties?.includes(action))) return false;
     const dialog = el('dialog','brave-replay');
     if (!dialog.showModal) return false; // Ordinary timestamped YouTube link remains available.
-    const frame = game.gameId===1835544 ? null : makePlayer(game,segment);
-    if (!frame && game.gameId!==1835544) return false;
+    const frame = directLinks(game) ? null : makePlayer(game,segment);
+    if (!frame && !directLinks(game)) return false;
     closeReplay();
     const opener = trigger || document.activeElement;
     const {documentElement:html,body} = document;
@@ -342,12 +356,12 @@
     header.append(caption,close);
     card.append(header);
     const pick=frame && editionPicker(game,segment,screen,link,frame);
-    if(pick && game.gameId!==1835544) card.append(pick);
+    if(pick && !directLinks(game)) card.append(pick);
     card.append(screen,link);
     dialog.append(card);
 
     let disposeR5, stopPositioning;
-    const profilePilot = game.gameId===1835544 && trigger && !mainFrame;
+    const profilePilot = directLinks(game) && trigger && !mainFrame;
     function dismiss() {
       if (activeReplay !== dismiss) return;
       activeReplay = null;
@@ -381,7 +395,7 @@
     // Pause the existing article player in place, preserving its position.
     mainFrame?.contentWindow?.postMessage(JSON.stringify({event:'command',func:'pauseVideo',args:[]}),
       'https://www.youtube-nocookie.com');
-    if(game.gameId===1835544) {screen.style.aspectRatio='auto';link.style.display='none';disposeR5=mountR5(screen,game,segment);}
+    if(directLinks(game)) {screen.style.aspectRatio='auto';link.style.display='none';disposeR5=mountR5(screen,game,segment);}
     else screen.append(frame);
     if (profilePilot) stopPositioning = positionProfileReplay(dialog, trigger);
     return true;
@@ -445,7 +459,7 @@
     if (plays.length) render(panel,plays);
   }
 
-  const api = Object.freeze({mountR5,goldenFor,editionPicker,load,validate,gameFor,playsFor,videoIdFor,youtubeUrl,embedUrl,makePlayer,openReplay,closeReplay});
+  const api = Object.freeze({directLinks,mountR5,goldenFor,editionPicker,load,validate,gameFor,playsFor,videoIdFor,youtubeUrl,embedUrl,makePlayer,openReplay,closeReplay});
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else {
     root.BraveHighlightVideos = api;
